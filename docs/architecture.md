@@ -42,3 +42,7 @@ A second seed (`npx tsx tests/benchmark.ts 2027`) reuses the same exam and gener
 |2027|67.00%|70.09%|72.03%|
 
 These summaries are accuracy on each run's fixed held-out choices. No fresh human or image population is represented. Raw attribute counts in the board and exports include only decisive pairs with different values on that axis. A vote can count on several axes. Other attributes may explain a marginal count, so inference uses the full multivariable fit.
+
+## Self-contained challenge
+
+Both predev and prebuild use esbuild to bundle the React client with embedded fonts, image plates and license notices in public/taste-challenge.html. This file is generated from source before play. No runtime session is serialized into it. On file URLs, the app shows the challenge prompt and hides the link controls. Content security policy disables network requests. Local file storage may be restricted by the browser. Open the file directly in a browser with JavaScript enabled. Re-run `npm run prebuild` if the source changes during a dev session.

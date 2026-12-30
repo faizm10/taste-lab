@@ -1,0 +1,66 @@
+// Compile the application alone. The file is produced before any session exists.
+import { build } from "esbuild";
+import { readFile, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+
+const result = await build({
+  stdin: {
+    loader: "tsx",
+    resolveDir: process.cwd(),
+    contents: `
+  import {createRoot} from 'react-dom/client'
+  import './app/layout'
+  import Home from './app/page'
+  createRoot(document.getElementById('root')).render(<Home/>)
+ `,
+  },
+  bundle: true,
+  write: false,
+  outfile: "challenge.js",
+  minify: true,
+  jsx: "automatic",
+  define: { "process.env.NODE_ENV": '"production"' },
+  loader: { ".woff2": "dataurl", ".woff": "dataurl", ".png": "dataurl" },
+  plugins: [
+    {
+      name: "paper",
+      setup(builder) {
+        builder.onResolve({ filter: /^\/paper\.png$/ }, () => ({
+          path: resolve("public/paper.png"),
+        }));
+      },
+    },
+  ],
+});
+const output = (ext) =>
+  result.outputFiles.find((f) => f.path.endsWith(ext)).text;
+const images = await Promise.all(
+  Array.from({ length: 9 }, async (_, i) => {
+    const bytes = await readFile(`public/plate${i}.webp`);
+    return `--plate${i}:url(data:image/webp;base64,${bytes.toString("base64")});`;
+  }),
+);
+const notices = await Promise.all(
+  [
+    "react",
+    "react-dom",
+    "scheduler",
+    "lucide-react",
+    "@fontsource-variable/dm-sans",
+    "@fontsource-variable/archivo",
+    "@fontsource/bodoni-moda",
+    "@fontsource/ibm-plex-mono",
+  ].map(
+    async (pkg) =>
+      pkg + "\n" + (await readFile(`node_modules/${pkg}/LICENSE`, "utf8")),
+  ),
+);
+const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taste Lab • Friend challenge</title>
+<style>${output(".css")}:root{${images.join("")}}</style></head>
+<body><div id="root"></div><script>${output(".js").replace(/<\/script/gi, "<\\/script")}</script>
+<pre hidden>${notices.join("\n\n").replaceAll("&", "&amp;").replaceAll("<", "&lt;")}</pre></body></html>`;
+await writeFile("public/taste-challenge.html", html);
+console.log("Built offline challenge", Buffer.byteLength(html), "bytes");
