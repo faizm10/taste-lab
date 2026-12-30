@@ -6,13 +6,28 @@ Training starts with a curated pair. Full-batch Newton steps optimize L2-regular
 
 ## Locked evaluation
 
-A versioned localStorage record holds training pairs, an optional forecast matrix, test answers and any blind demonstration response. The first 8, 16 and 24 training pairs each forecast the same eight held-out items before any is displayed. Locks are reproducible local state, not tamper-proof commitments. Probabilities are rounded to eight decimals. Restoring a save replays the sampler and verifies forecasts. Only pre-lock revision is possible. Reset deletes just this study. A detected competing write or unavailable storage switches the current tab to memory with a warning.
+A versioned localStorage record holds training pairs, an optional forecast matrix, test answers and any blind demonstration response. Quick checkpoints use 4, 8 and 12 training pairs and forecast four test choices. Full uses 8, 16 and 24 and forecasts eight. Each checkpoint scores the same held-out items for the active session. Locks are reproducible local state, not tamper-proof commitments. Probabilities are rounded to eight decimals. Restoring a save replays the sampler and verifies forecasts. Only pre-lock revision is possible. Reset replaces this study with an empty session on the next deck. A detected competing write or unavailable storage switches the current tab to memory with a warning.
 
-Score decisive test answers only. Compare the classifier (A breaks a 50% tie) to always A and its Brier score to a 0.5 forecast. Compare mean predicted winning probability with accuracy for aggregate calibration. Use a 95% Wilson interval as an approximate binomial summary, with a small, fixed and potentially correlated sample. Repeating the study after reset reuses fixtures.
+Score decisive test answers only. Compare the classifier (A breaks a 50% tie) to always A and its Brier score to a 0.5 forecast. Compare mean predicted winning probability with accuracy for aggregate calibration. Use a 95% Wilson interval as an approximate binomial summary, with a small, fixed and potentially correlated sample. Consecutive studies use different test families.
 
-## Mixed gallery
+## Rotation and length
 
-Edition 2 uses a separate `taste-lab:v2` save. Each block samples all six formats once, without repeating a format across block boundaries. Rank eligible pairs using the same acquisition rule as before. Art omits type. Records and cans hold it fixed. This zeros the serif difference on at least twelve training pairs. The coefficients are global across media. The model cannot yet distinguish, for instance, preferring vivid packaging and muted websites.
+A six-bit deck index traverses 64 Gray codes. Each transition flips a mask that changes the palette and separates all design variants of the previous training pool for each brief. The opening format rotates. Test banks alternate between two disjoint sets of eight reserved briefs. The first four distinct formats in the rotated order form the quick exam. Images and families can recur across nonconsecutive runs. Unit tests check wraparound and replay.
+
+Older saves with no run number or length keep full-length deck zero. New mixed sessions start in Quick. Version 3 challenge fragments encode only edition, deck and length. They have separate storage keys. The offline download sets the same validated challenge code on the HTML element.
+
+Run `npx tsx tests/benchmark.ts 31 quick` and `npx tsx tests/benchmark.ts 31 rotate`, then repeat with seed 2027. Each run cycles 400 synthetic users through the 64 decks. Penalties share observations within each run. Different lengths consume different random draws and test subsets. These runs do not measure a causal effect of length.
+
+|Mode|Seed|Accuracy|Always A|Brier (2)|Brier (1)|
+|---|---:|---:|---:|---:|---:|
+|Quick|31|69.38%|48.31%|.20188|.20371|
+|Quick|2027|66.19%|50.63%|.21190|.21716|
+|Full|31|70.53%|50.19%|.19010|.19339|
+|Full|2027|72.25%|50.13%|.18716|.18880|
+
+## Mixed gallery, first full study
+
+Edition 2 uses a separate `taste-lab:v2` save. Each block samples all six formats once, without repeating a format across block boundaries. Rank eligible pairs using the same acquisition rule as before. Art omits type. Records and cans hold it fixed. This zeros the serif difference on at least half the training pairs. The coefficients are global across media. The model cannot yet distinguish, for instance, preferring vivid packaging and muted websites.
 
 Run `npx tsx tests/benchmark.ts 31` and repeat with 2027. Each seed covers 400 simulated users and 3,200 held-out decisions. Penalty 2 minimizes Brier loss among 0.5, 1, 2 and 4 on both runs. These synthetic results depend on the generator. The two editions have different fixtures and are not a controlled comparison.
 
@@ -62,4 +77,4 @@ Both predev and prebuild use esbuild to bundle the React client with embedded fo
 
 The sketchbook takes only decisive training winners. The renderer receives the original brief and an editable copy of its style code. A transient component state holds drafts by family until the dialog closes. Comparing or downloading a variation does not write to the session, predictions or profile. The brief contains the current style description and two colors. No answers are included.
 
-Restart on the board or after the blind vote offers a Markdown profile download. Confirmation removes only the active edition’s storage key, clears the lock and vote state, and returns keyboard focus to the first question. The held-out families remain fixed.
+Restart on the board or after the blind vote offers a Markdown profile download. Confirmation replaces the active session, clears the lock and vote state, and returns keyboard focus to the first question on the new deck.
