@@ -95,3 +95,7 @@ Type check, 14 unit tests, the production build and 32 browser tests passed. The
 The footer links to a new `/about` page and to the maker's site. The page replaces the expandable summary on the home screen. It explains the model, cites four papers checked against Crossref and arXiv, and states that no study with real people has validated Taste Lab. The offline file hides the about link because it has no page beside it.
 
 Type check, 14 unit tests, the production build and 34 browser tests passed. The about page was inspected at 1280, 390 and 320px with no sideways scroll or accessibility violations.
+
+## Address
+
+Taste Lab moved to [tastelab.faizm.ca](https://tastelab.faizm.ca) on 30 December 2026. `SITE_URL` in Vercel production uses the new address, and playtastelab.vercel.app redirects to it. Browser storage belongs to one address, so studies saved at the old one do not carry over.
