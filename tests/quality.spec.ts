@@ -1,3 +1,4 @@
+import { links } from "../app/Links";
 import { test, expect } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 import { empty, vote, seal, key, originalKey } from "../lib/study";
@@ -392,5 +393,22 @@ test("quick study, fresh exam, reload and matching private challenge", async ({
   for (const names of next) {
     await expect(friend.locator(".choice .sr")).toHaveText(names);
     await friend.locator(".choice").first().click();
+  }
+});
+
+test("project links stay reachable and leave the study open", async ({
+  page,
+}) => {
+  await page.goto("/");
+  for (const [name, href] of Object.entries({
+    "Taste Lab on GitHub": links.github,
+    "Taste Lab on X": links.x,
+  })) {
+    const link = page.getByRole("link", { name });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", href);
+    await expect(link).toHaveAttribute("target", "_blank");
+    const box = (await link.boundingBox())!;
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
   }
 });

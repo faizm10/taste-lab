@@ -33,6 +33,7 @@ import { download } from "../lib/download";
 import { markdown, profile } from "../lib/profile";
 import { Board } from "./Board";
 import { FloatingIntro, claimFloatingIntro } from "./FloatingIntro";
+import { Links } from "./Links";
 import { TasteMark } from "./TasteMark";
 import { UsageAnalytics } from "./UsageAnalytics";
 import {
@@ -434,6 +435,8 @@ export default function Home() {
             </span>
           </>
         )}
+      </main>
+      <footer>
         {!testing && !n && !challenge && (
           <details className="about">
             <summary>about the visual taste test</summary>
@@ -455,7 +458,8 @@ export default function Home() {
             </p>
           </details>
         )}
-      </main>
+        <Links />
+      </footer>
       <dialog
         aria-labelledby="dialog-title"
         ref={dialog}
@@ -490,7 +494,7 @@ export default function Home() {
               </p>
             )}
             <p>
-              A local model learns which visual details matter to you. It locks
+              A local model learns which visual details matter to you. It locks{" "}
               {exam.length} predictions before the test. Only decisive test
               picks count toward accuracy.
             </p>

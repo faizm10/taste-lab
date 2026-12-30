@@ -6,7 +6,13 @@ A compact gallery for people who want to teach an agent their visual taste. Make
 
 [Dongha Kim](https://www.dongha.ca/) inspired the small Manrope labels, slash separators, close captions and warm paper. [Samuel Zhang](https://samuelzhang.ca/) inspired the understated Inter headings, brown ink, lowercase introduction and space between sections. All art, copy and the mark belong to this project.
 
-Use #faf9f6 paper, #3b2e10 ink, #6f6650 secondary text, #e3dfd6 dividers and #775b1c keyboard focus. The question and wordmark use Inter at 16px and weight 500. Body copy is 14–15px with 1.65 line height. Controls and counts use Manrope at 13–15px. Bundle both faces locally and include their licenses in the offline file.
+Use #faf9f6 paper, #3b2e10 ink, #6f6650 secondary text, #e3dfd6 dividers and #775b1c keyboard focus. Bundle both faces locally and include their licenses in the offline file.
+
+Five sizes carry the interface: 13px Manrope labels and controls, 15px Inter body copy, 18px section headings, a 26px question and a 40px profile name and score. On phones the question scales to stay on one line and the name drops to 32px. Tighten tracking as type grows and use tabular figures for counts.
+
+Keep Bodoni and Archivo out of interface headings. They are options in the study, and seeing one in the frame could sway a vote.
+
+GitHub and X sit at the foot of every screen in secondary ink. Their addresses live in app/Links.tsx.
 
 ## Layout
 
