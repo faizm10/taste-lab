@@ -15,7 +15,8 @@ import (
 const usage = `AgentKit — portable, project-aware AI coding setup
 
 Usage:
-  agentkit init [--dir PATH] [--profile FILE] [--agents claude,codex,cursor] [--dry-run]
+  agentkit init [--dir PATH] [--preset standard|minimal|parallel] [--profile FILE]
+                [--agents claude,codex,cursor] [--interactive|--yes] [--dry-run]
   agentkit diff [--dir PATH] [--profile FILE] [--json]
   agentkit update [--dir PATH] [--profile FILE] [--dry-run]
   agentkit doctor [--dir PATH] [--json]
@@ -24,8 +25,15 @@ Usage:
 
 No project code, hooks, install scripts, or MCP servers are executed.`
 
-func main() { os.Exit(run(os.Args[1:], os.Stdout, os.Stderr)) }
+func main() {
+	st, err := os.Stdin.Stat()
+	terminal := err == nil && st.Mode()&os.ModeCharDevice != 0
+	os.Exit(runInput(os.Args[1:], os.Stdin, os.Stdout, os.Stderr, terminal))
+}
 func run(args []string, out, errOut io.Writer) int {
+	return runInput(args, strings.NewReader(""), out, errOut, false)
+}
+func runInput(args []string, in io.Reader, out, errOut io.Writer, terminal bool) int {
 	fail := func(err error) int { fmt.Fprintln(errOut, "agentkit:", err); return 1 }
 	if len(args) == 0 || args[0] == "help" || args[0] == "--help" || args[0] == "-h" {
 		fmt.Fprintln(out, usage)
@@ -47,6 +55,9 @@ func run(args []string, out, errOut io.Writer) int {
 	dry := fs.Bool("dry-run", false, "preview only")
 	asJSON := fs.Bool("json", false, "JSON results")
 	output := fs.String("out", "", "capture output file")
+	preset := fs.String("preset", "", "built-in workflow preset")
+	interactive := fs.Bool("interactive", false, "guided setup")
+	yes := fs.Bool("yes", false, "skip interactive confirmation")
 	if err := fs.Parse(args[1:]); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
 			return 0
@@ -58,6 +69,15 @@ func run(args []string, out, errOut io.Writer) int {
 	}
 	if cmd == "capture" && (*profile != "" || *agents != "" || *dry || *asJSON) || cmd != "capture" && *output != "" || cmd == "doctor" && (*profile != "" || *agents != "" || *dry) {
 		return fail(fmt.Errorf("flags not supported by %s", cmd))
+	}
+	if (*interactive || *yes || *preset != "") && cmd != "init" {
+		return fail(fmt.Errorf("--interactive, --yes and --preset are init-only"))
+	}
+	if *interactive && (*yes || *asJSON || *dry || *agents != "") {
+		return fail(fmt.Errorf("--interactive cannot be combined with --yes, --json, --dry-run, or --agents"))
+	}
+	if *preset != "" && *profile != "" {
+		return fail(fmt.Errorf("choose --preset or --profile, not both"))
 	}
 	root, e := agentkit.Root(*dir)
 	if e != nil {
@@ -88,6 +108,12 @@ func run(args []string, out, errOut io.Writer) int {
 	if hasState {
 		p = state.Profile
 	}
+	if *preset != "" {
+		p, e = agentkit.Preset(*preset)
+		if e != nil {
+			return fail(e)
+		}
+	}
 	if *profile != "" {
 		p, e = agentkit.ReadProfile(*profile)
 		if e != nil {
@@ -98,6 +124,19 @@ func run(args []string, out, errOut io.Writer) int {
 		p.Agents = nil
 		for _, a := range strings.Split(*agents, ",") {
 			p.Agents = append(p.Agents, strings.TrimSpace(a))
+		}
+	}
+	var w *wizard
+	useWizard := cmd == "init" && (*interactive || terminal && !hasState && !*yes && !*dry && !*asJSON && *agents == "" && *profile == "" && *preset == "")
+	if useWizard {
+		w = newWizard(in, out)
+		p, e = w.choose(p, agentkit.Detect(root), hasState || *profile != "" || *preset != "")
+		if errors.Is(e, io.EOF) {
+			fmt.Fprintln(out, "Setup cancelled; no files written.")
+			return 0
+		}
+		if e != nil {
+			return fail(e)
 		}
 	}
 	plan, e := agentkit.BuildPlan(root, p)
@@ -138,6 +177,16 @@ func run(args []string, out, errOut io.Writer) int {
 	}
 	if cmd == "diff" || *dry {
 		return 0
+	}
+	if w != nil {
+		ok, err := w.confirm()
+		if errors.Is(err, io.EOF) || err == nil && !ok {
+			fmt.Fprintln(out, "Setup cancelled; no files written.")
+			return 0
+		}
+		if err != nil {
+			return fail(err)
+		}
 	}
 	if e = agentkit.Apply(root, plan); e != nil {
 		return fail(e)

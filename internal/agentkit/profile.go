@@ -99,3 +99,22 @@ func Root(path string) (string, error) {
 	}
 	return abs, nil
 }
+
+// Preset returns a fresh built-in profile. All presets preserve human control
+// of commits, merges, deployments, and secrets.
+func Preset(name string) (Profile, error) {
+	p := DefaultProfile()
+	switch name {
+	case "standard":
+	case "minimal":
+		p.Name = name
+		p.Rules = []string{"Preserve existing conventions and unrelated work. Keep changes small and test through the affected entry point.", "Report verification results honestly. Never change secrets, merge, deploy, or enable paid services without explicit approval."}
+		p.Skills = []string{"verify-change"}
+	case "parallel":
+		p.Name = name
+		p.Rules = append(p.Rules, "Check remote PRs and worktree ownership before starting. Assign exclusive file scopes and independent dev/test ports to parallel agents.", "For each handoff, record the branch, exact commit, test results, assumptions and blockers. Do not modify another agent's worktree or terminate its processes.")
+	default:
+		return Profile{}, fmt.Errorf("unknown preset %q (standard, minimal, parallel)", name)
+	}
+	return p, nil
+}

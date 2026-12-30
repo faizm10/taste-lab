@@ -9,11 +9,13 @@ Requires Go 1.25+. No API key or hosted service.
 ```sh
 go build -o bin/agentkit ./cmd/agentkit
 ./bin/agentkit init --dir /path/to/repo --dry-run
-./bin/agentkit init --dir /path/to/repo
+./bin/agentkit init --dir /path/to/repo --interactive
 ./bin/agentkit doctor --dir /path/to/repo
 ./bin/agentkit capture --dir /path/to/repo --out my-profile.json
 ./bin/agentkit init --dir /another/repo --profile my-profile.json
 ```
+
+Running `agentkit init` in a terminal on a fresh repository opens a guided setup: select a workflow preset (standard, minimal, or parallel), choose agents, inspect the planned paths, and approve before any writes. For scripts, use `--yes`, `--preset`, and `--agents`; `--dry-run` is always read-only.
 
 `init` generates `AGENTS.md`, a Claude import in `CLAUDE.md`, a Cursor rule, and two workflow skills in the selected clients' native locations. Select clients with `--agents claude,codex,cursor`. Root Go, Node/Next/React, Rust and Python manifests are recognized. Only declared Node scripts are suggested; Python requires manual confirmation. Repository instructions are not executed, nor are credentials read or uploaded.
 
