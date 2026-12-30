@@ -10,9 +10,20 @@ A versioned localStorage record holds training pairs, an optional forecast matri
 
 Score decisive test answers only. Compare the classifier (A breaks a 50% tie) to always A and its Brier score to a 0.5 forecast. Compare mean predicted winning probability with accuracy for aggregate calibration. Use a 95% Wilson interval as an approximate binomial summary, with a small, fixed and potentially correlated sample. Repeating the study after reset reuses fixtures.
 
-## Model selection
+## Mixed gallery
 
-Run `npx tsx tests/benchmark.ts`. Seed 31, 400 synthetic logistic users with independent uniform weights in [−1.5,1.5], 24 adaptive training pairs per user, identical responses for all fit variants, 3,200 test choices in total. Utility, labels and feature construction intentionally share assumptions. These are development diagnostics, not evidence about people.
+Edition 2 uses a separate `taste-lab:v2` save. Each block samples all six formats once, without repeating a format across block boundaries. Rank eligible pairs using the same acquisition rule as before. Art omits type. Records and cans hold it fixed. This zeros the serif difference on at least twelve training pairs. The coefficients are global across media. The model cannot yet distinguish, for instance, preferring vivid packaging and muted websites.
+
+Run `npx tsx tests/benchmark.ts 31` and repeat with 2027. Each seed covers 400 simulated users and 3,200 held-out decisions. Penalty 2 minimizes Brier loss among 0.5, 1, 2 and 4 on both runs. These synthetic results depend on the generator. The two editions have different fixtures and are not a controlled comparison.
+
+|Seed|8 pairs|16 pairs|24 pairs|Always A|Confidence|Brier (2)|Brier (1)|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|31|65.16%|69.03%|70.19%|50.22%|70.36%|.19202|.19445|
+|2027|67.12%|70.44%|72.84%|50.59%|70.15%|.18484|.18546|
+
+## Original poster study
+
+Run `npx tsx tests/benchmark.ts 31 original`. Seed 31, 400 synthetic logistic users with independent uniform weights in [−1.5,1.5], 24 adaptive training pairs per user, identical responses for all fit variants, 3,200 test choices in total. Utility, labels and feature construction intentionally share assumptions. These are development diagnostics, not evidence about people.
 
 |Penalty|Accuracy|Brier|Mean confidence|
 |---|---:|---:|---:|
@@ -26,15 +37,15 @@ Keep penalty 1 for sampling. Use 2 for forecasting because it minimizes simulati
 
 ## Identity
 
-TASTE.md and taste-profile.json contain aggregate observations, suggested tokens, inferred weights, uncertainty and held-out summaries. The magnitude of the fitted weight divided by its approximate standard deviation drives heuristic labels. Below 0.65 is unclear, below 1.5 is tentative, otherwise recurring. Names and starting tokens are creative interpretations. No name or token is a validated personality classification. Selected design colors and counts are observations. The same versioned fragment #challenge-v1 opens the study without sending any picks. Localhost links require a local server. The separate private session export includes raw answers and withholds unrevealed predictions.
+TASTE.md and taste-profile.json contain aggregate observations, suggested tokens, inferred weights, uncertainty and held-out summaries. The magnitude of the fitted weight divided by its approximate standard deviation drives heuristic labels. Below 0.65 is unclear, below 1.5 is tentative, otherwise recurring. Names and starting tokens are creative interpretations. No name or token is a validated personality classification. Selected design colors and counts are observations. The versioned fragments #challenge-v2 (mixed) and #challenge-v1 (poster) open their studies without sending any picks. Localhost links require a local server. The separate private session export includes raw answers and withholds unrevealed predictions.
 
 ## Blind comparison
 
 Brine has its own copy, wave plate and procedural tide symbol. A fixed cool, light, offset photographic site faces an alternative assembled from the signs of seven training weights. The latter uses the gallery palette table, the sign-selected type and layout, and a photographic or geometric lead. This is controlled template rendering. One random bit assigns sides locally on entry. Persist the assignment before showing either site. A choice, tie or skip reveals the mapping and never alters training or evaluation. The private export hides unvoted sides. Visitors can infer style from the board, so the test blinds the labels only.
 
-## Replication and interpretation
+## Original poster replication
 
-A second seed (`npx tsx tests/benchmark.ts 2027`) reuses the same exam and generator with 400 new simulated users. Penalty 2 also had the lowest Brier score on this run, .1838 vs .1859 with penalty 1 and .1904 with penalty 4. Penalty 4 had slightly higher accuracy here, 72.16% vs 72.03%. The always-A baseline reached 50.75%. Mean confidence for penalty 2 was 70.94%.
+A second seed (`npx tsx tests/benchmark.ts 2027 original`) reuses the same exam and generator with 400 new simulated users. Penalty 2 also had the lowest Brier score on this run, .1838 vs .1859 with penalty 1 and .1904 with penalty 4. Penalty 4 had slightly higher accuracy here, 72.16% vs 72.03%. The always-A baseline reached 50.75%. Mean confidence for penalty 2 was 70.94%.
 
 | Synthetic seed | 8 training pairs | 16 training pairs | 24 training pairs |
 | --- | ---: | ---: | ---: |
@@ -46,3 +57,9 @@ These summaries are accuracy on each run's fixed held-out choices. No fresh huma
 ## Self-contained challenge
 
 Both predev and prebuild use esbuild to bundle the React client with embedded fonts, image plates and license notices in public/taste-challenge.html. This file is generated from source before play. No runtime session is serialized into it. On file URLs, the app shows the challenge prompt and hides the link controls. Content security policy disables network requests. Local file storage may be restricted by the browser. Open the file directly in a browser with JavaScript enabled. Re-run `npm run prebuild` if the source changes during a dev session.
+
+## Sketchbook and restart
+
+The sketchbook takes only decisive training winners. The renderer receives the original brief and an editable copy of its style code. A transient component state holds drafts by family until the dialog closes. Comparing or downloading a variation does not write to the session, predictions or profile. The brief contains the current style description and two colors. No answers are included.
+
+Restart on the board or after the blind vote offers a Markdown profile download. Confirmation removes only the active edition’s storage key, clears the lock and vote state, and returns keyboard focus to the first question. The held-out families remain fixed.

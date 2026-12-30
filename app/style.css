@@ -315,6 +315,16 @@ p .lucide {
   margin-bottom: 4px;
   text-transform: lowercase;
 }
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.result-row > button {
+  color: var(--muted);
+}
 .board h1 {
   font-size: 23px;
   letter-spacing: -0.025em;
@@ -329,17 +339,19 @@ p .lucide {
 .prints {
   margin: 26px 0 8px;
 }
-.prints > div {
+.prints > button {
+  display: block;
+  min-width: 0;
   flex: 1;
   max-width: 50%;
   overflow: hidden;
   border-radius: 4px;
   animation: develop 0.5s 0.08s ease-out both;
 }
-.prints > div:nth-child(2) {
+.prints > button:nth-child(2) {
   animation-delay: 0.16s;
 }
-.prints > div:last-child {
+.prints > button:last-child {
   animation-delay: 0.24s;
 }
 @keyframes develop {
@@ -538,7 +550,7 @@ th {
   .blind .actions {
     justify-content: center;
   }
-  .blind .back {
+  .blind .back:only-child {
     display: flex;
     margin: auto;
   }

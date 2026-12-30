@@ -1,4 +1,11 @@
-import { bits, dimensions, palette, type Vote } from "./gallery";
+import {
+  byBrief,
+  formatNames,
+  bits,
+  dimensions,
+  palette,
+  type Vote,
+} from "./gallery";
 import { fit, dot } from "./model";
 import { decisive, report, type Session } from "./study";
 
@@ -74,9 +81,14 @@ export function profile(s: Session) {
   };
   return {
     schema: "taste-lab/1",
+    edition: s.edition,
     name,
     observed: {
       comparisons: s.train.length,
+      formats:
+        s.edition === 1
+          ? ["posters"]
+          : [...new Set(s.train.map((v) => formatNames[byBrief[v.id]]))],
       decisive: picked.length,
       ties: s.train.filter((v) => v.choice === "tie").length,
       skips: s.train.filter((v) => v.choice === "skip").length,
@@ -106,7 +118,8 @@ export function markdown(p: Profile) {
     "## Observed choices",
     "",
     `Across ${o.comparisons} training pairs, I chose a favorite ${o.decisive} ${o.decisive === 1 ? "time" : "times"}, tied ${o.ties} and skipped ${o.skips}.`,
-    "Colors from selected prints, ordered by frequency — " +
+    "Design categories — " + o.formats.join(", "),
+    "Colors from selected designs, ordered by frequency — " +
       o.swatches.join(", "),
     "",
     "Decisive comparisons where this attribute differed. Other attributes may have differed too.",

@@ -1,6 +1,8 @@
-import { difference, exam, rounds, type Vote } from "../lib/gallery";
+import { difference, heldOut, rounds, type Vote } from "../lib/gallery";
 import { dot, sigmoid, nextPair } from "../lib/model";
 import { predictions, measure, checkpoints } from "../lib/study";
+const edition = process.argv[3] === "original" ? 1 : 2;
+const exam = heldOut(edition);
 let seed = Number(process.argv[2] ?? 31);
 console.log("Synthetic benchmark, seed", seed);
 function random() {
@@ -18,18 +20,18 @@ for (let i = 0; i < count; i++) {
   }
   const votes: Vote[] = [];
   for (let j = 0; j < rounds; j++) {
-    const pair = nextPair(votes);
+    const pair = nextPair(votes, edition);
     votes.push({ ...pair, choice: sample(pair) });
   }
   const answers = exam.map(sample);
   checkpoints.forEach((n, k) => {
-    const r = measure(predictions(votes.slice(0, n)), answers)!;
+    const r = measure(predictions(votes.slice(0, n), 2, edition), answers)!;
     learning[k][0] += r.accuracy / count;
     learning[k][1] += r.brier / count;
   });
   variants.forEach((l, k) => {
     const r = measure(
-      l ? predictions(votes, l) : exam.map(() => 0.5),
+      l ? predictions(votes, l, edition) : exam.map(() => 0.5),
       answers,
     )!;
     totals[k][0] += r.accuracy / count;

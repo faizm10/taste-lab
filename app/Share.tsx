@@ -69,7 +69,7 @@ export function Share({ profile }: { profile: Profile }) {
   const url =
     location.protocol === "file:"
       ? ""
-      : new URL("/#challenge-v1", location.origin).href;
+      : new URL(`/#challenge-v${profile.edition}`, location.origin).href;
   useEffect(() => {
     const el = canvas.current!;
     paint(el, profile);
@@ -117,8 +117,10 @@ export function Share({ profile }: { profile: Profile }) {
           </p>
           {/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && (
             <p>
-              This link runs locally. Send the offline file to play on another
-              device.
+              This link runs locally.{" "}
+              {profile.edition === 2
+                ? "Send the offline file to play on another device."
+                : "Friends need a local copy of Taste Lab."}
             </p>
           )}
           <input
@@ -127,10 +129,12 @@ export function Share({ profile }: { profile: Profile }) {
             value={url}
             onFocus={(e) => e.currentTarget.select()}
           />
-          <a href="/taste-challenge.html" download="taste-challenge.html">
-            <Download />
-            Download offline challenge
-          </a>
+          {profile.edition === 2 && (
+            <a href="/taste-challenge.html" download="taste-challenge.html">
+              <Download />
+              Download offline challenge
+            </a>
+          )}
         </>
       ) : (
         <p>
