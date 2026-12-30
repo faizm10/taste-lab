@@ -35,3 +35,9 @@ Type checking, 11/11 unit tests, the Chrome development font check and the six-p
 ## Animated README preview
 
 Branch `docs/animated-preview`, commit `9ff5d5b`. The replacement 15-second recording uses the release build of `07027f5` and three unboxed captions in Manrope and Bodoni Moda. Verified playback of the 450-frame MP4 in Chrome using GitHub’s rendered README. The raw capture and test profiles remain outside Git.
+
+## Looping demo
+
+Recorded a fresh Quick study on `796f855` with synthetic choices. The silent 15-second edit opens and closes on the same artwork, follows the record sleeves, print fan and palette reveal, and animates the three captions word by word. The title sequence and camera moves are part of the video only.
+
+Verified 450 frames at 30 fps and reviewed the transitions. A clean install passed type checking, 11 unit tests, the production build and 26 browser tests. Reviewed desktop and emulated phone layouts. GitHub controls playback and replay in the README.
