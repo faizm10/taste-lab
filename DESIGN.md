@@ -38,6 +38,8 @@ Preserve print typography, palettes and geometry across interface changes. The f
 
 ## Motion
 
+On a first visit to the mixed gallery, float eight display designs around the Taste Lab wordmark, then reveal the first pair after 1.6 seconds. Give the intro its own briefs and leave held-out imagery for the test. Pointer, keyboard, focus or scroll input clears the intro without interrupting the action. Play it once per tab and skip it for saved studies, challenges and reduced motion.
+
 Give each pair a shared entrance. Let the record emerge from its sleeve, the ticket land on the table and the magazine settle at its fold. Pass one reflection across the cans. Turn the art into place and bring the website imagery up from below. Keep both choices on the same clock and their click targets fixed. Settle within 720ms, with no looping motion or input delay.
 
 A turn of the mark and a new count acknowledge a vote. The last three cards fan out at the lock screen. On the profile, each color fills from the left in turn. Reserve hover replays for saved designs. Respect reduced motion throughout the browser and offline editions.

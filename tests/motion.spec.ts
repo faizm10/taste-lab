@@ -66,3 +66,55 @@ test("motion matches within every pair and never delays voting", async ({
     .poll(() => page.evaluate(() => document.getAnimations().length))
     .toBe(0);
 });
+
+test("the first-visit intro reveals the gallery and plays only once", async ({
+  page,
+}, info) => {
+  const reduced = info.project.name === "phone";
+  const intro = page.locator(".floating-intro");
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  if (!reduced) {
+    await expect(intro).toBeVisible();
+    await expect(intro).toHaveAttribute("aria-hidden", "true");
+    await expect(intro).toHaveCSS("pointer-events", "none");
+  }
+  await expect(intro).toHaveCount(0);
+
+  await page.reload();
+  // Wait for fonts and hydration before checking that reload has no intro.
+  await page.waitForFunction(() => document.fonts.status === "loaded");
+  await expect(intro).toHaveCount(0);
+  await page.getByRole("button", { name: "Switch to full" }).click();
+  await expect(page.getByRole("progressbar")).toHaveAttribute(
+    "aria-valuemax",
+    "24",
+  );
+});
+
+test("voting during the intro dismisses it and records one choice", async ({
+  page,
+}, info) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const intro = page.locator(".floating-intro");
+  await expect(intro).toBeVisible();
+  if (info.project.name === "phone") {
+    await page.getByRole("button", { name: /^Choose design A/ }).tap();
+  } else {
+    await page.keyboard.press("ArrowLeft");
+  }
+  await expect(intro).toHaveCount(0);
+  await expect(page.getByRole("progressbar")).toHaveAttribute(
+    "aria-valuenow",
+    "2",
+  );
+
+  // A separate tab has a fresh animation flag but can resume this study.
+  const returning = await page.context().newPage();
+  await returning.goto("/");
+  await expect(returning.getByRole("progressbar")).toHaveAttribute(
+    "aria-valuenow",
+    "2",
+  );
+  await expect(returning.locator(".floating-intro")).toHaveCount(0);
+});

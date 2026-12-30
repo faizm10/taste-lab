@@ -107,7 +107,7 @@ const tests = [
 export const exam = tests.map(([a, b], i) => ({ id: studio.length + i, a, b }));
 
 // Indexed by temperature, saturation and polarity.
-const palettes = [
+const palettes: [string, string][][] = [
   [
     ["#c4d3ff", "#13318a"],
     ["#d3e1d6", "#143933"],

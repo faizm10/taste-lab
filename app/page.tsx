@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -31,6 +31,8 @@ import {
 import { download } from "../lib/download";
 import { markdown, profile } from "../lib/profile";
 import { Board } from "./Board";
+import { FloatingIntro, claimFloatingIntro } from "./FloatingIntro";
+import { TasteMark } from "./TasteMark";
 const itemNames = {
   art: "print",
   record: "record sleeve",
@@ -46,6 +48,8 @@ export default function Home() {
   const [warning, warn] = useState("");
   const [challenge, setChallenge] = useState(false);
   const [ready, setReady] = useState(false);
+  const [introVisible, setIntroVisible] = useState(false);
+  const dismissIntro = useCallback(() => setIntroVisible(false), []);
   const [key, setKey] = useState(currentKey);
   const blank = {
     ...empty,
@@ -78,6 +82,12 @@ export default function Home() {
         )
           throw Error("Wrong gallery");
         setSession(restored);
+      } else if (
+        !code &&
+        location.protocol !== "file:" &&
+        claimFloatingIntro()
+      ) {
+        setIntroVisible(true);
       }
     } catch {
       warn(
@@ -163,21 +173,10 @@ export default function Home() {
   });
   return (
     <>
+      {introVisible && <FloatingIntro onDismiss={dismissIntro} />}
       <header>
         <div className="wordmark">
-          <svg
-            key={votes.length + session.answers.length}
-            width="19"
-            height="19"
-            viewBox="0 0 40 40"
-            aria-hidden
-          >
-            <path
-              d="M20 1v38M1 20h38M10 3l20 34M3 10l34 20M30 3L10 37M37 10L3 30"
-              stroke="currentColor"
-              strokeWidth="5"
-            />
-          </svg>
+          <TasteMark key={votes.length + session.answers.length} />
           taste lab
         </div>
         <nav>
