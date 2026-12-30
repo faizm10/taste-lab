@@ -71,3 +71,5 @@ Reviewed still frames and decoded the whole file. The recording, scene and gener
 Branch `feat/type-and-links`. The interface uses five sizes, listed in DESIGN.md, in place of eight close ones. Bodoni and Archivo stay out of interface headings because they are study options. A footer on every screen links to GitHub and X through `app/Links.tsx`. The X address is a profile until the launch post exists. The GitHub address returns 404 to the public while the repository is private. Also fixed a missing space in the help text.
 
 Type checking, 14 unit tests, the development font check, the production build, 32 browser checks and 8 analytics checks passed. The analytics checks ran before the last stylesheet and copy fixes. Inspected the question, lock screen, profile, help and sketchbook at desktop and phone sizes. At 320px the record sleeve question wraps to two lines. Physical devices and non-Chromium engines remain unverified.
+
+The README is now a short introduction. Its reference material moved to docs/guide.md and docs/hosting.md.
