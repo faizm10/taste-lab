@@ -1,11 +1,5 @@
 "use client";
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,6 +7,7 @@ import {
   X,
   RotateCcw,
   LockKeyhole,
+  ListPlus,
   Download,
 } from "lucide-react";
 import { type Choice, briefs, formatNames, byBrief } from "../lib/gallery";
@@ -37,8 +32,9 @@ import {
 } from "../lib/study";
 import { download } from "../lib/download";
 import { markdown } from "../lib/profile";
+import { studyHash } from "../lib/entry";
 import { Board } from "./Board";
-import { FloatingIntro, claimFloatingIntro } from "./FloatingIntro";
+import { Entry } from "./Entry";
 import { Links } from "./Links";
 import { TasteMark } from "./TasteMark";
 import { UsageAnalytics } from "./UsageAnalytics";
@@ -64,13 +60,12 @@ export default function Home() {
   const [warning, warn] = useState("");
   const [challenge, setChallenge] = useState(false);
   const [ready, setReady] = useState(false);
-  const [introVisible, setIntroVisible] = useState(false);
-  const introEnded = useRef(false);
-  const endIntro = useCallback((reason: "completed" | "dismissed") => {
-    setIntroVisible(false);
-    if (!introEnded.current) track("intro_ended", { reason });
-    introEnded.current = true;
-  }, []);
+  // The start page, for anyone without a study to open.
+  const [entry, setEntry] = useState(
+    () =>
+      typeof document === "undefined" ||
+      !document.documentElement.dataset.challenge,
+  );
   const opened = useRef(false);
   const started = useRef(false);
   const [key, setKey] = useState(currentKey);
@@ -96,6 +91,7 @@ export default function Home() {
     setKey(storageKey);
     const fresh = invited ?? { ...empty, edition, quick: edition === 2 };
     setSession(fresh);
+    let direct = !!code || location.protocol === "file:";
     // React repeats effects in development. Report each page load once.
     const first = !opened.current;
     opened.current = true;
@@ -112,6 +108,7 @@ export default function Home() {
     try {
       saved.current = localStorage.getItem(storageKey);
       if (saved.current !== null) {
+        direct = true;
         const restored = restore(saved.current);
         if (
           restored.edition !== edition ||
@@ -124,13 +121,6 @@ export default function Home() {
           track("study_resumed", {
             stage: stageOf(restored, examOf(restored).length),
           });
-      } else if (
-        !code &&
-        location.protocol !== "file:" &&
-        claimFloatingIntro()
-      ) {
-        setIntroVisible(true);
-        if (first) track("intro_shown");
       }
     } catch {
       if (first) track("save_warning", { reason: "load" });
@@ -139,8 +129,31 @@ export default function Home() {
       );
     }
     setChallenge(isChallenge);
+    setEntry(!direct);
     setReady(true);
   }, []);
+  useEffect(() => {
+    // Back returns to the start page. Other addresses open a different study.
+    function move() {
+      if (key !== currentKey) return;
+      if (!location.hash) setEntry(true);
+      else if (location.hash === studyHash) setEntry(false);
+    }
+    window.addEventListener("popstate", move);
+    return () => window.removeEventListener("popstate", move);
+  }, [key]);
+  const focusHeading = () =>
+    requestAnimationFrame(() => {
+      document
+        .querySelector<HTMLElement>("main h1")
+        ?.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    });
+  function showEntry(next: boolean) {
+    history.pushState(null, "", next ? location.pathname : studyHash);
+    setEntry(next);
+    focusHeading();
+  }
   function update(s: Session, reset = false) {
     setSession(s);
     setStudy(s, challenge);
@@ -196,7 +209,7 @@ export default function Home() {
     update({ ...blank, train: votes.slice(0, -1) });
   }
   function choose(choice: Choice) {
-    if (!ready || done || overlay) return;
+    if (!ready || entry || done || overlay) return;
     const next = vote(session, choice);
     // Undoing the first vote does not start a second study.
     if (!testing && !n && !started.current) track("study_started");
@@ -216,13 +229,13 @@ export default function Home() {
     update(next);
   }
   useEffect(() => {
-    if (ready && done) {
+    if (ready && done && !entry) {
       document
         .querySelector<HTMLElement>("main h1")
         ?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
     }
-  }, [done, ready]);
+  }, [done, ready, entry]);
   useEffect(() => {
     if (overlay) dialog.current?.showModal();
     else dialog.current?.close();
@@ -230,7 +243,15 @@ export default function Home() {
   // Before paint, so a key pressed as the first pair appears is not missed.
   useLayoutEffect(() => {
     function press(e: KeyboardEvent) {
-      if (done || overlay || e.altKey || e.ctrlKey || e.metaKey || e.repeat)
+      if (
+        entry ||
+        done ||
+        overlay ||
+        e.altKey ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.repeat
+      )
         return;
       const key = e.key.toLowerCase();
       if (["a", "arrowleft"].includes(key)) choose("a");
@@ -241,19 +262,23 @@ export default function Home() {
   });
   return (
     <>
-      {introVisible && <FloatingIntro onEnd={endIntro} />}
       <header>
-        <div className="wordmark">
-          <TasteMark key={votes.length + session.answers.length} />
-          taste lab
-        </div>
+        {ready && key === currentKey && !entry ? (
+          <button
+            className="wordmark"
+            aria-label="Taste Lab start page"
+            onClick={() => showEntry(true)}
+          >
+            <TasteMark key={votes.length + session.answers.length} />
+            taste lab
+          </button>
+        ) : (
+          <div className="wordmark">
+            <TasteMark key={votes.length + session.answers.length} />
+            taste lab
+          </div>
+        )}
         <nav>
-          {/* The offline file has no other pages beside it. */}
-          {ready && !challenge && (
-            <a className="drop-nav" href="/drop">
-              drop<span> your own</span>
-            </a>
-          )}
           <button
             aria-label="How it works"
             onClick={() => {
@@ -279,8 +304,24 @@ export default function Home() {
           {warning}
         </p>
       )}
-      <main className={done ? "result" : ""}>
-        {done ? (
+      <main className={done && !entry ? "result" : ""}>
+        {entry ? (
+          <Entry
+            waiting={!ready}
+            progress={
+              testing
+                ? done
+                  ? "See your result again."
+                  : `Pick up the test at ${n + 1} of ${total}.`
+                : n
+                  ? done
+                    ? "Your guesses are ready to test."
+                    : `Pick up at ${n + 1} of ${total}.`
+                  : null
+            }
+            onCompare={() => showEntry(false)}
+          />
+        ) : done ? (
           testing ? (
             <>
               <Board
@@ -308,12 +349,12 @@ export default function Home() {
               </h1>
               <p>
                 {picks
-                  ? `You made ${picks} decisive ${picks === 1 ? "pick" : "picks"} in ${lengthOf(session)} pairs. Lock the model’s predictions, then try ${exam.length} unseen pairs. Test votes are final and never train the model.`
+                  ? `Lock in our guesses, then pick from ${exam.length} new pairs. Those picks are final and never train the model.`
                   : "All pairs were tied or skipped. Revise a comparison before testing."}
               </p>
               {picks > 0 && (
                 <button
-                  className="primary"
+                  className="pill"
                   onClick={() => {
                     track("predictions_locked", { decisive: picks });
                     update(seal(session));
@@ -356,25 +397,9 @@ export default function Home() {
               ) : challenge ? (
                 "Friend challenge · Pick your favorite design."
               ) : session.edition === 1 ? (
-                "original poster study · choose the design you like more."
+                "original poster study · pick the one you like more."
               ) : (
-                <>
-                  {session.quick ? "quick" : "full"} · {lengthOf(session)} picks
-                  + {exam.length} test pairs
-                  {!n && (
-                    <button
-                      className="mode-link primary"
-                      onClick={() => {
-                        track("length_switched", {
-                          to: session.quick ? "full" : "quick",
-                        });
-                        update({ ...session, quick: !session.quick });
-                      }}
-                    >
-                      {session.quick ? "Switch to full" : "Switch to quick"}
-                    </button>
-                  )}
-                </>
+                "Pick the one you like more."
               )}
             </p>
             <section className="pair" aria-label="Designs">
@@ -475,7 +500,8 @@ export default function Home() {
             {session.edition === 2 && (
               <p>
                 Quick uses 12 picks and 4 test pairs. Full uses 24 and 8 for a
-                more precise estimate. Choose the length before your first pick.
+                more precise estimate. Before your first pick, you can switch
+                under Options.
               </p>
             )}
             {session.edition === 2 && (
@@ -530,12 +556,7 @@ export default function Home() {
                 });
                 started.current = false;
                 update(newStudy(session), true);
-                requestAnimationFrame(() => {
-                  document
-                    .querySelector<HTMLElement>("main h1")
-                    ?.focus({ preventScroll: true });
-                  window.scrollTo(0, 0);
-                });
+                focusHeading();
                 show("");
               }}
             >
@@ -570,6 +591,23 @@ export default function Home() {
               <button onClick={() => show("Revise choices")}>
                 <Undo2 />
                 Revise choices
+              </button>
+            )}
+            {!testing && !n && !challenge && session.edition === 2 && (
+              <button
+                onClick={() => {
+                  track("length_switched", {
+                    to: session.quick ? "full" : "quick",
+                  });
+                  update({ ...session, quick: !session.quick });
+                  show("");
+                }}
+              >
+                <ListPlus />
+                {session.quick ? "Switch to full" : "Switch to quick"}
+                <small aria-hidden>
+                  {session.quick ? "24 pairs" : "12 pairs"}
+                </small>
               </button>
             )}
             <button

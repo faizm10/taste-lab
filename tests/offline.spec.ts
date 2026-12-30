@@ -14,7 +14,7 @@ test("a downloaded challenge is a clean static file and playable without a netwo
     if (m.type() === "error") failures.push(m.text());
   });
   page.on("pageerror", (e) => failures.push(e.message));
-  await page.goto("/");
+  await page.goto("/#mixed");
   let s = empty;
   for (let i = 0; i < rounds; i++) s = vote(s, "a");
   s = seal(s);
@@ -42,7 +42,7 @@ test("a downloaded challenge is a clean static file and playable without a netwo
   });
   await page.goto(pathToFileURL(file).href);
   await expect(page.getByText(/Friend challenge/)).toBeVisible();
-  await expect(page.locator(".floating-intro")).toHaveCount(0);
+  await expect(page.locator(".entry")).toHaveCount(0);
   await expect(page.getByRole("progressbar")).toHaveAttribute(
     "aria-valuenow",
     "1",

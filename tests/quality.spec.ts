@@ -7,7 +7,7 @@ import { rounds, exam } from "../lib/gallery";
 test("invalid saves and competing tabs never get overwritten", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#mixed");
   await page.evaluate((k) => localStorage.setItem(k, "invalid"), key);
   await page.reload();
   await expect(
@@ -36,7 +36,7 @@ test("denied storage allows memory-only play", async ({ page }) => {
       },
     }),
   );
-  await page.goto("/");
+  await page.goto("/#mixed");
   await expect(
     page.getByRole("alert").filter({ hasText: "Save unavailable" }),
   ).toBeVisible();
@@ -58,8 +58,6 @@ test("keyboard, motion and accessibility audit", async ({ page }, info) => {
   });
   async function audit() {
     await page.waitForTimeout(950);
-    // Audit the settled page after the decorative intro has finished.
-    await expect(page.locator(".floating-intro")).toHaveCount(0);
     const { violations } = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();
@@ -72,7 +70,7 @@ test("keyboard, motion and accessibility audit", async ({ page }, info) => {
       )
       .toEqual([]);
   }
-  await page.goto("/");
+  await page.goto("/#mixed");
   await audit();
   const fonts = await page.evaluate(() =>
     Array.from(document.fonts)
@@ -127,7 +125,7 @@ test("keyboard, motion and accessibility audit", async ({ page }, info) => {
   expect(requests).toEqual([]);
 });
 test("compact comparisons fit before scrolling", async ({ page }, info) => {
-  await page.goto("/");
+  await page.goto("/#mixed");
   for (const [width, height] of info.project.name === "phone"
     ? [
         [320, 568],
@@ -153,7 +151,7 @@ test("compact comparisons fit before scrolling", async ({ page }, info) => {
 });
 
 test("motion settings never alter the underlying prints", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#mixed");
   await page.evaluate(() => document.fonts.ready);
   const graphic = page.locator(".print svg");
   const matrix = () =>
@@ -174,7 +172,7 @@ test("motion settings never alter the underlying prints", async ({ page }) => {
 test("mixed pairs keep their format and the original study stays resumable", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#mixed");
   await expect(
     page.getByRole("heading", { name: "which print do you prefer?" }),
   ).toBeVisible();
@@ -227,7 +225,7 @@ test("restart preserves the other edition and clears only after confirmation", a
   for (let i = 0; i < rounds; i++) session = vote(session, "a");
   session = seal(session);
   for (const _ of exam) session = vote(session, "b");
-  await page.goto("/");
+  await page.goto("/#mixed");
   await page.evaluate(
     ([k, raw, old]) => {
       localStorage.setItem(k, raw);
@@ -278,7 +276,7 @@ test("sketchbook filters actual picks and previews variations without changing r
     s = vote(s, i === 1 ? "tie" : i === 2 ? "skip" : "a");
   s = seal(s);
   for (const _ of exam) s = vote(s, "b");
-  await page.goto("/");
+  await page.goto("/#mixed");
   await page.evaluate(
     ([k, raw]) => localStorage.setItem(k, raw),
     [key, JSON.stringify(s)],
@@ -343,7 +341,7 @@ test("quick study, fresh exam, reload and matching private challenge", async ({
   page,
   context,
 }) => {
-  await page.goto("/");
+  await page.goto("/#mixed");
   const button = (name: string) =>
     page.getByRole("button", { name, exact: true });
   const progress = page.getByRole("progressbar");
@@ -399,7 +397,7 @@ test("quick study, fresh exam, reload and matching private challenge", async ({
 test("project links stay reachable and leave the study open", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#mixed");
   for (const [name, href] of Object.entries({
     "Taste Lab on GitHub": links.github,
     "Taste Lab on X": links.x,
@@ -417,7 +415,7 @@ test("project links stay reachable and leave the study open", async ({
 test("about page explains the research and returns to the study", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#mixed");
   await page.getByRole("link", { name: "about", exact: true }).click();
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

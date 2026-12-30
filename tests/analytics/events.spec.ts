@@ -72,12 +72,13 @@ test("a full study reports each action once without any design choice", async ({
     await done;
   };
   await page.goto("/?utm_source=private");
-  await expect(page.locator(".floating-intro")).toBeVisible();
-  await expect(page.locator(".floating-intro")).toHaveCount(0);
+  await page.getByRole("button", { name: /compare designs/ }).click();
   await by(page, "How it works").click();
   await by(page, "Close").click();
-  await by(page, "Switch to full").click();
-  await by(page, "Switch to quick").click();
+  for (const name of ["Switch to full", "Switch to quick"]) {
+    await by(page, "Options").click();
+    await by(page, name).click();
+  }
   await page.keyboard.press("a");
   await by(page, "Undo").click();
   await page.keyboard.press("a");
@@ -90,7 +91,7 @@ test("a full study reports each action once without any design choice", async ({
   await by(page, "Lock predictions & play").click();
   for (let i = 0; i < 4; i++) await page.keyboard.press("b");
 
-  await save("TASTE.md");
+  await save("download TASTE.md");
   await save("JSON");
   await by(page, "Share profile").click();
   await save("Save card");
@@ -116,15 +117,13 @@ test("a full study reports each action once without any design choice", async ({
   for (const n of names(sent)) tally[n] = (tally[n] ?? 0) + 1;
   expect(tally).toEqual({
     page_viewed: 1,
-    intro_shown: 1,
-    intro_ended: 1,
     help_opened: 1,
     length_switched: 2,
     study_started: 1,
     // Four before the revision, ten to finish training and four in the test.
     vote_recorded: 18,
     vote_undone: 1,
-    options_opened: 2,
+    options_opened: 4,
     choice_revised: 1,
     predictions_locked: 1,
     study_completed: 1,
@@ -165,15 +164,14 @@ test("a full study reports each action once without any design choice", async ({
     ...Object.keys(sessionStorage),
     document.cookie,
   ]);
-  expect(stored.sort()).toEqual(["", "taste-lab:intro-seen", "taste-lab:v2"]);
+  expect(stored.sort()).toEqual(["", "taste-lab:v2"]);
 });
 
 test("reload resumes a study and events survive leaving the page", async ({
   page,
   sent,
 }) => {
-  await page.goto("/");
-  await expect(page.locator(".floating-intro")).toBeVisible();
+  await page.goto("/#mixed");
   await page.keyboard.press("a");
   await waitFor(sent, "study_started");
   await page.reload();
@@ -198,7 +196,7 @@ test("opting out stops analytics and lasts across reloads", async ({
   page,
   sent,
 }) => {
-  await page.goto("/");
+  await page.goto("/#mixed");
   await waitFor(sent, "page_viewed");
   await by(page, "Options").click();
   const toggle = page.getByRole("switch", { name: "Usage analytics" });
@@ -231,7 +229,7 @@ for (const signal of ["globalPrivacyControl", "doNotTrack"])
         }),
       signal,
     );
-    await page.goto("/");
+    await page.goto("/#mixed");
     await page.keyboard.press("a");
     await by(page, "Options").click();
     await expect(
@@ -245,8 +243,7 @@ test("voting works when the analytics host is blocked", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.route("http://127.0.0.1:3195/**", (r) => r.abort());
-  await page.goto("/");
-  await expect(page.locator(".floating-intro")).toBeVisible();
+  await page.goto("/#mixed");
   for (let i = 0; i < 12; i++) await page.keyboard.press("a");
   await by(page, "Lock predictions & play").click();
   for (let i = 0; i < 4; i++) await page.keyboard.press("b");

@@ -69,11 +69,7 @@ test("images become a taste file with the keyboard alone", async ({ page }) => {
       outside.push(r.url());
   });
   await page.goto("/");
-  await page.keyboard.press("Escape");
-  await page
-    .getByRole("navigation")
-    .getByRole("link", { name: "drop your own" })
-    .click();
+  await page.getByRole("link", { name: /add what you love/ }).click();
   await expect(page).toHaveURL(/\/drop$/);
   const before = await page.evaluate(() => JSON.stringify(localStorage));
   await expect(by(page, "continue")).toBeDisabled();
@@ -103,8 +99,8 @@ test("images become a taste file with the keyboard alone", async ({ page }) => {
   ]);
   expect(file.suggestedFilename()).toBe("my-taste.zip");
   await expect(
-    page.getByRole("main").getByRole("link", { name: "play the game" }),
-  ).toHaveAttribute("href", "/");
+    page.getByRole("main").getByRole("link", { name: "compare designs" }),
+  ).toHaveAttribute("href", "/#mixed");
   const bytes = readFileSync(await file.path()).toString("latin1");
   for (const name of ["TASTE.md", "references/reference-3.jpg"])
     expect(bytes).toContain(name);
