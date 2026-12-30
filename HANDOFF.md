@@ -57,3 +57,11 @@ Type checking, 14 unit tests, the Chrome development font check and the producti
 Deployed from this branch to [playtastelab.vercel.app](https://playtastelab.vercel.app) on 29 December 2026 with Vercel analytics on. A scripted Quick study on the live site sent the expected events, and Vercel accepted each request. Reviewed the live page at 1366 × 860 and 390 × 844. The Vercel project is connected to GitHub, so each merge to `main` deploys to production.
 
 PostHog has no project key and has received no events. The save warning events have no browser test. Physical devices and non-Chromium engines remain unverified. Check the consent rules for the audience. After changing the domain, update `SITE_URL` and redeploy. Saved studies stay with the old address.
+
+## New project demo
+
+Branch `docs/new-project-demo`. The README video now ends with the exported `TASTE.md` used in a new project, replacing the restart sequence. It is silent, 22.3 seconds and 669 frames, and opens and closes on the same artwork.
+
+The profile comes from the same synthetic choices as the previous video. Claude Code 2.1.352 ran in a folder holding only that exported file and wrote the lamp studio hero shown. The terminal is replayed from the recorded session with the wait sped up. The plan name, temporary path, safe mode notice and background agent count are left out. The document shown is a shortened version of the export. The file drop, project tag and hero entrance were added in the edit.
+
+Reviewed still frames and decoded the whole file. The recording, scene and generated page remain outside Git. No application code changed.
