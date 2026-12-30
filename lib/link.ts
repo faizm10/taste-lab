@@ -46,7 +46,8 @@ async function picture(url: string) {
     screenshot: "true",
     meta: "false",
     "viewport.width": "1280",
-    "viewport.height": "860",
+    // The same shape as the tile, so the edges of the page are not cut off.
+    "viewport.height": "960",
     "viewport.deviceScaleFactor": "1",
     "screenshot.type": "jpeg",
   });

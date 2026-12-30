@@ -118,6 +118,8 @@ Sixteen screens were captured before and after at 1280 and 390px. In light mode 
 
 The first GitHub run failed one older test, voting by key during the intro. With the browser slowed 12 times, main and this branch both missed that first key press in about a third of tries, because the page began listening just after the intro appeared. It now listens before the first paint.
 
-## Drop video
+## Drop video and page pictures
 
-The README now leads with the drop page, and this video replaces the game video. It is silent and 29.4 seconds long. Claude Code made the page at the end from the exported zip and a short brief, and its waiting time is shortened. The site tiles show fonts and colors instead of page pictures, because the Microlink limit was used up. It was filmed in light mode before the footer had its theme button.
+Page pictures are now requested at 1280×960, the shape of the tile. At 860 high, the tile cut about 70px off each side, so Vercel's headline lost its first letters. The six questions now use the knot photo in place of the shell. The study and its designs are unchanged.
+
+The README video is silent and 28.5 seconds long. It drops vercel.com and benji.org with no uploaded images. The Microlink limit was used up, so pictures taken with Chrome at the same size answered in its place. Claude Code made the page at the end from the exported zip, a brief and the Geist font. The brief set the copy, the timer idea and how to mix the two sites. It is the best of three runs, not edited by hand. That export came from just before the picture fix, and its text differs from the one filmed by one step in two grays. Waiting time is left out, including a line about a file that did not exist yet.

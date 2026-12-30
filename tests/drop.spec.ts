@@ -25,8 +25,14 @@ async function mock(page: Page) {
       : route.fulfill({ contentType: "text/plain", body: "\n" + site });
   });
   await page.route("https://api.microlink.io/**", (route) => {
-    const url = new URL(route.request().url()).searchParams.get("url")!;
+    const query = new URL(route.request().url()).searchParams;
+    const url = query.get("url")!;
     asked.push(url);
+    // Tiles are 4:3. Any other shape cuts words off at the edges.
+    expect(
+      Number(query.get("viewport.width")) /
+        Number(query.get("viewport.height")),
+    ).toBeCloseTo(4 / 3);
     const headers = { "access-control-allow-origin": "*" };
     return url.includes("pictured")
       ? route.fulfill({

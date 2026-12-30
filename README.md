@@ -2,9 +2,9 @@
 
 Drop sites and images you love, and get a `TASTE.md` your coding agent can design from.
 
-https://github.com/user-attachments/assets/b2521dd8-d321-4047-b984-58ca3c2dd607
+https://github.com/user-attachments/assets/750fc4d3-7ce1-457d-ae8f-74572eafc649
 
-**[Drop your own](https://tastelab.faizm.ca/drop)**, free and with no account. The page in the video also used a short brief.
+**[Drop your own](https://tastelab.faizm.ca/drop)**, free and with no account. The page in the video also used a short brief and a supplied font.
 
 Or [play the game](https://tastelab.faizm.ca): pick your favorite designs and see if a tiny model can predict your taste. Your picks stay on your device.
 
