@@ -48,12 +48,12 @@ Branch `feat/floating-intro`. A first visit to the mixed gallery opens with eigh
 
 Type checking, 11 unit tests, the Chrome development font check and the production build passed. The offline copy is 2,100,071 bytes. All 30 desktop and emulated phone browser tests passed in 22.0 seconds. The accessibility audit now waits for the intro to finish, because it could sample the wordmark mid-fade. The intro and audit tests also passed five repeated runs. Reviewed start, middle, exit and settled frames at 1366 × 860 and 390 × 844. Physical devices and non-Chromium engines remain unverified.
 
-## Usage analytics
+## Usage analytics and hosting
 
-Branch `feat/analytics`. PostHog receives allowlisted feature events in builds with a project key. Individual choices stay local. Visitors can opt out under Options. This replaces the earlier rule against telemetry at the owner’s request.
+Branch `feat/analytics`. Vercel Web Analytics and PostHog can each receive the same allowlisted feature events. Individual choices stay local. Visitors can opt out under Options. This replaces the earlier rule against telemetry at the owner’s request.
 
-Type checking, 14 unit tests, the Chrome development font check and the production build passed. All 30 desktop and emulated phone browser tests passed in 18.7 seconds on a build without a key, which loaded no PostHog code. The offline copy is 2,105,001 bytes and contains no PostHog code. All 7 analytics tests passed in 50.1 seconds against a local receiver. An accessibility scan of the new control at phone size found no violations. Reviewed it at 1366 × 860 and 390 × 844.
+Type checking, 14 unit tests, the Chrome development font check and the production build passed. All 30 desktop and emulated phone browser tests passed in 19.7 seconds without a provider. The offline copy is 2,105,190 bytes and contains no analytics code. All 8 analytics tests passed in 53.0 seconds against local receivers. An accessibility scan of the new control at phone size found no violations.
 
-No event has reached a real PostHog project. The save warning events have no browser test. Physical devices and non-Chromium engines remain unverified.
+Deployed from this branch to [playtastelab.vercel.app](https://playtastelab.vercel.app) on 29 December 2026 with Vercel analytics on. A scripted Quick study on the live site sent the expected events, and Vercel accepted each request. Reviewed the live page at 1366 × 860 and 390 × 844. The Vercel project has no Git connection, so merging does not deploy.
 
-Before hosting, set `NEXT_PUBLIC_POSTHOG_KEY`, turn on **Discard client IP data** in PostHog and confirm the events arrive. Check the consent rules for the audience. Avoiding cookies does not settle that question by itself.
+PostHog has no project key and has received no events. The save warning events have no browser test. Physical devices and non-Chromium engines remain unverified. Check the consent rules for the audience. After changing the domain, update `SITE_URL` and redeploy. Saved studies stay with the old address.
