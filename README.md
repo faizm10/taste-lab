@@ -2,7 +2,7 @@
 
 Pick your favorite designs. See how well Taste Lab predicts your next choice.
 
-https://github.com/user-attachments/assets/9e092998-dbd8-4358-8891-8302f74c3485
+https://github.com/user-attachments/assets/170c0a91-de8e-474e-8220-25b9ea6de50b
 
 Everything runs in your browser. No account or API key needed.
 
