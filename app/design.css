@@ -1,0 +1,587 @@
+/* A common tabletop keeps mock-up lighting independent of the chosen design. */
+.sample {
+  background: #dedad4;
+  color: var(--pigment);
+  font-family: "Archivo Variable", sans-serif;
+  font-weight: 500;
+}
+.sample > span,
+.sample .motif,
+.sample .display {
+  display: block;
+}
+.sample .motif {
+  position: absolute;
+  aspect-ratio: 1;
+}
+.motif svg {
+  display: block;
+}
+.sample:not(.geometric) .motif {
+  overflow: hidden;
+}
+.sample .display {
+  font:
+    730 calc(12cqw * var(--scale))/0.92 "Archivo Variable",
+    sans-serif;
+  letter-spacing: -0.065em;
+}
+.sample.roman .display {
+  font-family: "Bodoni Moda", serif;
+  font-style: italic;
+  font-weight: 500;
+}
+.axis-layout {
+  text-align: center;
+}
+.sample:not(.format-art, .format-site) {
+  background: linear-gradient(130deg, #eeebe5, #d7d1c7);
+}
+.sample:not(.format-art, .format-site):after {
+  opacity: 0.07;
+}
+.artwork,
+.web {
+  inset: 0;
+  background: var(--stock);
+}
+.artwork .motif {
+  width: 60%;
+  top: 9%;
+  left: 8%;
+}
+.format-art:not(.geometric) .motif {
+  border-radius: 50%;
+}
+.axis-layout .artwork .motif {
+  left: 20%;
+}
+.format-art.tight .motif {
+  width: 85%;
+  top: -32%;
+  left: -12%;
+}
+.format-art.tight.axis-layout .motif {
+  left: 7.5%;
+}
+.reflection {
+  position: absolute;
+  inset: 0;
+  transform: rotate(180deg);
+}
+.artwork:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/paper.png);
+  opacity: 0.17;
+  mix-blend-mode: soft-light;
+}
+.format-art:not(.tight) .artwork:before {
+  content: "";
+  position: absolute;
+  width: 50%;
+  aspect-ratio: 1;
+  top: 16%;
+  left: 43%;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.axis-layout.format-art:not(.tight) .artwork:before {
+  top: 4%;
+  left: 16.5%;
+  width: 67%;
+}
+.axis-layout.format-art:not(.geometric, .tight) .motif {
+  border-radius: 48% 48% 0 0;
+  top: 10%;
+  mask-image: linear-gradient(#000 85%, transparent);
+}
+.format-art:not(.tight, .geometric) .photo {
+  mask-size: 102%;
+  mask-position: center;
+}
+
+.web {
+  padding: 0 6%;
+  font-size: 2.55cqw;
+}
+.web-nav,
+.pass-head,
+.folio,
+.page-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.web-nav {
+  height: 20%;
+  gap: 4cqw;
+  border-bottom: 0.18cqw solid currentColor;
+}
+.web-nav b {
+  font-size: 4.2cqw;
+  margin-right: auto;
+  letter-spacing: -0.05em;
+}
+.web-nav i {
+  width: 3.7cqw;
+  height: 1.6cqw;
+  border-block: 0.25cqw solid currentColor;
+}
+.web-main {
+  position: relative;
+  display: flex;
+  height: 80%;
+  align-items: center;
+}
+.web-copy {
+  display: grid;
+  gap: 3.5cqw;
+  width: 48%;
+  justify-items: start;
+}
+.web-copy .display {
+  font-size: 8cqw;
+  line-height: 1.02;
+}
+.web-link {
+  background: var(--pigment);
+  color: var(--stock);
+  padding: 2cqw 3.6cqw;
+  border-radius: 8cqw;
+}
+.web .motif {
+  width: 45%;
+  right: 0;
+}
+.format-site:not(.geometric) .motif {
+  border-radius: 48% 48% 0 0;
+}
+.tight .web .motif {
+  width: 53%;
+  right: -4%;
+}
+.tight .web-copy {
+  gap: 2.7cqw;
+}
+.axis-layout .web-main {
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 4.5cqw;
+}
+.axis-layout .web-copy {
+  width: 100%;
+  justify-items: center;
+  gap: 2cqw;
+}
+.axis-layout .web-copy .display {
+  font-size: 7.7cqw;
+}
+.axis-layout .web .motif {
+  width: 52%;
+  top: 56%;
+  right: 24%;
+}
+.axis-layout.tight .web .motif {
+  width: 66%;
+  right: 17%;
+  top: 53%;
+}
+
+.pass {
+  inset: 18% 6%;
+  background: var(--stock);
+  font-size: 2.6cqw;
+  transform: rotate(-7deg);
+  box-shadow:
+    0 2cqw 2cqw #36281e28,
+    0 5cqw 6cqw #36281e22;
+  border-radius: 1.6cqw;
+}
+.pass-head,
+.pass-foot {
+  position: absolute;
+  left: 4%;
+  width: 72%;
+  text-align: left;
+}
+.pass-head {
+  top: 8%;
+}
+.pass-foot {
+  bottom: 8%;
+}
+.pass-center {
+  position: absolute;
+  top: 18%;
+  bottom: 19%;
+  left: 4%;
+  width: 72%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.pass-center .display {
+  font-size: calc(10cqw * var(--scale));
+}
+.pass .motif {
+  width: 38%;
+  right: 0;
+  border-radius: 50%;
+}
+.tight .pass .motif {
+  width: 47%;
+}
+.axis-layout .pass-center {
+  justify-content: center;
+  gap: 3cqw;
+  flex-direction: row-reverse;
+}
+.axis-layout .pass .motif {
+  position: relative;
+  width: 35%;
+}
+.axis-layout .pass-foot {
+  text-align: center;
+}
+.stub {
+  position: absolute;
+  inset: 0 0 0 80%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqw;
+  border-left: 0.32cqw dashed currentColor;
+  font:
+    500 2cqw "Inter Variable",
+    sans-serif;
+}
+.stub:before,
+.stub:after {
+  content: "";
+  position: absolute;
+  left: -1.8cqw;
+  width: 3.25cqw;
+  height: 1.7cqw;
+  background: #e0dbd2;
+}
+.stub:before {
+  top: 0;
+  border-radius: 0 0 3cqw 3cqw;
+}
+.stub:after {
+  bottom: 0;
+  border-radius: 3cqw 3cqw 0 0;
+}
+.bars {
+  height: 65%;
+  width: 58%;
+  background: repeating-linear-gradient(
+    currentColor 0 0.35cqw,
+    transparent 0.35cqw 0.8cqw,
+    currentColor 0.8cqw 1.6cqw,
+    transparent 1.6cqw 2cqw,
+    currentColor 2cqw 2.25cqw,
+    transparent 2.25cqw 2.8cqw
+  );
+}
+
+.album {
+  width: 58%;
+  aspect-ratio: 1;
+  left: 9%;
+  top: 10.5%;
+}
+.disc,
+.sleeve {
+  position: absolute;
+  inset: 0;
+  box-shadow: 1cqw 2cqw 3cqw #30231345;
+}
+.disc {
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(
+      circle,
+      #14141477 0 0.22cqw,
+      transparent 0.25cqw 0.49cqw
+    ),
+    conic-gradient(
+      #111,
+      #4c4c4c 12%,
+      #111 20%,
+      #222 45%,
+      #4a4a4a 58%,
+      #111 72%,
+      #111
+    );
+  transform: translateX(43%);
+}
+.disc span {
+  position: absolute;
+  inset: 32%;
+  background: var(--stock);
+  border-radius: 50%;
+  border: 0.7cqw solid #111;
+}
+.disc span:before {
+  content: "";
+  position: absolute;
+  inset: 46%;
+  background: #111;
+  border-radius: 50%;
+}
+.sleeve {
+  background: var(--stock);
+  overflow: hidden;
+  box-shadow:
+    0.5cqw 0.5cqw 0.7cqw #19150e30,
+    1cqw 2cqw 4cqw #19150e33;
+}
+.sleeve:after,
+.spread:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/paper.png);
+  opacity: 0.1;
+  mix-blend-mode: soft-light;
+}
+.sleeve .display,
+.pressing,
+.liner {
+  position: absolute;
+  left: 6%;
+}
+.sleeve .display {
+  top: 6%;
+  font-size: calc(11cqw * var(--scale));
+}
+.pressing,
+.liner {
+  font-size: 1.8cqw;
+  bottom: 6%;
+}
+.liner {
+  bottom: 12%;
+  font-size: 2.25cqw;
+}
+.sleeve .motif {
+  width: 57%;
+  bottom: 0;
+  right: -4%;
+}
+.tight .sleeve .motif {
+  width: 78%;
+  right: -16%;
+  bottom: -6%;
+}
+.axis-layout .sleeve > * {
+  left: 0;
+  width: 100%;
+}
+.axis-layout .sleeve .motif {
+  width: 49%;
+  bottom: 21%;
+  left: 25.5%;
+}
+.axis-layout.tight .sleeve .motif {
+  width: 58%;
+  left: 21%;
+  bottom: 18%;
+}
+.format-record:not(.geometric) .motif {
+  border-radius: 50%;
+}
+
+.product {
+  width: 31%;
+  height: 85%;
+  top: 7%;
+  left: 34.5%;
+  filter: drop-shadow(3cqw 4cqw 2.8cqw #35220c47);
+}
+.aluminum,
+.lid,
+.base,
+.label {
+  display: block;
+  position: absolute;
+}
+.aluminum,
+.lid,
+.base {
+  background: linear-gradient(
+    90deg,
+    #807f7c,
+    #eee 17%,
+    #999 42%,
+    #ddd 70%,
+    #686967 94%,
+    #bbb
+  );
+}
+.aluminum {
+  inset: 2% 0;
+  border-radius: 16% / 14%;
+}
+.lid,
+.base {
+  left: 9%;
+  width: 82%;
+  height: 4%;
+  border-radius: 30% / 50%;
+}
+.lid {
+  top: 0;
+  border-top: 0.5cqw solid #f3f3f3;
+  z-index: 1;
+  box-shadow: 0 0.4cqw 0.3cqw #0005;
+}
+.base {
+  bottom: 0;
+}
+.label {
+  inset: 8% 0 4%;
+  background: var(--stock);
+  border-radius: 4% / 6%;
+  overflow: hidden;
+  z-index: 1;
+}
+.label:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #0005,
+    transparent 8%,
+    #fff4 21%,
+    #fff1 40%,
+    transparent 60%,
+    #0004 89%,
+    #0005 95%,
+    #fff1
+  );
+}
+.label .display,
+.flavor,
+.volume {
+  position: absolute;
+  left: 8%;
+  font-weight: 720;
+}
+.label .display {
+  font-size: calc(8.5cqw * var(--scale));
+  top: 9%;
+}
+.label .motif {
+  width: 77%;
+  right: -6%;
+  top: 28%;
+  border-radius: 50%;
+}
+.flavor {
+  bottom: 14%;
+  font-size: 3cqw;
+}
+.volume {
+  bottom: 8%;
+  font-size: 1.65cqw;
+  font-weight: 500;
+}
+.axis-layout .label > *:not(.motif) {
+  width: 100%;
+  left: 0;
+}
+.axis-layout .label .motif {
+  right: 11.5%;
+}
+.tight .label .motif {
+  width: 90%;
+  top: 25%;
+}
+.tight.axis-layout .label .motif {
+  right: 5%;
+}
+
+.spread {
+  inset: 10% 7%;
+  background: var(--stock);
+  transform: rotate(4deg);
+  border-radius: 2% 2% 1% 1%;
+  box-shadow:
+    0 0.55cqw #f6f2e9,
+    0 1cqw #bdb8b0,
+    0 2cqw 4cqw #33280c42;
+  overflow: hidden;
+}
+.spread:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 38%,
+    #13120d33 49.5%,
+    #15100b60 50%,
+    #ffffff1c 51%,
+    transparent 63%
+  );
+  z-index: 1;
+}
+.page-title,
+.folio {
+  position: absolute;
+  left: 5%;
+  width: 90%;
+  font-size: 2.1cqw;
+}
+.page-title {
+  top: 7%;
+}
+.folio {
+  bottom: 6%;
+  font-size: 1.85cqw;
+}
+.article {
+  position: absolute;
+  left: 5%;
+  width: 40%;
+  top: 25%;
+}
+.article .display {
+  font-size: 6cqw;
+  line-height: 1.05;
+}
+.excerpt {
+  display: block;
+  font-size: 2.1cqw;
+  line-height: 1.4;
+  margin-top: 3cqw;
+}
+.spread .motif {
+  width: 41%;
+  right: 4.5%;
+  top: 20%;
+}
+.tight .spread .motif {
+  width: 50%;
+  right: 0;
+  top: 14%;
+}
+.axis-layout .article {
+  left: 55%;
+}
+.axis-layout .spread .motif {
+  right: auto;
+  left: 4.5%;
+}
+.axis-layout.tight .spread .motif {
+  left: 0;
+}
+.format-journal:not(.geometric) .motif {
+  border-radius: 50% 50% 0 0;
+}

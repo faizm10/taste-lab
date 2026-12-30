@@ -81,7 +81,7 @@ test("adaptive choices, revision, freeze, reload, score and reset", async ({
   const card = await file("Save card", "taste-card.png");
   expect(fs.statSync(card).size).toBeGreaterThan(5000);
   const link = await page.getByLabel("Challenge link").inputValue();
-  expect(link).toBe(new URL("/#challenge-v1", page.url()).href);
+  expect(link).toBe(new URL("/#challenge-v2", page.url()).href);
   await by("Copy challenge link").click();
   await by("Close").click();
   await by("Try a blind vote").click();
@@ -104,6 +104,8 @@ test("adaptive choices, revision, freeze, reload, score and reset", async ({
         side === "a" ? "You chose the tailored site" : "You chose the baseline",
     }),
   ).toBeVisible();
+  await by("Restart").click();
+  await by("Cancel").click();
   await by("Back to profile").click();
   await page.reload();
   await by("View blind vote").click();

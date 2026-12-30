@@ -4,6 +4,10 @@ import {
   difference,
   opening,
   pool,
+  byBrief,
+  formats,
+  mixedPool,
+  type Edition,
   type Vote,
 } from "./gallery";
 export const dot = (x: number[], y: number[]) =>
@@ -47,14 +51,27 @@ export function fit(votes: Vote[], penalty = 1) {
   }
   return { weights, covariance: step().covariance };
 }
-export function nextPair(votes: Vote[]) {
-  if (!votes.length) return opening;
+export function nextPair(votes: Vote[], edition: Edition = 2) {
+  if (!votes.length) return edition === 1 ? opening : mixedPool[0];
+  // Spend one comparison on each format per block, choosing the most
+  // informative remaining pair within this constraint.
+  const used = new Set(
+    votes
+      .slice(votes.length - (votes.length % formats.length))
+      .map((v) => byBrief[v.id]),
+  );
+  const previous = byBrief[votes[votes.length - 1].id];
   const seen = new Set(votes.map((v) => v.id));
   const { weights, covariance } = fit(votes);
   const recent = votes.slice(-2).map((v) => briefs[v.id][4]);
   let best = opening,
     high = -1;
-  for (const pair of pool) {
+  for (const pair of edition === 1 ? pool : mixedPool) {
+    if (
+      edition === 2 &&
+      (used.has(byBrief[pair.id]) || byBrief[pair.id] === previous)
+    )
+      continue;
     if (seen.has(pair.id)) continue;
     const x = difference(pair),
       p = sigmoid(dot(weights, x));

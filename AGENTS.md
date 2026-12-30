@@ -22,4 +22,4 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-Run npm run e2e after the production build with Google Chrome available and port 3197 free. For model changes, compare paired runs of tests/benchmark.ts with seeds 31 and 2027. Track Brier loss alongside accuracy. Keep mobile reduced-motion renders geometrically identical. Never commit artifacts/ or private session exports. Version or migrate saved state before changing the deterministic replay sequence.
+Run npm run test:dev in a checkout without an active dev server to verify Turbopack fonts on port 3198. Keep sketchbook edits separate from model training, evaluation and share data. Run npm run e2e after the production build with Google Chrome available and port 3197 free. For model changes, compare paired runs of tests/benchmark.ts with seeds 31 and 2027. Track Brier loss alongside accuracy. Keep mobile reduced-motion renders geometrically identical. Never commit artifacts/ or private session exports. Version or migrate saved state before changing the deterministic replay sequence.
