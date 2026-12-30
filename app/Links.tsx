@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { ThemeButton } from "./ThemeButton";
 
 // Point `x` at the launch post once it is published.
 export const links = {
@@ -34,6 +35,7 @@ export function Links() {
       >
         site
       </a>
+      <ThemeButton />
       {(["github", "x"] as const).map((name) => (
         <a
           key={name}

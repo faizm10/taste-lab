@@ -2,12 +2,21 @@
 @import "./motion.css";
 @import "./intro.css";
 
+/* Each interface color holds its light and dark value. The device picks one, unless
+   the footer button has set data-theme. The designs being compared never use these. */
 :root {
-  --paper: #faf9f6;
-  --ink: #3b2e10;
-  --muted: #6f6650;
-  --line: #e3dfd6;
-  --focus: #775b1c;
+  color-scheme: light dark;
+  --paper: light-dark(#faf9f6, #181611);
+  --raised: light-dark(#faf9f6, #232019);
+  --panel: light-dark(#f3f0e8, #24211a);
+  --ink: light-dark(#3b2e10, #f3eddd);
+  --muted: light-dark(#6f6650, #aea58f);
+  --line: light-dark(#e3dfd6, #39352b);
+  --focus: light-dark(#775b1c, #dcb75f);
+  --slash: light-dark(#bbb2a3, #6d6555);
+  --edge: light-dark(#c9c2b2, #575042);
+  --hairline: light-dark(#3b2e1018, #ffffff26);
+  --underline: light-dark(#baaa88, #857957);
   --label: "Manrope Variable", sans-serif;
   /* One scale: labels, body, headings, the question and the profile name. */
   --small: 13px;
@@ -15,6 +24,12 @@
   --heading: 18px;
   --question: 26px;
   --name: 40px;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 * {
   box-sizing: border-box;
@@ -31,7 +46,7 @@ body {
 }
 ::selection {
   color: var(--ink);
-  background: #eee5ca;
+  background: light-dark(#eee5ca, #5b4b22);
 }
 h1,
 h2,
@@ -153,7 +168,7 @@ nav button + button:before,
   content: "/";
   position: absolute;
   left: -14px;
-  color: #bbb2a3;
+  color: var(--slash);
 }
 main {
   margin-top: clamp(42px, 8vh, 84px);
@@ -218,7 +233,7 @@ kbd svg.lucide {
   summary:hover {
     color: var(--ink);
     text-decoration: underline;
-    text-decoration-color: #afa591;
+    text-decoration-color: light-dark(#afa591, #857957);
     text-underline-offset: 4px;
   }
   .choice:not(:disabled):hover .frame {
@@ -231,6 +246,7 @@ kbd svg.lucide {
 
 /* Help, study controls and sharing */
 dialog {
+  --paper: var(--raised);
   background: var(--paper);
   width: min(420px, 92vw);
   border: 0;
@@ -239,7 +255,7 @@ dialog {
   color: inherit;
 }
 dialog::backdrop {
-  background: #32280d4d;
+  background: light-dark(#32280d4d, #000000a6);
   backdrop-filter: blur(4px);
 }
 dialog h2 {
@@ -279,7 +295,7 @@ dialog p {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 5px;
-  text-decoration-color: #baaa88;
+  text-decoration-color: var(--underline);
 }
 .primary:hover {
   text-decoration-color: currentColor;
@@ -400,6 +416,7 @@ p .lucide {
   height: 32px;
   margin-bottom: 6px;
   border-radius: 2px;
+  box-shadow: inset 0 0 0 1px light-dark(transparent, #ffffff26);
 }
 .tools {
   align-items: center;
@@ -500,7 +517,7 @@ th {
   height: 100%;
 }
 .contrast:has(i) span {
-  background: #c7baa1;
+  background: light-dark(#c7baa1, #5d5443);
 }
 
 @media (max-width: 680px) {
@@ -682,7 +699,7 @@ footer {
   min-width: 44px;
 }
 /* Keep the tap area without a wide gap before the next slash. */
-.links > span + a:not(:nth-last-child(3)) {
+.links > span + a:not(:nth-last-child(4)) {
   margin-right: -8px;
 }
 .links > a:first-child {
@@ -696,6 +713,9 @@ footer {
 }
 .links .icon {
   width: 44px;
+}
+.links .theme {
+  color: inherit;
 }
 .links .icon + .icon {
   margin-left: -7px;
@@ -764,6 +784,16 @@ main.about > p {
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
+  }
+}
+/* The smallest phones have no room for both groups on one line. */
+@media (max-width: 340px) {
+  .links {
+    flex-wrap: wrap;
+  }
+  /* Leaves too little room for one icon, so all three move down together. */
+  .links > a:nth-last-child(4) {
+    margin-right: 60px;
   }
 }
 /* The footer still links to the drop page. */
