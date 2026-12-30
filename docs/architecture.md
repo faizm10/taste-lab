@@ -3,3 +3,23 @@
 Next.js App Router serves a client-side session. No account, API, database or third-party asset requests. The SVG and photographic print compositor renders an explicit seven-bit style code. A family fixes the title, purpose, location, date and subject. The model sees only attribute differences.
 
 Training starts with a curated pair. Full-batch Newton steps optimize L2-regularized logistic likelihood with a zero prior. A tie contributes a half label. Skips retire the family without entering the fit. Successive rank-one updates invert the penalized Hessian. Candidate score is log(1 + p(1−p) xᵀH⁻¹x), the local increase in log determinant of precision. Recently seen subjects get a 35% discount. One treatment pair per family may enter training. Test families and subjects are held out. See lib/gallery.ts and lib/model.ts.
+
+## Locked evaluation
+
+A versioned localStorage record holds training pairs, an optional forecast matrix, test answers and any blind demonstration response. The last 8, 16 and 24 training prefixes each forecast the same eight held-out items before any is displayed. Locks are reproducible local state, not tamper-proof commitments. Probabilities are rounded to eight decimals. Restoring a save replays the sampler and verifies forecasts. Only pre-lock revision is possible. Reset deletes just this study. A detected competing write or unavailable storage switches the current tab to memory with a warning.
+
+Score decisive test answers only. Compare the classifier (A breaks a 50% tie) to always A and its Brier score to a 0.5 forecast. Compare mean predicted winning probability with accuracy for aggregate calibration. Use a 95% Wilson interval as an approximate binomial summary, with a small, fixed and potentially correlated sample. Repeating the study after reset reuses fixtures.
+
+## Model selection
+
+Run `npx tsx tests/benchmark.ts`. Seed 31, 400 synthetic logistic users with independent uniform weights in [−1.5,1.5], 24 adaptive training pairs per user, identical responses for all fit variants, 3,200 test choices in total. Utility, labels and feature construction intentionally share assumptions. These are development diagnostics, not evidence about people.
+
+|Penalty|Accuracy|Brier|Mean confidence|
+|---|---:|---:|---:|
+|Always A, even odds|50.63%|.2500|50.00%|
+|0.5|72.47%|.1937|80.85%|
+|1|72.63%|.1867|76.33%|
+|2|72.56%|.1849|70.84%|
+|4|72.25%|.1913|64.97%|
+
+Keep penalty 1 for sampling. Use 2 for forecasting because it minimizes simulation Brier loss and narrows the confidence gap with similar accuracy. No embeddings or trained visual encoder.
