@@ -9,6 +9,12 @@
   --line: #e3dfd6;
   --focus: #775b1c;
   --label: "Manrope Variable", sans-serif;
+  /* One scale: labels, body, headings, the question and the profile name. */
+  --small: 13px;
+  --body: 15px;
+  --heading: 18px;
+  --question: 26px;
+  --name: 40px;
 }
 * {
   box-sizing: border-box;
@@ -17,7 +23,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font:
-    400 15px/1.65 "Inter Variable",
+    400 var(--body) / 1.6 "Inter Variable",
     sans-serif;
   -webkit-font-smoothing: antialiased;
   margin: clamp(52px, 11vh, 135px) auto 48px;
@@ -33,16 +39,30 @@ p {
   margin: 0;
 }
 h1,
-h2,
+h2 {
+  font-weight: 550;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--question);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+h2 {
+  font-size: var(--heading);
+  line-height: 1.35;
+  letter-spacing: -0.018em;
+}
 .wordmark {
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.5;
-  font-weight: 500;
-  letter-spacing: -0.012em;
+  font-weight: 550;
+  letter-spacing: -0.02em;
 }
 p {
   color: var(--muted);
-  margin-top: 9px;
+  margin-top: 8px;
+  text-wrap: pretty;
 }
 .lean b,
 .progress strong {
@@ -115,7 +135,7 @@ nav,
 small,
 .palette,
 .tools {
-  font: 450 14px/1.55 var(--label);
+  font: 500 var(--small) / 1.55 var(--label);
   color: var(--muted);
 }
 nav,
@@ -138,6 +158,7 @@ main {
 }
 .question {
   gap: 16px;
+  align-items: baseline;
 }
 .progress {
   font-variant-numeric: tabular-nums;
@@ -173,7 +194,6 @@ main:not(.result) > p {
 }
 .binding {
   gap: 5px;
-  font-size: 13px;
 }
 kbd {
   display: grid;
@@ -300,6 +320,9 @@ p .lucide {
   max-width: 54ch;
   margin: 10px 0 20px;
 }
+.gate button {
+  vertical-align: middle;
+}
 .gate button + button {
   margin-left: 24px;
   color: var(--muted);
@@ -328,8 +351,9 @@ p .lucide {
   color: var(--muted);
 }
 .board h1 {
-  font-size: 23px;
-  letter-spacing: -0.025em;
+  font-size: var(--name);
+  line-height: 1.08;
+  letter-spacing: -0.042em;
   animation: develop 0.5s ease-out both;
 }
 .prints,
@@ -365,6 +389,7 @@ p .lucide {
 .palette {
   gap: 3px;
   font-size: 12px;
+  font-variant-numeric: tabular-nums;
 }
 .palette > div {
   flex: 1;
@@ -394,9 +419,6 @@ p .lucide {
 .columns h2:not(:first-child) {
   margin-top: 36px;
 }
-.columns p {
-  font-size: 14px;
-}
 .lean {
   padding-bottom: 8px;
   border-bottom: 1px solid var(--line);
@@ -425,8 +447,11 @@ p .lucide {
 }
 .score > strong {
   display: block;
-  font-size: 28px;
-  letter-spacing: -0.035em;
+  font-size: var(--name);
+  line-height: 1.1;
+  font-weight: 550;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
   margin: 12px 0 0;
 }
 details {
@@ -477,9 +502,12 @@ th {
 }
 
 @media (max-width: 680px) {
+  :root {
+    --question: clamp(15px, 4.6vw, 22px);
+    --name: 32px;
+  }
   body {
     width: calc(100% - 40px);
-    font-size: 14px;
   }
   .columns {
     display: block;
@@ -505,6 +533,14 @@ th {
   }
   .tools button {
     justify-content: flex-start;
+  }
+  .board > .result-row {
+    position: relative;
+  }
+  .board > .result-row > button {
+    position: absolute;
+    top: -12px;
+    right: 0;
   }
   .gate button + button {
     margin-left: 14px;
@@ -543,7 +579,7 @@ th {
   }
   .actions {
     gap: 36px;
-    font-size: 15px;
+    font-size: 14px;
   }
   .actions button + button:before {
     left: -20px;
@@ -574,6 +610,9 @@ th {
   }
 }
 @media (max-height: 650px) and (orientation: landscape) {
+  :root {
+    --question: 18px;
+  }
   body {
     margin-top: 8px;
     margin-bottom: 4px;
@@ -613,23 +652,45 @@ th {
 .mode-link {
   margin: -10px 0 -10px auto;
   text-transform: lowercase;
-  font-size: 0.92em;
+  font: 550 var(--small) / 1.55 var(--label);
 }
 @media (max-width: 360px) {
   .study-note {
     font-size: 12px !important;
   }
 }
-.about {
+footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
   margin-top: clamp(36px, 8vh, 72px);
   border-top: 1px solid var(--line);
-  padding: 14px 0;
+  padding: 8px 0;
   color: var(--muted);
+}
+.about {
+  margin: 0;
+  max-width: 60ch;
   font-size: 14px;
 }
 .about summary {
-  font-family: var(--label);
+  font: 500 var(--small) / 24px var(--label);
   cursor: pointer;
   width: fit-content;
   padding: 10px 0;
+}
+.links {
+  display: flex;
+  margin: 0 -13px 0 auto;
+}
+.links a {
+  width: 44px;
+}
+.links svg {
+  width: 18px;
+  height: 18px;
+}
+.links a:last-child svg {
+  width: 16px;
+  height: 16px;
 }

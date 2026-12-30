@@ -65,3 +65,9 @@ Branch `docs/new-project-demo`. The README video now ends with the exported `TAS
 The profile comes from the same synthetic choices as the previous video. Claude Code 2.1.352 ran in a folder holding only that exported file and wrote the lamp studio hero shown. The terminal is replayed from the recorded session with the wait sped up. The plan name, temporary path, safe mode notice and background agent count are left out. The document shown is a shortened version of the export. The file drop, project tag and hero entrance were added in the edit.
 
 Reviewed still frames and decoded the whole file. The recording, scene and generated page remain outside Git. No application code changed.
+
+## Type and project links
+
+Branch `feat/type-and-links`. The interface uses five sizes, listed in DESIGN.md, in place of eight close ones. Bodoni and Archivo stay out of interface headings because they are study options. A footer on every screen links to GitHub and X through `app/Links.tsx`. The X address is a profile until the launch post exists. The GitHub address returns 404 to the public while the repository is private. Also fixed a missing space in the help text.
+
+Type checking, 14 unit tests, the development font check, the production build, 32 browser checks and 8 analytics checks passed. The analytics checks ran before the last stylesheet and copy fixes. Inspected the question, lock screen, profile, help and sketchbook at desktop and phone sizes. At 320px the record sleeve question wraps to two lines. Physical devices and non-Chromium engines remain unverified.
