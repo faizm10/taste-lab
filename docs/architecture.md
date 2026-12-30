@@ -52,9 +52,23 @@ Run `npx tsx tests/benchmark.ts 31 original`. Seed 31, 400 synthetic logistic us
 
 Keep penalty 1 for sampling. Use 2 for forecasting because it minimizes simulation Brier loss and narrows the confidence gap with similar accuracy. No embeddings or trained visual encoder.
 
+## One taste, two paths
+
+lib/taste.ts defines `Taste`: traits, colors, preview palettes, references and evidence. It is pure and knows nothing about sessions or uploads. `tasteOf` in lib/profile.ts builds one from a finished study. `tasteFrom` in lib/reference.ts builds one from references and answers. The result (app/Reveal.tsx) and TASTE.md read only this type, so both paths share one design and one file structure.
+
+`weigh` is the only place a trait gets its status. An answer of either side is confirmed. A model signal of at least 0.65, or a majority of references, is inferred. Everything else, including “depends”, is open and has no side. The profile name uses only traits with a side. Previews follow every side and alternate open traits from one design to the next.
+
+Traits settled on a study’s result are saved as the optional `confirmed` field, which `restore` accepts only after the test is finished and only with known traits and values. Nothing in the fit, sampler, lock, score, replay or blind vote reads it. Saves without it load unchanged, and earlier builds ignore it.
+
+A future Taste Studio should attach here. It can edit or combine `Taste` values, or add another function that builds one, and reuse the result and file as they are. It should not reach into a session or change how a study replays. Nothing for it exists yet.
+
+## Start page
+
+`/` is prerendered with the start page. A small inline script marks visits with a save or an address fragment before the first paint, and styles keep the start page hidden for them. `/#mixed` opens the study directly. Comparing adds a history entry, so Back returns to the start page. The offline file and challenge links never show it.
+
 ## Identity
 
-TASTE.md and taste-profile.json contain aggregate observations, suggested tokens, inferred weights, uncertainty and held-out summaries. The magnitude of the fitted weight divided by its approximate standard deviation drives heuristic labels. Below 0.65 is unclear, below 1.5 is tentative, otherwise recurring. Names and starting tokens are creative interpretations. No name or token is a validated personality classification. Selected design colors and counts are observations. The versioned fragments #challenge-v2 (mixed) and #challenge-v1 (poster) open their studies without sending any picks. Localhost links require a local server. The separate private session export includes raw answers and withholds unrevealed predictions.
+taste-profile.json contains aggregate observations, suggested tokens, inferred weights, uncertainty, trait labels and held-out summaries. The magnitude of the fitted weight divided by its approximate standard deviation drives heuristic labels. Below 0.65 is unclear, below 1.5 is tentative, otherwise recurring. Names and starting tokens are creative interpretations. No name or token is a validated personality classification. Selected design colors and counts are observations. The versioned fragments #challenge-v2 (mixed) and #challenge-v1 (poster) open their studies without sending any picks. Localhost links require a local server. The separate private session export includes raw answers and withholds unrevealed predictions.
 
 ## Blind comparison
 
@@ -83,9 +97,9 @@ Restart on the board or after the blind vote offers a Markdown profile download.
 
 ## Drop page
 
-`/drop` takes two to six images or links and never reads or writes a study. lib/measure.ts measures color and light from pixels. Each image is redrawn before export, which removes its metadata and file name. Six fixed questions follow. An unanswered question follows the references, and a trait counts as shared only when more than half of the references that can show it agree.
+`/drop` takes two to six images or links and never reads or writes a study. lib/measure.ts measures color and light from pixels. Each image is redrawn before export, which removes its metadata and file name. Six fixed questions follow and can be skipped. An unanswered question follows the references and is labeled as a guess, and a trait counts as shared only when more than half of the references that can show it agree.
 
-A link takes two paths, and either is enough. `app/api/site` fetches the page, its stylesheets and one icon. The browser lays the page out in a sandboxed frame without scripts, with a content security policy that blocks every request, and reads computed styles from it. Separately, the browser asks Microlink for a screenshot, with a free limit of five a day per address. Query strings are removed before either request.
+A link takes two paths, and either is enough. `app/api/site` fetches the page, its stylesheets and one icon. The browser lays the page out in a sandboxed frame without scripts, with a content security policy that blocks every request, and reads computed styles from it. Separately, the browser asks Microlink for a screenshot, with a free limit of five a day per address. Query strings are removed before either request. When only the code can be read, the page draws a labeled sketch from its measured colors, type and layout. The board stays in memory and is lost when the page closes.
 
 The route accepts same-origin POST requests only. It allows http and https on default ports, checks every resolved address against private and reserved ranges at connection time, follows at most four redirects, and caps time and size. Pages return as plain text and are not stored. The request limit is per server instance.
 
