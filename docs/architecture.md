@@ -93,6 +93,10 @@ On 30 December 2026, a comparison with live Chrome at 1280px covered 20 sites. T
 
 Pixel measurements of spacing, centering and photography reached only 59–65% on rendered designs, so those are asked instead.
 
+## Light and dark
+
+Interface colors in app/style.css and app/drop/drop.css hold both values through `light-dark()`, so the device picks one without a script. The footer button sets `data-theme` on the page and saves the choice under `taste-lab-theme`, apart from any study. A small inline script applies a saved choice before the first paint. The offline challenge follows the device and has the button, but saves nothing. Designs being compared, share cards and drop samples never use interface colors, so they look the same in both. Keep new interface colors in this form.
+
 ## Usage analytics
 
 `track` in lib/analytics.ts accepts a typed event and checks every property against an allowlist of permitted values. Each event also carries the edition, study length and whether it is a challenge. Votes report their phase, position and kind, so both sides of a pair look the same. The model, sampler and saved state never read analytics.

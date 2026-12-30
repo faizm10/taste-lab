@@ -107,3 +107,11 @@ Branch `feat/drop`. `/drop` takes two to six images or website links, shows what
 Links also ask Microlink for a picture, with a free limit of five a day per visitor. Without a picture, the page still shows the site's details. The live picture path was not tested end to end, because the limit was already used on the development network. A browser test covers it with a stand-in response.
 
 Type check, 22 unit tests, the production build, 42 browser tests and 9 analytics tests passed. After a later fix to background reading and the phone menu, the browser tests ran again on another port, where 40 passed and two failed only because they expect port 3197. Inspected at 1280 and 390px, with an overflow check at 320px. After the background choice and next-themes support changed, type check, 23 unit tests, the build and the browser tests were run again. Not tested: Safari, Firefox, physical devices, or whether coding agents design better with the exported file.
+
+## Light and dark
+
+Branch `feat/dark-mode`. The site follows the device's light or dark setting, and a footer button switches it and remembers the choice. The offline challenge has the button but stores nothing. No dependency or analytics event was added, and the model, replay and saved studies are unchanged. See docs/architecture.md.
+
+Type check, 23 unit tests, the production build, 56 browser tests, 9 analytics tests and the development font check passed. The new tests cover the device setting, the button, reloads and page changes, blocked storage, the offline file, first paint without the site's scripts, every computed style of the 12 training pairs in both modes, and an accessibility scan of 13 dark screens on desktop and phone.
+
+Sixteen screens were captured before and after at 1280 and 390px. In light mode the only differences were the new icon, the random order of the blind vote and the local address in the share link. Dark screens were inspected at both sizes, and the drop page footer at 320px. Not tested: Safari, Firefox or physical devices. Browsers older than 2024 may lack `light-dark()`, which the offline file uses directly.
