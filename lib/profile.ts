@@ -105,7 +105,7 @@ export function markdown(p: Profile) {
     "",
     "## Observed choices",
     "",
-    `${o.decisive} decisive picks, ${o.ties} ties and ${o.skips} skips in ${o.comparisons} training comparisons.`,
+    `Across ${o.comparisons} training pairs, I chose a favorite ${o.decisive} ${o.decisive === 1 ? "time" : "times"}, tied ${o.ties} and skipped ${o.skips}.`,
     "Colors from selected prints, ordered by frequency — " +
       o.swatches.join(", "),
     "",
@@ -126,7 +126,7 @@ export function markdown(p: Profile) {
     "",
     "## Suggested treatment",
     "",
-    `${t.type}, ${t.spacing}, ${t.composition}. Treat unclear axes as open decisions.`,
+    `${t.type} · ${t.spacing} · ${t.composition}. Treat unclear axes as open decisions.`,
     "",
     "## Held-out check",
     "",
