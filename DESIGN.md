@@ -1,22 +1,27 @@
 # Taste Lab
 
-A print gallery for anyone briefing a creative agent. The first action is choosing a poster. A conventional start screen would hide the very thing we want people to explore.
+A compact gallery for people who want to teach an agent their visual taste. Make the two prints the first thing worth looking at. The interface should feel like a personal site.
 
-    mark  Taste Lab     [progress marks]  01 / 24       How it works   options
-                           Which do you prefer?
-                   Pick a design to teach the AI your visual taste.
-             [        print A       ]  [       print B         ]
-                   ←   A                         B   →
-                            Undo    Tie    Skip
+## Type and color
 
-A pair of full-bleed prints anchors the page. On narrow phones hang them vertically, keeping both in reach. Swapping the two prints together marks a choice. Progress marks sit in the header on desktop and above the question on phones. The blue mark denotes the active pair.
+[Dongha Kim](https://www.dongha.ca/) inspired the small Manrope labels, slash separators, close captions and warm paper. [Samuel Zhang](https://samuelzhang.ca/) inspired the understated Inter headings, brown ink, lowercase introduction and space between sections. All art, copy and the mark belong to this project.
 
-Gallery white #f8f8f6, carbon #191917, graphite #61615d, chalk #e1e1dc, signal blue #334bfe. Tight DM Sans for questions, IBM Plex Mono for counts and keys. Keep color on the artwork. Contrast expressive Bodoni and weighty Archivo on the prints. All artwork carries identical copy within a pair. Respect reduced motion and keyboard focus.
+Use #faf9f6 paper, #3b2e10 ink, #6f6650 secondary text, #e3dfd6 dividers and #775b1c keyboard focus. The question and wordmark use Inter at 16px and weight 500. Body copy is 14–15px with 1.65 line height. Controls and counts use Manrope at 13–15px. Bundle both faces locally and include their licenses in the offline file.
 
-## Reveal
+## Layout
 
-The last training pair opens a fan of prints. The results develop in sequence over 920ms, starting with the profile title, then selected prints and sampled swatches. Reduced motion skips the sequence. Keep raw counts and uncertainty in view. The share card draws 120 rotating ellipses using learned type, hue and spacing weights. Its 1000 × 1200 PNG includes the profile name, aggregate score and palette, with no individual picks or URLs.
+    ✳ taste lab                                 how it works / options
 
-## Blind trial
+    which do you prefer?                                       01 / 24
+    pick a print. after 24 pairs, see how well ai knows your taste.
 
-Brine is a fictional Cornish inn. Both pages have the same room descriptions, navigation and guide. Show the hero pair first, then let the visitor explore either page before voting. Never reveal the mapping in visible or accessible labels until the vote.
+    [             print A           ] [           print B            ]
+    undo / tie / skip                                   use ← or →
+
+Keep a centered 704px column with left-aligned copy. The column is wider than the portfolio references to give two posters enough detail. Use a 16px gutter and quiet corners. Place prints vertically on portrait phones, keeping both and the controls in reach. On desktop, keep the keyboard hint at the edge. Buttons have at least 44px of height.
+
+## Reveal and trial
+
+Show three prints before locking forecasts. On the board, the name, selected prints and sampled colors appear over 820ms. Skip animation when the visitor prefers reduced motion. The raw choice counts and model estimates have separate headings. The 1000 × 1200 share card draws 120 ellipses from learned weights and includes the profile name, aggregate test score and colors. Keep private votes and identifiers out.
+
+Preserve print typography, palettes and geometry across interface changes. The fictional Brine hotel pages have the same content, navigation and guide. Keep the site colors independent of interface ink. Reveal the mapping only after the blind vote.

@@ -4,7 +4,7 @@ Discover your visual preferences by choosing between original designs. No accoun
 
 ## Play locally
 
-Use Node 22.13+ and npm. The active project is on `feat/taste-offline` in the existing repository. Its history starts at the empty `taste/base` branch.
+Use Node 22.13+ and npm. Taste Lab is on `main`. Its original project history starts at `4e66822`.
 
 ```sh
 npm ci
@@ -35,4 +35,4 @@ The browser suite needs installed Google Chrome and port 3197 free. It starts th
 
 ## Assets
 
-The prints combine original procedural SVGs, a generated noise texture and nine synthetic monochrome studies created for this project with OpenAI image generation. All briefs and the hotel are fictional. Fontsource packages include the font licenses for DM Sans, Archivo, Bodoni Moda and IBM Plex Mono. Icons use Lucide React.
+The prints combine original procedural SVGs, a generated noise texture and nine synthetic monochrome studies created for this project with OpenAI image generation. All briefs and the hotel are fictional. Fontsource packages include the font licenses for Inter, Manrope, DM Sans, Archivo and Bodoni Moda. Icons use Lucide React.
