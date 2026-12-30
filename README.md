@@ -1,8 +1,10 @@
 # Taste Lab
 
-**Can a model predict which design you’ll pick next?** Try 12 design comparisons, then check four predictions on unseen pairs. Taste Lab runs in your browser, with no account, API key or paid service.
+Pick your favorite designs. See how well Taste Lab predicts your next choice.
 
-![Six original Taste Lab examples showing a print, website, ticket, can, record sleeve and magazine spread](public/gallery.jpg)
+https://github.com/user-attachments/assets/6464d641-f2f5-43c5-87df-e09662d00075
+
+Everything runs in your browser. No account or API key needed.
 
 ## Play locally
 

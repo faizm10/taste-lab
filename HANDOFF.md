@@ -19,3 +19,9 @@ The repository remains private. Public CI runs on pushes to main and pull reques
 1. Before changing visibility, review all history, branches, issues and pull requests. Set SITE_URL only when a real domain exists.
 2. Test the offline challenge and downloads on physical iOS and Android devices. Check progress after a restart and reload on each.
 3. With permission, compare opt-in human outcomes on held-out designs. Four decisive choices give a particularly coarse estimate. The two test banks share image subjects across studies. The rotation repeats after 64 studies.
+
+## README demo
+
+Branch `docs/readme-demo`, commit `e015da6`. The README embeds a 15-second silent MP4 as a GitHub attachment. It shows the last three Quick picks, prediction lock, four test pairs, profile and restart with synthetic choices. A clean install passed type checking, 11 unit tests, the production build and all 24 browser tests in 18.0 seconds. Chrome played the video from GitHub’s rendered README. The repository is private, so access outside the repository audience remains unverified.
+
+The current branches start at Taste Lab’s empty root `4e66822`. Historical pull requests can still refer to earlier commit IDs. Existing clones should preserve local work and use the new branch tips before contributing.
