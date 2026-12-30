@@ -141,3 +141,74 @@ const palettes = [
 export function palette(id: number, value: number) {
   return palettes[value & 7][Math.floor((id * 7 + id / 3) % 3)];
 }
+
+// The original poster catalogue and held-out pairs remain reproducible for old saves.
+export type Edition = 1 | 2;
+export const formats = [
+  "art",
+  "site",
+  "ticket",
+  "record",
+  "can",
+  "journal",
+] as const;
+export type Format = (typeof formats)[number];
+export const formatNames: Record<Format, string> = {
+  art: "art prints",
+  site: "websites",
+  ticket: "event tickets",
+  record: "record sleeves",
+  can: "drink cans",
+  journal: "magazine spreads",
+};
+export const byBrief: readonly Format[] = [
+  "art",
+  "record",
+  "journal",
+  "ticket",
+  "record",
+  "art",
+  "can",
+  "art",
+  "journal",
+  "art",
+  "record",
+  "journal",
+  "site",
+  "site",
+  "ticket",
+  "site",
+  "can",
+  "site",
+  "can",
+  "record",
+  "ticket",
+  "record",
+  "can",
+  "ticket",
+  "site",
+  "art",
+  "journal",
+  "ticket",
+  "can",
+  "journal",
+  "can",
+  "journal",
+  "ticket",
+  "site",
+  "record",
+  "art",
+  "site",
+  "journal",
+];
+// Artwork contains no type. For drinks and records, hold the typeface
+// constant within each pair. These votes give zero evidence on serif preference.
+function mixedPair(pair: Pair) {
+  const { id, a, b } = pair;
+  if (!["art", "can", "record"].includes(byBrief[id])) return pair;
+  const type = byBrief[id] === "record" && id % 2 ? 8 : 0;
+  return { id, a: (a & ~8) | type, b: (b & ~8) | type };
+}
+export const mixedPool = pool.map(mixedPair);
+export const heldOut = (edition: Edition) => (edition === 1 ? exam : mixedExam);
+const mixedExam = exam.map(mixedPair);

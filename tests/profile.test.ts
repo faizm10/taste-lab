@@ -12,7 +12,7 @@ test("exports use only training picks and aggregates", () => {
   const p = profile(a);
   assert.deepEqual(p.inferred, profile(b).inferred);
   assert.deepEqual(p.observed.swatches, ["#c4d3ff", "#13318a"]);
-  assert.deepEqual(representatives(a), [{ id: 0, value: 24 }]);
+  assert.deepEqual(representatives(a), [{ id: 0, value: 16 }]);
   assert.ok(!JSON.stringify(p).includes("answers"));
   assert.ok(!markdown(p).includes(studio[0][0]));
 });
