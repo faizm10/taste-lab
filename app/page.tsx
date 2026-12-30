@@ -45,7 +45,9 @@ export default function Home() {
         "Save unavailable or incompatible. This session will stay in memory until you reset.",
       );
     }
-    setChallenge(location.hash === "#challenge-v1");
+    setChallenge(
+      location.protocol === "file:" || location.hash === "#challenge-v1",
+    );
     setReady(true);
   }, []);
   function update(s: Session, reset = false) {
@@ -209,7 +211,7 @@ export default function Home() {
                   <LockKeyhole /> Predictions locked. Pick your favorite.
                 </>
               ) : challenge ? (
-                "Friend challenge · Train your AI, then try the same 8 test pairs."
+                "Friend challenge · Pick your favorite design."
               ) : (
                 "Pick a design to teach the AI your visual taste."
               )}

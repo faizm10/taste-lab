@@ -148,7 +148,10 @@ export function Sculpture({ id, paper }: { id: number; paper: string }) {
 }
 export function Photo({ plate }: { plate: number }) {
   return (
-    <span className="photo" style={{ maskImage: `url(/plate${plate}.webp)` }} />
+    <span
+      className="photo"
+      style={{ maskImage: `var(--plate${plate}, url(/plate${plate}.webp))` }}
+    />
   );
 }
 export function Print({ id, value }: { id: number; value: number }) {
