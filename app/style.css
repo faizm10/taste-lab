@@ -668,23 +668,39 @@ footer {
   padding: 8px 0;
   color: var(--muted);
 }
-.about {
-  margin: 0;
-  max-width: 60ch;
-  font-size: 14px;
-}
-.about summary {
-  font: 500 var(--small) / 24px var(--label);
-  cursor: pointer;
-  width: fit-content;
-  padding: 10px 0;
-}
 .links {
   display: flex;
-  margin: 0 -13px 0 auto;
+  flex: 1;
+  align-items: center;
+  gap: 7px;
+  margin-right: -13px;
+  font: 500 var(--small) / 1.55 var(--label);
 }
-.links a {
+.links > a:not(.icon) {
+  min-width: 44px;
+}
+.links > a:first-child {
+  justify-content: flex-start;
+  min-width: 36px;
+}
+.links > span {
+  opacity: 0.55;
+}
+.links > span + a {
+  justify-content: flex-start;
+}
+.links .icon {
   width: 44px;
+}
+.links .icon + .icon {
+  margin-left: -7px;
+}
+.links > a:not(.icon) + .icon {
+  margin-left: auto;
+}
+.links a:hover,
+.about li a:hover {
+  color: var(--ink);
 }
 .links svg {
   width: 18px;
@@ -693,4 +709,45 @@ footer {
 .links a:last-child svg {
   width: 16px;
   height: 16px;
+}
+.about {
+  margin-top: clamp(48px, 9vh, 88px);
+}
+main.about > p {
+  text-transform: none;
+}
+.about > p,
+.about section > p,
+.about li p {
+  max-width: 62ch;
+}
+.about section {
+  margin-top: 44px;
+}
+.about ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.about li {
+  margin-top: 22px;
+}
+.about h3 {
+  margin: 0;
+  font-size: var(--body);
+  font-weight: 550;
+  letter-spacing: -0.01em;
+}
+.about li p {
+  margin-top: 2px;
+}
+.about li a {
+  color: var(--muted);
+  font: 500 var(--small) / 1.55 var(--label);
+}
+.about cite {
+  font-style: normal;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
 }

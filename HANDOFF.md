@@ -89,3 +89,9 @@ The interface, share text, search description and README no longer call the pred
 The README video was recorded again on this build with the same choices. The exported `TASTE.md` was identical to the one used for the seed shop, so the Claude Code recording was kept. The site footer is hidden in the recording to keep the captions clear.
 
 Type check, 14 unit tests, the production build and 32 browser tests passed. The Turbopack font check and analytics suite were left to GitHub Actions.
+
+## About page
+
+The footer links to a new `/about` page and to the maker's site. The page replaces the expandable summary on the home screen. It explains the model, cites four papers checked against Crossref and arXiv, and states that no study with real people has validated Taste Lab. The offline file hides the about link because it has no page beside it.
+
+Type check, 14 unit tests, the production build and 34 browser tests passed. The about page was inspected at 1280, 390 and 320px with no sideways scroll or accessibility violations.

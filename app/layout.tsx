@@ -6,16 +6,8 @@ import "@fontsource-variable/manrope/index.css";
 import "./style.css";
 
 import type { Metadata } from "next";
-import { site, title, description } from "./site";
+import { images, site, title, description } from "./site";
 
-const images = site && [
-  {
-    url: new URL("gallery.jpg", site),
-    width: 1170,
-    height: 574,
-    alt: "Art, web design, a ticket, packaging, an album cover and an editorial spread from Taste Lab",
-  },
-];
 export const metadata: Metadata = {
   metadataBase: site,
   title,

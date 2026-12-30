@@ -403,6 +403,7 @@ test("project links stay reachable and leave the study open", async ({
   for (const [name, href] of Object.entries({
     "Taste Lab on GitHub": links.github,
     "Taste Lab on X": links.x,
+    "Maker’s site, faizm.ca": links.site,
   })) {
     const link = page.getByRole("link", { name });
     await expect(link).toBeVisible();
@@ -411,4 +412,24 @@ test("project links stay reachable and leave the study open", async ({
     const box = (await link.boundingBox())!;
     expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
   }
+});
+
+test("about page explains the research and returns to the study", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "about", exact: true }).click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.locator(".about cite")).toHaveCount(4);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  expect(
+    (await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id),
+  ).toEqual([]);
+  await page.getByRole("link", { name: "play", exact: true }).click();
+  await expect(page.locator(".choice")).toHaveCount(2);
 });
