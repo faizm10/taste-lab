@@ -315,6 +315,16 @@ p .lucide {
   margin-bottom: 4px;
   text-transform: lowercase;
 }
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.result-row > button {
+  color: var(--muted);
+}
 .board h1 {
   font-size: 23px;
   letter-spacing: -0.025em;
@@ -538,7 +548,7 @@ th {
   .blind .actions {
     justify-content: center;
   }
-  .blind .back {
+  .blind .back:only-child {
     display: flex;
     margin: auto;
   }
