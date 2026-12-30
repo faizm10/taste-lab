@@ -142,10 +142,12 @@ nav,
 .actions {
   gap: 24px;
 }
+nav a + button,
 nav button + button,
 .actions button + button {
   position: relative;
 }
+nav a + button:before,
 nav button + button:before,
 .actions button + button:before {
   content: "/";
@@ -679,9 +681,12 @@ footer {
 .links > a:not(.icon) {
   min-width: 44px;
 }
+/* Keep the tap area without a wide gap before the next slash. */
+.links > span + a:not(:nth-last-child(3)) {
+  margin-right: -8px;
+}
 .links > a:first-child {
   justify-content: flex-start;
-  min-width: 36px;
 }
 .links > span {
   opacity: 0.55;
@@ -750,4 +755,21 @@ main.about > p {
   text-decoration: underline;
   text-decoration-color: var(--line);
   text-underline-offset: 3px;
+}
+@media (max-width: 560px) {
+  /* The full name stays available to screen readers. */
+  .drop-nav span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+/* The footer still links to the drop page. */
+@media (max-width: 360px) {
+  nav .drop-nav,
+  .drop-nav + button:before {
+    display: none;
+  }
 }

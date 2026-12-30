@@ -91,6 +91,16 @@ export default function About() {
           </p>
         </section>
         <section>
+          <h2>Dropping your own</h2>
+          <p>
+            You can also <a href="/drop">drop sites and images you love</a>.
+            Your browser measures their colors. For a site, it also reads the
+            fonts, sizes and layout from the page’s code. Then six questions ask
+            what you like about them. This doesn’t use the model or change your
+            saved study.
+          </p>
+        </section>
+        <section>
           <h2>The research behind it</h2>
           <ul>
             {papers.map((paper) => (
@@ -122,7 +132,9 @@ export default function About() {
         <section>
           <h2>Your data</h2>
           <p>
-            Your votes stay in your browser. No account is needed.
+            Your votes and the images you drop stay in your browser. No account
+            is needed. If you add a link, our server reads that page and
+            Microlink takes its picture. We don’t save either.
             {analyticsConfigured &&
               " Usage analytics count which features get used, never which designs you pick. Turn them off under Options."}
           </p>

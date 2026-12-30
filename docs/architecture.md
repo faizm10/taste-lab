@@ -1,6 +1,6 @@
 # Architecture
 
-Next.js App Router serves a client-side session. No account, API, database or third-party asset requests. Hosted builds can turn on [usage analytics](#usage-analytics). The SVG and photographic print compositor renders an explicit seven-bit style code. A family fixes the title, purpose, location, date and subject. The model sees only attribute differences.
+Next.js App Router serves a client-side session. The study has no account, API, database or third-party asset requests. Only links added on the [drop page](#drop-page) leave the browser. Hosted builds can turn on [usage analytics](#usage-analytics). The SVG and photographic print compositor renders an explicit seven-bit style code. A family fixes the title, purpose, location, date and subject. The model sees only attribute differences.
 
 Training starts with a curated pair. Full-batch Newton steps optimize L2-regularized logistic likelihood with a zero prior. A tie contributes a half label. Skips retire the family without entering the fit. Successive rank-one updates invert the penalized Hessian. Candidate score is log(1 + p(1−p) xᵀH⁻¹x), the local increase in log determinant of precision. Recently seen subjects get a 35% discount. One treatment pair per family may enter training. Test families and subjects are held out. See lib/gallery.ts and lib/model.ts.
 
@@ -80,6 +80,18 @@ Both predev and prebuild use esbuild to bundle the React client with embedded fo
 The sketchbook takes only decisive training winners. The renderer receives the original brief and an editable copy of its style code. A transient component state holds drafts by family until the dialog closes. Comparing or downloading a variation does not write to the session, predictions or profile. The brief contains the current style description and two colors. No answers are included.
 
 Restart on the board or after the blind vote offers a Markdown profile download. Confirmation replaces the active session, clears the lock and vote state, and returns keyboard focus to the first question on the new deck.
+
+## Drop page
+
+`/drop` takes two to six images or links and never reads or writes a study. lib/measure.ts measures color and light from pixels. Each image is redrawn before export, which removes its metadata and file name. Six fixed questions follow. An unanswered question follows the references, and a trait counts as shared only when more than half of the references that can show it agree.
+
+A link takes two paths, and either is enough. `app/api/site` fetches the page, its stylesheets and one icon. The browser lays the page out in a sandboxed frame without scripts, with a content security policy that blocks every request, and reads computed styles from it. Separately, the browser asks Microlink for a screenshot, with a free limit of five a day per address. Query strings are removed before either request.
+
+The route accepts same-origin POST requests only. It allows http and https on default ports, checks every resolved address against private and reserved ranges at connection time, follows at most four redirects, and caps time and size. Pages return as plain text and are not stored. The request limit is per server instance.
+
+On 30 December 2026, a comparison with live Chrome at 1280px covered 20 sites. The route could read 16. Three refused it and one had no readable text. Among those 16, the heading font matched on 15, text font on 13, page background on 15 (compared with a screenshot), serif or sans on 13 of 14 and centering on 12 of 14. Sites that draw themselves with scripts, or show different versions to different visitors, are the usual misses. The 20 sites were used while tuning, so expect lower results elsewhere.
+
+Pixel measurements of spacing, centering and photography reached only 59–65% on rendered designs, so those are asked instead.
 
 ## Usage analytics
 

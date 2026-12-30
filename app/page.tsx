@@ -241,6 +241,12 @@ export default function Home() {
           taste lab
         </div>
         <nav>
+          {/* The offline file has no other pages beside it. */}
+          {ready && !challenge && (
+            <a className="drop-nav" href="/drop">
+              drop<span> your own</span>
+            </a>
+          )}
           <button
             aria-label="How it works"
             onClick={() => {

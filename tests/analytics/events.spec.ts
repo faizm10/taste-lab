@@ -56,7 +56,7 @@ const allowed = new Set(
   (
     "token distinct_id $device_id $session_id $window_id $insert_id $time $lib $lib_version " +
     "$process_person_profile $browser $os $device_type $referring_domain $current_url $geoip_disable " +
-    "edition length challenge entry reason stage to phase position kind decisive hits from format"
+    "edition length challenge entry reason stage to phase position kind decisive hits from format images links"
   ).split(" "),
 );
 
@@ -317,4 +317,32 @@ test("Vercel gets the same events, a clean address and the opt-out", async ({
   await page.waitForTimeout(500);
   expect(await queue()).toEqual([]);
   await expect(page.locator('script[src*="_vercel"]')).toHaveCount(0);
+});
+
+test("the drop page reports counts and never what was dropped", async ({
+  page,
+  sent,
+}) => {
+  await page.goto("/drop");
+  await by(page, "try it with ours").click();
+  await expect(page.locator(".drop-box figure")).toHaveCount(3);
+  await by(page, "see what they share").click();
+  await by(page, "ask me").click();
+  for (let i = 0; i < 6; i++)
+    await page.locator(".drop-pair button").first().click();
+  await by(page, "download my taste").click();
+  await waitFor(sent, "drop_exported");
+  const drops = sent.filter((e) => e.event.startsWith("drop_"));
+  expect(names(drops)).toEqual([
+    "drop_opened",
+    "drop_compared",
+    "drop_completed",
+    "drop_exported",
+  ]);
+  expect(drops[1].properties).toMatchObject({ images: 3, links: 0 });
+  for (const e of drops)
+    expect(Object.keys(e.properties).filter((k) => !allowed.has(k))).toEqual(
+      [],
+    );
+  expect(JSON.stringify(drops)).not.toMatch(/#[0-9a-f]{6}|sans|serif/i);
 });

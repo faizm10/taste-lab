@@ -99,3 +99,11 @@ Type check, 14 unit tests, the production build and 34 browser tests passed. The
 ## Address
 
 Taste Lab moved to [tastelab.faizm.ca](https://tastelab.faizm.ca) on 30 December 2026. `SITE_URL` in Vercel production uses the new address, and playtastelab.vercel.app redirects to it. Browser storage belongs to one address, so studies saved at the old one do not carry over.
+
+## Drop page
+
+Branch `feat/drop`. `/drop` takes two to six images or website links, shows what they share, asks six questions and downloads a zip with `TASTE.md` and the images. It adds the first server route, `/api/site`, which reads a page's code so the browser can report its fonts, sizes, colors, corners and layout. The study, its saves and its model are unchanged. See docs/architecture.md for the method, limits and accuracy check.
+
+Links also ask Microlink for a picture, with a free limit of five a day per visitor. Without a picture, the page still shows the site's details. The live picture path was not tested end to end, because the limit was already used on the development network. A browser test covers it with a stand-in response.
+
+Type check, 22 unit tests, the production build, 42 browser tests and 9 analytics tests passed. After a later fix to background reading and the phone menu, the browser tests ran again on another port, where 40 passed and two failed only because they expect port 3197. Inspected at 1280 and 390px, with an overflow check at 320px. Not tested: Safari, Firefox, physical devices, or whether coding agents design better with the exported file.

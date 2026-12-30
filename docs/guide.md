@@ -27,7 +27,7 @@ Use **Switch to full** before your first pick. With four scored test pairs, a si
 | Download offline challenge | A self-contained HTML copy of the mixed study with embedded assets and no personal history. Open it directly in a browser |
 | Options → Export private session | Individual choices and local progress. Keep this file private |
 
-The app makes no remote model calls. Votes stay in local storage. If storage is blocked, a warning explains that progress stays in memory. Clearing a save leaves downloaded files intact.
+The app makes no remote model calls. Votes stay in local storage. On the drop page, images stay in the browser. Links are read by the site's own server and photographed by Microlink. If storage is blocked, a warning explains that progress stays in memory. Clearing a save leaves downloaded files intact.
 
 ## How it learns
 
