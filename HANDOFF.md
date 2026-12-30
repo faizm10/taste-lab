@@ -25,3 +25,9 @@ The repository remains private. Public CI runs on pushes to main and pull reques
 Branch `docs/readme-demo`, commit `e015da6`. The README embeds a 15-second silent MP4 as a GitHub attachment. It shows the last three Quick picks, prediction lock, four test pairs, profile and restart with synthetic choices. A clean install passed type checking, 11 unit tests, the production build and all 24 browser tests in 18.0 seconds. Chrome played the video from GitHub’s rendered README. The repository is private, so access outside the repository audience remains unverified.
 
 The current branches start at Taste Lab’s empty root `4e66822`. Historical pull requests can still refer to earlier commit IDs. Existing clones should preserve local work and use the new branch tips before contributing.
+
+## Gallery motion
+
+Branch `feat/gallery-motion`, commit `07027f5`. The six study formats have synchronized entrances. The logo, progress count, prediction gate and swatches animate once per change. Motion is CSS-only and uses the same rendering path in the offline file.
+
+Type checking, 11/11 unit tests, the Chrome development font check and the six-page production build passed. The offline copy is 2,094,824 bytes. All 26 desktop and emulated phone browser checks passed in 19.4 seconds. The new tests cover each format’s timing on both sides, rapid keyboard voting, the lock screen, swatches and reduced motion. Reviewed early and settled frames for each format, the desktop profile and mobile gate. Physical devices and non-Chromium engines remain unverified.
