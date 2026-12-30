@@ -24,7 +24,7 @@ GitHub and X sit at the foot of every screen in secondary ink. Their addresses l
     [             print A           ] [           print B            ]
     undo / tie / skip                                   use ← or →
 
-Keep a centered 704px column with left-aligned copy. The column is wider than the portfolio references to give two designs enough detail. Use a 16px gutter and quiet corners. Place prints vertically on portrait phones, keeping both and the controls in reach. On desktop, keep the keyboard hint at the edge. Buttons have at least 44px of height.
+Keep a centered 704px column with left-aligned copy. The column gives two designs enough detail. Use a 16px gutter and quiet corners. Place prints vertically on portrait phones, keeping both and the controls in reach. On desktop, keep the keyboard hint at the edge. Buttons have at least 44px of height.
 
 ## Six formats
 
@@ -38,9 +38,9 @@ Preserve print typography, palettes and geometry across interface changes. The f
 
 ## Sketchbook
 
-[Bao To’s art archive](https://www.baothiento.com/art) pairs a quiet index of media with large, close-set images. His [project gallery](https://www.baothiento.com/work) lets a small caption carry the context. Use those ideas for a two-column study of actual choices. On phones, let the index wrap above the work.
+Pair a quiet index of media with large, close-set images and let a small caption carry the context. Show actual choices in two columns. On phones, let the index wrap above the work.
 
-[His essay on creative collaboration](https://www.baothiento.com/writings/creative-autonomy) argues for keeping source material within reach throughout an experiment. Let someone edit a copy and toggle back to the source. [Chosen Care](https://www.baothiento.com/writings/chosen-care) also informed the distinction between a forecast and a person. Use concrete language about what someone picked. Let the visitor decide whether to keep a suggestion. All rendered examples and interface copy are original to Taste Lab.
+Keep source material within reach throughout an experiment. Let someone edit a copy and toggle back to the source. A forecast is not the person, so use concrete language about what someone picked. Let the visitor decide whether to keep a suggestion. All rendered examples and interface copy are original to Taste Lab.
 
 ## Motion
 
