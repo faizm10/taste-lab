@@ -1,0 +1,222 @@
+.print {
+  display: block;
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.36;
+  font-family: "Archivo Variable", sans-serif;
+  line-height: 1;
+  font-weight: 600;
+  text-align: left;
+  isolation: isolate;
+}
+.print:after,
+.demo:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url(/paper.png);
+  opacity: 0.095;
+  mix-blend-mode: overlay;
+}
+.print > span {
+  position: absolute;
+}
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  mask-size: cover;
+  mask-mode: luminance;
+}
+.art {
+  width: 51%;
+  aspect-ratio: 1;
+  right: 0;
+  bottom: 0;
+}
+.title {
+  top: 5%;
+  left: 5%;
+  font-weight: 760;
+  letter-spacing: -0.065em;
+  line-height: 0.88;
+}
+.title sup {
+  font-size: 0.2em;
+  vertical-align: top;
+  line-height: 1.5;
+  letter-spacing: 0;
+  margin-left: 0.16em;
+}
+.serif .title {
+  font:
+    italic 500 22cqw/0.92 "Bodoni Moda",
+    serif;
+  letter-spacing: -0.08em;
+}
+.sub,
+.date,
+.city {
+  font-size: 2.64cqw;
+  left: 6%;
+  letter-spacing: -0.04em;
+}
+.sub {
+  bottom: 21%;
+  font-size: 3.55cqw;
+}
+.date {
+  bottom: 6%;
+}
+.city {
+  bottom: 10.6%;
+}
+.center > .title,
+.center > .sub {
+  left: 0;
+  width: 100%;
+  text-align: center;
+}
+.center .date {
+  right: 5%;
+  left: auto;
+}
+.center .sub {
+  bottom: auto;
+  top: 36%;
+  font-size: 2.6cqw;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.center .art {
+  width: 38%;
+  right: 31%;
+  bottom: -12%;
+}
+.center.geo .art {
+  bottom: -2%;
+  width: 39%;
+  right: 30.5%;
+}
+.center.dense .sub {
+  top: 42%;
+}
+.layout1:not(.center) .title {
+  top: auto;
+  bottom: 6%;
+}
+.layout1:not(.center) .sub {
+  bottom: auto;
+  top: 8%;
+}
+.layout1:not(.center) .city {
+  bottom: auto;
+  top: 17%;
+}
+.layout1:not(.center) .date {
+  bottom: auto;
+  top: 22%;
+}
+.layout1.center .title {
+  top: auto;
+  bottom: 11%;
+}
+.layout1.center .art {
+  top: -7%;
+}
+.layout1.center .sub {
+  top: auto;
+  bottom: 4%;
+}
+.layout1.center .city,
+.layout1.center .date {
+  top: 6%;
+  bottom: auto;
+}
+.layout2.center .sub {
+  top: 5%;
+}
+.layout2.center .title {
+  top: 12%;
+}
+.layout2:not(.center) .sub {
+  top: 6%;
+  bottom: auto;
+}
+.layout2:not(.center) .title {
+  top: 15%;
+}
+.brief0.geo .art {
+  transform: rotate(-43deg);
+}
+.brief0.serif .title {
+  font-size: 26cqw !important;
+  top: 3%;
+  left: -1%;
+}
+.brief0.serif .sub {
+  top: 39%;
+  font-size: 2.2cqw;
+}
+.brief0.serif .art {
+  width: 47%;
+  right: 26.5%;
+  bottom: -16%;
+  transform: rotate(-11deg);
+  border-radius: 48% 47% 0 0;
+}
+.brief0.geo .art {
+  width: 66%;
+  bottom: -25%;
+  right: -3%;
+}
+.center:not(.layout1) .city {
+  bottom: 6%;
+}
+.print:not(.center) .art {
+  width: 46%;
+  right: 0;
+  bottom: -3%;
+}
+.print.dense:not(.center) .art {
+  width: 52%;
+  right: -2%;
+  bottom: -11%;
+}
+.print:not(.center).layout1 .art {
+  top: -4%;
+  bottom: auto;
+}
+.print:not(.center).layout2 .art {
+  bottom: -15%;
+}
+.print.dense:not(.center).layout2 .art {
+  bottom: -20%;
+}
+.print.dense.center .art {
+  width: 40%;
+  right: 30%;
+  bottom: -15%;
+}
+.print.dense.center.layout1 .art {
+  top: -12%;
+}
+.print.center.layout2 .art {
+  bottom: -12%;
+}
+.print:not(.center).brief0 .art {
+  width: 64%;
+  bottom: -27%;
+  right: -2%;
+}
+.print:not(.center).brief0 .title {
+  font-size: 27cqw !important;
+}
+.print:not(.geo):not(.brief0) .photo {
+  border-radius: 50%;
+  mask-size: 106%;
+  mask-position: center;
+}
