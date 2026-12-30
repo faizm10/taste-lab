@@ -1,19 +1,34 @@
-import { exam, difference, rounds, type Vote, type Choice } from "./gallery";
+import {
+  exam,
+  heldOut,
+  type Edition,
+  difference,
+  rounds,
+  type Vote,
+  type Choice,
+} from "./gallery";
 import { fit, nextPair, sigmoid, dot } from "./model";
 
-export const key = "taste-lab:v1";
+export const key = "taste-lab:v2";
+export const originalKey = "taste-lab:v1";
 export const checkpoints = [8, 16, rounds];
 export type Session = {
+  edition: Edition;
   train: Vote[];
   lock: number[][] | null;
   answers: Choice[];
   conditioned?: "a" | "b";
   demo?: Choice;
 };
-export const empty: Session = { train: [], lock: null, answers: [] };
-export function predictions(train: Vote[], penalty = 2) {
+export const empty: Session = {
+  edition: 2,
+  train: [],
+  lock: null,
+  answers: [],
+};
+export function predictions(train: Vote[], penalty = 2, edition: Edition = 2) {
   const { weights } = fit(train, penalty);
-  return exam.map((pair) =>
+  return heldOut(edition).map((pair) =>
     Number(sigmoid(dot(weights, difference(pair))).toFixed(8)),
   );
 }
@@ -29,7 +44,7 @@ export function vote(s: Session, choice: Choice): Session {
     return { ...s, answers: [...s.answers, choice] };
   }
   if (s.train.length >= rounds) return s;
-  const train = [...s.train, { ...nextPair(s.train), choice }];
+  const train = [...s.train, { ...nextPair(s.train, s.edition), choice }];
   return { ...s, train };
 }
 export function seal(s: Session): Session {
@@ -41,7 +56,9 @@ export function seal(s: Session): Session {
     return s;
   return {
     ...s,
-    lock: checkpoints.map((k) => predictions(s.train.slice(0, k))),
+    lock: checkpoints.map((k) =>
+      predictions(s.train.slice(0, k), 2, s.edition),
+    ),
   };
 }
 export function interval(hits: number, n: number) {
@@ -101,7 +118,9 @@ export function restore(raw: string): Session {
     !s.answers.every(valid)
   )
     throw Error("Invalid session");
-  let replay = empty;
+  if (s.edition === undefined) s.edition = 1;
+  if (s.edition !== 1 && s.edition !== 2) throw Error("Unknown edition");
+  let replay = { ...empty, edition: s.edition };
   for (const v of s.train) {
     if (!valid(v.choice)) throw Error("Invalid vote");
     replay = vote(replay, v.choice);
