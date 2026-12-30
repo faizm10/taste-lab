@@ -264,3 +264,72 @@ test("restart preserves the other edition and clears only after confirmation", a
     "preserve",
   );
 });
+
+test("sketchbook filters actual picks and previews variations without changing results", async ({
+  page,
+}, info) => {
+  let s = empty;
+  for (let i = 0; i < rounds; i++)
+    s = vote(s, i === 1 ? "tie" : i === 2 ? "skip" : "a");
+  s = seal(s);
+  for (const _ of exam) s = vote(s, "b");
+  await page.goto("/");
+  await page.evaluate(
+    ([k, raw]) => localStorage.setItem(k, raw),
+    [key, JSON.stringify(s)],
+  );
+  await page.reload();
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  await button("Open sketchbook").click();
+  const book = page.getByRole("dialog");
+  const grid = book.locator("[data-pick]");
+  await expect(grid).toHaveCount(22);
+  const capture = async (name: string) => {
+    await page.screenshot({
+      path: "artifacts/" + info.project.name + "-" + name + ".png",
+    });
+    expect(await book.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+      true,
+    );
+    const audit = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect(
+      audit.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+    ).toEqual([]);
+  };
+  await capture("sketchbook");
+  await button("art prints").click();
+  await expect(grid).toHaveCount(4);
+  await grid.first().click();
+  const preview = book.getByRole("img");
+  const label = await preview.getAttribute("aria-label");
+  await expect(book.locator(".book-axis")).toHaveCount(6);
+  await book.locator(".book-axis button[aria-pressed=false]").first().click();
+  await expect(preview).not.toHaveAttribute("aria-label", label!);
+  await capture("remix");
+  await button("Show original").click();
+  await expect(preview).toHaveAttribute("aria-label", label!);
+  await button("Show remix").click();
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    button("Save brief").click(),
+  ]);
+  expect(file.suggestedFilename()).toBe("sketch-Forma.md");
+  const fs = await import("node:fs");
+  const brief = fs.readFileSync(await file.path(), "utf8");
+  expect(brief).toContain((await preview.getAttribute("aria-label"))!);
+  expect(brief).not.toMatch(/answers|train|lock|conditioned/);
+  await button("Back to picks").click();
+  await expect(grid.first()).toBeFocused();
+  await grid.first().click();
+  await button("Revert").click();
+  await expect(preview).toHaveAttribute("aria-label", label!);
+  await page.keyboard.press("Escape");
+  await page.locator(".prints button").first().click();
+  await button("Close sketchbook").click();
+  expect(await page.evaluate((k) => localStorage.getItem(k), key)).toBe(
+    JSON.stringify(s),
+  );
+});

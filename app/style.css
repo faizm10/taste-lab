@@ -339,17 +339,19 @@ p .lucide {
 .prints {
   margin: 26px 0 8px;
 }
-.prints > div {
+.prints > button {
+  display: block;
+  min-width: 0;
   flex: 1;
   max-width: 50%;
   overflow: hidden;
   border-radius: 4px;
   animation: develop 0.5s 0.08s ease-out both;
 }
-.prints > div:nth-child(2) {
+.prints > button:nth-child(2) {
   animation-delay: 0.16s;
 }
-.prints > div:last-child {
+.prints > button:last-child {
   animation-delay: 0.24s;
 }
 @keyframes develop {
