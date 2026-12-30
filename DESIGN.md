@@ -4,7 +4,7 @@ A compact gallery for people who want to teach an agent their visual taste. Make
 
 ## Type and color
 
-[Dongha Kim](https://www.dongha.ca/) inspired the small Manrope labels, slash separators, close captions and warm paper. [Samuel Zhang](https://samuelzhang.ca/) inspired the understated Inter headings, brown ink, lowercase introduction and space between sections. All art, copy and the mark belong to this project.
+Small Manrope labels, slash separators and close captions sit on warm paper. Headings are understated Inter in brown ink, with a lowercase introduction and open space between sections. All art, copy and the mark belong to this project.
 
 Use #faf9f6 paper, #3b2e10 ink, #6f6650 secondary text, #e3dfd6 dividers and #775b1c keyboard focus. Bundle both faces locally and include their licenses in the offline file.
 

@@ -5,7 +5,8 @@ test("indexable home contains useful text and only public metadata", async ({
 }) => {
   const home = await (await request.get("/")).text();
   expect(home).toContain("Visual Taste Test");
-  expect(home).toContain("Taste Lab learns your design preferences");
+  const about = await (await request.get("/about")).text();
+  expect(about).toContain("Taste Lab shows you pairs of art prints");
   expect(home).toContain('property="og:title"');
   expect(home).toContain('name="twitter:card"');
   const schema = JSON.parse(

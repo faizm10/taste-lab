@@ -1,7 +1,11 @@
+"use client";
+import { useEffect, useState } from "react";
+
 // Point `x` at the launch post once it is published.
 export const links = {
   github: "https://github.com/faizm10/taste-lab",
   x: "https://x.com/_faizm",
+  site: "https://faizm.ca",
 };
 const icons = {
   github:
@@ -9,11 +13,29 @@ const icons = {
   x: "M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z",
 };
 export function Links() {
+  // The offline file has no about page beside it.
+  const [offline, setOffline] = useState(false);
+  useEffect(() => setOffline(location.protocol === "file:"), []);
   return (
     <div className="links">
+      {!offline && (
+        <>
+          <a href="/about">about</a>
+          <span aria-hidden>/</span>
+        </>
+      )}
+      <a
+        href={links.site}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Maker’s site, faizm.ca"
+      >
+        site
+      </a>
       {(["github", "x"] as const).map((name) => (
         <a
           key={name}
+          className="icon"
           href={links[name]}
           target="_blank"
           rel="noopener noreferrer"

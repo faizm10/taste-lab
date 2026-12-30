@@ -4,6 +4,8 @@ Next.js App Router serves a client-side session. No account, API, database or th
 
 Training starts with a curated pair. Full-batch Newton steps optimize L2-regularized logistic likelihood with a zero prior. A tie contributes a half label. Skips retire the family without entering the fit. Successive rank-one updates invert the penalized Hessian. Candidate score is log(1 + p(1−p) xᵀH⁻¹x), the local increase in log determinant of precision. Recently seen subjects get a 35% discount. One treatment pair per family may enter training. Test families and subjects are held out. See lib/gallery.ts and lib/model.ts.
 
+The about page cites the sources for the pairwise model, the choice of the next pair and the score interval. They support the method. No study with real people has validated Taste Lab.
+
 ## Locked evaluation
 
 A versioned localStorage record holds training pairs, an optional forecast matrix, test answers and any blind demonstration response. Quick checkpoints use 4, 8 and 12 training pairs and forecast four test choices. Full uses 8, 16 and 24 and forecasts eight. Each checkpoint scores the same held-out items for the active session. Locks are reproducible local state, not tamper-proof commitments. Probabilities are rounded to eight decimals. Restoring a save replays the sampler and verifies forecasts. Only pre-lock revision is possible. Reset replaces this study with an empty session on the next deck. A detected competing write or unavailable storage switches the current tab to memory with a warning.

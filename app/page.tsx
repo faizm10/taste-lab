@@ -437,27 +437,6 @@ export default function Home() {
         )}
       </main>
       <footer>
-        {!testing && !n && !challenge && (
-          <details className="about">
-            <summary>about the visual taste test</summary>
-            <p>
-              Taste Lab learns your design preferences from pairs of art prints,
-              websites, drink cans, record sleeves, tickets and magazine
-              spreads. Each choice helps a small model decide what to show you
-              next.
-            </p>
-            <p>
-              After your last pick, the model predicts which unseen designs
-              you’ll choose. Check its accuracy, explore your color palette and
-              typography, or download a design brief for a creative agent.
-            </p>
-            <p>
-              Your votes stay in this browser. No account is needed.
-              {analyticsConfigured &&
-                " Usage analytics count which features get used, never which designs you pick. Turn them off under Options."}
-            </p>
-          </details>
-        )}
         <Links />
       </footer>
       <dialog
