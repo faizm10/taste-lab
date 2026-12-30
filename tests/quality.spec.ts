@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
-import { empty, vote, seal, key } from "../lib/study";
+import { empty, vote, seal, key, originalKey } from "../lib/study";
 import { rounds, exam } from "../lib/gallery";
 
 test("invalid saves and competing tabs never get overwritten", async ({
@@ -215,4 +215,52 @@ test("mixed pairs keep their format and the original study stays resumable", asy
   expect(
     await page.evaluate(() => localStorage.getItem("taste-lab:v1")),
   ).toEqual(raw);
+});
+
+test("restart preserves the other edition and clears only after confirmation", async ({
+  page,
+}, info) => {
+  let session = empty;
+  for (let i = 0; i < rounds; i++) session = vote(session, "a");
+  session = seal(session);
+  for (const _ of exam) session = vote(session, "b");
+  await page.goto("/");
+  await page.evaluate(
+    ([k, raw, old]) => {
+      localStorage.setItem(k, raw);
+      localStorage.setItem(old, "preserve");
+    },
+    [key, JSON.stringify(session), originalKey],
+  );
+  await page.reload();
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  await button("Restart").click();
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    button("Save profile first").click(),
+  ]);
+  expect(file.suggestedFilename()).toBe("TASTE.md");
+  await button("Cancel").click();
+  expect(await page.evaluate((k) => localStorage.getItem(k), key)).toEqual(
+    JSON.stringify(session),
+  );
+  await button("Try a blind vote").click();
+  await button("Tie").click();
+  await button("Restart").click();
+  await page.screenshot({
+    path: "artifacts/" + info.project.name + "-restart.png",
+  });
+  await button("Restart study").click();
+  await expect(page.locator("main h1")).toBeFocused();
+  await expect(page.getByRole("progressbar")).toHaveAttribute(
+    "aria-valuenow",
+    "1",
+  );
+  await page.reload();
+  await expect(button("Undo")).toBeDisabled();
+  expect(await page.evaluate((k) => localStorage.getItem(k), key)).toBeNull();
+  expect(await page.evaluate((k) => localStorage.getItem(k), originalKey)).toBe(
+    "preserve",
+  );
 });

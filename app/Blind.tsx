@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { X, Expand, ArrowLeft } from "lucide-react";
+import { X, Expand, RotateCcw, ArrowLeft } from "lucide-react";
 import { type Choice, bits, palette, dimensions } from "../lib/gallery";
 import { type Session } from "../lib/study";
 import { fit } from "../lib/model";
@@ -125,7 +125,9 @@ export function Blind({
   session,
   update,
   close,
+  restart,
 }: {
+  restart: () => void;
   session: Session;
   update: (s: Session) => void;
   close: () => void;
@@ -234,10 +236,18 @@ export function Blind({
           <button onClick={() => choose("skip")}>Skip</button>
         </div>
       )}
-      <button className="back" onClick={close}>
-        <ArrowLeft />
-        Back to profile
-      </button>
+      <div className="result-row">
+        <button className="back" onClick={close}>
+          <ArrowLeft />
+          Back to profile
+        </button>
+        {chosen && (
+          <button onClick={restart}>
+            <RotateCcw />
+            Restart
+          </button>
+        )}
+      </div>
       <dialog
         className="explore"
         aria-label="Brine landing page"
