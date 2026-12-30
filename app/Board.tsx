@@ -1,0 +1,161 @@
+import { useState } from "react";
+import { Download, Share2, X, ArrowUpRight } from "lucide-react";
+import { markdown, profile, representatives } from "../lib/profile";
+import { type Session } from "../lib/study";
+import { download } from "../lib/download";
+import { Print, describe } from "./Print";
+import { Score } from "./Score";
+import { Share } from "./Share";
+
+import { Blind } from "./Blind";
+export function Board({
+  session,
+  update,
+}: {
+  session: Session;
+  update: (session: Session) => void;
+}) {
+  const p = profile(session);
+  const {
+    observed: o,
+    inferred: { suggestedTokens: t, priorities },
+  } = p;
+  const [sharing, setSharing] = useState(false);
+  const [blind, setBlind] = useState(!!session.conditioned && !session.demo);
+  function start() {
+    if (!session.conditioned)
+      update({
+        ...session,
+        conditioned:
+          crypto.getRandomValues(new Uint8Array(1))[0] % 2 ? "a" : "b",
+      });
+    setBlind(true);
+  }
+  if (blind)
+    return (
+      <Blind
+        session={session}
+        update={update}
+        close={() => {
+          setBlind(false);
+          window.scrollTo(0, 0);
+        }}
+      />
+    );
+  return (
+    <div className="board">
+      <div className="eyebrow">Your visual profile</div>
+      <h1 tabIndex={-1}>{p.name}</h1>
+      <div className="prints">
+        {representatives(session).map(({ id, value }) => (
+          <div key={id} role="img" aria-label={describe(id, value)}>
+            <Print id={id} value={value} />
+          </div>
+        ))}
+      </div>
+      <div className="palette">
+        {o.swatches.map((color) => (
+          <div key={color}>
+            <div style={{ background: color }} />
+            {color}
+          </div>
+        ))}
+      </div>
+      <div className="tools">
+        <button className="primary" onClick={start}>
+          {session.demo ? "View blind vote" : "Try a blind vote"}
+          <ArrowUpRight />
+        </button>
+        <button onClick={() => setSharing(true)}>
+          <Share2 />
+          Share profile
+        </button>
+        <button onClick={() => download("TASTE.md", markdown(p))}>
+          <Download />
+          TASTE.md
+        </button>
+        <button
+          onClick={() =>
+            download("taste-profile.json", JSON.stringify(p, null, 2))
+          }
+        >
+          <Download />
+          JSON
+        </button>
+      </div>
+      <div className="columns">
+        <section>
+          <h2>What you picked</h2>
+          <p>
+            You picked a favorite {o.decisive}{" "}
+            {o.decisive === 1 ? "time" : "times"}, tied {o.ties} and skipped{" "}
+            {o.skips}. The gallery shows the model’s top matches among your
+            picks and the colors you chose most often.
+          </p>
+          <details className="evidence">
+            <summary>See choice counts</summary>
+            <p>
+              Only decisive pairs that differed on each attribute count. Other
+              details may have changed at the same time.
+            </p>
+            {o.contrasts.map(({ axis, counts, total }) => (
+              <div className="contrast" key={axis[0]}>
+                <div>
+                  {axis[0]} · {counts[0]}
+                </div>
+                <div>
+                  {counts[1]} · {axis[1]}
+                </div>
+                <span>
+                  {total > 0 && (
+                    <i style={{ width: (100 * counts[0]) / total + "%" }} />
+                  )}
+                </span>
+              </div>
+            ))}
+          </details>
+          <h2>What the model infers</h2>
+          {priorities.length ? (
+            <>
+              {priorities.map((a) => (
+                <p className="lean" key={a.prefer}>
+                  <b>{a.prefer}</b> over {a.less.toLowerCase()}{" "}
+                  <small>{a.strength}</small>
+                </p>
+              ))}
+            </>
+          ) : (
+            <p>No clear direction yet. Keep your options open.</p>
+          )}
+          <p>A proposed starting point for a new design</p>
+          <p className={t.type.startsWith("Bodoni") ? "bodoni" : "archivo"}>
+            {t.type}
+          </p>
+          <p>
+            {t.spacing} · {t.composition}
+          </p>
+        </section>
+        <Score session={session} />
+      </div>
+      {sharing && (
+        <dialog
+          aria-labelledby="share-title"
+          ref={(el) => {
+            if (el && !el.open) el.showModal();
+          }}
+          onCancel={() => setSharing(false)}
+        >
+          <button
+            className="circle dismiss"
+            aria-label="Close"
+            onClick={() => setSharing(false)}
+          >
+            <X />
+          </button>
+          <h2 id="share-title">Share your taste</h2>
+          <Share profile={p} />
+        </dialog>
+      )}
+    </div>
+  );
+}
