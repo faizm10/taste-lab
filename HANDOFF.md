@@ -54,6 +54,6 @@ Branch `feat/analytics`. Vercel Web Analytics and PostHog can each receive the s
 
 Type checking, 14 unit tests, the Chrome development font check and the production build passed. All 30 desktop and emulated phone browser tests passed in 19.7 seconds without a provider. The offline copy is 2,105,190 bytes and contains no analytics code. All 8 analytics tests passed in 53.0 seconds against local receivers. An accessibility scan of the new control at phone size found no violations.
 
-Deployed from this branch to [playtastelab.vercel.app](https://playtastelab.vercel.app) on 29 December 2026 with Vercel analytics on. A scripted Quick study on the live site sent the expected events, and Vercel accepted each request. Reviewed the live page at 1366 × 860 and 390 × 844. The Vercel project has no Git connection, so merging does not deploy.
+Deployed from this branch to [playtastelab.vercel.app](https://playtastelab.vercel.app) on 29 December 2026 with Vercel analytics on. A scripted Quick study on the live site sent the expected events, and Vercel accepted each request. Reviewed the live page at 1366 × 860 and 390 × 844. The Vercel project is connected to GitHub, so each merge to `main` deploys to production.
 
 PostHog has no project key and has received no events. The save warning events have no browser test. Physical devices and non-Chromium engines remain unverified. Check the consent rules for the audience. After changing the domain, update `SITE_URL` and redeploy. Saved studies stay with the old address.
