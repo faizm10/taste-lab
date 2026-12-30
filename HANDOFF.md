@@ -31,3 +31,7 @@ The current branches start at Taste Lab’s empty root `4e66822`. Historical pul
 Branch `feat/gallery-motion`, commit `07027f5`. The six study formats have synchronized entrances. The logo, progress count, prediction gate and swatches animate once per change. Motion is CSS-only and uses the same rendering path in the offline file.
 
 Type checking, 11/11 unit tests, the Chrome development font check and the six-page production build passed. The offline copy is 2,094,824 bytes. All 26 desktop and emulated phone browser checks passed in 19.4 seconds. The new tests cover each format’s timing on both sides, rapid keyboard voting, the lock screen, swatches and reduced motion. Reviewed early and settled frames for each format, the desktop profile and mobile gate. Physical devices and non-Chromium engines remain unverified.
+
+## Animated README preview
+
+Branch `docs/animated-preview`, commit `9ff5d5b`. The replacement 15-second recording uses the release build of `07027f5` and three unboxed captions in Manrope and Bodoni Moda. Verified playback of the 450-frame MP4 in Chrome using GitHub’s rendered README. The raw capture and test profiles remain outside Git.
