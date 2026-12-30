@@ -10,7 +10,8 @@
     "test": "tsx --test tests/*.test.ts",
     "e2e": "playwright test",
     "prebuild": "node scripts/challenge.mjs",
-    "predev": "node scripts/challenge.mjs"
+    "predev": "node scripts/challenge.mjs",
+    "test:dev": "node tests/dev-fonts.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "6.0.1",
