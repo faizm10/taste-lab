@@ -259,7 +259,9 @@ test("restart preserves the other edition and clears only after confirmation", a
   );
   await page.reload();
   await expect(button("Undo")).toBeDisabled();
-  expect(await page.evaluate((k) => localStorage.getItem(k), key)).toBeNull();
+  expect(
+    await page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), key),
+  ).toEqual({ ...empty, run: 1 });
   expect(await page.evaluate((k) => localStorage.getItem(k), originalKey)).toBe(
     "preserve",
   );
@@ -332,4 +334,61 @@ test("sketchbook filters actual picks and previews variations without changing r
   expect(await page.evaluate((k) => localStorage.getItem(k), key)).toBe(
     JSON.stringify(s),
   );
+});
+
+test("quick study, fresh exam, reload and matching private challenge", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/");
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  const progress = page.getByRole("progressbar");
+  await expect(progress).toHaveAttribute("aria-valuemax", "12");
+  async function play() {
+    for (let i = 0; i < 12; i++)
+      await page
+        .locator(".choice")
+        .nth(i % 2)
+        .click();
+    await button("Lock predictions & play").click();
+    await expect(progress).toHaveAttribute("aria-valuemax", "4");
+    const exam = [];
+    for (let i = 0; i < 4; i++) {
+      exam.push(await page.locator(".choice .sr").allTextContents());
+      await page.locator(".choice").first().click();
+    }
+    await expect(page.getByText(/of 4 decisive/)).toBeVisible();
+    return exam;
+  }
+  const first = await play();
+  await button("Restart").click();
+  await button("Restart study").click();
+  await expect(progress).toHaveAttribute("aria-valuenow", "1");
+  const intro = await page.locator(".choice .sr").allTextContents();
+  await page.reload();
+  await expect(page.locator(".choice .sr")).toHaveText(intro);
+  const next = await play();
+  expect(next).not.toEqual(first);
+  await button("Share profile").click();
+  const link = await page.getByLabel("Challenge link").inputValue();
+  expect(new URL(link).hash).toBe("#challenge-v3-2-1-12");
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    button("Download offline challenge").click(),
+  ]);
+  const html = (await import("node:fs")).readFileSync(
+    await file.path(),
+    "utf8",
+  );
+  expect(html).toContain('data-challenge="challenge-v3-2-1-12"');
+  const friend = await context.newPage();
+  await friend.goto(link);
+  await expect(friend.getByText(/Friend challenge/)).toBeVisible();
+  for (let i = 0; i < 12; i++) await friend.locator(".choice").last().click();
+  await friend.getByRole("button", { name: "Lock predictions & play" }).click();
+  for (const names of next) {
+    await expect(friend.locator(".choice .sr")).toHaveText(names);
+    await friend.locator(".choice").first().click();
+  }
 });

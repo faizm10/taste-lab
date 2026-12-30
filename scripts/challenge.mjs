@@ -56,7 +56,7 @@ const notices = await Promise.all(
       pkg + "\n" + (await readFile(`node_modules/${pkg}/LICENSE`, "utf8")),
   ),
 );
-const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
+const html = `<!doctype html><html lang="en" data-challenge="challenge-v2"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Taste Lab • Friend challenge</title>

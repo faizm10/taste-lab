@@ -9,20 +9,18 @@ import {
   LockKeyhole,
   Download,
 } from "lucide-react";
-import {
-  type Choice,
-  heldOut,
-  rounds,
-  briefs,
-  formatNames,
-  byBrief,
-} from "../lib/gallery";
+import { type Choice, briefs, formatNames, byBrief } from "../lib/gallery";
 import { nextPair } from "../lib/model";
 import { Design, describe } from "./Design";
 
 import {
   key as currentKey,
   originalKey,
+  challengeStudy,
+  examOf,
+  lengthOf,
+  newStudy,
+  challengeCode,
   empty,
   vote,
   seal,
@@ -42,25 +40,43 @@ const itemNames = {
   ticket: "ticket",
 } as const;
 export default function Home() {
-  const [session, setSession] = useState<Session>(empty);
+  const [session, setSession] = useState<Session>({ ...empty, quick: true });
   const [overlay, show] = useState(""),
     dialog = useRef<HTMLDialogElement>(null);
   const [warning, warn] = useState("");
   const [challenge, setChallenge] = useState(false);
   const [ready, setReady] = useState(false);
-  const key = session.edition === 1 ? originalKey : currentKey;
-  const blank = { ...empty, edition: session.edition };
+  const [key, setKey] = useState(currentKey);
+  const blank = {
+    ...empty,
+    edition: session.edition,
+    quick: session.quick,
+    run: session.run,
+  };
   const saved = useRef<string | null>(null);
   useEffect(() => {
-    const original =
-      location.hash === "#challenge-v1" || location.hash === "#posters";
-    const edition = original ? 1 : 2;
-    setSession({ ...empty, edition });
+    const code =
+      location.hash.slice(1) ||
+      document.documentElement.dataset.challenge ||
+      "";
+    const invited = challengeStudy(code);
+    const edition = invited?.edition ?? (code === "posters" ? 1 : 2);
+    const storageKey = invited
+      ? "taste-lab:" + code
+      : edition === 1
+        ? originalKey
+        : currentKey;
+    setKey(storageKey);
+    setSession(invited ?? { ...empty, edition, quick: edition === 2 });
     try {
-      saved.current = localStorage.getItem(original ? originalKey : currentKey);
+      saved.current = localStorage.getItem(storageKey);
       if (saved.current !== null) {
         const restored = restore(saved.current);
-        if (restored.edition !== edition) throw Error("Wrong gallery");
+        if (
+          restored.edition !== edition ||
+          (invited && challengeCode(restored) !== code)
+        )
+          throw Error("Wrong gallery");
         setSession(restored);
       }
     } catch {
@@ -68,30 +84,36 @@ export default function Home() {
         "Save unavailable or incompatible. This session will stay in memory until you reset.",
       );
     }
-    setChallenge(
-      location.protocol === "file:" ||
-        ["#challenge-v1", "#challenge-v2"].includes(location.hash),
-    );
+    setChallenge(!!invited || location.protocol === "file:");
     setReady(true);
   }, []);
   function update(s: Session, reset = false) {
     setSession(s);
     if (warning && !reset) return;
     try {
-      if (reset) {
-        localStorage.removeItem(key);
-        saved.current = null;
-        warn("");
-        return;
-      }
       if (saved.current !== localStorage.getItem(key)) {
         warn(
           "Another tab changed this study. Reload to see its choices. This tab is now in memory only.",
         );
         return;
       }
+      let target = key;
+      if (reset && challenge) {
+        const code = challengeCode(s);
+        target = "taste-lab:" + code;
+        localStorage.removeItem(key);
+        history.replaceState(null, "", "#" + code);
+        setKey(target);
+        if (localStorage.getItem(target) !== null) {
+          warn(
+            "This challenge already has a save. Playing in memory to preserve it.",
+          );
+          return;
+        }
+      }
+      if (reset) warn("");
       const raw = JSON.stringify(s);
-      localStorage.setItem(key, raw);
+      localStorage.setItem(target, raw);
       saved.current = raw;
     } catch {
       warn(
@@ -102,13 +124,13 @@ export default function Home() {
     }
   }
   const restarting = overlay === "Restart study?";
-  const exam = heldOut(session.edition);
+  const exam = examOf(session);
   const testing = !!session.lock;
   const votes = session.train;
   const n = testing ? session.answers.length : votes.length,
-    total = testing ? exam.length : rounds;
+    total = testing ? exam.length : lengthOf(session);
   const done = n === total,
-    pair = testing ? exam[n] : nextPair(votes, session.edition);
+    pair = testing ? exam[n] : nextPair(votes, session.edition, session.run);
   const picks = votes.filter((v) => decisive(v.choice)).length;
   function undo() {
     if (!testing) update({ ...blank, train: votes.slice(0, -1) });
@@ -198,7 +220,7 @@ export default function Home() {
               </h1>
               <p>
                 {picks
-                  ? `You made ${picks} decisive ${picks === 1 ? "pick" : "picks"} in 24 pairs. Lock the model’s predictions, then try 8 unseen pairs. Test votes are final and never train the model.`
+                  ? `You made ${picks} decisive ${picks === 1 ? "pick" : "picks"} in ${lengthOf(session)} pairs. Lock the model’s predictions, then try ${exam.length} unseen pairs. Test votes are final and never train the model.`
                   : "All pairs were tied or skipped. Revise a comparison before testing."}
               </p>
               {picks > 0 && (
@@ -234,7 +256,7 @@ export default function Home() {
                 <strong>{String(n + 1).padStart(2, "0")}</strong> / {total}
               </div>
             </div>
-            <p>
+            <p className="study-note">
               {testing ? (
                 <>
                   <LockKeyhole /> Predictions locked. Pick your favorite.
@@ -244,7 +266,20 @@ export default function Home() {
               ) : session.edition === 1 ? (
                 "original poster study · choose the design you like more."
               ) : (
-                "six formats, 24 pairs. see how well ai learns your taste."
+                <>
+                  {session.quick ? "quick" : "full"} · {lengthOf(session)} picks
+                  + {exam.length} test pairs
+                  {!n && (
+                    <button
+                      className="mode-link primary"
+                      onClick={() =>
+                        update({ ...session, quick: !session.quick })
+                      }
+                    >
+                      {session.quick ? "Switch to full" : "Switch to quick"}
+                    </button>
+                  )}
+                </>
               )}
             </p>
             <section className="pair" aria-label="Designs">
@@ -335,10 +370,16 @@ export default function Home() {
         {overlay === "How it works" ? (
           <>
             <p>
-              Pick your favorite in 24 pairs. Click, tap or use A/B or the left
-              and right arrows. A tie teaches equal preference. Skip adds no
-              evidence.
+              Pick your favorite in {lengthOf(session)} pairs. Click, tap or use
+              A/B or the left and right arrows. A tie teaches equal preference.
+              Skip adds no evidence.
             </p>
+            {session.edition === 2 && (
+              <p>
+                Quick uses 12 picks and 4 test pairs. Full uses 24 and 8 for a
+                more precise estimate. Choose the length before your first pick.
+              </p>
+            )}
             {session.edition === 2 && (
               <p>
                 Compare {Object.values(formatNames).join(", ")}. Some pairs use
@@ -348,8 +389,8 @@ export default function Home() {
             )}
             <p>
               A local model learns which visual details matter to you. It locks
-              8 predictions before the test. Only decisive test picks count
-              toward accuracy.
+              {exam.length} predictions before the test. Only decisive test
+              picks count toward accuracy.
             </p>
             <p>
               Your choices stay in this browser. You can export or reset them
@@ -360,8 +401,8 @@ export default function Home() {
           <>
             <p>
               {restarting
-                ? "Starting over clears your choices, score and blind vote. You’ll see the same eight test pairs again."
-                : "This clears choices and results for this study on this browser."}{" "}
+                ? "Starting over clears your choices, score and blind vote. You’ll get fresh designs and a new test."
+                : "This clears this study’s choices and results and starts a fresh set of designs."}{" "}
               Downloaded files and the other study are kept.
             </p>
             {restarting && (
@@ -375,7 +416,7 @@ export default function Home() {
             <button
               className="primary"
               onClick={() => {
-                update(blank, true);
+                update(newStudy(session), true);
                 requestAnimationFrame(() => {
                   document
                     .querySelector<HTMLElement>("main h1")

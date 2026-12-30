@@ -27,7 +27,7 @@ test("a downloaded challenge is a clean static file and playable without a netwo
   await page.getByRole("button", { name: "Share profile" }).click();
   const [download] = await Promise.all([
     page.waitForEvent("download"),
-    page.getByRole("link", { name: "Download offline challenge" }).click(),
+    page.getByRole("button", { name: "Download offline challenge" }).click(),
   ]);
   const file = resolve("artifacts", info.project.name + "-challenge.html");
   await download.saveAs(file);
