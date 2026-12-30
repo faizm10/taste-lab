@@ -31,6 +31,7 @@ import {
   type Session,
 } from "../lib/study";
 import { download } from "../lib/download";
+import { markdown, profile } from "../lib/profile";
 import { Board } from "./Board";
 const itemNames = {
   art: "print",
@@ -93,9 +94,14 @@ export default function Home() {
       localStorage.setItem(key, raw);
       saved.current = raw;
     } catch {
-      warn("Storage unavailable. Keep this tab open to preserve your work.");
+      warn(
+        reset
+          ? "Restarted in memory only. The previous save may return when you reload."
+          : "Storage unavailable. Keep this tab open to preserve your work.",
+      );
     }
   }
+  const restarting = overlay === "Restart study?";
   const exam = heldOut(session.edition);
   const testing = !!session.lock;
   const votes = session.train;
@@ -167,7 +173,11 @@ export default function Home() {
         {done ? (
           testing ? (
             <>
-              <Board session={session} update={update} />
+              <Board
+                session={session}
+                update={update}
+                restart={() => show("Restart study?")}
+              />
             </>
           ) : (
             <div className="gate">
@@ -208,7 +218,7 @@ export default function Home() {
         ) : (
           <>
             <div className="question">
-              <h1>
+              <h1 tabIndex={-1}>
                 {session.edition === 1
                   ? "which poster do you prefer?"
                   : `which ${itemNames[byBrief[pair.id]]} do you prefer?`}
@@ -346,20 +356,36 @@ export default function Home() {
               under Options.
             </p>
           </>
-        ) : overlay === "Reset study?" ? (
+        ) : overlay === "Reset study?" || restarting ? (
           <>
             <p>
-              This clears choices and results for this study on this browser.
+              {restarting
+                ? "Starting over clears your choices, score and blind vote. You’ll see the same eight test pairs again."
+                : "This clears choices and results for this study on this browser."}{" "}
               Downloaded files and the other study are kept.
             </p>
+            {restarting && (
+              <button
+                onClick={() => download("TASTE.md", markdown(profile(session)))}
+              >
+                <Download />
+                Save profile first
+              </button>
+            )}
             <button
               className="primary"
               onClick={() => {
                 update(blank, true);
+                requestAnimationFrame(() => {
+                  document
+                    .querySelector<HTMLElement>("main h1")
+                    ?.focus({ preventScroll: true });
+                  window.scrollTo(0, 0);
+                });
                 show("");
               }}
             >
-              Reset study
+              {restarting ? "Restart study" : "Reset study"}
             </button>
             <button onClick={() => show("")}>Cancel</button>
           </>

@@ -104,6 +104,8 @@ test("adaptive choices, revision, freeze, reload, score and reset", async ({
         side === "a" ? "You chose the tailored site" : "You chose the baseline",
     }),
   ).toBeVisible();
+  await by("Restart").click();
+  await by("Cancel").click();
   await by("Back to profile").click();
   await page.reload();
   await by("View blind vote").click();
