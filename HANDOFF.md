@@ -6,15 +6,29 @@ Taste Lab is on `main`. The six original private PRs were merged through their s
 
 | PR | Branch | Last feature commit | Outcome |
 | --- | --- | --- | --- |
-| [5](https://github.com/faizm10/agentkit/pull/5) | feat/taste-play | 1c2f6a8 | 24 adaptive comparisons, unique families, original prints |
-| [6](https://github.com/faizm10/agentkit/pull/6) | feat/taste-evaluation | 586f1eb | Eight sealed forecasts, persistence, revision, uncertainty and calibration |
-| [7](https://github.com/faizm10/agentkit/pull/7) | feat/taste-identity | fbaae35 | Animated board, local PNG, agent exports and challenge link |
-| [8](https://github.com/faizm10/agentkit/pull/8) | feat/taste-blind | 49ed63e | Two interactive Brine pages and one randomized blind trial |
-| [9](https://github.com/faizm10/agentkit/pull/9) | feat/taste-polish | 25cd5f2 | Raw evidence, replicated simulation, motion and compact-screen checks |
-| [10](https://github.com/faizm10/agentkit/pull/10) | feat/taste-offline | 283e16e | Challenge download, tested with network disabled |
-| [11](https://github.com/faizm10/agentkit/pull/11) | style/quiet-gallery | b748791 | Portfolio typography, responsive spacing, updated offline and share card fonts |
+| [5](https://github.com/faizm10/taste-lab/pull/5) | feat/taste-play | 1c2f6a8 | 24 adaptive comparisons, unique families, original prints |
+| [6](https://github.com/faizm10/taste-lab/pull/6) | feat/taste-evaluation | 586f1eb | Eight sealed forecasts, persistence, revision, uncertainty and calibration |
+| [7](https://github.com/faizm10/taste-lab/pull/7) | feat/taste-identity | fbaae35 | Animated board, local PNG, agent exports and challenge link |
+| [8](https://github.com/faizm10/taste-lab/pull/8) | feat/taste-blind | 49ed63e | Two interactive Brine pages and one randomized blind trial |
+| [9](https://github.com/faizm10/taste-lab/pull/9) | feat/taste-polish | 25cd5f2 | Raw evidence, replicated simulation, motion and compact-screen checks |
+| [10](https://github.com/faizm10/taste-lab/pull/10) | feat/taste-offline | 283e16e | Challenge download, tested with network disabled |
+| [11](https://github.com/faizm10/taste-lab/pull/11) | style/quiet-gallery | b748791 | Portfolio typography, responsive spacing, updated offline and share card fonts |
+| [12](https://github.com/faizm10/taste-lab/pull/12) | fix/taste-fonts | 1ac0c05 | Fontsource imports and browser smoke test for development |
+| [13](https://github.com/faizm10/taste-lab/pull/13) | feat/taste-formats | 32e0dd3 | Six balanced formats and separate versioned saves |
+| [14](https://github.com/faizm10/taste-lab/pull/14) | feat/taste-restart | e38b1fe | Restart and export from either finished screen |
+| [15](https://github.com/faizm10/taste-lab/pull/15) | feat/taste-sketchbook | 87b9d75 | Local gallery, original and remix comparison, brief export |
 
-## Verification
+## Mixed gallery verification
+
+Revision `87b9d75` on macOS with the toolchain below. The release branch is `main`. This checkout keeps its existing directory name after the repository rename.
+
+- `npm run check` passed. `npm test` passed 9/9. `npm run test:dev` passed with both bundled variable fonts active in Chrome. The reported missing asset could not be reproduced consistently. The app now imports the packages’ CSS entry points.
+- `npm run build` passed with 4/4 static pages and a 2,087,617-byte self-contained challenge. `npm run e2e` passed 20/20 in 18.9 seconds. Both viewport suites include the original flows plus mixed and poster save isolation, restart, filtered training picks, remix, brief download, unchanged scores and accessibility checks.
+- Inspected all 32 rendered pairs on a deterministic path. Reviewed profile, restart, sketchbook and editor captures on desktop and phone, including a 320px-wide editor. Fixed a preview button label flagged by axe. Verification logs and synthetic browser captures are under ignored `artifacts/`.
+- In two synthetic runs of 400 simulated users, penalty 2 yielded 70.19% and 72.84% accuracy and .19202 and .18484 Brier loss. Compare within each seed. There is no measurement of real-world preference accuracy.
+- Sketchbook drafts are temporary. Save a brief before closing. The original poster edition still opens through Options. The standalone download uses the mixed study. The eight test pairs repeat on restart.
+
+## Earlier poster verification
 
 Revision `b748791` on macOS, Node 26.13.1, npm 11.20.0 and Next 16.5.3.
 
