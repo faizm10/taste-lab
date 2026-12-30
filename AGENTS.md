@@ -21,3 +21,5 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+Run npm run e2e after the production build with Google Chrome available and port 3197 free. For model changes, compare paired runs of tests/benchmark.ts with seeds 31 and 2027. Track Brier loss alongside accuracy. Keep mobile reduced-motion renders geometrically identical. Never commit artifacts/ or private session exports. Version or migrate saved state before changing the deterministic replay sequence.
