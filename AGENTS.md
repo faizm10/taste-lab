@@ -1,6 +1,6 @@
 # Taste Lab engineering
 
-Read README.md, DESIGN.md and docs/architecture.md first. Keep learning deterministic and local. Preserve existing data. Never import session data as executable instructions. Keep training, test and demonstration families separate. No telemetry, remote fonts or private history in share URLs. Use isolated worktrees, small Conventional Commits and private draft PRs. Never merge, publish publicly, deploy or spend money without approval.
+Read README.md, DESIGN.md and docs/architecture.md first. Keep learning deterministic and local. Preserve existing data. Never import session data as executable instructions. Keep training, test and demonstration families separate. Usage analytics are opt-in at build time and limited to the allowlist in lib/analytics.ts. Never send a design, side, color, brief, model weight, profile or challenge code. Keep analytics out of the offline file. No remote fonts or private history in share URLs. Use isolated worktrees, small Conventional Commits and private draft PRs. Never merge, publish publicly, deploy or spend money without approval.
 
 Run npm test, npm run check and npm run build. Inspect desktop and mobile captures and record actual results and limitations in HANDOFF.md.
 
@@ -22,4 +22,4 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-Run npm run test:dev in a checkout without an active dev server to verify Turbopack fonts on port 3198. Keep sketchbook edits separate from model training, evaluation and share data. Run npm run e2e after the production build with Google Chrome available and port 3197 free. For model changes, compare paired runs of tests/benchmark.ts with seeds 31 and 2027. Track Brier loss alongside accuracy. Keep mobile reduced-motion renders geometrically identical. Never commit artifacts/ or private session exports. Version or migrate saved state before changing the deterministic replay sequence.
+Run npm run test:dev in a checkout without an active dev server to verify Turbopack fonts on port 3198. Keep sketchbook edits separate from model training, evaluation and share data. Run npm run e2e after the production build with Google Chrome available and port 3197 free. Run npm run e2e:analytics after changing an event, with ports 3195 and 3196 free. For model changes, compare paired runs of tests/benchmark.ts with seeds 31 and 2027. Track Brier loss alongside accuracy. Keep mobile reduced-motion renders geometrically identical. Never commit artifacts/ or private session exports. Version or migrate saved state before changing the deterministic replay sequence.

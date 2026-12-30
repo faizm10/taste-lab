@@ -47,3 +47,13 @@ Verified 450 frames at 30 fps and reviewed the transitions. A clean install pass
 Branch `feat/floating-intro`. A first visit to the mixed gallery opens with eight floating designs around the wordmark for 1.6 seconds. The first input dismisses it and still counts. It plays once per tab and skips saved studies, challenges, offline files and reduced motion. The display briefs are separate from the study catalogue, and the abstract prints avoid the artwork in the opening pair. The can shares its poppy photograph with one opening option.
 
 Type checking, 11 unit tests, the Chrome development font check and the production build passed. The offline copy is 2,100,071 bytes. All 30 desktop and emulated phone browser tests passed in 22.0 seconds. The accessibility audit now waits for the intro to finish, because it could sample the wordmark mid-fade. The intro and audit tests also passed five repeated runs. Reviewed start, middle, exit and settled frames at 1366 × 860 and 390 × 844. Physical devices and non-Chromium engines remain unverified.
+
+## Usage analytics
+
+Branch `feat/analytics`. PostHog receives allowlisted feature events in builds with a project key. Individual choices stay local. Visitors can opt out under Options. This replaces the earlier rule against telemetry at the owner’s request.
+
+Type checking, 14 unit tests, the Chrome development font check and the production build passed. All 30 desktop and emulated phone browser tests passed in 18.7 seconds on a build without a key, which loaded no PostHog code. The offline copy is 2,105,001 bytes and contains no PostHog code. All 7 analytics tests passed in 50.1 seconds against a local receiver. An accessibility scan of the new control at phone size found no violations. Reviewed it at 1366 × 860 and 390 × 844.
+
+No event has reached a real PostHog project. The save warning events have no browser test. Physical devices and non-Chromium engines remain unverified.
+
+Before hosting, set `NEXT_PUBLIC_POSTHOG_KEY`, turn on **Discard client IP data** in PostHog and confirm the events arrive. Check the consent rules for the audience. Avoiding cookies does not settle that question by itself.

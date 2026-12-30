@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Copy, Download } from "lucide-react";
 import type { Profile } from "../lib/profile";
 import { download } from "../lib/download";
+import { track } from "../lib/analytics";
 
 function paint(canvas: HTMLCanvasElement, p: Profile) {
   const c = canvas.getContext("2d")!;
@@ -85,6 +86,7 @@ export function Share({ profile, code }: { profile: Profile; code: string }) {
       );
       if (!html.includes('data-challenge="' + code + '"')) throw Error();
       download("taste-challenge.html", new Blob([html], { type: "text/html" }));
+      track("offline_downloaded");
     } catch {
       setStatus(
         "Could not prepare the offline challenge. Try again when connected.",
@@ -95,6 +97,7 @@ export function Share({ profile, code }: { profile: Profile; code: string }) {
     try {
       await navigator.clipboard.writeText(url);
       setStatus("Link copied");
+      track("challenge_link_copied");
     } catch {
       setStatus("Select the link below to copy it manually.");
     }
@@ -110,11 +113,12 @@ export function Share({ profile, code }: { profile: Profile; code: string }) {
       <button
         className="primary"
         onClick={() =>
-          canvas.current!.toBlob((blob) =>
-            blob
-              ? download("taste-card.png", blob)
-              : setStatus("Image export failed. Please try again."),
-          )
+          canvas.current!.toBlob((blob) => {
+            if (!blob)
+              return setStatus("Image export failed. Please try again.");
+            download("taste-card.png", blob);
+            track("card_saved");
+          })
         }
       >
         <Download />

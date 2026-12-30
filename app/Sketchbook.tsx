@@ -13,6 +13,7 @@ import {
 import { winners } from "../lib/profile";
 import type { Session } from "../lib/study";
 import { download } from "../lib/download";
+import { track } from "../lib/analytics";
 import { Design, describe } from "./Design";
 import "./sketchbook.css";
 
@@ -58,6 +59,7 @@ export function Sketchbook({
       setDrafts({ ...drafts, [id]: next });
     }
     function save() {
+      track("brief_saved");
       const [paper, ink] = palette(id, current);
       download(
         "sketch-" + title + ".md",
@@ -109,7 +111,10 @@ export function Sketchbook({
                       key={label}
                       disabled={compare}
                       aria-pressed={n === bit}
-                      onClick={() => edit(n === bit ? value : value ^ (1 << i))}
+                      onClick={() => {
+                        if (n !== bit) track("sketchbook_edited");
+                        edit(n === bit ? value : value ^ (1 << i));
+                      }}
                     >
                       {label}
                     </button>
@@ -166,7 +171,13 @@ export function Sketchbook({
                 role="group"
                 aria-label="Filter by format"
               >
-                <button aria-pressed={!medium} onClick={() => filter(null)}>
+                <button
+                  aria-pressed={!medium}
+                  onClick={() => {
+                    if (medium) track("sketchbook_filtered");
+                    filter(null);
+                  }}
+                >
                   All picks · {picks.length}
                 </button>
                 {formats
@@ -175,7 +186,10 @@ export function Sketchbook({
                     <button
                       key={f}
                       aria-pressed={medium === f}
-                      onClick={() => filter(f)}
+                      onClick={() => {
+                        track("sketchbook_filtered");
+                        filter(f);
+                      }}
                     >
                       {formatNames[f]}
                     </button>

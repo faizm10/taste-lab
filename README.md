@@ -44,7 +44,7 @@ Use **Switch to full** before your first pick. With four scored test pairs, a si
 | Download offline challenge | A self-contained HTML copy of the mixed study with embedded assets and no personal history. Open it directly in a browser |
 | Options → Export private session | Individual choices and local progress. Keep this file private |
 
-The app makes no analytics or remote model calls. Votes stay in local storage. If storage is blocked, a warning explains that progress stays in memory. Clearing a save leaves downloaded files intact.
+The app makes no remote model calls. Votes stay in local storage. If storage is blocked, a warning explains that progress stays in memory. Clearing a save leaves downloaded files intact.
 
 ## How it learns
 
@@ -58,11 +58,25 @@ npm test
 npm run test:dev
 npm run build
 npm run e2e
+npm run e2e:analytics
 npx tsx tests/benchmark.ts 31 quick
 npx tsx tests/benchmark.ts 31 rotate
 ```
 
 The browser checks use installed Google Chrome. Stop the development server in this checkout before running the Turbopack font check on port 3198. The production suite uses port 3197 and writes desktop and phone captures to ignored `artifacts/`.
+
+## Usage analytics
+
+Analytics are off unless you build with a PostHog project key. Copy `.env.example` to `.env.local`, set `NEXT_PUBLIC_POSTHOG_KEY` and rebuild. EU projects also need `NEXT_PUBLIC_POSTHOG_HOST`. Discard client IP data in the PostHog project settings, because every web request carries an IP address.
+
+| Sent | Never sent |
+| --- | --- |
+| Page views, feature use, and where a study starts, resumes and finishes | Which design or side you picked, or its brief, style or colors |
+| Whether each vote was a pick, tie or skip | Model weights, inferred preferences and the profile name |
+| Test hits out of decisive picks | Exports, saved sessions and challenge codes |
+| Browser, operating system, device type and referring domain | Cookies or an ID that lasts beyond the page |
+
+Visitors can turn analytics off under **Options**. Do Not Track and Global Privacy Control keep them off. The offline challenge contains no analytics. Each page load counts as a new visitor, so these figures cannot measure retention.
 
 ## Search and link previews
 

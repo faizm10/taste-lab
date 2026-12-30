@@ -1,3 +1,4 @@
+import { kindOf, track } from "../lib/analytics";
 import { useEffect, useRef, useState } from "react";
 import { X, Expand, RotateCcw, ArrowLeft } from "lucide-react";
 import { type Choice, bits, palette, dimensions } from "../lib/gallery";
@@ -141,7 +142,9 @@ export function Blind({
   const heading = useRef<HTMLHeadingElement>(null);
   const chosen = session.demo;
   function choose(c: Choice) {
-    if (!chosen && !zoom) update({ ...session, demo: c });
+    if (chosen || zoom) return;
+    track("blind_completed", { kind: kindOf(c) });
+    update({ ...session, demo: c });
   }
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });

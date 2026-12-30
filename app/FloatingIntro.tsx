@@ -91,25 +91,30 @@ export function claimFloatingIntro() {
   }
 }
 
-export function FloatingIntro({ onDismiss }: { onDismiss: () => void }) {
+export function FloatingIntro({
+  onEnd,
+}: {
+  onEnd: (reason: "completed" | "dismissed") => void;
+}) {
   useEffect(() => {
+    const dismiss = () => onEnd("dismissed");
     const controller = new AbortController();
     const options = { capture: true, signal: controller.signal };
     // Dismiss before the gallery receives the original input.
     for (const event of ["pointerdown", "keydown", "focusin", "wheel"])
-      window.addEventListener(event, onDismiss, options);
+      window.addEventListener(event, dismiss, options);
     const motion = window.matchMedia(reducedMotion);
-    motion.addEventListener("change", onDismiss, { signal: controller.signal });
-    if (motion.matches) onDismiss();
+    motion.addEventListener("change", dismiss, { signal: controller.signal });
+    if (motion.matches) dismiss();
     return () => controller.abort();
-  }, [onDismiss]);
+  }, [onEnd]);
 
   return (
     <div
       className="floating-intro"
       aria-hidden
       onAnimationEnd={(event) => {
-        if (event.target === event.currentTarget) onDismiss();
+        if (event.target === event.currentTarget) onEnd("completed");
       }}
     >
       <div className="intro-stage">
