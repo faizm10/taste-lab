@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   allowedUrl,
+  applyTheme,
   fetchSite,
   publicAddress,
   type Get,
@@ -215,4 +216,26 @@ test("the zip lists every file with a correct checksum", async () => {
     view.getUint32(view.getUint32(bytes.length - 6, true), true),
     0x02014b50,
   );
+});
+
+test("a theme set by script is applied without running it", () => {
+  const page = '<html lang="en" class="a b"><body>';
+  const script = (args: string) => `<script>((e)=>{})(${args})</script>`;
+  assert.match(
+    applyTheme(
+      script('"class","theme","dark",null,["light","dark"],null,true'),
+      page,
+    ),
+    /^<html class="a b dark" style="color-scheme:dark"/,
+  );
+  assert.match(
+    applyTheme(script('"data-theme","theme","system",null,["dark"],{}'), page),
+    /^<html data-theme="light" style="color-scheme:light"/,
+  );
+  assert.match(
+    applyTheme(script('"class","t","system","neutral",["neutral"]'), page),
+    /^<html class="a b neutral" lang/,
+  );
+  assert.equal(applyTheme(script('"onload","t","x",null,["x"]'), page), page);
+  assert.equal(applyTheme("no theme here", page), page);
 });

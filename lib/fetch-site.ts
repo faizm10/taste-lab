@@ -186,6 +186,29 @@ function sections(
   return out + html.slice(from);
 }
 
+/**
+ * Many Next.js sites pick light or dark in a small next-themes script. Its settings are
+ * plain text, so apply the first-visit theme without running it.
+ */
+export function applyTheme(source: string, html: string) {
+  const found = source.match(
+    /\(\s*"(class|data-[a-z-]{1,30})",\s*"[^"]{1,60}",\s*"([\w-]{1,40})",\s*(?:null|"([\w-]{1,40})"),\s*\[/,
+  );
+  if (!found) return html;
+  const [, name, usual, forced] = found;
+  const chosen = forced ?? usual;
+  const theme = chosen === "system" ? "light" : chosen;
+  return html.replace(/<html\b[^>]{0,8000}>/i, (tag) => {
+    const held = name === "class" ? attr(tag, "class") : "";
+    const value = `${held} ${theme}`.trim().replace(/"/g, "&quot;");
+    // The first of two equal attributes wins.
+    const scheme = /^(light|dark)$/.test(theme)
+      ? ` style="color-scheme:${theme}"`
+      : "";
+    return tag.replace(/^<html/i, () => `<html ${name}="${value}"${scheme}`);
+  });
+}
+
 /** Read a page and its stylesheets. Scripts are dropped and nothing is stored. */
 export async function fetchSite(
   address: string,
@@ -195,10 +218,12 @@ export async function fetchSite(
   const page = await load(new URL(address), "text/html", HTML, signal);
   if (!/html/i.test(page.type)) throw Error("Not a page");
   const drop = () => "";
-  let html = sections(page.body.toString("utf8"), /<!--/g, "-->", drop);
+  const source = page.body.toString("utf8");
+  let html = sections(source, /<!--/g, "-->", drop);
   html = sections(html, /<script\b/g, "</script>", drop);
   html = sections(html, /<style\b/g, "</style>", unlink);
   html = html.replace(/<path\b[^>]{0,20000}>/gi, "");
+  html = applyTheme(source, html);
   const base =
     join(
       attr(html.match(/<base\b[^>]{0,2000}>/i)?.[0] ?? "", "href"),

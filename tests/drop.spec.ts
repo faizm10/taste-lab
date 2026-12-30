@@ -204,3 +204,23 @@ test("the site reader only serves this page and public addresses", async ({
   expect(await status("http://169.254.169.254/latest")).toBe(400);
   expect(await status("https://localtest.me/")).toBe(502);
 });
+
+test("hidden light text does not turn a light site dark", async ({ page }) => {
+  await mock(page);
+  const words = "Menu words that nobody sees yet. ".repeat(12);
+  await page.route("**/api/site", (route) =>
+    route.fulfill({
+      contentType: "text/plain",
+      body: `\n<html><head><style>body{margin:0;background:#fdfdfd;color:#222;font-family:Inter,sans-serif}h1{font-size:48px}p{font-size:14px}.menu{position:absolute;top:0;color:#fff;opacity:0}a{display:inline-block;padding:60px 200px;background:#0e7e4e;color:#fff}</style></head><body><h1>Build in a weekend</h1><p>Start with a database.</p><a>Start</a><div class="menu"><p>${words}</p></div></body></html>`,
+    }),
+  );
+  await page.goto("/drop");
+  for (const site of ["one.example", "two.example"]) {
+    await page.getByRole("textbox").fill(site);
+    await by(page, "add").click();
+    await expect(page.getByText(site)).toBeVisible();
+  }
+  await by(page, "continue").click();
+  await expect(page.getByText(/light/).first()).toBeVisible();
+  await expect(page.getByText(/dark/)).toHaveCount(0);
+});

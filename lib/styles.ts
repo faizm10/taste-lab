@@ -54,7 +54,13 @@ export function inspect(win: Window & typeof globalThis): SiteStyle {
     const list = s.fontFamily
       .split(",")
       .map((f) => f.trim().replace(/^["']|["']$/g, ""));
-    const raw = list[0] ?? "";
+    // Some sites put a font for digits or arrows ahead of the real one.
+    const raw =
+      list.find(
+        (f) => !/(numbers?|digits|arrows|icons?|emoji|fallback)$/i.test(f),
+      ) ??
+      list[0] ??
+      "";
     const named = !generic.test(raw);
     // Build tools wrap names, as in "__Inter_a1b2c3".
     const name = named
@@ -71,7 +77,9 @@ export function inspect(win: Window & typeof globalThis): SiteStyle {
       /^(ui-)?(serif|sans-serif|monospace)$/i.test(f),
     );
     const serif =
-      /sans|grotes|mono|gothic|^_*(inter|helvetica|arial|roboto)/i.test(raw)
+      /sans|grotes|mono|gothic|^_*(inter|helvetica|arial|roboto|geist|suisse|s[oö]hne)/i.test(
+        raw,
+      )
         ? false
         : serifs.test(raw)
           ? true
@@ -190,21 +198,23 @@ export function inspect(win: Window & typeof globalThis): SiteStyle {
       const color = top?.color ?? under;
       papers.set(color, (papers.get(color) ?? 0) + 1);
     }
-  // A hidden menu can look like the top layer, so the text must be readable on it.
+  // A hidden menu can look like the top layer, and hidden text can outnumber the rest.
+  // So weigh how much a color covers by how much of the text is readable on it.
   const light = (value: string) =>
     rgba(value)
       .slice(0, 3)
       .map((v) => (v / 255) ** 2.2)
       .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0.05);
-  const ink = most(inks, Number)[0]?.[0];
-  papers.set(under, papers.get(under) ?? 0);
-  const ranked = most(papers, Number).map(([color]) => color);
-  const background =
-    ranked.find((color) => {
-      if (!ink) return true;
-      const [a, b] = [light(color), light(ink)];
-      return Math.max(a, b) / Math.min(a, b) > 3;
-    }) ?? ranked[0];
+  const readable = (paper: string, ink: string) => {
+    const [a, b] = [light(paper), light(ink)];
+    return Math.max(a, b) / Math.min(a, b) > 3;
+  };
+  const fits = (paper: string) =>
+    [...inks].reduce((n, [ink, k]) => n + (readable(paper, ink) ? k : 0), 1);
+  papers.set(under, (papers.get(under) ?? 0) + 1);
+  const background = [...papers]
+    .map(([color, n]) => ({ color, score: n * fits(color) }))
+    .sort((a, b) => b.score - a.score)[0].color;
   let centered: boolean | null = null;
   if (lead) {
     const whole = lead.el.closest("h1,h2") ?? lead.el;
@@ -224,7 +234,8 @@ export function inspect(win: Window & typeof globalThis): SiteStyle {
     heading: lead ? face(win.getComputedStyle(lead.el)) : null,
     body: common ? face(win.getComputedStyle(common)) : null,
     background,
-    text: most(inks, Number).find(([c]) => c !== background)?.[0] ?? null,
+    text:
+      most(inks, Number).find(([c]) => readable(background, c))?.[0] ?? null,
     accents: most(accents, Number)
       .map(([c]) => c)
       .filter((c) => c !== background)

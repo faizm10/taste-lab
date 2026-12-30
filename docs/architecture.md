@@ -20,12 +20,12 @@ Older saves with no run number or length keep full-length deck zero. New mixed s
 
 Run `npx tsx tests/benchmark.ts 31 quick` and `npx tsx tests/benchmark.ts 31 rotate`, then repeat with seed 2027. Each run cycles 400 synthetic users through the 64 decks. Penalties share observations within each run. Different lengths consume different random draws and test subsets. These runs do not measure a causal effect of length.
 
-|Mode|Seed|Accuracy|Always A|Brier (2)|Brier (1)|
-|---|---:|---:|---:|---:|---:|
-|Quick|31|69.38%|48.31%|.20188|.20371|
-|Quick|2027|66.19%|50.63%|.21190|.21716|
-|Full|31|70.53%|50.19%|.19010|.19339|
-|Full|2027|72.25%|50.13%|.18716|.18880|
+| Mode  | Seed | Accuracy | Always A | Brier (2) | Brier (1) |
+| ----- | ---: | -------: | -------: | --------: | --------: |
+| Quick |   31 |   69.38% |   48.31% |    .20188 |    .20371 |
+| Quick | 2027 |   66.19% |   50.63% |    .21190 |    .21716 |
+| Full  |   31 |   70.53% |   50.19% |    .19010 |    .19339 |
+| Full  | 2027 |   72.25% |   50.13% |    .18716 |    .18880 |
 
 ## Mixed gallery, first full study
 
@@ -33,22 +33,22 @@ Edition 2 uses a separate `taste-lab:v2` save. Each block samples all six format
 
 Run `npx tsx tests/benchmark.ts 31` and repeat with 2027. Each seed covers 400 simulated users and 3,200 held-out decisions. Penalty 2 minimizes Brier loss among 0.5, 1, 2 and 4 on both runs. These synthetic results depend on the generator. The two editions have different fixtures and are not a controlled comparison.
 
-|Seed|8 pairs|16 pairs|24 pairs|Always A|Confidence|Brier (2)|Brier (1)|
-|---|---:|---:|---:|---:|---:|---:|---:|
-|31|65.16%|69.03%|70.19%|50.22%|70.36%|.19202|.19445|
-|2027|67.12%|70.44%|72.84%|50.59%|70.15%|.18484|.18546|
+| Seed | 8 pairs | 16 pairs | 24 pairs | Always A | Confidence | Brier (2) | Brier (1) |
+| ---- | ------: | -------: | -------: | -------: | ---------: | --------: | --------: |
+| 31   |  65.16% |   69.03% |   70.19% |   50.22% |     70.36% |    .19202 |    .19445 |
+| 2027 |  67.12% |   70.44% |   72.84% |   50.59% |     70.15% |    .18484 |    .18546 |
 
 ## Original poster study
 
 Run `npx tsx tests/benchmark.ts 31 original`. Seed 31, 400 synthetic logistic users with independent uniform weights in [−1.5,1.5], 24 adaptive training pairs per user, identical responses for all fit variants, 3,200 test choices in total. Utility, labels and feature construction intentionally share assumptions. These are development diagnostics, not evidence about people.
 
-|Penalty|Accuracy|Brier|Mean confidence|
-|---|---:|---:|---:|
-|Always A, even odds|50.63%|.2500|50.00%|
-|0.5|72.47%|.1937|80.85%|
-|1|72.63%|.1867|76.33%|
-|2|72.56%|.1849|70.84%|
-|4|72.25%|.1913|64.97%|
+| Penalty             | Accuracy | Brier | Mean confidence |
+| ------------------- | -------: | ----: | --------------: |
+| Always A, even odds |   50.63% | .2500 |          50.00% |
+| 0.5                 |   72.47% | .1937 |          80.85% |
+| 1                   |   72.63% | .1867 |          76.33% |
+| 2                   |   72.56% | .1849 |          70.84% |
+| 4                   |   72.25% | .1913 |          64.97% |
 
 Keep penalty 1 for sampling. Use 2 for forecasting because it minimizes simulation Brier loss and narrows the confidence gap with similar accuracy. No embeddings or trained visual encoder.
 
@@ -65,9 +65,9 @@ Brine has its own copy, wave plate and procedural tide symbol. A fixed cool, lig
 A second seed (`npx tsx tests/benchmark.ts 2027 original`) reuses the same exam and generator with 400 new simulated users. Penalty 2 also had the lowest Brier score on this run, .1838 vs .1859 with penalty 1 and .1904 with penalty 4. Penalty 4 had slightly higher accuracy here, 72.16% vs 72.03%. The always-A baseline reached 50.75%. Mean confidence for penalty 2 was 70.94%.
 
 | Synthetic seed | 8 training pairs | 16 training pairs | 24 training pairs |
-| --- | ---: | ---: | ---: |
-|31|66.81%|71.38%|72.56%|
-|2027|67.00%|70.09%|72.03%|
+| -------------- | ---------------: | ----------------: | ----------------: |
+| 31             |           66.81% |            71.38% |            72.56% |
+| 2027           |           67.00% |            70.09% |            72.03% |
 
 These summaries are accuracy on each run's fixed held-out choices. No fresh human or image population is represented. Raw attribute counts in the board and exports include only decisive pairs with different values on that axis. A vote can count on several axes. Other attributes may explain a marginal count, so inference uses the full multivariable fit.
 
@@ -89,7 +89,7 @@ A link takes two paths, and either is enough. `app/api/site` fetches the page, i
 
 The route accepts same-origin POST requests only. It allows http and https on default ports, checks every resolved address against private and reserved ranges at connection time, follows at most four redirects, and caps time and size. Pages return as plain text and are not stored. The request limit is per server instance.
 
-On 30 December 2026, a comparison with live Chrome at 1280px covered 20 sites. The route could read 16. Three refused it and one had no readable text. Among those 16, the heading font matched on 15, text font on 13, page background on 15 (compared with a screenshot), serif or sans on 13 of 14 and centering on 12 of 14. Sites that draw themselves with scripts, or show different versions to different visitors, are the usual misses. The 20 sites were used while tuning, so expect lower results elsewhere.
+On 30 December 2026, a comparison with live Chrome at 1280px covered 20 sites. The route could read 16. Three refused it and one had no readable text. Among those 16, the heading font matched on 15, text font on 13, page background on 15 (compared with a screenshot), serif or sans on 13 of 14 and centering on 12 of 14. Sites that draw themselves with scripts, or show different versions to different visitors, are the usual misses. The 20 sites were used while tuning, so expect lower results elsewhere. A second set of 14 developer-tool sites in the style of Vercel read 13, with both fonts right on all 13 and the background on 12. The remaining difference is Railway, whose colored hero sits inside a darker edge. That set exposed three faults, now fixed: themes chosen by a next-themes script, digit fonts listed first, and hidden white text outvoting the page. A third set of 12 similar sites, not used for tuning before its first run, read all 12 with fonts and background right. Its corners matched on 12 and centering on 11.
 
 Pixel measurements of spacing, centering and photography reached only 59–65% on rendered designs, so those are asked instead.
 
