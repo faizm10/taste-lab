@@ -117,3 +117,7 @@ Type check, 23 unit tests, the production build, 56 browser tests, 9 analytics t
 Sixteen screens were captured before and after at 1280 and 390px. In light mode the only differences were the new icon, the random order of the blind vote and the local address in the share link. Dark screens were inspected at both sizes, and the drop page footer at 320px. Not tested: Safari, Firefox or physical devices. Browsers older than 2024 may lack `light-dark()`, which the offline file uses directly.
 
 The first GitHub run failed one older test, voting by key during the intro. With the browser slowed 12 times, main and this branch both missed that first key press in about a third of tries, because the page began listening just after the intro appeared. It now listens before the first paint.
+
+## Drop video
+
+The README now has a second video, under the drop link. It is silent and 29.4 seconds long. Claude Code made the page at the end from the exported zip and a short brief, and its waiting time is shortened. The site tiles show fonts and colors instead of page pictures, because the Microlink limit was used up. It was filmed in light mode before the footer had its theme button.
