@@ -41,3 +41,9 @@ Branch `docs/animated-preview`, commit `9ff5d5b`. The replacement 15-second reco
 Recorded a fresh Quick study on `796f855` with synthetic choices. The silent 15-second edit opens and closes on the same artwork, follows the record sleeves, print fan and palette reveal, and animates the three captions word by word. The title sequence and camera moves are part of the video only.
 
 Verified 450 frames at 30 fps and reviewed the transitions. A clean install passed type checking, 11 unit tests, the production build and 26 browser tests. Reviewed desktop and emulated phone layouts. GitHub controls playback and replay in the README.
+
+## Website intro
+
+Branch `feat/floating-intro`. A first visit to the mixed gallery opens with eight floating designs around the wordmark for 1.6 seconds. The first input dismisses it and still counts. It plays once per tab and skips saved studies, challenges, offline files and reduced motion. The display briefs are separate from the study catalogue, and the abstract prints avoid the artwork in the opening pair. The can shares its poppy photograph with one opening option.
+
+Type checking, 11 unit tests, the Chrome development font check and the production build passed. The offline copy is 2,100,071 bytes. All 30 desktop and emulated phone browser tests passed in 22.0 seconds. The accessibility audit now waits for the intro to finish, because it could sample the wordmark mid-fade. The intro and audit tests also passed five repeated runs. Reviewed start, middle, exit and settled frames at 1366 × 860 and 390 × 844. Physical devices and non-Chromium engines remain unverified.

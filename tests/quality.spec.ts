@@ -57,6 +57,8 @@ test("keyboard, motion and accessibility audit", async ({ page }, info) => {
   });
   async function audit() {
     await page.waitForTimeout(950);
+    // Audit the settled page after the decorative intro has finished.
+    await expect(page.locator(".floating-intro")).toHaveCount(0);
     const { violations } = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();

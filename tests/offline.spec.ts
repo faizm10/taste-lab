@@ -42,6 +42,7 @@ test("a downloaded challenge is a clean static file and playable without a netwo
   });
   await page.goto(pathToFileURL(file).href);
   await expect(page.getByText(/Friend challenge/)).toBeVisible();
+  await expect(page.locator(".floating-intro")).toHaveCount(0);
   await expect(page.getByRole("progressbar")).toHaveAttribute(
     "aria-valuenow",
     "1",

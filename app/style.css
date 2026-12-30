@@ -1,5 +1,6 @@
 @import "./print.css";
 @import "./motion.css";
+@import "./intro.css";
 
 :root {
   --paper: #faf9f6;

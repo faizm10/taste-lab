@@ -6,6 +6,7 @@ import {
   byBrief,
   formatNames,
   type Edition,
+  type Format,
 } from "../lib/gallery";
 import { Print, Photo, Sculpture, describe as describePoster } from "./Print";
 import type { CSSProperties } from "react";
@@ -59,10 +60,35 @@ export function describe({ id, value, edition }: Props) {
 
 export function Design({ id, value, edition }: Props) {
   if (edition === 1) return <Print id={id} value={value} />;
-  const [name, sub, city, date, plate] = briefs[id];
-  const [paper, ink] = palette(id, value);
+  return (
+    <DesignSample
+      id={id}
+      value={value}
+      brief={briefs[id]}
+      colors={palette(id, value)}
+      kind={byBrief[id]}
+      detail={drinks[id] ?? excerpts[id]}
+    />
+  );
+}
+
+// A sample can also render a display brief outside the study catalogue.
+export function DesignSample({
+  id,
+  value,
+  brief: [name, sub, city, date, plate],
+  colors: [paper, ink],
+  kind,
+  detail,
+}: {
+  id: number;
+  value: number;
+  brief: readonly [string, string, string, string, number];
+  colors: readonly [string, string];
+  kind: Format;
+  detail?: string;
+}) {
   const [, , , serif, center, dense, geo] = bits(value);
-  const kind = byBrief[id];
   const style = {
     "--stock": paper,
     "--pigment": ink,
@@ -133,7 +159,7 @@ export function Design({ id, value, edition }: Props) {
             <span className="label">
               {title}
               {motif}
-              <span className="flavor">{drinks[id]}</span>
+              <span className="flavor">{detail}</span>
               <span className="volume">Sparkling water · 330 ml</span>
             </span>
             <span className="base" />
@@ -162,7 +188,7 @@ export function Design({ id, value, edition }: Props) {
             </span>
             <span className="article">
               <span className="display">{sub}</span>
-              <span className="excerpt">{excerpts[id]}</span>
+              <span className="excerpt">{detail}</span>
             </span>
             {motif}
             <span className="folio">
