@@ -12,3 +12,7 @@ A print gallery for anyone briefing a creative agent. The first action is choosi
 A pair of full-bleed prints anchors the page. On narrow phones hang them vertically, keeping both in reach. Swapping the two prints together marks a choice. The changing series of progress marks doubles as a little specimen of the session.
 
 Gallery white #f8f8f6, carbon #191917, graphite #61615d, chalk #e1e1dc, signal blue #334bfe. Tight DM Sans for questions, IBM Plex Mono for counts and keys. Keep color on the artwork. Contrast expressive Bodoni and weighty Archivo on the prints. All artwork carries identical copy within a pair. Respect reduced motion and keyboard focus.
+
+## Reveal
+
+The last training pair opens a fan of prints. The results develop in sequence over 920ms, starting with the profile title, then elected prints and sampled swatches. Reduced motion skips the sequence. Keep raw counts and uncertainty in view. The share card draws 120 rotating ellipses using learned type, hue and spacing weights. Its 1000 × 1200 PNG includes the aggregate score and palette only, with no individual picks or URLs.

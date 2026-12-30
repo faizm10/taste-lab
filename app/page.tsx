@@ -27,12 +27,13 @@ import {
   type Session,
 } from "../lib/study";
 import { download } from "../lib/download";
-import { Score } from "./Score";
+import { Board } from "./Board";
 export default function Home() {
   const [session, setSession] = useState<Session>(empty);
   const [overlay, show] = useState(""),
     dialog = useRef<HTMLDialogElement>(null);
   const [warning, warn] = useState("");
+  const [challenge, setChallenge] = useState(false);
   const [ready, setReady] = useState(false);
   const saved = useRef<string | null>(null);
   useEffect(() => {
@@ -44,6 +45,7 @@ export default function Home() {
         "Save unavailable or incompatible. This session will stay in memory until you reset.",
       );
     }
+    setChallenge(location.hash === "#challenge-v1");
     setReady(true);
   }, []);
   function update(s: Session, reset = false) {
@@ -155,8 +157,7 @@ export default function Home() {
         {done ? (
           testing ? (
             <>
-              <h1 tabIndex={-1}>Your results</h1>
-              <Score session={session} />
+              <Board session={session} />
             </>
           ) : (
             <div className="gate">
@@ -201,6 +202,8 @@ export default function Home() {
                 <>
                   <LockKeyhole /> Predictions locked. Pick your favorite.
                 </>
+              ) : challenge ? (
+                "Friend challenge · Train your AI, then try the same 8 test pairs."
               ) : (
                 "Pick a design to teach the AI your visual taste."
               )}

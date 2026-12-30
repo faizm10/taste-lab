@@ -10,7 +10,7 @@ test("adaptive choices, revision, freeze, reload, score and reset", async ({
   });
   const by = (name: string) => page.getByRole("button", { name, exact: true });
   const shot = async (name: string) => {
-    await page.waitForTimeout(400);
+    await page.waitForTimeout(name === "score" ? 980 : 400);
     await page.screenshot({
       path: `artifacts/${info.project.name}-${name}.png`,
       fullPage: true,
@@ -58,11 +58,37 @@ test("adaptive choices, revision, freeze, reload, score and reset", async ({
   await expect(page.getByText(/of 6 decisive/)).toBeVisible();
   await page.getByText("Check the predictions").click();
   await shot("score");
+  async function file(button: string, name: string) {
+    const [d] = await Promise.all([
+      page.waitForEvent("download"),
+      by(button).click(),
+    ]);
+    expect(d.suggestedFilename()).toBe(name);
+    const path = "artifacts/" + info.project.name + "-" + name;
+    await d.saveAs(path);
+    return path;
+  }
+  const fs = await import("node:fs");
+  const md = await file("TASTE.md", "TASTE.md");
+  expect(fs.readFileSync(md, "utf8")).toContain("Inferred direction");
+  const json = await file("JSON", "taste-profile.json");
+  expect(JSON.parse(fs.readFileSync(json, "utf8")).observed.decisive).toBe(23);
+  await by("Share profile").click();
+  await shot("share");
+  const card = await file("Save card", "taste-card.png");
+  expect(fs.statSync(card).size).toBeGreaterThan(5000);
+  const link = await page.getByLabel("Challenge link").inputValue();
+  expect(link).toBe(new URL("/#challenge-v1", page.url()).href);
+  await by("Copy challenge link").click();
+  await by("Close").click();
   await by("Options").click();
   await by("Reset study").click();
   await by("Reset study").click();
   await page.reload();
   await expect(by("Undo")).toBeDisabled();
   expect(await saved()).toBeNull();
+  await page.goto(link);
+  await page.reload();
+  await expect(page.getByText(/Friend challenge/)).toBeVisible();
   expect(errors).toEqual([]);
 });
