@@ -2,10 +2,10 @@
 import { useEffect, useState } from "react";
 import { ThemeButton } from "./ThemeButton";
 
-// Point `x` at the launch post once it is published.
+// `x` is the launch post.
 export const links = {
   github: "https://github.com/faizm10/taste-lab",
-  x: "https://x.com/_faizm",
+  x: "https://x.com/_faizm/status/2138201282091360553",
   site: "https://faizm.ca",
 };
 const icons = {
