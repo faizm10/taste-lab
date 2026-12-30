@@ -71,6 +71,14 @@ test("keyboard, motion and accessibility audit", async ({ page }, info) => {
   }
   await page.goto("/");
   await audit();
+  const fonts = await page.evaluate(() =>
+    Array.from(document.fonts)
+      .filter((f) => f.status === "loaded")
+      .map((f) => f.family.replaceAll('"', "")),
+  );
+  expect(fonts).toEqual(
+    expect.arrayContaining(["Inter Variable", "Manrope Variable"]),
+  );
   if (info.project.name === "phone")
     expect(
       await page
@@ -103,6 +111,16 @@ test("keyboard, motion and accessibility audit", async ({ page }, info) => {
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Try a blind vote" }).click();
   await audit();
+  const inks = await page
+    .locator(".mast b")
+    .evaluateAll((els) =>
+      els.map(
+        (el) =>
+          getComputedStyle(el).color ===
+          getComputedStyle(el.parentElement!).color,
+      ),
+    );
+  expect(inks).toEqual([true, true]);
   expect(requests).toEqual([]);
 });
 test("compact comparisons fit before scrolling", async ({ page }, info) => {

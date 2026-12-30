@@ -1,7 +1,7 @@
 import "@fontsource-variable/dm-sans/index.css";
 import "@fontsource-variable/archivo/index.css";
 import "@fontsource/bodoni-moda/latin-500-italic.css";
-import "@fontsource/ibm-plex-mono/latin-500.css";
+import "./interface-fonts.css";
 import "./style.css";
 
 export const metadata = {
