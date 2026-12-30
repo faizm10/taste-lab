@@ -14,7 +14,7 @@
   padding: 0 5px;
   margin-top: 6px;
   font-size: 15px;
-  font-weight: 650;
+  font-weight: 500;
 }
 .site-label button,
 .back {
@@ -39,6 +39,8 @@
   color: var(--ink);
 }
 .landing {
+  font-family: "DM Sans Variable", sans-serif;
+  line-height: 1.25;
   container-type: inline-size;
   text-align: left;
 }
@@ -183,7 +185,7 @@
   }
   .blind > p {
     max-width: 330px;
-    margin: 6px auto;
+    margin: 6px 0;
   }
   .blind .actions {
     margin: 0;

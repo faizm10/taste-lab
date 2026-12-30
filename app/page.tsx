@@ -3,11 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
-  Equal,
-  SkipForward,
   Undo2,
-  Ellipsis,
-  CircleHelp,
   X,
   RotateCcw,
   LockKeyhole,
@@ -113,46 +109,24 @@ export default function Home() {
     <>
       <header>
         <div className="wordmark">
-          <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden>
+          <svg width="19" height="19" viewBox="0 0 40 40" aria-hidden>
             <path
               d="M20 1v38M1 20h38M10 3l20 34M3 10l34 20M30 3L10 37M37 10L3 30"
               stroke="currentColor"
               strokeWidth="5"
             />
           </svg>
-          Taste Lab
+          taste lab
         </div>
-        {!done && (
-          <div
-            className="progress"
-            role="progressbar"
-            aria-valuemin={1}
-            aria-valuemax={total}
-            aria-valuenow={n + 1}
-            aria-label={`Comparison ${n + 1} of ${total}`}
-          >
-            <span className="ticks">
-              {Array.from({ length: total }, (_, i) => (
-                <i key={i} className={i < n ? "past" : i === n ? "now" : ""} />
-              ))}
-            </span>
-            <strong>{String(n + 1).padStart(2, "0")}</strong> / {total}
-          </div>
-        )}
         <nav>
           <button
             aria-label="How it works"
             onClick={() => show("How it works")}
           >
-            <CircleHelp />
-            <span>How it works</span>
+            how it works
           </button>
-          <button
-            className="circle"
-            aria-label="Options"
-            onClick={() => show("Options")}
-          >
-            <Ellipsis />
+          <button aria-label="Options" onClick={() => show("Options")}>
+            options
           </button>
         </nav>
       </header>
@@ -204,7 +178,23 @@ export default function Home() {
           )
         ) : (
           <>
-            <h1>{testing ? "Put AI to the test" : "Which do you prefer?"}</h1>
+            <div className="question">
+              <h1>
+                {testing
+                  ? "can ai predict your picks?"
+                  : "which do you prefer?"}
+              </h1>
+              <div
+                className="progress"
+                role="progressbar"
+                aria-valuemin={1}
+                aria-valuemax={total}
+                aria-valuenow={n + 1}
+                aria-label={`Comparison ${n + 1} of ${total}`}
+              >
+                <strong>{String(n + 1).padStart(2, "0")}</strong> / {total}
+              </div>
+            </div>
             <p>
               {testing ? (
                 <>
@@ -213,7 +203,7 @@ export default function Home() {
               ) : challenge ? (
                 "Friend challenge · Pick your favorite design."
               ) : (
-                "Pick a design to teach the AI your visual taste."
+                "pick a print. after 24 pairs, see how well ai knows your taste."
               )}
             </p>
             <section className="pair" aria-label="Designs">
@@ -233,37 +223,35 @@ export default function Home() {
                   <span className="frame" key={n}>
                     <Print id={pair.id} value={pair[side]} />
                   </span>
-                  <span className="binding">
-                    {side === "a" && (
-                      <kbd>
-                        <ArrowLeft />
-                      </kbd>
-                    )}
-                    Design {side.toUpperCase()}
-                    {side === "b" && (
-                      <kbd>
-                        <ArrowRight />
-                      </kbd>
-                    )}
-                  </span>
                 </button>
               ))}
             </section>
-            <div className="actions">
-              {!testing && (
-                <button disabled={!n} onClick={undo}>
-                  <Undo2 />
-                  Undo
+            <div className="underprints">
+              <div className="actions">
+                {!testing && (
+                  <button disabled={!n} aria-label="Undo" onClick={undo}>
+                    Undo
+                  </button>
+                )}
+                <button aria-label="Tie" onClick={() => choose("tie")}>
+                  Tie
                 </button>
-              )}
-              <button onClick={() => choose("tie")}>
-                <Equal />
-                Tie
-              </button>
-              <button onClick={() => choose("skip")}>
-                Skip
-                <SkipForward />
-              </button>
+                <button aria-label="Skip" onClick={() => choose("skip")}>
+                  Skip
+                </button>
+              </div>
+              <span className="binding">
+                use
+                <kbd>
+                  <span className="sr">left arrow</span>
+                  <ArrowLeft />
+                </kbd>
+                or
+                <kbd>
+                  <span className="sr">right arrow</span>
+                  <ArrowRight />
+                </kbd>
+              </span>
             </div>
             <span className="sr" role="status">
               Comparison {n + 1} of {total}, {describe(pair.id, pair.a)} versus{" "}
