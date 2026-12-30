@@ -24,6 +24,7 @@ Open [Taste Lab](http://127.0.0.1:3000). A session belongs to its browser origin
 ## Verification
 
 ```sh
+npm run test:dev
 npm run check
 npm test
 npm run build
