@@ -9,6 +9,7 @@
     "check": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "e2e": "playwright test",
+    "e2e:analytics": "playwright test -c playwright.analytics.config.ts",
     "prebuild": "node scripts/challenge.mjs",
     "predev": "node scripts/challenge.mjs",
     "test:dev": "node tests/dev-fonts.mjs"
@@ -19,8 +20,10 @@
     "@fontsource-variable/inter": "6.0.1",
     "@fontsource-variable/manrope": "6.0.0",
     "@fontsource/bodoni-moda": "6.0.0",
+    "@vercel/analytics": "2.0.1",
     "lucide-react": "1.96.0",
     "next": "16.5.3",
+    "posthog-js": "1.467.17",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

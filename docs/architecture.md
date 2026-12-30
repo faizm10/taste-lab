@@ -1,6 +1,6 @@
 # Architecture
 
-Next.js App Router serves a client-side session. No account, API, database or third-party asset requests. The SVG and photographic print compositor renders an explicit seven-bit style code. A family fixes the title, purpose, location, date and subject. The model sees only attribute differences.
+Next.js App Router serves a client-side session. No account, API, database or third-party asset requests. Hosted builds can turn on [usage analytics](#usage-analytics). The SVG and photographic print compositor renders an explicit seven-bit style code. A family fixes the title, purpose, location, date and subject. The model sees only attribute differences.
 
 Training starts with a curated pair. Full-batch Newton steps optimize L2-regularized logistic likelihood with a zero prior. A tie contributes a half label. Skips retire the family without entering the fit. Successive rank-one updates invert the penalized Hessian. Candidate score is log(1 + p(1−p) xᵀH⁻¹x), the local increase in log determinant of precision. Recently seen subjects get a 35% discount. One treatment pair per family may enter training. Test families and subjects are held out. See lib/gallery.ts and lib/model.ts.
 
@@ -78,3 +78,13 @@ Both predev and prebuild use esbuild to bundle the React client with embedded fo
 The sketchbook takes only decisive training winners. The renderer receives the original brief and an editable copy of its style code. A transient component state holds drafts by family until the dialog closes. Comparing or downloading a variation does not write to the session, predictions or profile. The brief contains the current style description and two colors. No answers are included.
 
 Restart on the board or after the blind vote offers a Markdown profile download. Confirmation replaces the active session, clears the lock and vote state, and returns keyboard focus to the first question on the new deck.
+
+## Usage analytics
+
+`track` in lib/analytics.ts accepts a typed event and checks every property against an allowlist of permitted values. Each event also carries the edition, study length and whether it is a challenge. Votes report their phase, position and kind, so both sides of a pair look the same. The model, sampler and saved state never read analytics.
+
+instrumentation-client.ts imports lib/posthog.ts and lib/vercel.ts only in builds that configure them and only while analytics are on. Events wait in memory until they load, then go to each provider. Vercel’s script comes from the site’s own origin, and a filter removes the query and fragment from its URLs. PostHog uses PostHog's slim build without remote scripts, automatic capture, replay, flags or person profiles, and keeps its identifier in memory. A final filter drops any other event and all but 14 of PostHog's own properties, and removes the query and fragment from the URL. Failures leave the study running.
+
+An opt-out is stored under `taste-lab:analytics`, apart from study saves. If storage cannot be read, analytics stay off, because an earlier opt-out may be hidden. Events already handed to PostHog in the previous few seconds may still be sent. The offline bundle defines the key as undefined and its content security policy blocks connections.
+
+`npm run e2e:analytics` builds with a fake key in `.next/analytics` and sends events to a local receiver. It checks event counts, permitted fields, browser storage, page exits, opt-outs and a blocked host.

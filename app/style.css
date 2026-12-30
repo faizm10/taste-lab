@@ -242,6 +242,13 @@ dialog > .revision {
   justify-content: space-between;
   border-bottom: 1px solid var(--line);
 }
+.usage button {
+  min-height: 44px;
+  gap: 10px;
+}
+.usage span {
+  color: var(--ink);
+}
 dialog p {
   margin-bottom: 15px;
 }

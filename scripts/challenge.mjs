@@ -22,6 +22,9 @@ const result = await build({
   define: {
     "process.env.NODE_ENV": '"production"',
     "process.env.SITE_URL": "undefined",
+    // Offline copies never send analytics.
+    "process.env.NEXT_PUBLIC_POSTHOG_KEY": "undefined",
+    "process.env.NEXT_PUBLIC_VERCEL_ANALYTICS": "undefined",
   },
   loader: { ".woff2": "dataurl", ".woff": "dataurl", ".png": "dataurl" },
   plugins: [

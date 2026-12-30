@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Download, Share2, X, RotateCcw, ArrowUpRight } from "lucide-react";
 import { markdown, profile, representatives } from "../lib/profile";
 import { type Session, challengeCode } from "../lib/study";
 import { download } from "../lib/download";
+import { track } from "../lib/analytics";
 import { Design, describe } from "./Design";
 import { Score } from "./Score";
 import { Share } from "./Share";
@@ -26,7 +27,19 @@ export function Board({
   const [book, openBook] = useState<number | null | undefined>();
   const [sharing, setSharing] = useState(false);
   const [blind, setBlind] = useState(!!session.conditioned && !session.demo);
+  const viewed = useRef(false);
+  useEffect(() => {
+    // A reload during the blind vote opens that page instead.
+    if (blind || viewed.current) return;
+    viewed.current = true;
+    track("profile_viewed");
+  }, [blind]);
+  function remix(id: number | null) {
+    track("sketchbook_opened", { from: id === null ? "button" : "design" });
+    openBook(id);
+  }
   function start() {
+    if (!session.demo) track("blind_opened");
     if (!session.conditioned)
       update({
         ...session,
@@ -61,7 +74,7 @@ export function Board({
       </div>
       <div className="prints">
         {representatives(session).map(({ id, value }) => (
-          <button key={id} onClick={() => openBook(id)}>
+          <button key={id} onClick={() => remix(id)}>
             <span className="sr">
               Remix {describe({ id, value, edition: session.edition })}
             </span>
@@ -84,18 +97,29 @@ export function Board({
           {session.demo ? "View blind vote" : "Try a blind vote"}
           <ArrowUpRight />
         </button>
-        <button onClick={() => setSharing(true)}>
+        <button
+          onClick={() => {
+            track("share_opened");
+            setSharing(true);
+          }}
+        >
           <Share2 />
           Share profile
         </button>
-        <button onClick={() => download("TASTE.md", markdown(p))}>
+        <button
+          onClick={() => {
+            track("profile_exported", { format: "markdown" });
+            download("TASTE.md", markdown(p));
+          }}
+        >
           <Download />
           TASTE.md
         </button>
         <button
-          onClick={() =>
-            download("taste-profile.json", JSON.stringify(p, null, 2))
-          }
+          onClick={() => {
+            track("profile_exported", { format: "json" });
+            download("taste-profile.json", JSON.stringify(p, null, 2));
+          }}
         >
           <Download />
           JSON
@@ -110,7 +134,7 @@ export function Board({
             {o.skips}. The gallery shows the model’s top matches among your
             picks and the colors you chose most often.
           </p>
-          <button className="primary" onClick={() => openBook(null)}>
+          <button className="primary" onClick={() => remix(null)}>
             Open sketchbook <ArrowUpRight />
           </button>
           <details className="evidence">

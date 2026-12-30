@@ -26,6 +26,7 @@ import {
   seal,
   restore,
   decisive,
+  report,
   type Session,
 } from "../lib/study";
 import { download } from "../lib/download";
@@ -33,6 +34,14 @@ import { markdown, profile } from "../lib/profile";
 import { Board } from "./Board";
 import { FloatingIntro, claimFloatingIntro } from "./FloatingIntro";
 import { TasteMark } from "./TasteMark";
+import { UsageAnalytics } from "./UsageAnalytics";
+import {
+  analyticsConfigured,
+  kindOf,
+  setStudy,
+  stageOf,
+  track,
+} from "../lib/analytics";
 const itemNames = {
   art: "print",
   record: "record sleeve",
@@ -49,7 +58,14 @@ export default function Home() {
   const [challenge, setChallenge] = useState(false);
   const [ready, setReady] = useState(false);
   const [introVisible, setIntroVisible] = useState(false);
-  const dismissIntro = useCallback(() => setIntroVisible(false), []);
+  const introEnded = useRef(false);
+  const endIntro = useCallback((reason: "completed" | "dismissed") => {
+    setIntroVisible(false);
+    if (!introEnded.current) track("intro_ended", { reason });
+    introEnded.current = true;
+  }, []);
+  const opened = useRef(false);
+  const started = useRef(false);
   const [key, setKey] = useState(currentKey);
   const blank = {
     ...empty,
@@ -71,7 +87,21 @@ export default function Home() {
         ? originalKey
         : currentKey;
     setKey(storageKey);
-    setSession(invited ?? { ...empty, edition, quick: edition === 2 });
+    const fresh = invited ?? { ...empty, edition, quick: edition === 2 };
+    setSession(fresh);
+    // React repeats effects in development. Report each page load once.
+    const first = !opened.current;
+    opened.current = true;
+    const isChallenge = !!invited || location.protocol === "file:";
+    setStudy(fresh, isChallenge);
+    if (first)
+      track("page_viewed", {
+        entry: isChallenge
+          ? "challenge"
+          : edition === 1
+            ? "posters"
+            : "gallery",
+      });
     try {
       saved.current = localStorage.getItem(storageKey);
       if (saved.current !== null) {
@@ -82,26 +112,35 @@ export default function Home() {
         )
           throw Error("Wrong gallery");
         setSession(restored);
+        setStudy(restored, isChallenge);
+        if (first && restored.train.length)
+          track("study_resumed", {
+            stage: stageOf(restored, examOf(restored).length),
+          });
       } else if (
         !code &&
         location.protocol !== "file:" &&
         claimFloatingIntro()
       ) {
         setIntroVisible(true);
+        if (first) track("intro_shown");
       }
     } catch {
+      if (first) track("save_warning", { reason: "load" });
       warn(
         "Save unavailable or incompatible. This session will stay in memory until you reset.",
       );
     }
-    setChallenge(!!invited || location.protocol === "file:");
+    setChallenge(isChallenge);
     setReady(true);
   }, []);
   function update(s: Session, reset = false) {
     setSession(s);
+    setStudy(s, challenge);
     if (warning && !reset) return;
     try {
       if (saved.current !== localStorage.getItem(key)) {
+        track("save_warning", { reason: "competing_tab" });
         warn(
           "Another tab changed this study. Reload to see its choices. This tab is now in memory only.",
         );
@@ -115,6 +154,7 @@ export default function Home() {
         history.replaceState(null, "", "#" + code);
         setKey(target);
         if (localStorage.getItem(target) !== null) {
+          track("save_warning", { reason: "existing" });
           warn(
             "This challenge already has a save. Playing in memory to preserve it.",
           );
@@ -126,6 +166,7 @@ export default function Home() {
       localStorage.setItem(target, raw);
       saved.current = raw;
     } catch {
+      track("save_warning", { reason: "write" });
       warn(
         reset
           ? "Restarted in memory only. The previous save may return when you reload."
@@ -143,10 +184,29 @@ export default function Home() {
     pair = testing ? exam[n] : nextPair(votes, session.edition, session.run);
   const picks = votes.filter((v) => decisive(v.choice)).length;
   function undo() {
-    if (!testing) update({ ...blank, train: votes.slice(0, -1) });
+    if (testing || !votes.length) return;
+    track("vote_undone", { position: votes.length });
+    update({ ...blank, train: votes.slice(0, -1) });
   }
   function choose(choice: Choice) {
-    if (ready && !done && !overlay) update(vote(session, choice));
+    if (!ready || done || overlay) return;
+    const next = vote(session, choice);
+    // Undoing the first vote does not start a second study.
+    if (!testing && !n && !started.current) track("study_started");
+    started.current = true;
+    track("vote_recorded", {
+      phase: testing ? "test" : "training",
+      position: n + 1,
+      kind: kindOf(choice),
+    });
+    if (testing && n + 1 === total) {
+      const { final } = report(next);
+      track("study_completed", {
+        hits: final?.hits ?? 0,
+        decisive: final?.n ?? 0,
+      });
+    }
+    update(next);
   }
   useEffect(() => {
     if (ready && done) {
@@ -173,7 +233,7 @@ export default function Home() {
   });
   return (
     <>
-      {introVisible && <FloatingIntro onDismiss={dismissIntro} />}
+      {introVisible && <FloatingIntro onEnd={endIntro} />}
       <header>
         <div className="wordmark">
           <TasteMark key={votes.length + session.answers.length} />
@@ -182,11 +242,20 @@ export default function Home() {
         <nav>
           <button
             aria-label="How it works"
-            onClick={() => show("How it works")}
+            onClick={() => {
+              track("help_opened");
+              show("How it works");
+            }}
           >
             how it works
           </button>
-          <button aria-label="Options" onClick={() => show("Options")}>
+          <button
+            aria-label="Options"
+            onClick={() => {
+              track("options_opened");
+              show("Options");
+            }}
+          >
             options
           </button>
         </nav>
@@ -231,7 +300,10 @@ export default function Home() {
               {picks > 0 && (
                 <button
                   className="primary"
-                  onClick={() => update(seal(session))}
+                  onClick={() => {
+                    track("predictions_locked", { decisive: picks });
+                    update(seal(session));
+                  }}
                 >
                   <LockKeyhole />
                   Lock predictions &amp; play
@@ -278,9 +350,12 @@ export default function Home() {
                   {!n && (
                     <button
                       className="mode-link primary"
-                      onClick={() =>
-                        update({ ...session, quick: !session.quick })
-                      }
+                      onClick={() => {
+                        track("length_switched", {
+                          to: session.quick ? "full" : "quick",
+                        });
+                        update({ ...session, quick: !session.quick });
+                      }}
                     >
                       {session.quick ? "Switch to full" : "Switch to quick"}
                     </button>
@@ -373,7 +448,11 @@ export default function Home() {
               you’ll choose. Check its accuracy, explore your color palette and
               typography, or download a design brief for a creative agent.
             </p>
-            <p>Your votes stay in this browser. No account is needed.</p>
+            <p>
+              Your votes stay in this browser. No account is needed.
+              {analyticsConfigured &&
+                " Usage analytics count which features get used, never which designs you pick. Turn them off under Options."}
+            </p>
           </details>
         )}
       </main>
@@ -419,6 +498,14 @@ export default function Home() {
               Your choices stay in this browser. You can export or reset them
               under Options.
             </p>
+            {analyticsConfigured && (
+              <p>
+                Usage analytics record that a vote happened, whether it was a
+                pick, tie or skip, and the final test score. They never include
+                the designs you pick or your profile. Turn them off under
+                Options.
+              </p>
+            )}
           </>
         ) : overlay === "Reset study?" || restarting ? (
           <>
@@ -430,7 +517,10 @@ export default function Home() {
             </p>
             {restarting && (
               <button
-                onClick={() => download("TASTE.md", markdown(profile(session)))}
+                onClick={() => {
+                  track("profile_exported", { format: "markdown" });
+                  download("TASTE.md", markdown(profile(session)));
+                }}
               >
                 <Download />
                 Save profile first
@@ -439,6 +529,10 @@ export default function Home() {
             <button
               className="primary"
               onClick={() => {
+                track("study_restarted", {
+                  from: restarting ? "restart" : "reset",
+                });
+                started.current = false;
                 update(newStudy(session), true);
                 requestAnimationFrame(() => {
                   document
@@ -464,6 +558,7 @@ export default function Home() {
                 key={v.id}
                 className="revision"
                 onClick={() => {
+                  track("choice_revised", { position: i + 1 });
                   update({ ...blank, train: votes.slice(0, i) });
                   show("");
                 }}
@@ -482,7 +577,8 @@ export default function Home() {
               </button>
             )}
             <button
-              onClick={() =>
+              onClick={() => {
+                track("session_exported");
                 download(
                   "taste-local.json",
                   JSON.stringify(
@@ -496,14 +592,17 @@ export default function Home() {
                     null,
                     2,
                   ),
-                )
-              }
+                );
+              }}
             >
               <Download />
               Export private session
             </button>
             <button
               onClick={() => {
+                track("edition_switched", {
+                  to: session.edition === 1 ? "mixed" : "posters",
+                });
                 location.hash = session.edition === 1 ? "mixed" : "posters";
                 location.reload();
               }}
@@ -516,6 +615,7 @@ export default function Home() {
               <RotateCcw />
               Reset study
             </button>
+            {analyticsConfigured && overlay === "Options" && <UsageAnalytics />}
           </>
         )}
       </dialog>
