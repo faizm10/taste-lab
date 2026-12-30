@@ -81,7 +81,33 @@ test("adaptive choices, revision, freeze, reload, score and reset", async ({
   expect(link).toBe(new URL("/#challenge-v1", page.url()).href);
   await by("Copy challenge link").click();
   await by("Close").click();
+  await by("Try a blind vote").click();
+  await shot("blind");
+  const side = (await saved()).conditioned;
+  expect(["a", "b"]).toContain(side);
+  await expect(page.getByText("Tailored")).toHaveCount(0);
+  await by("Explore Site A").click();
+  await by("Explore rooms ↗").click();
+  await by("Dune").click();
+  await expect(page.getByText(/private path/)).toBeVisible();
+  await by("Close preview").click();
+  await page.reload();
+  await expect(page.getByText(/Which site/)).toBeVisible();
+  expect((await saved()).conditioned).toBe(side);
+  await page.locator(".site .choice").first().click();
+  await expect(
+    page.getByRole("heading", {
+      name:
+        side === "a" ? "You chose the tailored site" : "You chose the baseline",
+    }),
+  ).toBeVisible();
+  await by("Back to profile").click();
+  await page.reload();
+  await by("View blind vote").click();
+  expect((await saved()).demo).toBe("a");
+  expect((await saved()).lock).toEqual(initial.lock);
   await by("Options").click();
+  await file("Export private session", "taste-local.json");
   await by("Reset study").click();
   await by("Reset study").click();
   await page.reload();

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Download, Share2, X } from "lucide-react";
+import { Download, Share2, X, ArrowUpRight } from "lucide-react";
 import { markdown, profile, representatives } from "../lib/profile";
 import { type Session } from "../lib/study";
 import { download } from "../lib/download";
@@ -7,13 +7,41 @@ import { Print, describe } from "./Print";
 import { Score } from "./Score";
 import { Share } from "./Share";
 
-export function Board({ session }: { session: Session }) {
+import { Blind } from "./Blind";
+export function Board({
+  session,
+  update,
+}: {
+  session: Session;
+  update: (session: Session) => void;
+}) {
   const p = profile(session);
   const {
     observed: o,
     inferred: { suggestedTokens: t, priorities },
   } = p;
   const [sharing, setSharing] = useState(false);
+  const [blind, setBlind] = useState(!!session.conditioned && !session.demo);
+  function start() {
+    if (!session.conditioned)
+      update({
+        ...session,
+        conditioned:
+          crypto.getRandomValues(new Uint8Array(1))[0] % 2 ? "a" : "b",
+      });
+    setBlind(true);
+  }
+  if (blind)
+    return (
+      <Blind
+        session={session}
+        update={update}
+        close={() => {
+          setBlind(false);
+          window.scrollTo(0, 0);
+        }}
+      />
+    );
   return (
     <div className="board">
       <div className="eyebrow">Your visual profile</div>
@@ -34,7 +62,11 @@ export function Board({ session }: { session: Session }) {
         ))}
       </div>
       <div className="tools">
-        <button className="primary" onClick={() => setSharing(true)}>
+        <button className="primary" onClick={start}>
+          {session.demo ? "View blind vote" : "Try a blind vote"}
+          <ArrowUpRight />
+        </button>
+        <button onClick={() => setSharing(true)}>
           <Share2 />
           Share profile
         </button>

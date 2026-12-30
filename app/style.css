@@ -644,3 +644,23 @@ p.archivo {
     padding: 25px 20px;
   }
 }
+@media (max-width: 760px) {
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px 8px;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+  .tools button:nth-child(2) {
+    border: 1px solid var(--line);
+    border-radius: 30px;
+  }
+  .result:has(.blind) {
+    margin-top: 16px;
+    margin-bottom: 8px;
+  }
+  .blind .pair {
+    margin-top: 12px;
+  }
+}

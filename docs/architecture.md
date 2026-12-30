@@ -27,3 +27,7 @@ Keep penalty 1 for sampling. Use 2 for forecasting because it minimizes simulati
 ## Identity
 
 TASTE.md and taste-profile.json contain aggregate observations, suggested tokens, inferred weights, uncertainty and held-out summaries. The magnitude of the fitted weight divided by its approximate standard deviation drives heuristic labels. Below 0.65 is unclear, below 1.5 is tentative, otherwise recurring. Names and starting tokens are creative interpretations. No name or token is a validated personality classification. Selected design colors and counts are observations. The same versioned fragment #challenge-v1 opens the study without sending any picks. Localhost links require a local server. The separate private session export includes raw answers and withholds unrevealed predictions.
+
+## Blind comparison
+
+Brine has its own copy, wave plate and procedural tide symbol. A fixed cool, light, offset photographic site faces an alternative assembled from the signs of seven training weights. The latter uses the gallery palette table, the sign-selected type and layout, and a photographic or geometric lead. This is controlled template rendering. One random bit assigns sides locally on entry. Persist the assignment before showing either site. A choice, tie or skip reveals the mapping and never alters training or evaluation. The private export hides unvoted sides. Visitors can infer style from the board, so the test blinds the labels only.

@@ -16,3 +16,7 @@ Gallery white #f8f8f6, carbon #191917, graphite #61615d, chalk #e1e1dc, signal b
 ## Reveal
 
 The last training pair opens a fan of prints. The results develop in sequence over 920ms, starting with the profile title, then elected prints and sampled swatches. Reduced motion skips the sequence. Keep raw counts and uncertainty in view. The share card draws 120 rotating ellipses using learned type, hue and spacing weights. Its 1000 × 1200 PNG includes the aggregate score and palette only, with no individual picks or URLs.
+
+## Blind trial
+
+Brine is a fictional Cornish inn. Both pages have the same room descriptions, navigation and guide. Show the hero pair first, then let the visitor explore either page before voting. Never reveal the mapping in visible or accessible labels until the vote.

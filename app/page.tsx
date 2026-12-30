@@ -157,7 +157,7 @@ export default function Home() {
         {done ? (
           testing ? (
             <>
-              <Board session={session} />
+              <Board session={session} update={update} />
             </>
           ) : (
             <div className="gate">
@@ -340,6 +340,7 @@ export default function Home() {
                   JSON.stringify(
                     {
                       ...session,
+                      ...(!session.demo ? { conditioned: undefined } : {}),
                       ...(testing && !done
                         ? { lock: "Hidden during test" }
                         : {}),
