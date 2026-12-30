@@ -3,7 +3,7 @@ import { Download, Share2, X, ArrowUpRight } from "lucide-react";
 import { markdown, profile, representatives } from "../lib/profile";
 import { type Session } from "../lib/study";
 import { download } from "../lib/download";
-import { Print, describe } from "./Print";
+import { Design, describe } from "./Design";
 import { Score } from "./Score";
 import { Share } from "./Share";
 
@@ -48,8 +48,12 @@ export function Board({
       <h1 tabIndex={-1}>{p.name}</h1>
       <div className="prints">
         {representatives(session).map(({ id, value }) => (
-          <div key={id} role="img" aria-label={describe(id, value)}>
-            <Print id={id} value={value} />
+          <div
+            key={id}
+            role="img"
+            aria-label={describe({ id, value, edition: session.edition })}
+          >
+            <Design edition={session.edition} id={id} value={value} />
           </div>
         ))}
       </div>

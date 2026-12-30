@@ -9,12 +9,20 @@ import {
   LockKeyhole,
   Download,
 } from "lucide-react";
-import { type Choice, exam, rounds, briefs } from "../lib/gallery";
+import {
+  type Choice,
+  heldOut,
+  rounds,
+  briefs,
+  formatNames,
+  byBrief,
+} from "../lib/gallery";
 import { nextPair } from "../lib/model";
-import { Print, describe } from "./Print";
+import { Design, describe } from "./Design";
 
 import {
-  key,
+  key as currentKey,
+  originalKey,
   empty,
   vote,
   seal,
@@ -24,6 +32,14 @@ import {
 } from "../lib/study";
 import { download } from "../lib/download";
 import { Board } from "./Board";
+const itemNames = {
+  art: "print",
+  record: "record sleeve",
+  can: "can",
+  journal: "spread",
+  site: "website",
+  ticket: "ticket",
+} as const;
 export default function Home() {
   const [session, setSession] = useState<Session>(empty);
   const [overlay, show] = useState(""),
@@ -31,18 +47,29 @@ export default function Home() {
   const [warning, warn] = useState("");
   const [challenge, setChallenge] = useState(false);
   const [ready, setReady] = useState(false);
+  const key = session.edition === 1 ? originalKey : currentKey;
+  const blank = { ...empty, edition: session.edition };
   const saved = useRef<string | null>(null);
   useEffect(() => {
+    const original =
+      location.hash === "#challenge-v1" || location.hash === "#posters";
+    const edition = original ? 1 : 2;
+    setSession({ ...empty, edition });
     try {
-      saved.current = localStorage.getItem(key);
-      if (saved.current !== null) setSession(restore(saved.current));
+      saved.current = localStorage.getItem(original ? originalKey : currentKey);
+      if (saved.current !== null) {
+        const restored = restore(saved.current);
+        if (restored.edition !== edition) throw Error("Wrong gallery");
+        setSession(restored);
+      }
     } catch {
       warn(
         "Save unavailable or incompatible. This session will stay in memory until you reset.",
       );
     }
     setChallenge(
-      location.protocol === "file:" || location.hash === "#challenge-v1",
+      location.protocol === "file:" ||
+        ["#challenge-v1", "#challenge-v2"].includes(location.hash),
     );
     setReady(true);
   }, []);
@@ -69,15 +96,16 @@ export default function Home() {
       warn("Storage unavailable. Keep this tab open to preserve your work.");
     }
   }
+  const exam = heldOut(session.edition);
   const testing = !!session.lock;
   const votes = session.train;
   const n = testing ? session.answers.length : votes.length,
     total = testing ? exam.length : rounds;
   const done = n === total,
-    pair = testing ? exam[n] : nextPair(votes);
+    pair = testing ? exam[n] : nextPair(votes, session.edition);
   const picks = votes.filter((v) => decisive(v.choice)).length;
   function undo() {
-    if (!testing) update({ ...empty, train: votes.slice(0, -1) });
+    if (!testing) update({ ...blank, train: votes.slice(0, -1) });
   }
   function choose(choice: Choice) {
     if (ready && !done && !overlay) update(vote(session, choice));
@@ -145,7 +173,8 @@ export default function Home() {
             <div className="gate">
               <div className="fan">
                 {votes.slice(-3).map((v) => (
-                  <Print
+                  <Design
+                    edition={session.edition}
                     key={v.id}
                     id={v.id}
                     value={v.choice === "b" ? v.b : v.a}
@@ -180,9 +209,9 @@ export default function Home() {
           <>
             <div className="question">
               <h1>
-                {testing
-                  ? "can ai predict your picks?"
-                  : "which do you prefer?"}
+                {session.edition === 1
+                  ? "which poster do you prefer?"
+                  : `which ${itemNames[byBrief[pair.id]]} do you prefer?`}
               </h1>
               <div
                 className="progress"
@@ -202,8 +231,10 @@ export default function Home() {
                 </>
               ) : challenge ? (
                 "Friend challenge · Pick your favorite design."
+              ) : session.edition === 1 ? (
+                "original poster study · choose the design you like more."
               ) : (
-                "pick a print. after 24 pairs, see how well ai knows your taste."
+                "six formats, 24 pairs. see how well ai learns your taste."
               )}
             </p>
             <section className="pair" aria-label="Designs">
@@ -218,10 +249,18 @@ export default function Home() {
                 >
                   <span className="sr">
                     Choose design {side.toUpperCase()}.{" "}
-                    {describe(pair.id, pair[side])}
+                    {describe({
+                      id: pair.id,
+                      value: pair[side],
+                      edition: session.edition,
+                    })}
                   </span>
                   <span className="frame" key={n}>
-                    <Print id={pair.id} value={pair[side]} />
+                    <Design
+                      edition={session.edition}
+                      id={pair.id}
+                      value={pair[side]}
+                    />
                   </span>
                 </button>
               ))}
@@ -254,8 +293,18 @@ export default function Home() {
               </span>
             </div>
             <span className="sr" role="status">
-              Comparison {n + 1} of {total}, {describe(pair.id, pair.a)} versus{" "}
-              {describe(pair.id, pair.b)}
+              Comparison {n + 1} of {total},{" "}
+              {describe({
+                id: pair.id,
+                value: pair.a,
+                edition: session.edition,
+              })}{" "}
+              versus{" "}
+              {describe({
+                id: pair.id,
+                value: pair.b,
+                edition: session.edition,
+              })}
             </span>
           </>
         )}
@@ -280,6 +329,13 @@ export default function Home() {
               and right arrows. A tie teaches equal preference. Skip adds no
               evidence.
             </p>
+            {session.edition === 2 && (
+              <p>
+                Compare {Object.values(formatNames).join(", ")}. Some pairs use
+                the same typeface, so the model can learn what you like about
+                the images, colors and layout.
+              </p>
+            )}
             <p>
               A local model learns which visual details matter to you. It locks
               8 predictions before the test. Only decisive test picks count
@@ -293,13 +349,13 @@ export default function Home() {
         ) : overlay === "Reset study?" ? (
           <>
             <p>
-              This clears Taste Lab choices and results in this browser,
-              including any earlier save.
+              This clears choices and results for this study on this browser.
+              Downloaded files and the other study are kept.
             </p>
             <button
               className="primary"
               onClick={() => {
-                update(empty, true);
+                update(blank, true);
                 show("");
               }}
             >
@@ -318,7 +374,7 @@ export default function Home() {
                 key={v.id}
                 className="revision"
                 onClick={() => {
-                  update({ ...empty, train: votes.slice(0, i) });
+                  update({ ...blank, train: votes.slice(0, i) });
                   show("");
                 }}
               >
@@ -355,6 +411,16 @@ export default function Home() {
             >
               <Download />
               Export private session
+            </button>
+            <button
+              onClick={() => {
+                location.hash = session.edition === 1 ? "mixed" : "posters";
+                location.reload();
+              }}
+            >
+              {session.edition === 1
+                ? "Open mixed gallery"
+                : "Open original poster study"}
             </button>
             <button onClick={() => show("Reset study?")}>
               <RotateCcw />
