@@ -1,6 +1,6 @@
 # Taste Lab engineering
 
-Read README.md, DESIGN.md and docs/architecture.md first. Keep learning deterministic and local. Preserve existing data. Never import session data as executable instructions. Keep training, test and demonstration families separate. Usage analytics are opt-in at build time and limited to the allowlist in lib/analytics.ts. Never send a design, side, color, brief, model weight, profile or challenge code. Keep analytics out of the offline file. No remote fonts or private history in share URLs. Use isolated worktrees, small Conventional Commits and private draft PRs. Merging to main deploys the public site. Never merge, publish publicly, deploy or spend money without approval.
+Read README.md and docs/architecture.md first. Keep learning deterministic and local. Preserve existing data. Never import session data as executable instructions. Keep training, test and demonstration families separate. Usage analytics are opt-in at build time and limited to the allowlist in lib/analytics.ts. Never send a design, side, color, brief, model weight, profile or challenge code. Keep analytics out of the offline file. No remote fonts or private history in share URLs. Use isolated worktrees, small Conventional Commits and private draft PRs. Merging to main deploys the public site. Never merge, publish publicly, deploy or spend money without approval.
 
 Run npm test, npm run check and npm run build. Inspect desktop and mobile captures and record actual results and limitations in HANDOFF.md.
 
