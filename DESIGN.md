@@ -1,6 +1,6 @@
 # Taste Lab
 
-A compact gallery for people who want to teach an agent their visual taste. Make the two prints the first thing worth looking at. The interface should feel like a personal site.
+A compact gallery for people who want to teach an agent their visual taste. Make the two designs the first thing worth looking at. The interface should feel like a personal site.
 
 ## Type and color
 
@@ -13,12 +13,16 @@ Use #faf9f6 paper, #3b2e10 ink, #6f6650 secondary text, #e3dfd6 dividers and #77
     ✳ taste lab                                 how it works / options
 
     which do you prefer?                                       01 / 24
-    pick a print. after 24 pairs, see how well ai knows your taste.
+    six formats, 24 pairs. see how well ai learns your taste.
 
     [             print A           ] [           print B            ]
     undo / tie / skip                                   use ← or →
 
-Keep a centered 704px column with left-aligned copy. The column is wider than the portfolio references to give two posters enough detail. Use a 16px gutter and quiet corners. Place prints vertically on portrait phones, keeping both and the controls in reach. On desktop, keep the keyboard hint at the edge. Buttons have at least 44px of height.
+Keep a centered 704px column with left-aligned copy. The column is wider than the portfolio references to give two designs enough detail. Use a 16px gutter and quiet corners. Place prints vertically on portrait phones, keeping both and the controls in reach. On desktop, keep the keyboard hint at the edge. Buttons have at least 44px of height.
+
+## Six formats
+
+Open with a text-free art comparison. Alternate between original artwork, cans, record sleeves, websites, magazine spreads and event tickets. Each pair has the same brief, medium and purpose. Keep the typeface fixed for records and cans. Use the geometry of each object, including perforations, reflective metal, page folds and vinyl grooves, to make its format recognizable at phone size. Preserve the original poster renderer for returning participants.
 
 ## Reveal and trial
 
