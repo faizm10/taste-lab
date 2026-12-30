@@ -35,3 +35,9 @@ Preserve print typography, palettes and geometry across interface changes. The f
 [Bao To’s art archive](https://www.baothiento.com/art) pairs a quiet index of media with large, close-set images. His [project gallery](https://www.baothiento.com/work) lets a small caption carry the context. Use those ideas for a two-column study of actual choices. On phones, let the index wrap above the work.
 
 [His essay on creative collaboration](https://www.baothiento.com/writings/creative-autonomy) argues for keeping source material within reach throughout an experiment. Let someone edit a copy and toggle back to the source. [Chosen Care](https://www.baothiento.com/writings/chosen-care) also informed the distinction between a forecast and a person. Use concrete language about what someone picked. Let the visitor decide whether to keep a suggestion. All rendered examples and interface copy are original to Taste Lab.
+
+## Motion
+
+Give each pair a shared entrance. Let the record emerge from its sleeve, the ticket land on the table and the magazine settle at its fold. Pass one reflection across the cans. Turn the art into place and bring the website imagery up from below. Keep both choices on the same clock and their click targets fixed. Settle within 720ms, with no looping motion or input delay.
+
+A turn of the mark and a new count acknowledge a vote. The last three cards fan out at the lock screen. On the profile, each color fills from the left in turn. Reserve hover replays for saved designs. Respect reduced motion throughout the browser and offline editions.

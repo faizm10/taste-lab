@@ -1,0 +1,153 @@
+/* Keep the hit targets still. Both sides of a comparison share one clock. */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --settle: cubic-bezier(0.18, 0.78, 0.22, 1);
+    --arrive: 540ms var(--settle) backwards;
+  }
+  .wordmark > svg {
+    animation: index-mark 520ms var(--settle);
+    transition: rotate 600ms var(--settle);
+  }
+  .wordmark:hover > svg {
+    rotate: 90deg;
+  }
+  .progress strong {
+    display: inline-block;
+    animation: advance 310ms var(--settle);
+  }
+  .frame {
+    animation: place 280ms var(--settle);
+  }
+  .pair .artwork .motif {
+    animation: unfurl 720ms var(--settle) backwards;
+  }
+  .pair .disc {
+    animation: slide-record var(--arrive);
+  }
+  .pair .pass {
+    animation: drop-ticket var(--arrive);
+  }
+  .pair .spread {
+    animation: open-spread var(--arrive);
+  }
+  .pair .web-main .motif {
+    animation: web-image var(--arrive);
+  }
+  .pair .product {
+    animation: set-down var(--arrive);
+  }
+  .pair .label::before,
+  :is(.book-grid, .prints) button:is(:hover, :focus-visible) .label::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(
+      90deg,
+      transparent 22%,
+      #ffffff42 48%,
+      transparent 70%
+    );
+    animation: sheen 720ms ease-out both;
+    pointer-events: none;
+  }
+
+  /* The gate starts as one stack of prints, then spreads across the table. */
+  .fan .print {
+    animation: fan-out var(--arrive);
+  }
+  .fan .print:first-child {
+    --offset: 88%;
+    --angle: -8deg;
+  }
+  .fan .print:last-child {
+    --offset: -88%;
+    --angle: 8deg;
+  }
+  .palette > div > div {
+    transform-origin: left;
+    animation: ink 390ms var(--settle) backwards;
+  }
+  /* Close inspection is for saved work, after voting. */
+  :is(.book-grid, .prints) button .print {
+    transition: scale 450ms var(--settle);
+  }
+  :is(.book-grid, .prints) button:is(:hover, :focus-visible) .print {
+    scale: 0.975;
+  }
+  :is(.book-grid, .prints) button:is(:hover, :focus-visible) .disc {
+    animation: slide-record 660ms var(--settle);
+  }
+  :is(.book-grid, .prints) button:is(:hover, :focus-visible) .artwork .motif {
+    animation: unfurl 800ms var(--settle);
+  }
+}
+@keyframes index-mark {
+  from {
+    transform: rotate(-90deg) scale(0.72);
+  }
+}
+@keyframes advance {
+  from {
+    opacity: 0.25;
+    transform: translateY(0.42em);
+  }
+}
+@keyframes place {
+  from {
+    opacity: 0.6;
+    translate: 0 5px;
+  }
+}
+@keyframes unfurl {
+  from {
+    transform: rotate(-24deg) scale(0.84);
+  }
+}
+@keyframes slide-record {
+  from {
+    transform: translateX(4%) rotate(-65deg);
+  }
+  to {
+    transform: translateX(43%) rotate(0deg);
+  }
+}
+@keyframes drop-ticket {
+  from {
+    transform: translate(5%, -12%) rotate(2deg);
+  }
+}
+@keyframes open-spread {
+  from {
+    transform: perspective(880px) rotateX(22deg) rotate(-2deg) scale(0.91);
+  }
+}
+@keyframes web-image {
+  from {
+    transform: translateY(12%) scale(0.9);
+  }
+}
+@keyframes set-down {
+  from {
+    transform: translateY(-6%) rotate(-5deg);
+  }
+}
+@keyframes sheen {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes fan-out {
+  from {
+    transform: translate(var(--offset, 0%), 8%) rotate(var(--angle, 0deg))
+      scale(0.88);
+  }
+}
+@keyframes ink {
+  from {
+    transform: scaleX(0);
+  }
+}

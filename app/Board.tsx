@@ -70,9 +70,11 @@ export function Board({
         ))}
       </div>
       <div className="palette">
-        {o.swatches.map((color) => (
+        {o.swatches.map((color, i) => (
           <div key={color}>
-            <div style={{ background: color }} />
+            <div
+              style={{ background: color, animationDelay: 250 + i * 45 + "ms" }}
+            />
             {color}
           </div>
         ))}
