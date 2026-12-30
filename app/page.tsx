@@ -39,13 +39,15 @@ export default function Home() {
   useEffect(() => {
     try {
       saved.current = localStorage.getItem(key);
-      if (saved.current) setSession(restore(saved.current));
+      if (saved.current !== null) setSession(restore(saved.current));
     } catch {
       warn(
         "Save unavailable or incompatible. This session will stay in memory until you reset.",
       );
     }
-    setChallenge(location.hash === "#challenge-v1");
+    setChallenge(
+      location.protocol === "file:" || location.hash === "#challenge-v1",
+    );
     setReady(true);
   }, []);
   function update(s: Session, reset = false) {
@@ -85,7 +87,12 @@ export default function Home() {
     if (ready && !done && !overlay) update(vote(session, choice));
   }
   useEffect(() => {
-    if (ready && done) document.querySelector<HTMLElement>("main h1")?.focus();
+    if (ready && done) {
+      document
+        .querySelector<HTMLElement>("main h1")
+        ?.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
   }, [done, ready]);
   useEffect(() => {
     if (overlay) dialog.current?.showModal();
@@ -93,7 +100,8 @@ export default function Home() {
   }, [overlay]);
   useEffect(() => {
     function press(e: KeyboardEvent) {
-      if (overlay || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+      if (done || overlay || e.altKey || e.ctrlKey || e.metaKey || e.repeat)
+        return;
       const key = e.key.toLowerCase();
       if (["a", "arrowleft"].includes(key)) choose("a");
       if (["b", "arrowright"].includes(key)) choose("b");
@@ -203,7 +211,7 @@ export default function Home() {
                   <LockKeyhole /> Predictions locked. Pick your favorite.
                 </>
               ) : challenge ? (
-                "Friend challenge · Train your AI, then try the same 8 test pairs."
+                "Friend challenge · Pick your favorite design."
               ) : (
                 "Pick a design to teach the AI your visual taste."
               )}
@@ -213,9 +221,15 @@ export default function Home() {
                 <button
                   className="choice"
                   key={side}
-                  aria-label={`Choose ${side.toUpperCase()}. ${describe(pair.id, pair[side])}`}
+                  aria-keyshortcuts={
+                    side === "a" ? "A ArrowLeft" : "B ArrowRight"
+                  }
                   onClick={() => choose(side)}
                 >
+                  <span className="sr">
+                    Choose design {side.toUpperCase()}.{" "}
+                    {describe(pair.id, pair[side])}
+                  </span>
                   <span className="frame" key={n}>
                     <Print id={pair.id} value={pair[side]} />
                   </span>
