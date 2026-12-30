@@ -12,8 +12,8 @@ Use #faf9f6 paper, #3b2e10 ink, #6f6650 secondary text, #e3dfd6 dividers and #77
 
     ✳ taste lab                                 how it works / options
 
-    which do you prefer?                                       01 / 24
-    six formats, 24 pairs. see how well ai learns your taste.
+    which do you prefer?                                       01 / 12
+    quick · 12 picks + 4 test pairs                 switch to full
 
     [             print A           ] [           print B            ]
     undo / tie / skip                                   use ← or →
@@ -22,7 +22,7 @@ Keep a centered 704px column with left-aligned copy. The column is wider than th
 
 ## Six formats
 
-Open with a text-free art comparison. Alternate between original artwork, cans, record sleeves, websites, magazine spreads and event tickets. Each pair has the same brief, medium and purpose. Keep the typeface fixed for records and cans. Use the geometry of each object, including perforations, reflective metal, page folds and vinyl grooves, to make its format recognizable at phone size. Preserve the original poster renderer for returning participants.
+The first mixed study opens with a text-free art comparison. Restarts rotate the opening format. Alternate between original artwork, cans, record sleeves, websites, magazine spreads and event tickets. Each pair has the same brief, medium and purpose. Keep the typeface fixed for records and cans. Use the geometry of each object, including perforations, reflective metal, page folds and vinyl grooves, to make its format recognizable at phone size. Preserve the original poster renderer for returning participants.
 
 ## Reveal and trial
 

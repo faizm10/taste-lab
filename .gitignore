@@ -10,3 +10,11 @@ next-env.d.ts
 .DS_Store
 
 /public/taste-challenge.html
+!.env.example
+*.log
+/coverage/
+/.vercel/
+taste-local*.json
+taste-profile*.json
+taste-card*.png
+TASTE.md

@@ -619,3 +619,16 @@ th {
     font-size: 12px !important;
   }
 }
+.about {
+  margin-top: clamp(36px, 8vh, 72px);
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.about summary {
+  font-family: var(--label);
+  cursor: pointer;
+  width: fit-content;
+  padding: 10px 0;
+}
