@@ -1,43 +1,38 @@
-# AgentKit (private prototype)
+# Taste Lab
 
-One reusable development workflow for Claude Code, Codex and Cursor. AgentKit is a dependency-free Go CLI that detects project conventions from root manifests and installs a portable, reviewable setup. It does not start agents, run project scripts, or install executable plugins.
+Discover your visual preferences by choosing between original designs. No account, API key or hosted service is needed. Built with Next.js, TypeScript, local fonts and a small browser-side ranking model.
 
-## Quick start
+## Play locally
 
-Requires Go 1.25+. No API key or hosted service.
-
-```sh
-go build -o bin/agentkit ./cmd/agentkit
-./bin/agentkit init --dir /path/to/repo --dry-run
-./bin/agentkit init --dir /path/to/repo
-./bin/agentkit doctor --dir /path/to/repo
-./bin/agentkit capture --dir /path/to/repo --out my-profile.json
-./bin/agentkit init --dir /another/repo --profile my-profile.json
-```
-
-`init` generates `AGENTS.md`, a Claude import in `CLAUDE.md`, a Cursor rule, and two workflow skills in the selected clients' native locations. Select clients with `--agents claude,codex,cursor`. Root Go, Node/Next/React, Rust and Python manifests are recognized. Only declared Node scripts are suggested; Python requires manual confirmation. Repository instructions are not executed, nor are credentials read or uploaded.
-
-| Command | Behavior |
-|---|---|
-| `init` | Plan and apply a profile; use `--dry-run` to preview without writes |
-| `diff` | Preview planned file statuses and conflict reasons; `--json` for automation |
-| `update` | Recompute setup from the saved profile and current manifests; optional `--profile` |
-| `doctor` | Verify managed files and report drift (nonzero on drift); does not run tests |
-| `capture --out FILE` | Export the saved portable workflow profile (not arbitrary existing files) |
-
-Profiles are JSON and intentionally small. Edit the exported file to customize rules; verify its contents before sharing. The `standard` profile includes Conventional Commits, independent PRs, worktree ownership, test evidence and explicit approval for merges/deployments. Export/import is explicit and never overwrites an existing file.
-
-## Safety model
-
-AgentKit appends marked blocks to existing root markdown instructions and preserves text outside the blocks. A state manifest records hashes of managed blocks/files. Conflicting unmanaged files, modified managed blocks, unsafe symlinks, unsupported profile removals and stale plans fail the preflight before writes. Generated file replacements are atomic per file, not an all-or-nothing transaction. Do not run concurrently with an unrelated process editing the same files. Home configuration, MCP authentication, hooks, external skill installation, and arbitrary file capture are deliberately outside the initial version. No implicit commits, pushes or deployments.
-
-## Engineering workflow
+Use Node 22.13+ and npm. The active project is on `feat/taste-offline` in the existing repository. Its history starts at the empty `taste/base` branch.
 
 ```sh
-go fmt ./...
-go vet ./...
-go test ./...
-go build ./cmd/agentkit
+npm ci
+npm run dev
 ```
 
-See [architecture and roadmap](docs/architecture.md). Current support is filesystem-level generation and verification; native client loading has not been tested against every installed version.
+Open [Taste Lab](http://127.0.0.1:3000). A session belongs to its browser origin, including the port. Use the same address to resume.
+
+1. Pick a print with a click, tap, A/B or left/right. Ties teach equal preference. A skip advances without training. Return to an earlier comparison under **Options → Revise choices**. This discards later adaptive choices.
+2. After 24 comparisons, lock predictions for eight unseen pairs. At least one decisive training choice is needed. Test votes are final. They never update preferences.
+3. Inspect the profile, raw counts, suggested design tokens, forecast table, accuracy interval and baseline. Ties and skips are excluded from scoring. Names are creative interpretations.
+4. Try a blind vote on two original landing pages for Brine. Explore the rooms and guide before choosing. The app reveals which side used your profile after the vote.
+5. Download **TASTE.md** or **JSON** for a creative agent. **Share profile** previews a PNG with aggregate results and offers a challenge link with no personal data. Friends need a reachable copy of the app. For a local installation, choose **Download offline challenge** to give a friend a self-contained HTML copy. Open it in a browser. It includes no saved session.
+
+**Options → Export private session** includes individual votes. Keep it private. **Reset study** removes the local save after confirmation. It cannot erase downloaded files. Storage errors fall back to memory with a warning. No telemetry or external content calls are required by the app.
+
+## Verification
+
+```sh
+npm run check
+npm test
+npm run build
+npm run e2e
+npx tsx tests/benchmark.ts 2027
+```
+
+The browser suite needs installed Google Chrome and port 3197 free. It starts the production build, exercises desktop and emulated phone flows, and writes local captures under `artifacts/`. The benchmark is synthetic. The [architecture notes](docs/architecture.md) explain the split, metrics, model comparison and caveats. See [design](DESIGN.md) and [handoff](HANDOFF.md) for review and next steps.
+
+## Assets
+
+The prints combine original procedural SVGs, a generated noise texture and nine synthetic monochrome studies created for this project with OpenAI image generation. All briefs and the hotel are fictional. Fontsource packages include the font licenses for DM Sans, Archivo, Bodoni Moda and IBM Plex Mono. Icons use Lucide React.
