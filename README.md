@@ -2,7 +2,9 @@
 
 Pick your favorite designs. See how well Taste Lab predicts your next choice.
 
-https://github.com/user-attachments/assets/ab5636f1-d6ba-4599-b5e3-1b7ec032516e
+https://github.com/user-attachments/assets/76a4143e-0c29-4f7a-8cab-c53f001a36b1
+
+The page at the end was made from `TASTE.md`, a short brief and supplied artwork. Waiting time is shortened.
 
 **[Play it now](https://playtastelab.vercel.app)**. It runs in your browser, with no account or API key.
 
