@@ -7,6 +7,7 @@ import { Design, describe } from "./Design";
 import { Score } from "./Score";
 import { Share } from "./Share";
 
+import { Sketchbook } from "./Sketchbook";
 import { Blind } from "./Blind";
 export function Board({
   session,
@@ -22,6 +23,7 @@ export function Board({
     observed: o,
     inferred: { suggestedTokens: t, priorities },
   } = p;
+  const [book, openBook] = useState<number | null | undefined>();
   const [sharing, setSharing] = useState(false);
   const [blind, setBlind] = useState(!!session.conditioned && !session.demo);
   function start() {
@@ -59,13 +61,12 @@ export function Board({
       </div>
       <div className="prints">
         {representatives(session).map(({ id, value }) => (
-          <div
-            key={id}
-            role="img"
-            aria-label={describe({ id, value, edition: session.edition })}
-          >
+          <button key={id} onClick={() => openBook(id)}>
+            <span className="sr">
+              Remix {describe({ id, value, edition: session.edition })}
+            </span>
             <Design edition={session.edition} id={id} value={value} />
-          </div>
+          </button>
         ))}
       </div>
       <div className="palette">
@@ -107,6 +108,9 @@ export function Board({
             {o.skips}. The gallery shows the model’s top matches among your
             picks and the colors you chose most often.
           </p>
+          <button className="primary" onClick={() => openBook(null)}>
+            Open sketchbook <ArrowUpRight />
+          </button>
           <details className="evidence">
             <summary>See choice counts</summary>
             <p>
@@ -152,6 +156,13 @@ export function Board({
         </section>
         <Score session={session} />
       </div>
+      {book !== undefined && (
+        <Sketchbook
+          initial={book}
+          session={session}
+          close={() => openBook(undefined)}
+        />
+      )}
       {sharing && (
         <dialog
           aria-labelledby="share-title"
