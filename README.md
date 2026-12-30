@@ -4,7 +4,7 @@ Discover your visual preferences by choosing between original designs. No accoun
 
 ## Play locally
 
-Use Node 22.13+ and npm. The active project is on `feat/taste-polish` in the existing repository. Its history starts at the empty `taste/base` branch.
+Use Node 22.13+ and npm. The active project is on `feat/taste-offline` in the existing repository. Its history starts at the empty `taste/base` branch.
 
 ```sh
 npm ci
@@ -17,7 +17,7 @@ Open [Taste Lab](http://127.0.0.1:3000). A session belongs to its browser origin
 2. After 24 comparisons, lock predictions for eight unseen pairs. At least one decisive training choice is needed. Test votes are final. They never update preferences.
 3. Inspect the profile, raw counts, suggested design tokens, forecast table, accuracy interval and baseline. Ties and skips are excluded from scoring. Names are creative interpretations.
 4. Try a blind vote on two original landing pages for Brine. Explore the rooms and guide before choosing. The app reveals which side used your profile after the vote.
-5. Download **TASTE.md** or **JSON** for a creative agent. **Share profile** previews a PNG with aggregate results and offers a challenge link with no personal data. Friends need a reachable copy of the app. A loopback link alone cannot connect two devices.
+5. Download **TASTE.md** or **JSON** for a creative agent. **Share profile** previews a PNG with aggregate results and offers a challenge link with no personal data. Friends need a reachable copy of the app. For a local installation, choose **Download offline challenge** to give a friend a self-contained HTML copy. Open it in a browser. It includes no saved session.
 
 **Options → Export private session** includes individual votes. Keep it private. **Reset study** removes the local save after confirmation. It cannot erase downloaded files. Storage errors fall back to memory with a warning. No telemetry or external content calls are required by the app.
 
