@@ -15,4 +15,4 @@ export const site = address ? parseSite(address) : undefined;
 export const title =
   "Taste Lab — Visual Taste Test & Design Preference Profile";
 export const description =
-  "Compare art, packaging, websites and more. Test how well a local AI model predicts your picks and export a private design profile. No sign-up needed.";
+  "Compare art, packaging, websites and more. Test how well a small local model predicts your picks and export a private design profile. No sign-up needed.";

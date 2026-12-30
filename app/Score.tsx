@@ -17,7 +17,7 @@ export function Score({ session }: { session: Session }) {
     );
   return (
     <section className="score">
-      <h2>AI prediction accuracy</h2>
+      <h2>Prediction accuracy</h2>
       <strong>{percent(final.accuracy)}</strong>
       <p>
         {final.hits} of {final.n} decisive test choices matched. Always picking

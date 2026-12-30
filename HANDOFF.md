@@ -81,3 +81,11 @@ The README video now ends with a seed shop page in place of the lamp studio. It 
 Claude Code 2.1.352 ran in a folder holding the exported `TASTE.md`, a `brief.md`, four finished flower drawings and the fonts, and wrote the page shown. The brief set the copy, type, sizes and layout, which had been worked out beforehand, so the page does not show what `TASTE.md` does alone. The brief asked for an upright serif in place of the suggested Bodoni. This was the fourth recorded take. Earlier takes also wrote the page but showed a failed file read. The terminal is replayed from the recording with the wait sped up, and the account plan and temporary path are left out. The packet entrance was added in the edit.
 
 Reviewed still frames across the whole file. The recording, scene and page remain outside Git.
+
+## Plain model wording
+
+The interface, share text, search description and README no longer call the predictor AI. It is a small logistic regression on seven design attributes. The lock screen counts decisive picks, so tied and skipped pairs are left out of its headline.
+
+The README video was recorded again on this build with the same choices. The exported `TASTE.md` was identical to the one used for the seed shop, so the Claude Code recording was kept. The site footer is hidden in the recording to keep the captions clear.
+
+Type check, 14 unit tests, the production build and 32 browser tests passed. The Turbopack font check and analytics suite were left to GitHub Actions.
