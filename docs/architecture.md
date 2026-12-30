@@ -57,3 +57,9 @@ These summaries are accuracy on each run's fixed held-out choices. No fresh huma
 ## Self-contained challenge
 
 Both predev and prebuild use esbuild to bundle the React client with embedded fonts, image plates and license notices in public/taste-challenge.html. This file is generated from source before play. No runtime session is serialized into it. On file URLs, the app shows the challenge prompt and hides the link controls. Content security policy disables network requests. Local file storage may be restricted by the browser. Open the file directly in a browser with JavaScript enabled. Re-run `npm run prebuild` if the source changes during a dev session.
+
+## Sketchbook and restart
+
+The sketchbook takes only decisive training winners. The renderer receives the original brief and an editable copy of its style code. A transient component state holds drafts by family until the dialog closes. Comparing or downloading a variation does not write to the session, predictions or profile. The brief contains the current style description and two colors. No answers are included.
+
+Restart on the board or after the blind vote offers a Markdown profile download. Confirmation removes only the active edition’s storage key, clears the lock and vote state, and returns keyboard focus to the first question. The held-out families remain fixed.
