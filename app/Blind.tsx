@@ -203,9 +203,13 @@ export function Blind({
               <button
                 className="choice"
                 disabled={!!chosen}
-                aria-label={`${chosen ? "" : "Choose "}${caption}. ${description}`}
+
                 onClick={() => choose(side)}
               >
+                <span className="sr">
+                  {chosen ? "" : "Choose "}
+                  {caption}. {description}
+                </span>
                 <span className="frame">
                   <Landing styleCode={tailored ? code : null} />
                 </span>
