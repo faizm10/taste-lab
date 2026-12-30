@@ -74,7 +74,7 @@ function Sample({ code, colors }: { code: number; colors: [string, string] }) {
         id={34}
         value={code}
         kind="site"
-        brief={["Yours", "Good Things", "Everywhere", "Today", 4]}
+        brief={["Yours", "Good Things", "Everywhere", "Today", 1]}
         colors={colors}
       />
     </span>
