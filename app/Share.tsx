@@ -10,11 +10,11 @@ function paint(canvas: HTMLCanvasElement, p: Profile) {
   c.fillStyle = paper;
   c.fillRect(0, 0, 1000, 1200);
   c.fillStyle = ink;
-  c.font = 'bold 40px "DM Sans Variable"';
-  c.fillText("✳  Taste Lab", 60, 85);
+  c.font = '500 38px "Inter Variable"';
+  c.fillText("✳  taste lab", 60, 85);
   c.textAlign = "right";
-  c.font = '500 24px "IBM Plex Mono"';
-  c.fillText("VISUAL PROFILE    /    01", 940, 82);
+  c.font = '400 30px "Manrope Variable"';
+  c.fillText("visual profile", 940, 82);
   c.save();
   c.translate(500, 458);
   c.scale(0.9, 0.9);
@@ -40,11 +40,11 @@ function paint(canvas: HTMLCanvasElement, p: Profile) {
   }
   c.restore();
   c.textAlign = "center";
-  c.letterSpacing = "-6px";
-  c.font = '600 108px "DM Sans Variable"';
+  c.letterSpacing = "-3px";
+  c.font = '500 98px "Inter Variable"';
   c.fillText(p.name, 500, 934, 900);
   c.letterSpacing = "0px";
-  c.font = '500 31px "DM Sans Variable"';
+  c.font = '400 32px "Inter Variable"';
   const r = p.evaluation.final;
   c.fillText(
     r

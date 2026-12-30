@@ -49,7 +49,8 @@ const notices = await Promise.all(
     "@fontsource-variable/dm-sans",
     "@fontsource-variable/archivo",
     "@fontsource/bodoni-moda",
-    "@fontsource/ibm-plex-mono",
+    "@fontsource-variable/inter",
+    "@fontsource-variable/manrope",
   ].map(
     async (pkg) =>
       pkg + "\n" + (await readFile(`node_modules/${pkg}/LICENSE`, "utf8")),
