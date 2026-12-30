@@ -2,7 +2,7 @@
 
 **Can a model predict which design you’ll pick next?** Choose between 24 pairs, then put eight predictions to the test. Taste Lab runs in your browser, with no account, API key or paid service.
 
-![Six original Taste Lab examples showing a print, website, ticket, can, record sleeve and magazine spread](docs/gallery.jpg)
+![Six original Taste Lab examples showing a print, website, ticket, can, record sleeve and magazine spread](public/gallery.jpg)
 
 ## Play locally
 
