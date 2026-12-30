@@ -131,6 +131,17 @@ export const promptFor = (taste: Taste) =>
     ? prompt
     : "Read TASTE.md before you design anything.";
 
+/** The same taste for a file that travels alone, so it never points to missing images. */
+export function withoutImages(taste: Taste): Taste {
+  let images = 0;
+  return {
+    ...taste,
+    references: taste.references.map(({ file, ...r }) =>
+      file && !r.url ? { ...r, title: `Image ${++images}` } : r,
+    ),
+  };
+}
+
 const lower = (s: string) => s[0].toLowerCase() + s.slice(1);
 export function tasteFile(taste: Taste) {
   const by = (status: Trait["status"]) =>

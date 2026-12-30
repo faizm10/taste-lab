@@ -1,16 +1,18 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Check, Copy, Download } from "lucide-react";
 import {
   endsOf,
   previews,
   promptFor,
   tasteFile,
+  withoutImages,
   type Answer,
   type Taste,
   type Trait,
   type TraitKey,
 } from "../lib/taste";
 import type { Format } from "../lib/gallery";
+import { download } from "../lib/download";
 import { DesignSample } from "./Design";
 import "./reveal.css";
 
@@ -106,15 +108,15 @@ export function Reveal({
   heading,
   lead,
   save,
-  onCopied,
+  onTextTaken,
   onAnswer,
 }: {
   taste: Taste;
   heading: ReactNode;
   lead: string;
   save: { label: string; run: () => void | Promise<void> };
-  /** The file's text was copied. */
-  onCopied: () => void;
+  /** The file left on its own, copied or downloaded without images. */
+  onTextTaken: () => void;
   onAnswer: (key: TraitKey, answer?: Answer) => void;
 }) {
   // Keep the order from the first look, so a row never moves away under a tap.
@@ -124,23 +126,42 @@ export function Reveal({
       .map((t) => t.key),
   );
   const [note, setNote] = useState("");
-  const file = tasteFile(taste);
-  const prompt = promptFor(taste);
-  const zipped = taste.references.some((r) => r.file);
+  const [copied, setCopied] = useState(false);
+  const [alone, setAlone] = useState(false);
+  const preview = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(timer);
+  }, [copied]);
+  const hasImages = taste.references.some((r) => r.file);
+  // Shown and copied text is the same, and never points to images it came without.
+  const text = withoutImages(taste);
+  const file = tasteFile(text);
+  // The steps follow whichever way the person took the file.
+  const zipped = hasImages && !alone;
+  const prompt = promptFor(zipped ? taste : text);
   const count = (status: Trait["status"]) =>
     taste.traits.filter((t) => t.status === status).length;
   const known = taste.traits
     .filter((t) => t.side !== null)
     .map((t) => endsOf(t.key)[t.side!].toLowerCase());
-  async function copy(text: string, done: string) {
+  async function copy(words: string, done: string) {
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(words);
       setNote(done);
       return true;
     } catch {
       setNote("Copying is blocked here. Select the text below instead.");
+      if (preview.current) preview.current.open = true;
       return false;
     }
+  }
+  async function copyFile() {
+    if (!(await copy(file, "Copied. Now step 1."))) return;
+    setCopied(true);
+    setAlone(true);
+    onTextTaken();
   }
   return (
     <div className="reveal">
@@ -199,28 +220,30 @@ export function Reveal({
             className="pill"
             onClick={async () => {
               await save.run();
+              setAlone(false);
               setNote("Saved. Now step 1.");
             }}
           >
             <Download />
             {save.label}
           </button>
-          <button
-            onClick={async () => {
-              if (
-                await copy(
-                  file,
-                  zipped
-                    ? "Copied. The download also has your images."
-                    : "Copied. Paste it into a file named TASTE.md.",
-                )
-              )
-                onCopied();
-            }}
-          >
+          <button onClick={copyFile}>
             <Copy />
             copy the text
           </button>
+          {hasImages && (
+            <button
+              onClick={() => {
+                download("TASTE.md", file);
+                setAlone(true);
+                setNote("Saved. Now step 1.");
+                onTextTaken();
+              }}
+            >
+              <Download />
+              just TASTE.md
+            </button>
+          )}
         </div>
         <p className="reveal-note" role="status">
           {note}
@@ -229,7 +252,7 @@ export function Reveal({
           <li>
             {zipped
               ? "Unzip it into your project’s main folder. Keep TASTE.md beside references/."
-              : "Put TASTE.md in your project’s main folder."}
+              : "Put TASTE.md in your project’s main folder, or paste the text straight into your agent."}
           </li>
           <li>
             Tell your agent: <q>{prompt}</q>{" "}
@@ -246,11 +269,21 @@ export function Reveal({
             <code>AGENTS.md</code>.
           </li>
         </ol>
-        <details>
+        <details ref={preview}>
           <summary>Read your TASTE.md</summary>
-          <pre tabIndex={0} aria-label="TASTE.md preview">
-            {file}
-          </pre>
+          <div className="take-file">
+            <pre tabIndex={0} aria-label="TASTE.md preview">
+              {file}
+            </pre>
+            <button
+              className="take-copy"
+              aria-label={copied ? "Copied TASTE.md" : "Copy TASTE.md"}
+              title="Copy TASTE.md"
+              onClick={copyFile}
+            >
+              {copied ? <Check /> : <Copy />}
+            </button>
+          </div>
         </details>
       </section>
     </div>

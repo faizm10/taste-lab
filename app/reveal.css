@@ -137,6 +137,23 @@
   max-height: 420px;
   overflow: auto;
 }
+.take-file {
+  position: relative;
+}
+.take .take-file pre {
+  padding-right: 60px;
+}
+/* Clear of the scrollbar, and still while the text scrolls under it. */
+.take-copy {
+  position: absolute;
+  top: 6px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink);
+}
 .take summary {
   min-height: 44px;
   line-height: 44px;

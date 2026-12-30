@@ -10,6 +10,7 @@ import {
   tasteFile,
   traitList,
   weigh,
+  withoutImages,
 } from "../lib/taste";
 
 const play = (pick: (i: number) => "a" | "b" | "tie" | "skip"): Session => {
@@ -129,4 +130,31 @@ test("the file keeps one structure", () => {
       "Evidence",
     ],
   );
+});
+
+test("a file without its images never mentions them", () => {
+  const taste = {
+    ...tasteOf(play(() => "a")),
+    from: "references" as const,
+    references: [
+      {
+        title: "a.com",
+        url: "https://a.com/",
+        file: "reference-1.jpg",
+        notes: ["Pill"],
+        colors: ["#111111"],
+      },
+      {
+        title: "reference-2.jpg",
+        file: "reference-2.jpg",
+        notes: [],
+        colors: ["#222222"],
+      },
+    ],
+  };
+  assert.match(tasteFile(taste), /references\/reference-2\.jpg/);
+  const alone = tasteFile(withoutImages(taste));
+  assert.doesNotMatch(alone, /reference-\d|references\/|look closely/i);
+  for (const kept of ["### a.com", "- Pill", "### Image 1", "#222222"])
+    assert.ok(alone.includes(kept), kept);
 });

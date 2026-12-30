@@ -82,7 +82,7 @@ export function Board({
             download("TASTE.md", markdown(session));
           },
         }}
-        onCopied={() => track("profile_exported", { format: "markdown" })}
+        onTextTaken={() => track("profile_exported", { format: "markdown" })}
         onAnswer={(key, answer) => {
           const { [key]: _, ...rest } = session.confirmed ?? {};
           update({

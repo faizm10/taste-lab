@@ -16,7 +16,7 @@ Tap a side to settle a trait, and tap it again to undo. The designs and file upd
 
 ## Using TASTE.md
 
-1. Put it in your project’s main folder. From **Add what you love**, unzip the download there so `references/` sits beside it.
+1. Put it in your project’s main folder, or paste its text straight into your agent. From **Add what you love**, the zip also holds your images. Unzip it there so `references/` sits beside TASTE.md. To skip the zip, copy the text or choose **just TASTE.md**. That version leaves out any mention of the images.
 2. Tell your agent to read TASTE.md before it designs anything.
 3. To use it every time, add `@TASTE.md` to `CLAUDE.md` for [Claude Code](https://code.claude.com/docs/en/memory). For [Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md) or [Cursor](https://cursor.com/docs/rules), add “Read TASTE.md before any design work.” to `AGENTS.md`.
 

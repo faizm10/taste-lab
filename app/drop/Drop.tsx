@@ -692,7 +692,7 @@ export function Drop() {
               }
               lead={`New designs, drawn from your ${words[refs.length]} references${Object.keys(answers).length ? " and your answers" : ""}.`}
               save={{ label: "download my taste", run: save }}
-              onCopied={() => track("drop_exported")}
+              onTextTaken={() => track("drop_exported")}
               onAnswer={(key, answer) => {
                 const { [key]: _, ...rest } = answers;
                 setAnswers(

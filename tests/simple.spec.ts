@@ -160,6 +160,12 @@ test("settling a trait updates the designs and file, and nothing else", async ({
   await by(page, "copy the text").click();
   await expect(page.locator(".take [role=status]")).toContainText("Copied");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(text);
+  await page.getByText("Read your TASTE.md").click();
+  await page.evaluate(() => navigator.clipboard.writeText(""));
+  await by(page, "Copy TASTE.md").click();
+  await expect(by(page, "Copied TASTE.md")).toBeFocused();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(text);
+  await expect(by(page, "Copy TASTE.md")).toBeVisible();
   await page.screenshot({
     path: `artifacts/${info.project.name}-reveal.png`,
     fullPage: true,
@@ -254,4 +260,42 @@ test("a failed link can be retried or removed, and questions can be skipped", as
     "Dark background, not light background (2 of 2 references)",
   );
   await expect(file).toContainText("Photography or graphic shapes");
+});
+
+test("references can be taken without the zip", async ({
+  page,
+  context,
+}, info) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/drop");
+  await by(page, "try it with ours").click();
+  await by(page, "continue").click();
+  await by(page, "skip the questions").click();
+  const steps = page.locator(".take ol");
+  await expect(steps).toContainText("Unzip it");
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    by(page, "just TASTE.md").click(),
+  ]);
+  expect(download.suggestedFilename()).toBe("TASTE.md");
+  const text = readFileSync(await download.path(), "utf8");
+  expect(text).not.toContain("references/");
+  await expect(steps).not.toContainText("references/");
+  await expect(steps).toContainText("paste the text straight into your agent");
+  await page.getByText("Read your TASTE.md").click();
+  await by(page, "Copy TASTE.md").click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(text);
+  await accessible(page);
+  await fits(page);
+  await page.locator(".take").screenshot({
+    path: `artifacts/${info.project.name}-take.png`,
+  });
+  // Without clipboard access, the text opens for selecting by hand.
+  await page.getByText("Read your TASTE.md").click();
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = () => Promise.reject(Error("blocked"));
+  });
+  await by(page, "copy the text").click();
+  await expect(page.getByLabel("TASTE.md preview")).toBeVisible();
+  await expect(steps).toBeVisible();
 });
