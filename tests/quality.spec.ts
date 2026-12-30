@@ -154,9 +154,11 @@ test("motion settings never alter the underlying prints", async ({ page }) => {
   await page.evaluate(() => document.fonts.ready);
   const graphic = page.locator(".print svg");
   const matrix = () =>
-    graphic.evaluate((svg) =>
-      Array.from(svg.children, (child) =>
-        JSON.stringify((child as SVGGraphicsElement).getCTM()),
+    graphic.evaluateAll((svgs) =>
+      svgs.flatMap((svg) =>
+        Array.from(svg.children, (child) =>
+          JSON.stringify((child as SVGGraphicsElement).getCTM()),
+        ),
       ),
     );
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -164,4 +166,53 @@ test("motion settings never alter the underlying prints", async ({ page }) => {
   const original = await matrix();
   await page.emulateMedia({ reducedMotion: "reduce" });
   expect(await matrix()).toEqual(original);
+});
+
+test("mixed pairs keep their format and the original study stays resumable", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", { name: "which print do you prefer?" }),
+  ).toBeVisible();
+  const seen = new Set();
+  for (let i = 0; i < 6; i++) {
+    const cards = page.locator(".choice .sample");
+    await expect(cards).toHaveCount(2);
+    const names = await cards.evaluateAll((els) =>
+      els.map((e) => e.getAttribute("data-format")),
+    );
+    expect(names[0]).toEqual(names[1]);
+    seen.add(names[0]);
+    if (!i) expect(await cards.allTextContents()).toEqual(["", ""]);
+    await page.getByRole("button", { name: "Skip", exact: true }).click();
+  }
+  expect(seen.size).toBe(6);
+  const raw = JSON.stringify({
+    train: [{ id: 0, a: 99, b: 24, choice: "b" }],
+    lock: null,
+    answers: [],
+  });
+  await page.evaluate(
+    (save) => localStorage.setItem("taste-lab:v1", save),
+    raw,
+  );
+  await page.getByRole("button", { name: "Options" }).click();
+  await page.getByText("Open original poster study").click();
+  await expect(
+    page.getByRole("heading", { name: /which poster/ }),
+  ).toBeVisible();
+  await expect(page.getByRole("progressbar")).toHaveAttribute(
+    "aria-valuenow",
+    "2",
+  );
+  await page.getByRole("button", { name: "Options" }).click();
+  await page.getByText("Open mixed gallery").click();
+  await expect(page.getByRole("progressbar")).toHaveAttribute(
+    "aria-valuenow",
+    "7",
+  );
+  expect(
+    await page.evaluate(() => localStorage.getItem("taste-lab:v1")),
+  ).toEqual(raw);
 });

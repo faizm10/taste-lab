@@ -7,6 +7,10 @@ import {
   exam,
   opening,
   pool,
+  mixedPool,
+  byBrief,
+  formats,
+  heldOut,
   rounds,
   studio,
   type Vote,
@@ -32,7 +36,7 @@ test("adaptive schedule covers all dimensions and never repeats a family", () =>
   assert.ok(fit(votes).weights[1] > 0);
   assert.deepEqual(
     nextPair(votes.slice(0, 8)),
-    pool.find(
+    mixedPool.find(
       (p) => p.id === votes[8].id && p.a === votes[8].a && p.b === votes[8].b,
     ),
   );
@@ -46,5 +50,30 @@ test("ties add evidence of equality, skips add none, reversing votes reverses ut
     single("a").weights.every(
       (x, i) => Math.abs(x + single("b").weights[i]) < 1e-10,
     ),
+  );
+});
+test("every mixed session balances six formats and holds type constant at least half the time", () => {
+  for (const rule of ["a", "b", "tie", "skip", "alternate"] as const) {
+    const votes: Vote[] = [];
+    for (let i = 0; i < rounds; i++) {
+      const pair = nextPair(votes);
+      assert.notEqual(byBrief[pair.id], byBrief[votes.at(-1)?.id ?? -1]);
+      votes.push({
+        ...pair,
+        choice: rule === "alternate" ? (i % 2 ? "b" : "a") : rule,
+      });
+      if (votes.length % 6 === 0)
+        assert.deepEqual(
+          new Set(votes.slice(-6).map((v) => byBrief[v.id])),
+          new Set(formats),
+        );
+    }
+    assert.ok(votes.filter((v) => difference(v)[3] === 0).length >= 12);
+  }
+  assert.equal(byBrief.length, briefs.length);
+  assert.ok(mixedPool.concat(heldOut(2)).every((v) => v.a !== v.b));
+  assert.deepEqual(
+    new Set(heldOut(2).map((v) => byBrief[v.id])),
+    new Set(formats),
   );
 });
