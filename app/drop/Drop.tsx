@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { ArrowRight, Download, X } from "lucide-react";
 import { DesignSample } from "../Design";
 import { Links } from "../Links";
 import { TasteMark } from "../TasteMark";
@@ -365,7 +365,7 @@ export function Drop() {
           taste lab
         </a>
         <nav>
-          <a href="/">play instead</a>
+          <a href="/">play the game</a>
         </nav>
       </header>
       <main className="drop">
@@ -479,7 +479,8 @@ export function Drop() {
                   go("seen");
                 }}
               >
-                {reading ? "looking…" : "see what they share"}
+                {reading || waiting.length ? "reading…" : "continue"}
+                <ArrowRight />
               </button>
               {!refs.length && !waiting.length && (
                 <button onClick={examples}>try it with ours</button>
@@ -542,7 +543,8 @@ export function Drop() {
             </p>
             <div className="drop-row">
               <button className="primary" onClick={() => go("ask")}>
-                ask me
+                continue
+                <ArrowRight />
               </button>
               <button onClick={() => go("drop")}>change picks</button>
             </div>
@@ -593,6 +595,7 @@ export function Drop() {
             </div>
             <div className="drop-row">
               <button className="primary" onClick={save}>
+                <Download />
                 download my taste
               </button>
               <button
@@ -612,6 +615,14 @@ export function Drop() {
               {saved ||
                 "A zip with TASTE.md and your images. Put it in your project and your coding agent does the rest."}
             </p>
+            <div className="drop-play">
+              <h2>now see if we can guess your picks</h2>
+              <p>12 quick pairs, then we predict the next four.</p>
+              <a className="primary" href="/">
+                play the game
+                <ArrowRight />
+              </a>
+            </div>
             <h2>Your TASTE.md</h2>
             <pre tabIndex={0} aria-label="TASTE.md preview">
               {file}

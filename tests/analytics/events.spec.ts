@@ -326,8 +326,8 @@ test("the drop page reports counts and never what was dropped", async ({
   await page.goto("/drop");
   await by(page, "try it with ours").click();
   await expect(page.locator(".drop-box figure")).toHaveCount(3);
-  await by(page, "see what they share").click();
-  await by(page, "ask me").click();
+  await by(page, "continue").click();
+  await by(page, "continue").click();
   for (let i = 0; i < 6; i++)
     await page.locator(".drop-pair button").first().click();
   await by(page, "download my taste").click();

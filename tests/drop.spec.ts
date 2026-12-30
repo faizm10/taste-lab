@@ -70,17 +70,17 @@ test("images become a taste file with the keyboard alone", async ({ page }) => {
     .click();
   await expect(page).toHaveURL(/\/drop$/);
   const before = await page.evaluate(() => JSON.stringify(localStorage));
-  await expect(by(page, "see what they share")).toBeDisabled();
+  await expect(by(page, "continue")).toBeDisabled();
   await accessible(page);
   await by(page, "try it with ours").press("Enter");
   await expect(page.locator(".drop-box figure")).toHaveCount(3);
   await accessible(page);
   await fits(page);
-  await by(page, "see what they share").press("Enter");
+  await by(page, "continue").press("Enter");
   await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
   await expect(page.locator(".drop-lead").first()).toContainText("loud color");
   await accessible(page);
-  await by(page, "ask me").press("Enter");
+  await by(page, "continue").press("Enter");
   for (let i = 1; i <= 6; i++) {
     await expect(page.locator(".progress")).toHaveText(`0${i} / 06`);
     if (i === 1) await accessible(page);
@@ -96,6 +96,9 @@ test("images become a taste file with the keyboard alone", async ({ page }) => {
     by(page, "download my taste").press("Enter"),
   ]);
   expect(file.suggestedFilename()).toBe("my-taste.zip");
+  await expect(
+    page.getByRole("main").getByRole("link", { name: "play the game" }),
+  ).toHaveAttribute("href", "/");
   const bytes = readFileSync(await file.path()).toString("latin1");
   for (const name of ["TASTE.md", "references/reference-3.jpg"])
     expect(bytes).toContain(name);
@@ -139,7 +142,7 @@ test("links show a site’s fonts and stay sealed", async ({ page }) => {
   });
   await expect(page.getByAltText("Picture of pictured.com")).toBeVisible();
   await accessible(page);
-  await by(page, "see what they share").click();
+  await by(page, "continue").click();
   await expect(page.locator(".drop-seen")).toContainText("Tiempos 64");
   await expect(page.locator(".drop-seen")).toContainText("Test Sans 16");
   await expect(page.locator(".drop-lead").first()).toContainText(
@@ -147,7 +150,7 @@ test("links show a site’s fonts and stay sealed", async ({ page }) => {
   );
   await fits(page);
   await accessible(page);
-  await by(page, "ask me").click();
+  await by(page, "continue").click();
   await expect(page.locator(".drop-lead")).toHaveText(
     "both sites use serif headings. is that the part you like?",
   );
@@ -177,7 +180,7 @@ test("the page fits a small phone and refuses bad files", async ({ page }) => {
   ]);
   await expect(page.getByRole("status")).toContainText("couldn’t be opened");
   await expect(page.locator(".drop-box figure")).toHaveCount(1);
-  await expect(by(page, "see what they share")).toBeDisabled();
+  await expect(by(page, "continue")).toBeDisabled();
   await fits(page);
   await page.goto("/");
   await fits(page);

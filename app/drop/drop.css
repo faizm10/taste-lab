@@ -361,3 +361,42 @@
 .drop-seen .drop-card {
   height: auto;
 }
+
+/* The next step has to be obvious on every screen. */
+.drop .primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 550 15px/1 var(--label);
+  text-decoration: none;
+}
+.drop .primary:hover {
+  background: #57451f;
+}
+.drop .primary:disabled {
+  background: #e6e1d5;
+  color: var(--muted);
+  opacity: 1;
+}
+.drop .primary svg {
+  width: 16px;
+  height: 16px;
+}
+.drop-play {
+  margin-top: 36px;
+  padding: 22px 24px 24px;
+  border-radius: 10px;
+  background: #f3f0e8;
+}
+.drop .drop-play h2 {
+  margin: 0;
+}
+.drop-play p {
+  margin: 4px 0 16px;
+  text-transform: none;
+}
