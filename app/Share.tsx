@@ -49,7 +49,7 @@ function paint(canvas: HTMLCanvasElement, p: Profile) {
   const r = p.evaluation.final;
   c.fillText(
     r
-      ? `AI matched ${r.hits} of ${r.n} test picks`
+      ? `Taste Lab matched ${r.hits} of ${r.n} test picks`
       : "No decisive test choices",
     500,
     1015,

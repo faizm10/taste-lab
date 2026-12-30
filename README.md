@@ -1,8 +1,8 @@
 # Taste Lab
 
-Pick your favorite designs and see if AI can predict your taste.
+Pick your favorite designs and see if a tiny model can predict your taste.
 
-https://github.com/user-attachments/assets/76a4143e-0c29-4f7a-8cab-c53f001a36b1
+https://github.com/user-attachments/assets/2455804c-36cd-4867-a4b6-7d036ae68f4a
 
 **[Play it now](https://playtastelab.vercel.app)**, free and with no account. Your picks stay on your device.
 

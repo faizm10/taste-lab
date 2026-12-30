@@ -290,7 +290,7 @@ export default function Home() {
               </div>
               <h1 tabIndex={-1}>
                 {picks
-                  ? "Can AI predict your taste?"
+                  ? `Can ${picks} ${picks === 1 ? "pick" : "picks"} predict your taste?`
                   : "Choose a favorite first"}
               </h1>
               <p>
