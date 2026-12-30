@@ -1,6 +1,7 @@
 import { test as base, expect, type Page } from "@playwright/test";
 import { createServer } from "node:http";
 import { gunzipSync } from "node:zlib";
+import type {} from "@vercel/analytics";
 
 type Sent = { event: string; properties: Record<string, unknown> };
 const test = base.extend<{ sent: Sent[] }>({
@@ -263,4 +264,57 @@ test("a challenge link reports no code", async ({ page, sent }) => {
     challenge: true,
   });
   expect(JSON.stringify(sent)).not.toContain("v3-2-5");
+});
+
+test("Vercel gets the same events, a clean address and the opt-out", async ({
+  page,
+}) => {
+  // Vercel hosts this script. Keep its queue for inspection.
+  await page.route("**/_vercel/insights/script.js", (route) =>
+    route.fulfill({ contentType: "text/javascript", body: "" }),
+  );
+  const queue = () => page.evaluate(() => window.vaq ?? []);
+  await page.goto("/?utm_source=private#challenge-v3-2-5-12");
+  await expect(page.getByText(/Friend challenge/)).toBeVisible();
+  await page.keyboard.press("a");
+  await expect
+    .poll(async () => JSON.stringify(await queue()))
+    .toContain("vote_recorded");
+  const vote = (await queue()).find(
+    ([, e]) => (e as { name?: string })?.name === "vote_recorded",
+  );
+  expect(vote).toEqual([
+    "event",
+    {
+      name: "vote_recorded",
+      data: {
+        edition: 2,
+        length: "quick",
+        challenge: true,
+        phase: "training",
+        position: 1,
+        kind: "pick",
+      },
+    },
+  ]);
+  const filter = () =>
+    page.evaluate(() => {
+      const before = window.vaq!.find(([name]) => name === "beforeSend")![1];
+      return (before as (e: object) => unknown)({
+        type: "pageview",
+        url: location.href,
+      });
+    });
+  expect(await filter()).toEqual({
+    type: "pageview",
+    url: "http://127.0.0.1:3196/",
+  });
+  await by(page, "Options").click();
+  await page.getByRole("switch").click();
+  expect(await filter()).toBeNull();
+  await page.reload();
+  await expect(page.getByText(/Friend challenge/)).toBeVisible();
+  await page.waitForTimeout(500);
+  expect(await queue()).toEqual([]);
+  await expect(page.locator('script[src*="_vercel"]')).toHaveCount(0);
 });

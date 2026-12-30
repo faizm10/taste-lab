@@ -12,6 +12,7 @@ export default defineConfig({
     timeout: 120000,
     env: {
       NEXT_DIST_DIR: ".next/analytics",
+      NEXT_PUBLIC_VERCEL_ANALYTICS: "1",
       NEXT_PUBLIC_POSTHOG_KEY: "phc_test_key",
       NEXT_PUBLIC_POSTHOG_HOST: "http://127.0.0.1:3195",
     },

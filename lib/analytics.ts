@@ -1,8 +1,10 @@
 import type { Edition } from "./gallery";
 import { decisive, lengthOf, type Session } from "./study";
 
-// Next inlines the key at build time. The offline bundle defines it as undefined.
-export const analyticsConfigured = !!process.env.NEXT_PUBLIC_POSTHOG_KEY;
+// Next inlines these at build time. The offline bundle defines them as undefined.
+export const analyticsConfigured =
+  !!process.env.NEXT_PUBLIC_POSTHOG_KEY ||
+  process.env.NEXT_PUBLIC_VERCEL_ANALYTICS === "1";
 export const optOutKey = "taste-lab:analytics";
 
 // Every event and value that may leave the browser. Add nothing here that
@@ -55,7 +57,7 @@ type Rest<E extends EventName> = keyof (typeof events)[E] extends never
   ? []
   : [props: Props<E>];
 export type Payload = Record<string, string | number | boolean>;
-type Sink = (name: EventName, props: Payload) => void;
+export type Sink = (name: EventName, props: Payload) => void;
 
 export const studyProps = {
   edition: (v: unknown) => v === 1 || v === 2,
@@ -81,7 +83,7 @@ export function clean(name: string, props: Record<string, unknown>) {
 
 let study: Payload = {};
 let sink: Sink | null = null;
-let load: (() => Promise<Sink>) | null = null;
+let loaders: (() => Promise<Sink>)[] = [];
 let loading = false;
 let on = false;
 let queue: [EventName, Payload][] = [];
@@ -105,11 +107,23 @@ export function track<E extends EventName>(name: E, ...rest: Rest<E>) {
 
 function start() {
   on = true;
-  if (sink || loading || !load) return;
+  if (sink || loading || !loaders.length) return;
   loading = true;
-  load()
-    .then((ready) => {
-      sink = ready;
+  // One blocked provider must not stop the other.
+  Promise.allSettled(loaders.map((load) => load()))
+    .then((results) => {
+      const ready = results.flatMap((r) =>
+        r.status === "fulfilled" ? [r.value] : [],
+      );
+      if (!ready.length) throw Error("No analytics provider loaded");
+      sink = (name, props) => {
+        for (const send of ready)
+          try {
+            send(name, props);
+          } catch {
+            // Continue with the other provider.
+          }
+      };
       const pending = queue;
       queue = [];
       for (const [name, props] of pending) sink(name, props);
@@ -129,8 +143,8 @@ export function browserOptOut() {
   return n.globalPrivacyControl === true || n.doNotTrack === "1";
 }
 
-export function startAnalytics(loader: () => Promise<Sink>) {
-  load = loader;
+export function startAnalytics(providers: (() => Promise<Sink>)[]) {
+  loaders = providers;
   try {
     if (browserOptOut() || localStorage.getItem(optOutKey) === "off") return;
   } catch {
