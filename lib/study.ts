@@ -8,6 +8,7 @@ import {
   type Choice,
 } from "./gallery";
 import { fit, nextPair, sigmoid, dot } from "./model";
+import { isAnswers, type Answers } from "./taste";
 
 export const key = "taste-lab:v2";
 export const originalKey = "taste-lab:v1";
@@ -21,6 +22,8 @@ export type Session = {
   answers: Choice[];
   conditioned?: "a" | "b";
   demo?: Choice;
+  /** Traits the person settled on their result. Never read by the model or the test. */
+  confirmed?: Answers;
 };
 export const empty: Session = {
   edition: 2,
@@ -187,5 +190,10 @@ export function restore(raw: string): Session {
     throw Error("Invalid presentation");
   if (s.demo !== undefined && (!s.conditioned || !valid(s.demo)))
     throw Error("Invalid response");
+  if (
+    s.confirmed !== undefined &&
+    (s.answers.length !== examOf(s).length || !isAnswers(s.confirmed))
+  )
+    throw Error("Invalid answers");
   return s;
 }

@@ -189,18 +189,17 @@ test("TASTE.md keeps choices, conflicts and doubts apart", () => {
   const file = tasteFile(refs, { light: 0, type: 1, space: -1 });
   assert.match(
     file,
-    /## What I chose[^#]*- Italic serif, not bold sans serif\n- Light background/,
+    /## Confirmed[^#]*- Italic serif, not bold sans serif\n- Light background, not dark background\. My references lean the other way\. Follow this\.\n/,
   );
   assert.match(
     file,
-    /## Where I went against my references[^#]*toward dark background, but I picked light/,
+    /## Open[^#]*Generous space or tight spacing \(it depends\)/,
   );
-  assert.match(file, /## Not sure yet[^#]*Generous space or tight spacing/);
   assert.match(
     file,
     /### a\.com[^#]*- Headings: Test, 48px, weight 500, line height 1\.1\n/,
   );
-  assert.match(file, /reference-1\.jpg: #0c0c0c/);
+  assert.match(file, /references\/reference-1\.jpg`\n- Colors: #0c0c0c/);
   assert.doesNotMatch(file, /undefined|null|NaN/);
 });
 test("the zip lists every file with a correct checksum", async () => {

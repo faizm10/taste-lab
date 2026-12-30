@@ -8,6 +8,16 @@ import {
 } from "./gallery";
 import { fit, dot } from "./model";
 import { decisive, report, type Session } from "./study";
+import {
+  nameOf,
+  sideOf,
+  tasteFile,
+  traitList,
+  weigh,
+  type Side,
+  type Taste,
+  type Trait,
+} from "./taste";
 
 export function winners(train: Vote[]) {
   return train.flatMap((v) =>
@@ -34,25 +44,21 @@ export function profile(s: Session) {
   const priorities = attributes
     .filter((a) => a.strength !== "unclear")
     .sort((a, b) => Math.abs(b.weight) - Math.abs(a.weight));
-  const name =
-    priorities.length === 0
-      ? "Open Palette"
-      : [
-          attributes[1].strength !== "unclear"
-            ? weights[1] > 0
-              ? "Electric"
-              : "Soft"
-            : weights[0] > 0
-              ? "Solar"
-              : "Glacial",
-          attributes[6].strength !== "unclear"
-            ? weights[6] > 0
-              ? "Geometry"
-              : "Poetry"
-            : weights[3] > 0
-              ? "Romanticism"
-              : "Modernism",
-        ].join(" ");
+  // Answers given on the result change what we say, never the fit or the score.
+  const traits = traitList.map(({ key }, i) => {
+    const { strength, weight } = attributes[i];
+    return weigh(
+      key,
+      s.confirmed?.[key],
+      strength === "unclear" ? undefined : weight >= 0 ? 1 : 0,
+      strength === "unclear"
+        ? "my picks don’t say"
+        : strength === "recurring"
+          ? "likely, from my picks"
+          : "maybe, from my picks",
+    );
+  });
+  const name = nameOf(traits);
   const colors = picked.flatMap((p) => palette(p.id, p.value));
   const swatches = [...new Set(colors)]
     .sort(
@@ -96,6 +102,10 @@ export function profile(s: Session) {
       contrasts,
     },
     inferred: { attributes, priorities, suggestedTokens: tokens },
+    traits: traits.map((t) => ({
+      ...t,
+      ends: traitList.find(({ key }) => key === t.key)!.ends,
+    })),
     evaluation: report(s),
   };
 }
@@ -106,46 +116,68 @@ export function representatives(s: Session) {
     .slice(0, 3);
 }
 export type Profile = ReturnType<typeof profile>;
-export function markdown(p: Profile) {
-  const {
-    observed: o,
-    inferred: { attributes, suggestedTokens: t },
-    evaluation: { final },
-  } = p;
-  return [
-    "# TASTE.md — " + p.name,
-    "",
-    "## Observed choices",
-    "",
-    `Across ${o.comparisons} training pairs, I chose a favorite ${o.decisive} ${o.decisive === 1 ? "time" : "times"}, tied ${o.ties} and skipped ${o.skips}.`,
-    "Design categories — " + o.formats.join(", "),
-    "Colors from selected designs, ordered by frequency — " +
-      o.swatches.join(", "),
-    "",
-    "Decisive comparisons where this attribute differed. Other attributes may have differed too.",
-    ...o.contrasts.map(
-      ({ axis, counts }) =>
-        `- ${axis[0]} ${counts[0]} / ${axis[1]} ${counts[1]}`,
-    ),
-    "",
-    "## Inferred direction",
-    "",
-    "Use these as starting points. Honor the current brief first. Weight signs favor the second (+) or first (−) end of each axis. Uncertainty is one approximate posterior standard deviation.",
-    "",
-    ...attributes.map(
-      (a) =>
-        `- ${a.axis.join(" / ")} — ${a.strength === "unclear" ? "no clear preference" : a.strength + ", favor " + a.prefer + " over " + a.less} (${a.weight} ± ${a.uncertainty})`,
-    ),
-    "",
-    "## Suggested treatment",
-    "",
-    `${t.type} · ${t.spacing} · ${t.composition}. Treat unclear axes as open decisions.`,
-    "",
-    "## Held-out check",
-    "",
-    final
-      ? `${final.hits}/${final.n} correct on decisive unseen choices. Small sample, 95% Wilson interval ${final.interval.map((v) => Math.round(v * 100) + "%").join("–")}.`
-      : "No decisive test picks.",
-    "",
-  ].join("\n");
+
+/** Palettes from the picked designs that agree with the traits, or the nearest set. */
+function pairsFor(s: Session, traits: Trait[]): Taste["pairs"] {
+  const [hue, color, light] = (["hue", "color", "light"] as const).map((key) =>
+    sideOf(traits, key),
+  );
+  const picked = winners(s.train);
+  const sides: Side[] = light === null ? [0, 1] : [light];
+  return sides.flatMap((side) => {
+    const count = new Map<string, number>();
+    for (const { id, value } of picked) {
+      const [warm, loud, dark] = bits(value);
+      if (
+        dark !== side ||
+        (hue !== null && warm !== hue) ||
+        (color !== null && loud !== color)
+      )
+        continue;
+      const pair = palette(id, value).join();
+      count.set(pair, (count.get(pair) ?? 0) + 1);
+    }
+    const found = [...count]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([pair]) => pair.split(",") as [string, string]);
+    // Families 0 to 2 hold the three palettes of each kind.
+    const colors = found.length
+      ? found
+      : [0, 1, 2].map((id) =>
+          palette(
+            id,
+            (side ? 4 : 0) |
+              ((color ?? id % 2) ? 2 : 0) |
+              ((hue ?? id % 2) ? 1 : 0),
+          ),
+        );
+    return colors.map((pair) => ({ light: side, colors: pair }));
+  });
 }
+export function tasteOf(s: Session, p = profile(s)): Taste {
+  const { observed: o, evaluation } = p;
+  const { final } = evaluation;
+  return {
+    from: "comparisons",
+    name: p.name,
+    traits: p.traits.map(({ ends: _, ...trait }) => trait),
+    colors: o.swatches,
+    pairs: pairsFor(s, p.traits),
+    references: [],
+    evidence: [
+      `${o.comparisons} comparisons of ${o.formats.join(", ")}. I chose a favorite ${o.decisive} ${o.decisive === 1 ? "time" : "times"}, tied ${o.ties} and skipped ${o.skips}.`,
+      `Picks where a trait differed. Other traits may have differed too: ${o.contrasts
+        .filter((c) => c.total)
+        .map(
+          ({ axis, counts }) =>
+            `${axis[0]} ${counts[0]}, ${axis[1]} ${counts[1]}`,
+        )
+        .join("; ")}.`,
+      final
+        ? `The guesses matched ${final.hits} of ${final.n} choices on designs held back for testing. Small sample, 95% Wilson interval ${final.interval.map((v) => Math.round(v * 100) + "%").join("–")}.`
+        : "No decisive test picks, so the guesses are untested.",
+    ],
+  };
+}
+export const markdown = (s: Session) => tasteFile(tasteOf(s));

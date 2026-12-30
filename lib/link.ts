@@ -71,9 +71,18 @@ export type Site = {
   picture: Blob | null;
 };
 /** Either half is enough to be useful. Null means the site gave us neither. */
-export async function openSite(url: string): Promise<Site | null> {
+export async function openSite(
+  url: string,
+  /** The page’s details usually arrive well before its picture. */
+  onStyle?: (style: SiteStyle) => void,
+): Promise<Site | null> {
   const [read, image] = await Promise.all([
-    details(url).catch(() => null),
+    details(url)
+      .then((found) => {
+        if (found?.style) onStyle?.(found.style);
+        return found;
+      })
+      .catch(() => null),
     picture(url).catch(() => null),
   ]);
   if (!read?.style && !image) return null;

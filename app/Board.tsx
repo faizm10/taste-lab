@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Download, Share2, X, RotateCcw, ArrowUpRight } from "lucide-react";
-import { markdown, profile, representatives } from "../lib/profile";
+import { markdown, profile, representatives, tasteOf } from "../lib/profile";
 import { type Session, challengeCode } from "../lib/study";
 import { download } from "../lib/download";
 import { track } from "../lib/analytics";
 import { Design, describe } from "./Design";
+import { Reveal } from "./Reveal";
 import { Score } from "./Score";
 import { Share } from "./Share";
 
@@ -20,10 +21,7 @@ export function Board({
   update: (session: Session) => void;
 }) {
   const p = profile(session);
-  const {
-    observed: o,
-    inferred: { suggestedTokens: t, priorities },
-  } = p;
+  const { observed: o } = p;
   const [book, openBook] = useState<number | null | undefined>();
   const [sharing, setSharing] = useState(false);
   const [blind, setBlind] = useState(!!session.conditioned && !session.demo);
@@ -62,78 +60,56 @@ export function Board({
     );
   return (
     <div className="board">
-      <div className="result-row">
-        <div>
-          <div className="eyebrow">Your visual profile</div>
-          <h1 tabIndex={-1}>{p.name}</h1>
-        </div>
-        <button onClick={restart}>
-          <RotateCcw />
-          Restart
-        </button>
-      </div>
-      <div className="prints">
-        {representatives(session).map(({ id, value }) => (
-          <button key={id} onClick={() => remix(id)}>
-            <span className="sr">
-              Remix {describe({ id, value, edition: session.edition })}
-            </span>
-            <Design edition={session.edition} id={id} value={value} />
-          </button>
-        ))}
-      </div>
-      <div className="palette">
-        {o.swatches.map((color, i) => (
-          <div key={color}>
-            <div
-              style={{ background: color, animationDelay: 250 + i * 45 + "ms" }}
-            />
-            {color}
+      <Reveal
+        taste={tasteOf(session, p)}
+        heading={
+          <div className="result-row">
+            <div>
+              <div className="eyebrow">Your visual profile</div>
+              <h1 tabIndex={-1}>{p.name}</h1>
+            </div>
+            <button onClick={restart}>
+              <RotateCcw />
+              Restart
+            </button>
           </div>
-        ))}
-      </div>
-      <div className="tools">
-        <button className="primary" onClick={start}>
-          {session.demo ? "View blind vote" : "Try a blind vote"}
-          <ArrowUpRight />
-        </button>
-        <button
-          onClick={() => {
-            track("share_opened");
-            setSharing(true);
-          }}
-        >
-          <Share2 />
-          Share profile
-        </button>
-        <button
-          onClick={() => {
+        }
+        lead={`New designs, drawn from your ${o.decisive} ${o.decisive === 1 ? "pick" : "picks"}.`}
+        save={{
+          label: "download TASTE.md",
+          run: () => {
             track("profile_exported", { format: "markdown" });
-            download("TASTE.md", markdown(p));
-          }}
-        >
-          <Download />
-          TASTE.md
-        </button>
-        <button
-          onClick={() => {
-            track("profile_exported", { format: "json" });
-            download("taste-profile.json", JSON.stringify(p, null, 2));
-          }}
-        >
-          <Download />
-          JSON
-        </button>
-      </div>
+            download("TASTE.md", markdown(session));
+          },
+        }}
+        onCopied={() => track("profile_exported", { format: "markdown" })}
+        onAnswer={(key, answer) => {
+          const { [key]: _, ...rest } = session.confirmed ?? {};
+          update({
+            ...session,
+            confirmed: answer === undefined ? rest : { ...rest, [key]: answer },
+          });
+        }}
+      />
       <div className="columns">
+        <Score session={session} />
         <section>
           <h2>What you picked</h2>
           <p>
             You picked a favorite {o.decisive}{" "}
             {o.decisive === 1 ? "time" : "times"}, tied {o.ties} and skipped{" "}
-            {o.skips}. The gallery shows the model’s top matches among your
-            picks and the colors you chose most often.
+            {o.skips}. These fit our guess best.
           </p>
+          <div className="prints">
+            {representatives(session).map(({ id, value }) => (
+              <button key={id} onClick={() => remix(id)}>
+                <span className="sr">
+                  Remix {describe({ id, value, edition: session.edition })}
+                </span>
+                <Design edition={session.edition} id={id} value={value} />
+              </button>
+            ))}
+          </div>
           <button className="primary" onClick={() => remix(null)}>
             Open sketchbook <ArrowUpRight />
           </button>
@@ -159,28 +135,31 @@ export function Board({
               </div>
             ))}
           </details>
-          <h2>What the model infers</h2>
-          {priorities.length ? (
-            <>
-              {priorities.map((a) => (
-                <p className="lean" key={a.prefer}>
-                  <b>{a.prefer}</b> over {a.less.toLowerCase()}{" "}
-                  <small>{a.strength}</small>
-                </p>
-              ))}
-            </>
-          ) : (
-            <p>No clear direction yet. Keep your options open.</p>
-          )}
-          <p>A proposed starting point for a new design</p>
-          <p className={t.type.startsWith("Bodoni") ? "bodoni" : "archivo"}>
-            {t.type}
-          </p>
-          <p>
-            {t.spacing} · {t.composition}
-          </p>
         </section>
-        <Score session={session} />
+      </div>
+      <div className="tools">
+        <button onClick={start}>
+          {session.demo ? "View blind vote" : "Try a blind vote"}
+          <ArrowUpRight />
+        </button>
+        <button
+          onClick={() => {
+            track("share_opened");
+            setSharing(true);
+          }}
+        >
+          <Share2 />
+          Share profile
+        </button>
+        <button
+          onClick={() => {
+            track("profile_exported", { format: "json" });
+            download("taste-profile.json", JSON.stringify(p, null, 2));
+          }}
+        >
+          <Download />
+          JSON
+        </button>
       </div>
       {book !== undefined && (
         <Sketchbook

@@ -36,7 +36,7 @@ import {
   type Session,
 } from "../lib/study";
 import { download } from "../lib/download";
-import { markdown, profile } from "../lib/profile";
+import { markdown } from "../lib/profile";
 import { Board } from "./Board";
 import { FloatingIntro, claimFloatingIntro } from "./FloatingIntro";
 import { Links } from "./Links";
@@ -515,7 +515,7 @@ export default function Home() {
               <button
                 onClick={() => {
                   track("profile_exported", { format: "markdown" });
-                  download("TASTE.md", markdown(profile(session)));
+                  download("TASTE.md", markdown(session));
                 }}
               >
                 <Download />
