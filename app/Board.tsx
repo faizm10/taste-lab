@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Download, Share2, X } from "lucide-react";
+import { Download, Share2, X, ArrowUpRight } from "lucide-react";
 import { markdown, profile, representatives } from "../lib/profile";
 import { type Session } from "../lib/study";
 import { download } from "../lib/download";
@@ -7,13 +7,41 @@ import { Print, describe } from "./Print";
 import { Score } from "./Score";
 import { Share } from "./Share";
 
-export function Board({ session }: { session: Session }) {
+import { Blind } from "./Blind";
+export function Board({
+  session,
+  update,
+}: {
+  session: Session;
+  update: (session: Session) => void;
+}) {
   const p = profile(session);
   const {
     observed: o,
     inferred: { suggestedTokens: t, priorities },
   } = p;
   const [sharing, setSharing] = useState(false);
+  const [blind, setBlind] = useState(!!session.conditioned && !session.demo);
+  function start() {
+    if (!session.conditioned)
+      update({
+        ...session,
+        conditioned:
+          crypto.getRandomValues(new Uint8Array(1))[0] % 2 ? "a" : "b",
+      });
+    setBlind(true);
+  }
+  if (blind)
+    return (
+      <Blind
+        session={session}
+        update={update}
+        close={() => {
+          setBlind(false);
+          window.scrollTo(0, 0);
+        }}
+      />
+    );
   return (
     <div className="board">
       <div className="eyebrow">Your visual profile</div>
@@ -34,7 +62,11 @@ export function Board({ session }: { session: Session }) {
         ))}
       </div>
       <div className="tools">
-        <button className="primary" onClick={() => setSharing(true)}>
+        <button className="primary" onClick={start}>
+          {session.demo ? "View blind vote" : "Try a blind vote"}
+          <ArrowUpRight />
+        </button>
+        <button onClick={() => setSharing(true)}>
           <Share2 />
           Share profile
         </button>
@@ -55,10 +87,33 @@ export function Board({ session }: { session: Session }) {
         <section>
           <h2>What you picked</h2>
           <p>
-            {o.decisive} favorites, {o.ties} ties and {o.skips} skips. The
-            prints above are your picks closest to the model’s estimate. The
-            palette samples your most frequent colors.
+            You picked a favorite {o.decisive}{" "}
+            {o.decisive === 1 ? "time" : "times"}, tied {o.ties} and skipped{" "}
+            {o.skips}. The gallery shows the model’s top matches among your
+            picks and the colors you chose most often.
           </p>
+          <details className="evidence">
+            <summary>See choice counts</summary>
+            <p>
+              Only decisive pairs that differed on each attribute count. Other
+              details may have changed at the same time.
+            </p>
+            {o.contrasts.map(({ axis, counts, total }) => (
+              <div className="contrast" key={axis[0]}>
+                <div>
+                  {axis[0]} · {counts[0]}
+                </div>
+                <div>
+                  {counts[1]} · {axis[1]}
+                </div>
+                <span>
+                  {total > 0 && (
+                    <i style={{ width: (100 * counts[0]) / total + "%" }} />
+                  )}
+                </span>
+              </div>
+            ))}
+          </details>
           <h2>What the model infers</h2>
           {priorities.length ? (
             <>

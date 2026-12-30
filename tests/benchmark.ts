@@ -1,13 +1,15 @@
 import { difference, exam, rounds, type Vote } from "../lib/gallery";
 import { dot, sigmoid, nextPair } from "../lib/model";
-import { predictions, measure } from "../lib/study";
-let seed = 31;
+import { predictions, measure, checkpoints } from "../lib/study";
+let seed = Number(process.argv[2] ?? 31);
+console.log("Synthetic benchmark, seed", seed);
 function random() {
   seed = (seed * 16807) % 2147483647;
   return seed / 2147483647;
 }
 const variants = [0, 0.5, 1, 2, 4];
 const count = 400;
+const learning = checkpoints.map(() => [0, 0]);
 const totals = variants.map(() => [0, 0, 0]);
 for (let i = 0; i < count; i++) {
   const weights = Array.from({ length: 7 }, () => 3 * (random() - 0.5));
@@ -20,6 +22,11 @@ for (let i = 0; i < count; i++) {
     votes.push({ ...pair, choice: sample(pair) });
   }
   const answers = exam.map(sample);
+  checkpoints.forEach((n, k) => {
+    const r = measure(predictions(votes.slice(0, n)), answers)!;
+    learning[k][0] += r.accuracy / count;
+    learning[k][1] += r.brier / count;
+  });
   variants.forEach((l, k) => {
     const r = measure(
       l ? predictions(votes, l) : exam.map(() => 0.5),
@@ -36,5 +43,13 @@ console.table(
     accuracy: totals[i][0],
     brier: totals[i][1],
     confidence: totals[i][2],
+  })),
+);
+
+console.table(
+  checkpoints.map((n, i) => ({
+    comparisons: n,
+    accuracy: learning[i][0],
+    brier: learning[i][1],
   })),
 );

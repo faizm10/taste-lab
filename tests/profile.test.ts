@@ -16,3 +16,11 @@ test("exports use only training picks and aggregates", () => {
   assert.ok(!JSON.stringify(p).includes("answers"));
   assert.ok(!markdown(p).includes(studio[0][0]));
 });
+test("raw contrasts count only decisive pairs that differ on the axis", () => {
+  let s = vote(empty, "a");
+  for (let i = 1; i < rounds; i++) s = vote(s, "skip");
+  const p = profile(exam.reduce((state) => vote(state, "skip"), seal(s)));
+  assert.deepEqual(p.observed.contrasts[0].counts, [0, 1]);
+  assert.equal(p.observed.contrasts[2].total, 0);
+  assert.equal(p.evaluation.final, null);
+});

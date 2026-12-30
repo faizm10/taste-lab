@@ -66,7 +66,10 @@ function paint(canvas: HTMLCanvasElement, p: Profile) {
 export function Share({ profile }: { profile: Profile }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [status, setStatus] = useState("");
-  const url = new URL("/#challenge-v1", location.origin).href;
+  const url =
+    location.protocol === "file:"
+      ? ""
+      : new URL("/#challenge-v1", location.origin).href;
   useEffect(() => {
     const el = canvas.current!;
     paint(el, profile);
@@ -101,27 +104,40 @@ export function Share({ profile }: { profile: Profile }) {
         <Download />
         Save card
       </button>
-      <button onClick={copy}>
-        <Copy />
-        Copy challenge link
-      </button>
-      <div role="status">{status}</div>
-      <p>
-        Friends get the same test with their own adaptive training. The link
-        includes no results or votes.
-      </p>
-      {/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && (
+      {url ? (
+        <>
+          <button onClick={copy}>
+            <Copy />
+            Copy challenge link
+          </button>
+          <div role="status">{status}</div>
+          <p>
+            Friends get the same test with their own training. No votes or
+            results are included.
+          </p>
+          {/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && (
+            <p>
+              This link runs locally. Send the offline file to play on another
+              device.
+            </p>
+          )}
+          <input
+            aria-label="Challenge link"
+            readOnly
+            value={url}
+            onFocus={(e) => e.currentTarget.select()}
+          />
+          <a href="/taste-challenge.html" download="taste-challenge.html">
+            <Download />
+            Download offline challenge
+          </a>
+        </>
+      ) : (
         <p>
-          This local link requires Taste Lab running at the same address on
-          their device.
+          Share the original HTML file to challenge a friend. Your choices are
+          stored separately.
         </p>
       )}
-      <input
-        aria-label="Challenge link"
-        readOnly
-        value={url}
-        onFocus={(e) => e.currentTarget.select()}
-      />
     </div>
   );
 }
