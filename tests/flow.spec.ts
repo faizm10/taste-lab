@@ -58,6 +58,9 @@ test("adaptive choices, revision, freeze, reload, score and reset", async ({
   await expect(page.getByText(/of 6 decisive/)).toBeVisible();
   await page.getByText("Check the predictions").click();
   await shot("score");
+  await page.getByText("See choice counts").click();
+  await expect(page.locator(".contrast")).toHaveCount(7);
+  await page.getByText("See choice counts").click();
   async function file(button: string, name: string) {
     const [d] = await Promise.all([
       page.waitForEvent("download"),

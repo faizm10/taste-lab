@@ -54,6 +54,19 @@ export function profile(s: Session) {
         colors.filter((c) => c === a).length,
     )
     .slice(0, 6);
+  const contrasts = dimensions.map(([low, high], i) => {
+    const pairs = s.train.filter(
+      (v) => decisive(v.choice) && bits(v.a)[i] !== bits(v.b)[i],
+    );
+    const highCount = pairs.filter(
+      (v) => decisive(v.choice) && bits(v[v.choice])[i],
+    ).length;
+    return {
+      axis: [low, high],
+      counts: [pairs.length - highCount, highCount],
+      total: pairs.length,
+    };
+  });
   const tokens = {
     type: weights[3] > 0 ? "Bodoni Moda Italic" : "Archivo Bold",
     spacing: weights[5] > 0 ? "Compact, 16px gutters" : "Airy, 40px gutters",
@@ -68,6 +81,7 @@ export function profile(s: Session) {
       ties: s.train.filter((v) => v.choice === "tie").length,
       skips: s.train.filter((v) => v.choice === "skip").length,
       swatches,
+      contrasts,
     },
     inferred: { attributes, priorities, suggestedTokens: tokens },
     evaluation: report(s),
@@ -94,6 +108,12 @@ export function markdown(p: Profile) {
     `${o.decisive} decisive picks, ${o.ties} ties and ${o.skips} skips in ${o.comparisons} training comparisons.`,
     "Colors from selected prints, ordered by frequency — " +
       o.swatches.join(", "),
+    "",
+    "Decisive comparisons where this attribute differed. Other attributes may have differed too.",
+    ...o.contrasts.map(
+      ({ axis, counts }) =>
+        `- ${axis[0]} ${counts[0]} / ${axis[1]} ${counts[1]}`,
+    ),
     "",
     "## Inferred direction",
     "",

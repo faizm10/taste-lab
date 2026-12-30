@@ -87,10 +87,33 @@ export function Board({
         <section>
           <h2>What you picked</h2>
           <p>
-            {o.decisive} favorites, {o.ties} ties and {o.skips} skips. The
-            prints above are your picks closest to the model’s estimate. The
-            palette samples your most frequent colors.
+            You picked a favorite {o.decisive}{" "}
+            {o.decisive === 1 ? "time" : "times"}, tied {o.ties} and skipped{" "}
+            {o.skips}. The gallery shows the model’s top matches among your
+            picks and the colors you chose most often.
           </p>
+          <details className="evidence">
+            <summary>See choice counts</summary>
+            <p>
+              Only decisive pairs that differed on each attribute count. Other
+              details may have changed at the same time.
+            </p>
+            {o.contrasts.map(({ axis, counts, total }) => (
+              <div className="contrast" key={axis[0]}>
+                <div>
+                  {axis[0]} · {counts[0]}
+                </div>
+                <div>
+                  {counts[1]} · {axis[1]}
+                </div>
+                <span>
+                  {total > 0 && (
+                    <i style={{ width: (100 * counts[0]) / total + "%" }} />
+                  )}
+                </span>
+              </div>
+            ))}
+          </details>
           <h2>What the model infers</h2>
           {priorities.length ? (
             <>

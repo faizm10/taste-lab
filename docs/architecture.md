@@ -6,7 +6,7 @@ Training starts with a curated pair. Full-batch Newton steps optimize L2-regular
 
 ## Locked evaluation
 
-A versioned localStorage record holds training pairs, an optional forecast matrix, test answers and any blind demonstration response. The last 8, 16 and 24 training prefixes each forecast the same eight held-out items before any is displayed. Locks are reproducible local state, not tamper-proof commitments. Probabilities are rounded to eight decimals. Restoring a save replays the sampler and verifies forecasts. Only pre-lock revision is possible. Reset deletes just this study. A detected competing write or unavailable storage switches the current tab to memory with a warning.
+A versioned localStorage record holds training pairs, an optional forecast matrix, test answers and any blind demonstration response. The first 8, 16 and 24 training pairs each forecast the same eight held-out items before any is displayed. Locks are reproducible local state, not tamper-proof commitments. Probabilities are rounded to eight decimals. Restoring a save replays the sampler and verifies forecasts. Only pre-lock revision is possible. Reset deletes just this study. A detected competing write or unavailable storage switches the current tab to memory with a warning.
 
 Score decisive test answers only. Compare the classifier (A breaks a 50% tie) to always A and its Brier score to a 0.5 forecast. Compare mean predicted winning probability with accuracy for aggregate calibration. Use a 95% Wilson interval as an approximate binomial summary, with a small, fixed and potentially correlated sample. Repeating the study after reset reuses fixtures.
 
@@ -31,3 +31,14 @@ TASTE.md and taste-profile.json contain aggregate observations, suggested tokens
 ## Blind comparison
 
 Brine has its own copy, wave plate and procedural tide symbol. A fixed cool, light, offset photographic site faces an alternative assembled from the signs of seven training weights. The latter uses the gallery palette table, the sign-selected type and layout, and a photographic or geometric lead. This is controlled template rendering. One random bit assigns sides locally on entry. Persist the assignment before showing either site. A choice, tie or skip reveals the mapping and never alters training or evaluation. The private export hides unvoted sides. Visitors can infer style from the board, so the test blinds the labels only.
+
+## Replication and interpretation
+
+A second seed (`npx tsx tests/benchmark.ts 2027`) reuses the same exam and generator with 400 new simulated users. Penalty 2 also had the lowest Brier score on this run, .1838 vs .1859 with penalty 1 and .1904 with penalty 4. Penalty 4 had slightly higher accuracy here, 72.16% vs 72.03%. The always-A baseline reached 50.75%. Mean confidence for penalty 2 was 70.94%.
+
+| Synthetic seed | 8 training pairs | 16 training pairs | 24 training pairs |
+| --- | ---: | ---: | ---: |
+|31|66.81%|71.38%|72.56%|
+|2027|67.00%|70.09%|72.03%|
+
+These summaries are accuracy on each run's fixed held-out choices. No fresh human or image population is represented. Raw attribute counts in the board and exports include only decisive pairs with different values on that axis. A vote can count on several axes. Other attributes may explain a marginal count, so inference uses the full multivariable fit.
