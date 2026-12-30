@@ -29,3 +29,9 @@ Open with a text-free art comparison. Alternate between original artwork, cans, 
 Show three prints before locking forecasts. On the board, the name, selected prints and sampled colors appear over 820ms. Skip animation when the visitor prefers reduced motion. The raw choice counts and model estimates have separate headings. The 1000 × 1200 share card draws 120 ellipses from learned weights and includes the profile name, aggregate test score and colors. Keep private votes and identifiers out.
 
 Preserve print typography, palettes and geometry across interface changes. The fictional Brine hotel pages have the same content, navigation and guide. Keep the site colors independent of interface ink. Reveal the mapping only after the blind vote.
+
+## Sketchbook
+
+[Bao To’s art archive](https://www.baothiento.com/art) pairs a quiet index of media with large, close-set images. His [project gallery](https://www.baothiento.com/work) lets a small caption carry the context. Use those ideas for a two-column study of actual choices. On phones, let the index wrap above the work.
+
+[His essay on creative collaboration](https://www.baothiento.com/writings/creative-autonomy) argues for keeping source material within reach throughout an experiment. Let someone edit a copy and toggle back to the source. [Chosen Care](https://www.baothiento.com/writings/chosen-care) also informed the distinction between a forecast and a person. Use concrete language about what someone picked. Let the visitor decide whether to keep a suggestion. All rendered examples and interface copy are original to Taste Lab.

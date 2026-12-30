@@ -13,8 +13,22 @@ The first six Taste Lab pull requests are integrated on `main`. No public releas
 | [9](https://github.com/faizm10/taste-lab/pull/9) | feat/taste-polish | 25cd5f2 | Raw evidence, replicated simulation, motion and compact-screen checks |
 | [10](https://github.com/faizm10/taste-lab/pull/10) | feat/taste-offline | 283e16e | Challenge download, tested with network disabled |
 | [11](https://github.com/faizm10/taste-lab/pull/11) | style/quiet-gallery | 35dff4a | Portfolio typography, responsive spacing, updated offline and share card fonts |
+| [12](https://github.com/faizm10/taste-lab/pull/12) | fix/taste-fonts | ae0a787 | Fontsource imports and browser smoke test for development |
+| [13](https://github.com/faizm10/taste-lab/pull/13) | feat/taste-formats | 1a88d0c | Six balanced formats and separate versioned saves |
+| [14](https://github.com/faizm10/taste-lab/pull/14) | feat/taste-restart | d617810 | Restart and export from either finished screen |
+| [15](https://github.com/faizm10/taste-lab/pull/15) | feat/taste-sketchbook | 49b7590 | Local gallery, original and remix comparison, brief export |
 
-## Verification
+## Mixed gallery verification
+
+Revision `49b7590` on macOS with the toolchain below. The release branch is `main`. This checkout keeps its existing directory name after the repository rename.
+
+- `npm run check` passed. `npm test` passed 9/9. `npm run test:dev` passed with both bundled variable fonts active in Chrome. The reported missing asset could not be reproduced consistently. The app now imports the packages’ CSS entry points.
+- `npm run build` passed with 4/4 static pages and a 2,087,617-byte self-contained challenge. `npm run e2e` passed 20/20 in 18.9 seconds. Both viewport suites include the original flows plus mixed and poster save isolation, restart, filtered training picks, remix, brief download, unchanged scores and accessibility checks.
+- Inspected all 32 rendered pairs on a deterministic path. Reviewed profile, restart, sketchbook and editor captures on desktop and phone, including a 320px-wide editor. Fixed a preview button label flagged by axe. Verification logs and synthetic browser captures are under ignored `artifacts/`.
+- In two synthetic runs of 400 simulated users, penalty 2 yielded 70.19% and 72.84% accuracy and .19202 and .18484 Brier loss. Compare within each seed. There is no measurement of real-world preference accuracy.
+- Sketchbook drafts are temporary. Save a brief before closing. The original poster edition still opens through Options. The standalone download uses the mixed study. The eight test pairs repeat on restart.
+
+## Earlier poster verification
 
 Revision `35dff4a` on macOS, Node 26.13.1, npm 11.20.0 and Next 16.5.3.
 
