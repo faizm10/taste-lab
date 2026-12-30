@@ -23,3 +23,7 @@ Run `npx tsx tests/benchmark.ts`. Seed 31, 400 synthetic logistic users with ind
 |4|72.25%|.1913|64.97%|
 
 Keep penalty 1 for sampling. Use 2 for forecasting because it minimizes simulation Brier loss and narrows the confidence gap with similar accuracy. No embeddings or trained visual encoder.
+
+## Identity
+
+TASTE.md and taste-profile.json contain aggregate observations, suggested tokens, inferred weights, uncertainty and held-out summaries. The magnitude of the fitted weight divided by its approximate standard deviation drives heuristic labels. Below 0.65 is unclear, below 1.5 is tentative, otherwise recurring. Names and starting tokens are creative interpretations. No name or token is a validated personality classification. Selected design colors and counts are observations. The same versioned fragment #challenge-v1 opens the study without sending any picks. Localhost links require a local server. The separate private session export includes raw answers and withholds unrevealed predictions.
