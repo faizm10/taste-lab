@@ -5,8 +5,9 @@ import "@fontsource-variable/inter/index.css";
 import "@fontsource-variable/manrope/index.css";
 import "./style.css";
 
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { images, site, title, description } from "./site";
+import { themeColors, themeScript } from "../lib/theme";
 
 export const metadata: Metadata = {
   metadataBase: site,
@@ -24,6 +25,12 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title, description, images },
 };
+export const viewport: Viewport = {
+  themeColor: (["light", "dark"] as const).map((theme) => ({
+    media: `(prefers-color-scheme: ${theme})`,
+    color: themeColors[theme],
+  })),
+};
 const schema = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
@@ -39,7 +46,11 @@ const schema = {
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    // The script below may add data-theme before React starts.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <script
           type="application/ld+json"
