@@ -120,4 +120,4 @@ The first GitHub run failed one older test, voting by key during the intro. With
 
 ## Drop video
 
-The README now has a second video, under the drop link. It is silent and 29.4 seconds long. Claude Code made the page at the end from the exported zip and a short brief, and its waiting time is shortened. The site tiles show fonts and colors instead of page pictures, because the Microlink limit was used up. It was filmed in light mode before the footer had its theme button.
+The README now leads with the drop page, and this video replaces the game video. It is silent and 29.4 seconds long. Claude Code made the page at the end from the exported zip and a short brief, and its waiting time is shortened. The site tiles show fonts and colors instead of page pictures, because the Microlink limit was used up. It was filmed in light mode before the footer had its theme button.
