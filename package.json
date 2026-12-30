@@ -34,5 +34,14 @@
     "prettier": "3.10.3",
     "tsx": "4.23.18",
     "typescript": "5.9.3"
+  },
+  "description": "A local visual preference study with adaptive design comparisons and portable profiles.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/faizm10/taste-lab.git"
+  },
+  "engines": {
+    "node": ">=22.13.0"
   }
 }
