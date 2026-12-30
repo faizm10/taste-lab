@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Download, Share2, X, RotateCcw, ArrowUpRight } from "lucide-react";
 import { markdown, profile, representatives } from "../lib/profile";
-import { type Session } from "../lib/study";
+import { type Session, challengeCode } from "../lib/study";
 import { download } from "../lib/download";
 import { Design, describe } from "./Design";
 import { Score } from "./Score";
@@ -179,7 +179,7 @@ export function Board({
             <X />
           </button>
           <h2 id="share-title">Share your taste</h2>
-          <Share profile={p} />
+          <Share profile={p} code={challengeCode(session)} />
         </dialog>
       )}
     </div>

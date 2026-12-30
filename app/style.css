@@ -604,3 +604,18 @@ th {
     transform: none;
   }
 }
+.study-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mode-link {
+  margin: -10px 0 -10px auto;
+  text-transform: lowercase;
+  font-size: 0.92em;
+}
+@media (max-width: 360px) {
+  .study-note {
+    font-size: 12px !important;
+  }
+}

@@ -19,8 +19,11 @@ const drinks: Record<number, string> = {
   22: "Yuzu",
   28: "Lime",
   30: "Cherry",
+  38: "Wild cherry",
 };
 const excerpts: Record<number, string> = {
+  39: "Sunlight through a cutting table reveals a second pattern in the weave. An afternoon in Lyon.",
+  45: "At the end of the season, the last scraps of silk become samples for the next collection.",
   2: "By first light the ridge was clear. We packed the last of our ropes and set out across the ice.",
   8: "A path through the pines, a cold wind off the fjord. Notes from the first week of winter.",
   11: "How do we find our way through a city? Three artists retrace their routes from memory.",

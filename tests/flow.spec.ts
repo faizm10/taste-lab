@@ -25,6 +25,7 @@ test("adaptive choices, revision, freeze, reload, score and reset", async ({
     page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), key);
   await page.goto("/");
   await shot("play");
+  await by("Switch to full").click();
   await by("Skip").click();
   await by("Undo").click();
   await by("Tie").click();
@@ -117,7 +118,12 @@ test("adaptive choices, revision, freeze, reload, score and reset", async ({
   await by("Reset study").click();
   await page.reload();
   await expect(by("Undo")).toBeDisabled();
-  expect(await saved()).toBeNull();
+  expect(await saved()).toMatchObject({
+    train: [],
+    answers: [],
+    lock: null,
+    run: 1,
+  });
   await page.goto(link);
   await page.reload();
   await expect(page.getByText(/Friend challenge/)).toBeVisible();
