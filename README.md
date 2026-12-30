@@ -6,6 +6,8 @@ https://github.com/user-attachments/assets/2455804c-36cd-4867-a4b6-7d036ae68f4a
 
 **[Play it now](https://tastelab.faizm.ca)**, free and with no account. Your picks stay on your device.
 
+Or [drop sites and images you love](https://tastelab.faizm.ca/drop) and answer six questions.
+
 When you’re done, export `TASTE.md` and give it to a coding agent to design in your style. The page in the video also used a short brief and supplied artwork.
 
 ## Run it locally

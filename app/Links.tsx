@@ -20,6 +20,8 @@ export function Links() {
     <div className="links">
       {!offline && (
         <>
+          <a href="/drop">drop your own</a>
+          <span aria-hidden>/</span>
           <a href="/about">about</a>
           <span aria-hidden>/</span>
         </>

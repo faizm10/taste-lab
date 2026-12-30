@@ -1,0 +1,402 @@
+.drop {
+  margin-top: clamp(40px, 8vh, 76px);
+}
+.drop h1 {
+  font-size: var(--question);
+  outline: none;
+}
+.drop .drop-lead {
+  text-transform: none;
+  max-width: 56ch;
+  margin-top: 6px;
+}
+.drop-box {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 26px;
+  border: 1.5px dashed #c9c2b2;
+  border-radius: 10px;
+  padding: 12px;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.drop-box.over {
+  background: #f3eedd;
+  border-color: var(--focus);
+}
+.drop-box figure {
+  margin: 0;
+  position: relative;
+  aspect-ratio: 4/3;
+  animation: drop-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.drop-box img,
+.drop-seen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 5px;
+  display: block;
+}
+.drop-box .drop-remove {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+}
+.drop-add {
+  flex-direction: column;
+  gap: 4px;
+  aspect-ratio: 4/3;
+  font: 500 14px/1.5 var(--label);
+  border-radius: 5px;
+  width: 100%;
+}
+.drop-box:not(.has) .drop-add {
+  grid-column: 1/-1;
+  aspect-ratio: auto;
+  min-height: min(300px, 42vh);
+}
+.drop-add:hover {
+  background: #f4f1e9;
+}
+.drop-add span {
+  font: 300 30px/1 var(--label);
+}
+.drop-add small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 450;
+}
+.drop-row {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.drop-row button:not(.primary),
+.drop-link button {
+  font: 500 14px/1 var(--label);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #cdc5b3;
+}
+.drop-row > span,
+.drop .drop-note {
+  font: 450 var(--small)/1.5 var(--label);
+  color: var(--muted);
+  text-transform: none;
+}
+.drop .drop-note {
+  margin-top: 12px;
+}
+.drop-seen {
+  list-style: none;
+  margin: 26px 0 24px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.drop-seen img {
+  aspect-ratio: 4/3;
+  height: auto;
+}
+.drop-swatches {
+  display: flex;
+  gap: 3px;
+  height: 22px;
+  margin-top: 8px;
+}
+.drop-swatches i {
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px #3b2e1018;
+  transform-origin: left;
+  animation: drop-fill 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.drop-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 22px;
+}
+.drop-pair button {
+  display: block;
+  text-align: left;
+  animation: drop-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.drop-pair button > span:last-child {
+  display: block;
+  margin-top: 8px;
+  font: 500 var(--small)/1.5 var(--label);
+  color: var(--muted);
+}
+.drop-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 344/252;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease-out;
+}
+.drop-pair button:hover .drop-frame {
+  transform: translateY(-3px);
+}
+.drop-row.small button {
+  font: inherit;
+  text-decoration: none;
+}
+.drop-row.small {
+  gap: 9px;
+  font: 500 var(--small)/1 var(--label);
+  color: var(--muted);
+  margin-top: 10px;
+}
+.drop-row.small span {
+  opacity: 0.55;
+}
+.drop-final {
+  margin-top: 22px;
+  animation: drop-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.drop h2 {
+  margin-top: 36px;
+}
+.drop pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #f3f0e8;
+  border-radius: 8px;
+  padding: 18px 20px;
+  font:
+    12.5px/1.65 ui-monospace,
+    Menlo,
+    monospace;
+  max-height: 340px;
+  overflow: auto;
+}
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes drop-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (max-width: 560px) {
+  .drop-box.has {
+    grid-template-columns: 1fr 1fr;
+  }
+  .drop-seen {
+    gap: 8px;
+  }
+  .drop-pair {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .drop h1 {
+    font-size: 23px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drop *,
+  .drop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* The study's website sample barely changes with spacing, so exaggerate it here. */
+.drop .sample:not(.tight) .web-copy {
+  transform: scale(0.82);
+  transform-origin: left center;
+}
+.drop .sample:not(.tight).axis-layout .web-copy {
+  transform-origin: center top;
+}
+.drop .sample:not(.tight) .web-main .motif {
+  transform: scale(0.72);
+}
+.drop .sample.tight .web-copy {
+  transform: scale(1.05);
+  transform-origin: left center;
+}
+.drop .sample.tight.axis-layout .web-copy {
+  transform: scale(1.08);
+  transform-origin: center top;
+}
+
+.drop-link {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 12px;
+}
+.drop-link input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  border-bottom: 1.5px solid #c9c2b2;
+  background: none;
+  font: 450 16px/1 var(--label);
+  color: var(--ink);
+  padding: 0 2px;
+  border-radius: 0;
+}
+.drop-link input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.drop-link input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.drop-site {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 5px;
+  padding: 4px 8px 4px 5px;
+  font: 500 12px/1.3 var(--label);
+  max-width: calc(100% - 16px);
+}
+.drop-box .drop-site img,
+.drop-seen .drop-site img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  border-radius: 3px;
+  aspect-ratio: auto;
+}
+.drop-seen li {
+  position: relative;
+}
+.drop-seen .drop-site {
+  position: static;
+  padding: 8px 0 0;
+  background: none;
+}
+.drop-wait {
+  aspect-ratio: 4/3;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font: 450 var(--small)/1.5 var(--label);
+  color: var(--muted);
+  background: #f3f0e8;
+  border-radius: 5px;
+  padding: 8px;
+  animation: drop-pulse 1.4s ease-in-out infinite alternate;
+}
+@keyframes drop-pulse {
+  to {
+    opacity: 0.55;
+  }
+}
+
+.drop-remove svg {
+  width: 24px;
+  height: 24px;
+  padding: 5px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+}
+.drop-link button:disabled {
+  opacity: 0.55;
+}
+.drop img.page {
+  object-position: top;
+}
+.drop-card {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4/3;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px #3b2e1018;
+  font: 500 34px/1 var(--label);
+}
+.drop-site > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.drop-seen dl {
+  margin: 10px 0 0;
+  font: 450 var(--small)/1.6 var(--label);
+}
+.drop-seen dl div {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 8px;
+}
+.drop-seen dt {
+  color: var(--muted);
+}
+.drop-seen dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 560px) {
+  .drop-seen {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 12px;
+  }
+}
+.drop-seen .drop-card {
+  height: auto;
+}
+
+/* The next step has to be obvious on every screen. */
+.drop .primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 550 15px/1 var(--label);
+  text-decoration: none;
+}
+.drop .primary:hover {
+  background: #57451f;
+}
+.drop .primary:disabled {
+  background: #e6e1d5;
+  color: var(--muted);
+  opacity: 1;
+}
+.drop .primary svg {
+  width: 16px;
+  height: 16px;
+}
+.drop-play {
+  margin-top: 36px;
+  padding: 22px 24px 24px;
+  border-radius: 10px;
+  background: #f3f0e8;
+}
+.drop .drop-play h2 {
+  margin: 0;
+}
+.drop-play p {
+  margin: 4px 0 16px;
+  text-transform: none;
+}
