@@ -55,7 +55,18 @@ export const unseen = [
   ["Zest", "Taste Fair", "Austin, US", "08 Aug", 6],
   ["Fold", "Fabric Research", "Como, IT", "Volume 02", 7],
 ] as const;
-export const briefs = [...studio, ...unseen];
+// A second bank of reserved briefs keeps consecutive exams disjoint.
+const alternate = [
+  ["Pico", "Harvest Club", "Lima, PE", "17 Oct", 6],
+  ["Bias", "Studio Journal", "Lyon, FR", "Volume 09", 7],
+  ["Plum", "Orchard Days", "Osaka, JP", "06–08 Jun", 6],
+  ["Satin", "Late Show", "Prague, CZ", "22 May", 7],
+  ["Pit", "Summer Soul", "Berlin, DE", "03 Aug", 6],
+  ["Silk", "Soft Forms", "Tokyo, JP", "Plate 08", 7],
+  ["Duo", "Fruit Fair", "Turin, IT", "18 May", 6],
+  ["Thread", "Atelier Notes", "Paris, FR", "Issue 03", 7],
+] as const;
+export const briefs = [...studio, ...unseen, ...alternate];
 export const opening = { id: 0, a: 99, b: 24 };
 export function bits(value: number) {
   return dimensions.map((_, i) => (value >> i) & 1);
@@ -200,6 +211,14 @@ export const byBrief: readonly Format[] = [
   "art",
   "site",
   "journal",
+  "can",
+  "journal",
+  "ticket",
+  "site",
+  "record",
+  "art",
+  "site",
+  "journal",
 ];
 // Artwork contains no type. For drinks and records, hold the typeface
 // constant within each pair. These votes give zero evidence on serif preference.
@@ -210,5 +229,44 @@ function mixedPair(pair: Pair) {
   return { id, a: (a & ~8) | type, b: (b & ~8) | type };
 }
 export const mixedPool = pool.map(mixedPair);
-export const heldOut = (edition: Edition) => (edition === 1 ? exam : mixedExam);
-const mixedExam = exam.map(mixedPair);
+
+// Consecutive Gray codes (including wraparound) change one mask. Each mask
+// changes the palette and separates all variants of every training family.
+// Rotate by family so the entire gallery doesn't change in the same way.
+export const deckCount = 64;
+const masks = [114, 85, 65, 67, 35, 84];
+function variant(pair: Pair, run: number): Pair {
+  const gray = run ^ (run >> 1);
+  const mask = masks.reduce(
+    (m, _, i) =>
+      gray & (1 << i) ? m ^ masks[(pair.id + i) % masks.length] : m,
+    0,
+  );
+  return { id: pair.id, a: pair.a ^ mask, b: pair.b ^ mask };
+}
+export function trainingPool(edition: Edition, run = 0) {
+  const base = edition === 1 ? pool : mixedPool;
+  return run ? base.map((pair) => variant(pair, run)) : base;
+}
+export function heldOut(edition: Edition, run = 0, quick = false) {
+  const bank = exam.map(({ id, a, b }) => {
+    const pair = { id: id + (run % 2) * exam.length, a, b };
+    return variant(edition === 1 ? pair : mixedPair(pair), run);
+  });
+  // Rotate the subset too. A short exam always covers four different media.
+  const order = [0, 1, 2, 3, 4, 5, 6, 7];
+  if (!quick && !run) return bank;
+  const start = (run >> 1) % 4;
+  const rotated = order.slice(start).concat(order.slice(0, start));
+  if (!quick) return rotated.map((i) => bank[i]);
+  const seen = new Set<Format>();
+  return rotated
+    .filter((i) => {
+      const f = byBrief[bank[i].id];
+      if (seen.has(f)) return false;
+      seen.add(f);
+      return true;
+    })
+    .slice(0, 4)
+    .map((i) => bank[i]);
+}

@@ -19,7 +19,10 @@ const result = await build({
   outfile: "challenge.js",
   minify: true,
   jsx: "automatic",
-  define: { "process.env.NODE_ENV": '"production"' },
+  define: {
+    "process.env.NODE_ENV": '"production"',
+    "process.env.SITE_URL": "undefined",
+  },
   loader: { ".woff2": "dataurl", ".woff": "dataurl", ".png": "dataurl" },
   plugins: [
     {
@@ -56,9 +59,10 @@ const notices = await Promise.all(
       pkg + "\n" + (await readFile(`node_modules/${pkg}/LICENSE`, "utf8")),
   ),
 );
-const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
+const html = `<!doctype html><html lang="en" data-challenge="challenge-v2"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>Taste Lab • Friend challenge</title>
 <style>${output(".css")}:root{${images.join("")}}</style></head>
 <body><div id="root"></div><script>${output(".js").replace(/<\/script/gi, "<\\/script")}</script>

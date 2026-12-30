@@ -63,18 +63,34 @@ function paint(canvas: HTMLCanvasElement, p: Profile) {
     );
   });
 }
-export function Share({ profile }: { profile: Profile }) {
+export function Share({ profile, code }: { profile: Profile; code: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [status, setStatus] = useState("");
   const url =
     location.protocol === "file:"
       ? ""
-      : new URL(`/#challenge-v${profile.edition}`, location.origin).href;
+      : new URL(`/#${code}`, location.origin).href;
   useEffect(() => {
     const el = canvas.current!;
     paint(el, profile);
     document.fonts.ready.then(() => paint(el, profile));
   }, [profile]);
+  async function offline() {
+    try {
+      const result = await fetch("/taste-challenge.html");
+      if (!result.ok) throw Error();
+      const html = (await result.text()).replace(
+        'data-challenge="challenge-v2"',
+        'data-challenge="' + code + '"',
+      );
+      if (!html.includes('data-challenge="' + code + '"')) throw Error();
+      download("taste-challenge.html", new Blob([html], { type: "text/html" }));
+    } catch {
+      setStatus(
+        "Could not prepare the offline challenge. Try again when connected.",
+      );
+    }
+  }
   async function copy() {
     try {
       await navigator.clipboard.writeText(url);
@@ -130,16 +146,16 @@ export function Share({ profile }: { profile: Profile }) {
             onFocus={(e) => e.currentTarget.select()}
           />
           {profile.edition === 2 && (
-            <a href="/taste-challenge.html" download="taste-challenge.html">
+            <button onClick={offline}>
               <Download />
               Download offline challenge
-            </a>
+            </button>
           )}
         </>
       ) : (
         <p>
-          Share the original HTML file to challenge a friend. Your choices are
-          stored separately.
+          Your choices stay on this device. The original HTML file always starts
+          with its original test.
         </p>
       )}
     </div>

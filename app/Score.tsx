@@ -2,10 +2,11 @@ import {
   report,
   decision,
   percent,
-  checkpoints,
+  stagesOf,
+  examOf,
   type Session,
 } from "../lib/study";
-import { briefs, exam } from "../lib/gallery";
+import { briefs } from "../lib/gallery";
 export function Score({ session }: { session: Session }) {
   const { final, baseline, stages } = report(session);
   if (!final)
@@ -30,7 +31,7 @@ export function Score({ session }: { session: Session }) {
         <summary>Check the predictions</summary>
         <p>
           Accuracy on the same unseen designs after{" "}
-          {checkpoints
+          {stagesOf(session)
             .map((k, i) => `${k} comparisons (${percent(stages[i]!.accuracy)})`)
             .join(", ")}
           .
@@ -50,7 +51,7 @@ export function Score({ session }: { session: Session }) {
             </tr>
           </thead>
           <tbody>
-            {exam.map(({ id }, i) => {
+            {examOf(session).map(({ id }, i) => {
               const p = session.lock![2][i];
               return (
                 <tr key={id}>

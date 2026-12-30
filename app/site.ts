@@ -1,0 +1,18 @@
+// Build-time only. Avoid advertising a local URL as the canonical production site.
+const address = process.env.SITE_URL?.trim();
+function parseSite(address: string) {
+  const url = new URL(address);
+  if (
+    !["http:", "https:"].includes(url.protocol) ||
+    url.href !== url.origin + "/"
+  )
+    throw Error(
+      "SITE_URL must be an HTTP(S) origin with no path or credentials.",
+    );
+  return url;
+}
+export const site = address ? parseSite(address) : undefined;
+export const title =
+  "Taste Lab — Visual Taste Test & Design Preference Profile";
+export const description =
+  "Compare art, packaging, websites and more. Test how well a local AI model predicts your picks and export a private design profile. No sign-up needed.";

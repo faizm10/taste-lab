@@ -3,10 +3,9 @@ import {
   dimensions,
   difference,
   opening,
-  pool,
+  trainingPool,
   byBrief,
   formats,
-  mixedPool,
   type Edition,
   type Vote,
 } from "./gallery";
@@ -51,8 +50,15 @@ export function fit(votes: Vote[], penalty = 1) {
   }
   return { weights, covariance: step().covariance };
 }
-export function nextPair(votes: Vote[], edition: Edition = 2) {
-  if (!votes.length) return edition === 1 ? opening : mixedPool[0];
+export function nextPair(votes: Vote[], edition: Edition = 2, run = 0) {
+  const candidates = trainingPool(edition, run);
+  if (!votes.length) {
+    if (!run) return candidates[0];
+    const choices = candidates.filter(
+      (p) => byBrief[p.id] === formats[run % formats.length],
+    );
+    return choices[Math.floor(run / formats.length) % choices.length];
+  }
   // Spend one comparison on each format per block, choosing the most
   // informative remaining pair within this constraint.
   const used = new Set(
@@ -66,7 +72,7 @@ export function nextPair(votes: Vote[], edition: Edition = 2) {
   const recent = votes.slice(-2).map((v) => briefs[v.id][4]);
   let best = opening,
     high = -1;
-  for (const pair of edition === 1 ? pool : mixedPool) {
+  for (const pair of candidates) {
     if (
       edition === 2 &&
       (used.has(byBrief[pair.id]) || byBrief[pair.id] === previous)
