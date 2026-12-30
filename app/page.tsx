@@ -1,5 +1,11 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -221,7 +227,8 @@ export default function Home() {
     if (overlay) dialog.current?.showModal();
     else dialog.current?.close();
   }, [overlay]);
-  useEffect(() => {
+  // Before paint, so a key pressed as the first pair appears is not missed.
+  useLayoutEffect(() => {
     function press(e: KeyboardEvent) {
       if (done || overlay || e.altKey || e.ctrlKey || e.metaKey || e.repeat)
         return;
