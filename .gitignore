@@ -1,0 +1,10 @@
+/.worktrees/
+/node_modules/
+/.next/
+/artifacts/
+/test-results/
+/playwright-report/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+.DS_Store
