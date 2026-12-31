@@ -226,7 +226,7 @@ function partRows(d: Design): Row[] {
     ),
     row(
       ["chart"],
-      `Charts: ${charts[d.chart]}. One color, with the accent on the single value that matters. Label values directly instead of using a legend.`,
+      `Charts: ${charts[d.chart]}. One color, with the accent on the single value that matters. Label values directly instead of using a legend. When the brief asks for a comparison, draw both in the same chart, the older one in a quieter tone. Don’t hide it behind a switch.`,
     ),
     row(
       [],

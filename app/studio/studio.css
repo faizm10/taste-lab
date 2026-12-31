@@ -691,6 +691,7 @@ body:has(> .st) {
 }
 .st-kinds section > div {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 4px;
   padding-bottom: 16px;

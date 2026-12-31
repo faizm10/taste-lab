@@ -193,3 +193,23 @@ Limits:
 - Six photographs are shared across all the pages.
 - The styles and suggested settings are written by hand, not drawn from research or testing. No designers have tried them yet.
 - Nobody has measured whether coding agents design better with the extra lines.
+
+## Studio instrument
+
+Branch `feat/studio-instrument`, on top of `feat/studio-playground`. Styles now differ in page frame, what leads, navigation, chart type and hover as well as color and type. Side panels resize and hide, suggestions show on the page before they are used, and each control says who chose its value. TASTE.md was rewritten for coding agents. Sample pages use 21 public domain pictures from the Cleveland Museum of Art, credited in NOTICE.md. The study, its model, its saves and replay are unchanged. Older profiles open unchanged. No package or analytics event was added.
+
+The dashboard’s Week button left “Energy used this month” in place. Week, Month and Year now change every label, figure and chart.
+
+An audit of all 112 page and style pairs on desktop and phone started at 328 findings: cut-off text, overlaps, sideways scrolling and low contrast. It now finds none, and also covers tablet width. It runs as part of the browser tests.
+
+Type check, 50 unit tests, the development font check, the production build, 121 browser tests, 9 analytics tests and 15 screenshot tests passed. In Safari’s engine, 31 tests passed. npm audit found nothing. The offline copy is 2,124,645 bytes and leaves out the Studio. Dragging a color slider kept a median of 17 ms a frame in desktop Chrome (slowest 5%: 20 ms). With the processor slowed four times it was 14 ms (slowest 5%: 33 ms). Opening another page took 43 ms, or 147 ms slowed. Captures were inspected at desktop, tablet and phone width, once in dark mode.
+
+[The experiment](docs/experiment.md) compares 30 pages built by three coding agents with and without the export.
+
+Limits:
+
+- Firefox would not start on this Mac, so nothing has been tested there. The new `browsers` job in GitHub Actions runs it.
+- Safari was tested through Playwright’s engine, not Safari itself. In its private windows, pictures can’t be stored, and the page says that work isn’t saved. Three clipboard and phone-only tests are skipped there.
+- Screenshot tests compare against macOS pictures, so they run locally and not on GitHub.
+- The audit does not measure text on top of pictures.
+- No physical devices and no screen reader were used. No designers have tried it.
