@@ -1,25 +1,25 @@
 /** What stood out when comparing each pair, good and bad. Written after looking at both pages. */
 export const notes: Record<string, string> = {
   "clinic-soft-ground-claude":
-    "The leaf became a back with a spine and two hands. The profile asks for one large picture drawn from the subject, and it changed what the page is about.",
+    "The leaf became a spine. The profile asks for one large picture drawn from the subject, and that changed what the page is about. The plain page has something this one lost: a clear warning about when to go to hospital instead.",
   "clinic-cold-press-claude":
-    "The labels hang in a column on the left, and red marks the one vertebra that hurts. The booking link is quieter than the green button it replaced, so someone in pain could miss it.",
+    "The labels hang in a column on the left, and one red vertebra shows where it hurts. The booking button is only an outline, so it is easier to miss than the green one.",
   "festival-loud-market-claude":
-    "The dark page already suits a film festival. The pink one is harder to mistake for another, and it reaches the program and prices sooner. The hard shadows the profile asked for never appeared.",
+    "The dark page already suits a film festival. The pink one is harder to mistake for another, and it reaches the program sooner.",
   "festival-night-shift-claude":
-    "The closest pair: both are black with amber light. The profile took away the glow and set the name across the whole screen, which leaves a lot of empty space under it.",
+    "The closest pair, since both are black with amber. The profile took away the glow and the italics, and put the date, place and price in one ruled row.",
   "logs-night-shift-claude":
-    "The headline is the same, word for word. Three rounded cards became ruled cells, and the blue-black turned warm.",
+    "The headline is the same, word for word. The rounded cards became ruled cells, and the sample output moved below the first facts.",
   "logs-cold-press-claude":
-    "Most tools like this look like the dark page. With the profile, the sample output is a ruled table in a serif, which some engineers will miss their monospaced font in.",
+    "Most tools like this look like the dark page. The pale one stands apart, but the output an engineer wants to see starts further down.",
   "shop-soft-ground-claude":
-    "Same mug, same controls. The profile gave it a scene, one color and a shape of its own, and the details moved to a second panel.",
+    "Same mug, same controls. The profile gave it a shape and a color of its own, at the cost of showing Slate as a pale gray.",
   "shop-loud-market-claude":
-    "The plain page is the better shop here. It lets you choose and buy on the first screen, while the loud one spends that space on the name.",
+    "The price, glazes and basket all stay near the top. The glazes suffer: Slate turned purple, and Oat turned peach. The hard shadows the profile asked for never appeared.",
   "foodbank-loud-market-claude":
-    "The missing driver became the headline. But the profile’s accent is green, so trouble no longer looks like trouble. The plain page uses red for it.",
+    "Both pages put the missing driver and the baby formula in red at the top. The profile’s own accent is green, so the agent added a red for warnings, as the file allows.",
   "foodbank-night-shift-claude":
-    "The parcels became 320 small squares, one each. The plain page marks trouble in red and yellow, which may read faster from across a room.",
+    "The parcels became 320 small squares, one each. The van times run into the names beside them, a fault the plain page doesn’t have.",
   "article-cold-press-claude":
     "The agent chose the same typeface without being told. What changed is the color, the hanging labels and a much smaller picture.",
   "article-soft-ground-claude":

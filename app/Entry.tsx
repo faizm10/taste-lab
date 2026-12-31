@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 import { ArrowRight } from "lucide-react";
+import { proof } from "../lib/entry";
 import { DesignSample } from "./Design";
 import { Compare } from "./Compare";
 import "./entry.css";
@@ -81,18 +82,38 @@ export function Entry({
         </a>
       </div>
       <p className="entry-more">
-        Have examples already?{" "}
-        <a href="/drop">Add sites and images you love</a>
+        Have examples already? <a href="/drop">Add sites and images you love</a>
       </p>
       <section className="entry-proof">
-        <h2>one request, with and without it</h2>
-        <p>PROOF</p>
+        <h2>one request, built twice</h2>
+        <p>
+          Claude Code made this shop page from the request alone, then again
+          with a taste profile. Nobody touched either page.
+        </p>
         <Compare
-          width={1280}
-          height={800}
-          before={{ src: "/showcase/BEFORE.webp", alt: "" }}
-          after={{ src: "/showcase/AFTER.webp", alt: "" }}
+          start={29}
+          width={1000}
+          height={640}
+          before={{
+            src: "/showcase/shop-soft-ground-claude-none.webp",
+            alt: "The shop page from the request alone",
+          }}
+          after={{
+            src: "/showcase/shop-soft-ground-claude-export.webp",
+            alt: "The shop page with the Soft ground profile",
+          }}
         />
+        <dl>
+          {proof.map(([says, does]) => (
+            <div key={says}>
+              <dt>{says}</dt>
+              <dd>{does}</dd>
+            </div>
+          ))}
+        </dl>
+        <a className="entry-all" href="/showcase">
+          See all six requests, with scores and misses <ArrowRight />
+        </a>
       </section>
     </div>
   );

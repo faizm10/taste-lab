@@ -10,16 +10,17 @@ export function Compare({
   width,
   height,
   names = ["without", "with TASTE.md"],
-  eager,
+  start = 35,
 }: {
   before: Shot;
   after: Shot;
   width: number;
   height: number;
   names?: [string, string];
-  eager?: boolean;
+  /** Where the line begins, from 0 to 100. */
+  start?: number;
 }) {
-  const [at, setAt] = useState(50);
+  const [at, setAt] = useState(start);
   const picture = ({ src, alt }: Shot, name: string) => (
     // The files are already sized and compressed, and the offline build has no image server.
     // eslint-disable-next-line @next/next/no-img-element
@@ -29,7 +30,7 @@ export function Compare({
       alt={alt}
       width={width}
       height={height}
-      loading={eager ? undefined : "lazy"}
+      loading="lazy"
       decoding="async"
       draggable={false}
     />

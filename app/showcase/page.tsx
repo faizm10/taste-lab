@@ -10,7 +10,7 @@ import {
   type Example,
   type Profiles,
 } from "./Examples";
-import { Judged, Measured } from "./Results";
+import { Judged, Measured, Rounds, Short } from "./Results";
 import "./showcase.css";
 
 const title = "Showcase — Taste Lab";
@@ -57,6 +57,7 @@ export default function Showcase() {
           edited the pages, and every pair is here, including the ones that went
           badly. Drag to compare.
         </p>
+        <Short />
         {Object.entries(briefs).map(([id, brief]) => (
           <ExampleView
             key={id}
@@ -73,6 +74,10 @@ export default function Showcase() {
         <section>
           <h2>What two pages look like to a judge</h2>
           <Judged />
+        </section>
+        <section>
+          <h2>What we changed along the way</h2>
+          <Rounds />
         </section>
         <section id="method">
           <h2>How it was done, and what it can’t show</h2>
@@ -97,6 +102,10 @@ export default function Showcase() {
             <li>
               We made the profiles, the requests and the export. Each page was
               made once, so a single pair can be luck.
+            </li>
+            <li>
+              The judge that is Claude Opus comes from the same family as Claude
+              Code, and may favor pages like its own.
             </li>
             <li>
               The agents couldn’t open a browser. With one, they might catch

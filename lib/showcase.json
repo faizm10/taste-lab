@@ -162,7 +162,7 @@
      "name": "accent",
      "value": "#a8321c",
      "without": 0,
-     "with": 1
+     "with": 0
     },
     {
      "name": "corners",
@@ -185,7 +185,7 @@
    ],
    "match": [
     0.48,
-    1
+    0.9
    ],
    "faults": [
     1,
@@ -235,7 +235,7 @@
      "name": "shadows",
      "value": "hard offset",
      "without": 0,
-     "with": 0
+     "with": 1
     },
     {
      "name": "heading case",
@@ -246,11 +246,11 @@
    ],
    "match": [
     0.14,
-    0.9
+    1
    ],
    "faults": [
     0,
-    0
+    1
    ],
    "missing": [
     [],
@@ -311,7 +311,7 @@
    ],
    "faults": [
     0,
-    0
+    1
    ],
    "missing": [
     [],
@@ -494,7 +494,7 @@
    ],
    "faults": [
     0,
-    0
+    1
    ],
    "missing": [
     [],
@@ -612,7 +612,7 @@
    ],
    "match": [
     0.35,
-    0.8
+    0.87
    ],
    "faults": [
     0,
@@ -673,7 +673,7 @@
    ],
    "match": [
     0.24,
-    0.9
+    1
    ],
    "faults": [
     0,
@@ -738,7 +738,7 @@
    ],
    "faults": [
     0,
-    1
+    0
    ],
    "missing": [
     [],
@@ -821,12 +821,12 @@
     },
     "export": {
      "pages": 12,
-     "match": 0.95,
-     "accessible": 9,
-     "faults": 7,
+     "match": 0.96,
+     "accessible": 7,
+     "faults": 9,
      "overflow": 0,
      "complete": 12,
-     "habits": 0.4
+     "habits": 0.7
     }
    },
    "half": {
@@ -850,12 +850,12 @@
     },
     "export": {
      "pages": 6,
-     "match": 0.95,
-     "accessible": 5,
-     "faults": 1,
+     "match": 0.98,
+     "accessible": 4,
+     "faults": 4,
      "overflow": 0,
      "complete": 6,
-     "habits": 0.5
+     "habits": 0.8
     }
    }
   }
@@ -864,18 +864,18 @@
   "claude": {
    "none": {
     "quality": {
-     "won": 1,
-     "lost": 11,
+     "won": 4,
+     "lost": 8,
      "even": 0
     },
     "original": {
-     "won": 12,
+     "won": 11,
      "lost": 0,
-     "even": 0
+     "even": 1
     },
     "brief": {
-     "won": 0,
-     "lost": 10,
+     "won": 2,
+     "lost": 8,
      "even": 2
     },
     "taste": {
@@ -886,9 +886,9 @@
    },
    "sentence": {
     "quality": {
-     "won": 2,
-     "lost": 4,
-     "even": 0
+     "won": 1,
+     "lost": 3,
+     "even": 2
     },
     "original": {
      "won": 4,
@@ -896,8 +896,8 @@
      "even": 0
     },
     "brief": {
-     "won": 1,
-     "lost": 3,
+     "won": 2,
+     "lost": 2,
      "even": 2
     },
     "taste": {
@@ -907,5 +907,25 @@
     }
    }
   }
- }
+ },
+ "rounds": [
+  {
+   "match": 0.94,
+   "fits": 8,
+   "quality": null,
+   "brief": null
+  },
+  {
+   "match": 0.95,
+   "fits": 12,
+   "quality": 1,
+   "brief": 0
+  },
+  {
+   "match": 0.96,
+   "fits": 12,
+   "quality": 4,
+   "brief": 2
+  }
+ ]
 }

@@ -7,8 +7,14 @@ import { join } from "node:path";
 import data from "../lib/showcase.json";
 import { agents, everywhereCommand, line, projectCommand } from "../lib/agents";
 import { checks } from "../lib/studio";
-import { openFile, skillFile, tokensJson } from "../lib/studio-export";
+import {
+  openFile,
+  skillFile,
+  studioFile,
+  tokensJson,
+} from "../lib/studio-export";
 import { isSample, sampleProfile, samples } from "../lib/showcase-profiles";
+import { proof } from "../lib/entry";
 import { briefs, cells, promptFor, runs } from "../benchmark/plan";
 
 test("sample profiles repeat, pass contrast and open from their files", () => {
@@ -71,4 +77,8 @@ test("the skill has the fields every agent needs, and the commands work", () => 
     everywhereCommand("a-skill.zip", agents.codex.skills),
     /^mkdir -p ~\/\.agents\/skills && unzip -o \S+ -d ~\/\.agents\/skills$/,
   );
+});
+test("the start page quotes the file that made its example", () => {
+  const file = studioFile(sampleProfile("soft-ground"));
+  for (const [says] of proof) assert.ok(file.includes(says), says);
 });
