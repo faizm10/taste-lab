@@ -18,7 +18,6 @@ import {
   follow,
   fonts,
   fontOf,
-  matchBoard,
   newProfile,
   ownFont,
   palette,
@@ -32,11 +31,13 @@ import {
   complete,
   cleanBrief,
   groupNames,
+  groups,
   projects,
   valueOf,
   fields,
   type BoardItem,
 } from "../lib/studio";
+import { applyLook, lookParts, wearLook } from "../lib/studio-look";
 import {
   openFile,
   studioFile,
@@ -191,18 +192,118 @@ test("the board fills in what was not chosen by hand", () => {
       item(["#0c0c12", "#dd3300"], 0.15),
     ],
   };
-  p = matchBoard(p);
+  p = applyLook(p, lookParts(p));
   assert.equal(p.design.accent, "#0044cc");
   assert.equal(p.design.display, "fraunces");
-  assert.equal(p.design.controls, "pill");
+  // Only its type was ticked, so its round buttons stay behind.
+  assert.equal(p.design.controls, "match");
   assert.ok(toLch(p.design.paper).L < 0.5);
   assert.equal(p.origins.paper, "taste");
   assert.equal(p.taste!.references.length, 0);
+  assert.deepEqual(
+    [p.design.weight, p.design.italic, p.origins.space],
+    [500, false, undefined],
+  );
   const file = studioFile(p);
   assert.match(
     file,
     /### a\.com\n\n- https:\/\/a\.com\/\n- Take from it: type\n- My note: Warm\n/,
   );
+});
+
+const site = (background: string, more = {}) => ({
+  url: "https://a.com/",
+  logo: null,
+  style: {
+    heading: null,
+    body: null,
+    background,
+    text: "#223344",
+    accents: ["#cc2255"],
+    corners: "square" as const,
+    centered: true,
+    ...more,
+  },
+});
+test("references change only what they show, and keep a mix and hand-set values", () => {
+  const mixed = edit(
+    newProfile("Mine"),
+    styles.brutalist.design,
+    undefined,
+    "style",
+    "brutalist",
+  );
+  // A picture shows color, and nothing about type, layout or anything else.
+  const poster = { ...mixed, board: [item(["#f4f0e8", "#0a7a55"], 0.9)] };
+  assert.deepEqual(lookParts(poster), ["color"]);
+  const used = applyLook(poster, ["color"]);
+  for (const f of fields)
+    if (!(groups.color as readonly string[]).includes(f)) {
+      assert.equal(used.design[f], mixed.design[f], f);
+      assert.equal(used.from?.[f], "brutalist", f);
+    }
+  assert.equal(used.origins.paper, "taste");
+  assert.equal(used.design.paper, "#f4f0e8");
+  assert.equal(used.design.accent, "#0a7a55");
+  // A poster that is mostly one strong color keeps it as the background.
+  const red = { ...mixed, board: [item(["#e2543a", "#ffffff"], 0.62)] };
+  assert.equal(applyLook(red, ["color"]).design.paper, "#e2543a");
+  // A site says exactly which colors and corners it uses.
+  const one = {
+    ...mixed,
+    board: [item(["#fffaf0", "#cc2255"], 0.95, { site: site("#fffaf0") })],
+  };
+  const whole = applyLook(one, lookParts(one));
+  assert.equal(whole.design.paper, "#fffaf0");
+  assert.equal(whole.design.ink, "#223344");
+  assert.equal(whole.design.accent, "#cc2255");
+  assert.equal(whole.design.radius, 0);
+  assert.equal(whole.design.align, "center");
+  assert.deepEqual(reset(whole, ["paper"]).design.paper, "#fffaf0");
+  // Set by hand: a dark background stays, and so does the side it is on.
+  const own = applyLook(
+    edit(one, { paper: "#101010", ink: "#fafafa" }),
+    lookParts(one),
+  );
+  assert.equal(own.design.paper, "#101010");
+  assert.equal(own.design.ink, "#fafafa");
+  // Only for shops, and marked as borrowed there.
+  const shop = applyLook(one, ["color"], 1, "shop");
+  assert.deepEqual(shop.design, one.design);
+  assert.equal(shop.projects.shop?.paper, "#fffaf0");
+  assert.equal(shop.lent?.shop?.paper, "taste");
+  assert.equal(shop.taste, one.taste);
+});
+
+test("ticks limit what a reference lends, and nothing to lend changes nothing", () => {
+  const p = newProfile("Mine");
+  const at = (take: BoardItem["take"]) => ({
+    ...p,
+    board: [
+      item(["#101018", "#ff5500"], 0.15, { take, site: site("#101018") }),
+    ],
+  });
+  assert.deepEqual(lookParts(at(["color"])), ["color"]);
+  assert.deepEqual(lookParts(at(["layout"])), ["layout", "corners"]);
+  for (const none of [at(["mood", "imagery"]), p]) {
+    assert.deepEqual(lookParts(none), []);
+    assert.deepEqual(applyLook(none, []).design, p.design);
+  }
+  // Learning only the layout leaves color open instead of guessing it.
+  const layout = applyLook(at(["layout"]), ["layout"]);
+  assert.deepEqual([layout.taste!.colors, layout.taste!.pairs], [[], []]);
+  assert.equal(reset(layout, ["paper"]).design.paper, start.paper);
+  assert.ok(studioFile(layout).length > 500);
+  // Black and white pictures don’t borrow a color.
+  const gray = item(["#fafafa", "#111111"], 0.9);
+  gray.measured.vivid = 0;
+  const plain = applyLook({ ...p, board: [gray] }, ["color"]);
+  assert.ok(toLch(plain.design.accent).C < 0.05);
+  // A partial amount stays readable.
+  for (const amount of [0.1, 0.5, 1]) {
+    const d = wearLook(at([]), lookParts(at([])), amount);
+    assert.ok(contrast(d.ink, d.paper) >= 4.5, String(amount));
+  }
 });
 
 test("both token files say the same as the preview and use valid values", () => {

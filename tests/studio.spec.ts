@@ -156,8 +156,14 @@ test("references are added, described, reordered and matched", async ({
   await note.press("Enter");
   await accessible(page);
   const before = await token(page, "--color-paper");
-  await by(page, "match the design to these").click();
-  expect(await token(page, "--color-paper")).not.toBe(before);
+  // Adding them tried them on. Leaving puts everything back.
+  await page.locator(".st-trying").getByText("leave").click();
+  const plain = await token(page, "--color-paper");
+  await by(page, "try these on").click();
+  expect(await token(page, "--color-paper")).toBe(before);
+  expect(before).not.toBe(plain);
+  await page.locator(".st-trying").getByText("use it").click();
+  expect(await token(page, "--color-paper")).toBe(before);
   await page.waitForTimeout(700);
   if (browserName === "webkit") {
     // Test windows in Safari’s engine are private, and those can’t store pictures.
@@ -414,6 +420,7 @@ test("the files match the screen and open again", async ({ page }) => {
   await side(page, "references");
   await page.locator("input[type=file][multiple]").setInputFiles(examples[0]);
   await expect(page.locator(".st-board img")).toHaveCount(1);
+  await page.locator(".st-trying").getByText("leave").click();
   await side(page, "design");
   await exact(page, "contrast", "80");
   const line = await token(page, "--color-line");
@@ -448,7 +455,7 @@ test("the files match the screen and open again", async ({ page }) => {
   const json = await grab("download it alone");
   await page.keyboard.press("Escape");
   await by(page, "studio, all profiles").click();
-  const input = page.locator("input[type=file]");
+  const input = page.getByLabel("Profile file");
   await input.setInputFiles({
     name: "x.json",
     mimeType: "application/json",
@@ -718,7 +725,7 @@ test("a profile saved before the newer choices opens unchanged", async ({
     radius: 12,
     space: 1.25,
   };
-  await page.locator("input[type=file]").setInputFiles({
+  await page.getByLabel("Profile file").setInputFiles({
     name: "design-tokens.json",
     mimeType: "application/json",
     buffer: Buffer.from(
@@ -898,4 +905,130 @@ test("the showcase compares every pair and opens a profile to remix", async ({
   await clinic.getByRole("link", { name: /remix cold press/ }).click();
   await expect(page.getByLabel("Profile name")).toHaveValue("Cold press");
   expect(await token(page, "--color-paper")).toBe("#e6ecf0");
+});
+
+/** Drops files or a link the way a browser hands them over. */
+const drop = (page: Page, target: string, things: string[] | string) =>
+  page.evaluate(
+    async ([target, things]) => {
+      const data = new DataTransfer();
+      if (typeof things === "string") data.setData("text/uri-list", things);
+      else
+        for (const url of things) {
+          const blob = await (await fetch(url)).blob();
+          data.items.add(new File([blob], "a.jpg", { type: "image/jpeg" }));
+        }
+      const fire = (type: string) =>
+        document.querySelector(target as string)!.dispatchEvent(
+          new DragEvent(type, {
+            bubbles: true,
+            cancelable: true,
+            dataTransfer: data,
+          }),
+        );
+      fire("dragover");
+      await new Promise((r) => setTimeout(r, 50));
+      const shown = !!document.querySelector("[data-over]");
+      fire("drop");
+      return shown;
+    },
+    [target, things] as const,
+  );
+const picture = "/drop/example1.jpg";
+const page1 =
+  "\n<html><body style='background:#101820;color:#fff;font:18px Inter'><h1 style='font:600 64px Fraunces;text-align:center'>Hello there</h1><p>Some words to read on this page.</p></body></html>";
+
+test("dropping something of yours tries it on, and only using it keeps it", async ({
+  page,
+}, info) => {
+  await page.goto("/studio");
+  await by(page, "brutalist").click();
+  await side(page, "styles");
+  const [paper, radius] = [
+    await token(page, "--color-paper"),
+    await token(page, "--radius-md"),
+  ];
+  const bar = page.locator(".st-trying");
+  expect(await drop(page, ".st-canvas", [picture])).toBe(true);
+  await expect(bar).toContainText("trying yours");
+  await expect(page.locator(".st-over")).toHaveCount(0);
+  expect(await token(page, "--color-paper")).not.toBe(paper);
+  // A picture says nothing about corners, so the style keeps them.
+  expect(await token(page, "--radius-md")).toBe(radius);
+  await expect(page.locator(".st-parts label")).toHaveText(["color"]);
+  await accessible(page);
+  await fits(page);
+  await page.screenshot({ path: `artifacts/${info.project.name}-yours.png` });
+  await bar.getByText("leave").click();
+  expect(await token(page, "--color-paper")).toBe(paper);
+  // The keyboard reaches the same thing.
+  const card = by(page, "try yours on");
+  await card.focus();
+  await page.keyboard.press("Enter");
+  await expect(card).toHaveAttribute("aria-pressed", "true");
+  const tried = await token(page, "--color-paper");
+  await bar.getByText("use it").click();
+  expect(await token(page, "--color-paper")).toBe(tried);
+  await by(page, "Undo").click();
+  expect(await token(page, "--color-paper")).toBe(paper);
+  // One step, so the reference is still there.
+  await expect(card).toBeVisible();
+  await page.getByRole("button", { name: "Open image 1" }).click();
+  await expect(page.getByText("what to take from it")).toBeVisible();
+});
+
+test("a slow site doesn’t interrupt another style, and a bad link stays put", async ({
+  page,
+}) => {
+  let answer = () => {};
+  const wait = new Promise<void>((r) => (answer = r));
+  await page.route("**/api/site", async (r) => {
+    await wait;
+    await r.fulfill({ contentType: "text/plain", body: page1 });
+  });
+  await scratch(page);
+  await side(page, "styles");
+  const field = page.getByRole("textbox", { name: "Link to a site you love" });
+  await field.fill("nonsense");
+  await field.press("Enter");
+  await expect(page.locator(".st-note")).toContainText("doesn’t look like");
+  await expect(field).toHaveValue("nonsense");
+  await field.fill("");
+  await drop(page, ".st-canvas", "https://example.com/");
+  await expect(page.getByText("reading example.com")).toBeVisible();
+  await page.locator(".st-shelf button").first().click();
+  const bar = page.locator(".st-trying");
+  await expect(bar).toContainText("trying swiss");
+  answer();
+  await expect(page.getByText(/^Added to your own/)).toBeVisible();
+  await expect(bar).toContainText("trying swiss");
+  await by(page, "try yours on").click();
+  await expect(bar).toContainText("trying yours");
+  expect(await token(page, "--color-paper")).toBe("#101820");
+  expect(await token(page, "--font-display")).toContain("Fraunces");
+});
+
+test("the start screen opens on the look of what was dropped", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  await expect(by(page, "start from scratch")).toBeEnabled();
+  const field = page.getByRole("textbox", { name: "Link to a site you love" });
+  await field.fill("nonsense");
+  await field.press("Enter");
+  await expect(page.locator(".st-start [role=alert]")).toContainText(
+    "doesn’t look like",
+  );
+  await fits(page);
+  expect(await drop(page, ".st-start main", [picture])).toBe(true);
+  await expect(page.locator(".st-trying")).toContainText("trying yours");
+  await expect(by(page, "Undo")).toBeEnabled();
+  await page.locator(".st-trying").getByText("use it").click();
+  await by(page, "studio, all profiles").click();
+  // A choice made without dragging works too.
+  await page
+    .locator(".st-start input[accept='image/*']")
+    .setInputFiles(examples);
+  await expect(page.locator(".st-trying")).toContainText("trying yours");
+  await expect(page.locator(".st-yours li")).toHaveCount(3);
 });

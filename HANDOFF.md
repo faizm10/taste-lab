@@ -227,3 +227,13 @@ Branch `feat/proof`, from `651a257`. The audit of the live site found that the S
 **Checks.** Type checking, 55 unit tests and the production build passed. 131 desktop and phone tests passed with 3 skipped. 36 passed in Safari’s engine with 3 skipped, 9 analytics tests, 15 visual comparisons with no picture changed, and the development font check. Looked at the start page, showcase, walkthrough, suggestions and export at 1280, 820 and 390px.
 
 **Not verified.** Firefox runs only in hosted checks. No physical phone or screen reader was used. The commands in the export window were tested in a shell on macOS, not on Linux. Nobody new to the Studio has tried the walkthrough.
+
+## Your own sites and images in the Studio
+
+Branch `feat/studio-yours`, on top of `feat/proof`. Dropped, pasted or chosen sites and images are tried on the page like a style, from the styles panel, anywhere in the workspace or the Studio start screen. `lib/studio-look.ts` replaces `matchBoard`, which overwrote mixed styles, changed the design at once and ignored the ticks on a reference.
+
+**Choices.** Images only show color. Sites also show heading and text fonts, corners and centering. The background is the color that covers most of the references. When most of them are sites, it is a site’s own background. Unknown fonts become the closest kind we have. The design panel is locked while something is tried, as with styles. A reference that finishes loading during other work waits instead of taking over. A result from the drop page now also keeps a site’s heading weight and letter spacing when it opens in the Studio.
+
+**Checks.** Type checking, 57 unit tests and the production build passed. 137 desktop and phone tests passed with 3 skipped, 39 in Safari’s engine with 3 skipped, and 9 analytics tests. One visual picture, the workspace, was reviewed and updated for the new panel. Looked at 1280px in light and dark, 820px and 390px. One real link, nextjs.org, was read and tried on in under four seconds.
+
+**Not verified.** Dragging was tested with simulated browser events, not a real pointer from another window. Firefox runs only in hosted checks. No physical phone was used.

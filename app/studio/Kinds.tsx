@@ -167,6 +167,7 @@ export function Kinds({
                             {
                               tip: "Suggested",
                               style: "From a style",
+                              taste: "From your references",
                               set: "Set by you",
                             }[p.lent?.[x]?.[f] ?? "set"]
                           }
@@ -176,6 +177,7 @@ export function Kinds({
                               {
                                 tip: "suggested",
                                 style: "from a style",
+                                taste: "from your references",
                                 set: "set by you",
                               }[p.lent?.[x]?.[f] ?? "set"]
                             }

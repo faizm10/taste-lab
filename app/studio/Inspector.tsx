@@ -775,7 +775,9 @@ export function Inspector({
             says:
               lent === "tip"
                 ? `Suggested for ${name}.`
-                : `From a style, for ${name}.`,
+                : lent === "taste"
+                  ? `From your references, for ${name}.`
+                  : `From a style, for ${name}.`,
             does: "Press to keep it as yours.",
             act: () => keep(f, view),
           }

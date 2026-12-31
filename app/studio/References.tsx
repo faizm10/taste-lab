@@ -6,13 +6,13 @@ import { fromStyle } from "../../lib/reference";
 import { readImage } from "../../lib/read-image";
 import {
   boardLimit,
-  matchBoard,
   takes,
   type BoardItem,
   type Profile,
   type Take,
 } from "../../lib/studio";
 import { Entry } from "./controls";
+import { privacy } from "./Yours";
 import type { Change } from "./useProfile";
 
 const drag = "application/x-taste-reference";
@@ -29,6 +29,8 @@ export function useReferences(
   const board = useRef(p.board);
   board.current = p.board;
   const busy = useRef(0);
+  /** Grows each time something has been read and added. */
+  const [arrived, setArrived] = useState(0);
   const room = () => boardLimit - board.current.length - busy.current;
   const full = `The board holds ${boardLimit}. Remove one to add another.`;
   const add = (made: Omit<BoardItem, "id" | "take" | "note">) =>
@@ -46,17 +48,20 @@ export function useReferences(
   async function addFiles(list: FileList | File[]) {
     const files = [...list].slice(0, Math.max(0, room()));
     let failed = 0;
+    let added = 0;
     const over = list.length > files.length;
     busy.current += files.length;
     for (const file of files) {
       try {
         if (file.size > 25e6) throw Error();
         add(await readImage(file));
+        added++;
       } catch {
         failed++;
       }
       busy.current--;
     }
+    if (added) setArrived((n) => n + 1);
     const notes = [
       failed &&
         `${failed === 1 ? "One file" : `${failed} files`} couldn’t be added. Use a JPG, PNG or WebP under 25 MB.`,
@@ -94,13 +99,14 @@ export function useReferences(
           picture?.measured ?? (site?.style ? fromStyle(site.style) : null);
         busy.current--;
         setWaiting((old) => old.filter((u) => u !== url));
-        if (site && measured)
+        if (site && measured) {
+          setArrived((n) => n + 1);
           add({
             measured,
             image: picture?.image,
             site: { url, logo: site.logo, style: site.style },
           });
-        else
+        } else
           say(
             `${hostOf(url)} couldn’t be read. Add a screenshot of it instead.`,
           );
@@ -108,9 +114,9 @@ export function useReferences(
     );
     return take.length > 0;
   }
-  return { waiting, addFiles, addLinks };
+  return { waiting, arrived, addFiles, addLinks };
 }
-function Picture({ r }: { r: BoardItem }) {
+export function Picture({ r }: { r: BoardItem }) {
   return r.image ? (
     <img
       src={r.image.url}
@@ -127,14 +133,22 @@ export function References({
   change,
   say,
   adding: { waiting, addFiles, addLinks },
+  open,
+  setOpen,
+  trying,
+  onTry,
 }: {
   p: Profile;
   change: Change;
   say: (note: string) => void;
   adding: ReturnType<typeof useReferences>;
+  open: string | null;
+  setOpen: (id: string | null) => void;
+  trying: boolean;
+  /** Shows the look on the page, before anything changes. */
+  onTry: () => void;
 }) {
   const [link, setLink] = useState("");
-  const [open, setOpen] = useState<string | null>(null);
   const [over, setOver] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const { board } = p;
@@ -332,22 +346,18 @@ export function References({
         <p className="st-hint">
           {board.length
             ? "Open one to say what to take from it. Drag to reorder."
-            : "Add sites and images you want this to feel like. Images stay in this browser. For a link, our server reads the page and Microlink takes its picture. We don’t save either."}
+            : `Add sites and images you want this to feel like. ${privacy}`}
         </p>
       )}
       {board.length > 0 && (
         <div className="st-match">
-          <button
-            className="st-link"
-            onClick={() => {
-              change(matchBoard);
-              say("Matched to your references. Anything you set stayed.");
-            }}
-          >
-            match the design to these
+          <button className="st-link" aria-pressed={trying} onClick={onTry}>
+            try these on
           </button>
           <p className="st-hint">
-            Only fills in what you haven’t set yourself.
+            Uses color, type and layout. Ticks above limit what each one lends.
+            Imagery, mood and notes go to your agent. What you set yourself
+            stays.
           </p>
         </div>
       )}
