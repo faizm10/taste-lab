@@ -113,12 +113,18 @@ export function Drop() {
   const [link, setLink] = useState("");
   const [note, setNote] = useState("");
   const [over, setOver] = useState(false);
+  // The page arrives before its code, and an earlier click would be lost.
+  const [ready, setReady] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  // The field keeps its own text, so a link typed before the code loads survives.
+  const field = useRef<HTMLInputElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
   const opened = useRef(false);
   const visit = useRef(0);
   useEffect(() => {
+    setReady(true);
+    setLink(field.current?.value ?? "");
     if (!opened.current) track("drop_opened");
     opened.current = true;
   }, []);
@@ -193,6 +199,7 @@ export function Drop() {
     const turn = visit.current;
     const list = fresh.slice(0, room);
     setLink("");
+    if (field.current) field.current.value = "";
     setNote("");
     // Trying again replaces the earlier failure.
     setPending((old) => [
@@ -436,6 +443,7 @@ export function Drop() {
               {room > 0 && (
                 <button
                   className="drop-add"
+                  disabled={!ready}
                   onClick={() => input.current?.click()}
                 >
                   <span aria-hidden>+</span>
@@ -474,7 +482,8 @@ export function Drop() {
               }}
             >
               <input
-                value={link}
+                ref={field}
+                defaultValue={link || undefined}
                 onChange={(e) => setLink(e.target.value)}
                 placeholder="or paste a website link"
                 aria-label="Website link"
@@ -501,7 +510,11 @@ export function Drop() {
                 {busy ? "reading…" : "continue"}
                 <ArrowRight />
               </button>
-              {empty && <button onClick={examples}>try it with ours</button>}
+              {empty && (
+                <button disabled={!ready} onClick={examples}>
+                  try it with ours
+                </button>
+              )}
               {refs.length === 1 && !busy && <span>one more to compare</span>}
             </div>
             <p className="drop-note" role="status">
