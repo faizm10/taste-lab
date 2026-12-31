@@ -208,7 +208,7 @@ Type check, 50 unit tests, the development font check, the production build, 121
 
 Limits:
 
-- Firefox would not start on this Mac, so nothing has been tested there. The new `browsers` job in GitHub Actions runs it.
+- Firefox would not start on this Mac. It passed on GitHub, on Linux, in the new `browsers` job. Its pages have not been looked at by eye.
 - Safari was tested through Playwright’s engine, not Safari itself. In its private windows, pictures can’t be stored, and the page says that work isn’t saved. Three clipboard and phone-only tests are skipped there.
 - Screenshot tests compare against macOS pictures, so they run locally and not on GitHub.
 - The audit does not measure text on top of pictures.
