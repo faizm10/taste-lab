@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
-import { inspiredBy, moreIds, readOn, siteIds } from "../../lib/studio-looks";
+import { collection, siteIds } from "../../lib/studio-looks";
 import { Shelf } from "./Shelf";
 import {
   changedGroups,
@@ -45,19 +45,14 @@ const shelves: {
     name: "from sites",
     ids: siteIds,
     first: 4,
-    about: `Our reading of eight home pages on ${readOn}, in the closest fonts we have. None of these companies is involved.`,
-  },
-  {
-    name: "more styles",
-    ids: moreIds,
-    first: 4,
     about: (
       <>
-        Inspired by{" "}
-        <a href={inspiredBy.url} target="_blank" rel="noopener noreferrer">
-          {inspiredBy.name}
+        Based on{" "}
+        <a href={collection.url} target="_blank" rel="noopener noreferrer">
+          {collection.name}
         </a>{" "}
-        by {inspiredBy.by}. Thank you.
+        by {collection.by}, in the closest fonts we have. None of these
+        companies is involved.
       </>
     ),
   },
@@ -154,9 +149,9 @@ export function Styles({
         {link && (
           <>
             {" "}
-            Inspired by{" "}
+            Based on{" "}
             <a href={link} target="_blank" rel="noopener noreferrer">
-              their site
+              this DESIGN.md
             </a>
             . Not affiliated.
           </>

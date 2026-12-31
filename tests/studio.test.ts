@@ -44,7 +44,7 @@ import {
   tokensCss,
   tokensJson,
 } from "../lib/studio-export";
-import { moreIds, siteIds, sites } from "../lib/studio-looks";
+import { siteIds, sites } from "../lib/studio-looks";
 import {
   advice,
   blend,
@@ -483,8 +483,8 @@ test("starting styles are complete, readable and unlike each other", () => {
 });
 
 test("every extra look is complete, readable, distinct and survives a file", () => {
-  const extra = [...siteIds, ...moreIds];
-  assert.equal(extra.length, 14);
+  const extra = siteIds;
+  assert.equal(extra.length, 16);
   // Suggested directions keep drawing from the first eight only.
   assert.equal(styleIds.length, 8);
   assert.ok(!extra.some((id) => (styleIds as string[]).includes(id)));
@@ -520,11 +520,8 @@ test("every extra look is complete, readable, distinct and survives a file", () 
     const file = studioFile(p);
     assert.ok(file.includes(`It borrows from ${styles[id].name} (`), id);
     // A company’s name comes with a warning not to copy it.
-    assert.equal(
-      file.includes("inspiration only"),
-      (siteIds as string[]).includes(id),
-      id,
-    );
+    assert.ok(file.includes("inspiration only"), id);
+    assert.match(styles[id].url!, /awesome-design-md\/blob\/[0-9a-f]{40}\//);
   }
   // A look this version doesn’t know is forgotten, and its values stay.
   const p = edit(newProfile("M"), sites.vercel.design, undefined, "style");

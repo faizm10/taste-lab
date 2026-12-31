@@ -1,8 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { moreIds, siteIds } from "../lib/studio-looks";
-import { styleIds } from "../lib/studio-styles";
+import { siteIds } from "../lib/studio-looks";
+import { styleIds, styles } from "../lib/studio-styles";
 import { auditPage } from "./page-audit";
 import { templateIds, templates } from "../lib/studio-templates";
 import { empty, examOf, key, seal, vote, type Session } from "../lib/study";
@@ -547,13 +547,13 @@ test("dark mode, small phones and hard-to-read colors", async ({ page }) => {
   await fits(page);
 });
 
-for (const id of [...styleIds, ...siteIds, ...moreIds])
+for (const id of [...styleIds, ...siteIds])
   test(`every page holds up in ${id}`, async ({ page, isMobile }) => {
     test.slow();
     // Without this, text is measured while its color is still changing.
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/studio");
-    await by(page, id).click();
+    await by(page, styles[id].name.toLowerCase()).click();
     await expect(page.locator(".st-canvas .pv")).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     const found: string[] = [];
@@ -1039,31 +1039,27 @@ test("a look from a site is tried, credited, used and taken out", async ({
 }, info) => {
   await page.goto("/studio");
   await expect(
-    page.getByRole("link", { name: "awesome-design-skills" }),
-  ).toHaveAttribute(
-    "href",
-    "https://github.com/bergside/awesome-design-skills",
-  );
+    page.getByRole("link", { name: "awesome-design-md" }),
+  ).toHaveAttribute("href", "https://github.com/VoltAgent/awesome-design-md");
   await by(page, "vercel").click();
   expect(await token(page, "--font-display")).toContain("Geist");
   await side(page, "styles");
   await expect(
-    page.getByRole("link", { name: "awesome-design-skills" }),
+    page.getByRole("link", { name: "awesome-design-md" }),
   ).toBeVisible();
   // The shelf starts short and opens when asked.
   const shelf = page.getByRole("group", { name: "from sites" });
   await expect(shelf.getByRole("button")).toHaveCount(4);
-  await by(page, "show all 8 from sites").click();
-  await expect(shelf.getByRole("button")).toHaveCount(8);
+  await by(page, "show all 16 from sites").click();
+  await expect(shelf.getByRole("button")).toHaveCount(16);
   const paper = await token(page, "--color-paper");
   await by(page, "spotify").focus();
   await page.keyboard.press("Enter");
   await expect(page.locator(".st-trying")).toContainText("trying spotify");
   await expect(page.getByText(/Not affiliated/)).toBeVisible();
-  await expect(page.getByRole("link", { name: "their site" })).toHaveAttribute(
-    "href",
-    "https://open.spotify.com",
-  );
+  await expect(
+    page.getByRole("link", { name: "this DESIGN.md" }),
+  ).toHaveAttribute("href", /design-md\/spotify\/DESIGN\.md$/);
   await accessible(page);
   await fits(page);
   await page.screenshot({ path: `artifacts/${info.project.name}-looks.png` });

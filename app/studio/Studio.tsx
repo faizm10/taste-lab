@@ -28,7 +28,7 @@ import { styles, type StyleId } from "../../lib/studio-styles";
 import type { TemplateId } from "../../lib/studio-templates";
 import { cleanLink } from "../../lib/link";
 import { useDropping, type Things } from "./dropping";
-import { inspiredBy, moreIds, readOn, siteIds } from "../../lib/studio-looks";
+import { collection, siteIds } from "../../lib/studio-looks";
 import { Preview } from "./Preview";
 import { Specimen } from "./Specimen";
 import { AddThings, privacy } from "./Yours";
@@ -57,12 +57,14 @@ const shown: Record<StyleId, TemplateId> = {
   apple: "house",
   spotify: "listen",
   airbnb: "market",
-  terracotta: "essay",
-  clay: "bento",
-  matrix: "terminal",
-  riso: "poster",
-  cafe: "house",
-  neon: "rooms",
+  claude: "essay",
+  figma: "bento",
+  wise: "bento",
+  verge: "front",
+  nike: "agency",
+  starbucks: "market",
+  ferrari: "house",
+  planetscale: "terminal",
   brutalist: "poster",
   futuristic: "terminal",
   organic: "trail",
@@ -381,48 +383,31 @@ export function Studio() {
             ))}
           </ul>
         </section>
-        {(
-          [
-            [
-              "or from a site you know",
-              siteIds,
-              <>
-                Our reading of eight home pages on {readOn}, in the closest
-                fonts we have. None of these companies is involved.
-              </>,
-            ],
-            [
-              "or from more styles",
-              moreIds,
-              <>
-                Inspired by{" "}
-                <a className="link" href={inspiredBy.url}>
-                  {inspiredBy.name}
-                </a>{" "}
-                by {inspiredBy.by}. Thank you.
-              </>,
-            ],
-          ] as [string, StyleId[], ReactNode][]
-        ).map(([title, ids, about]) => (
-          <section key={title} className="st-more">
-            <h2>{title}</h2>
-            <p>{about}</p>
-            <ul>
-              {ids.map((id) => (
-                <li key={id}>
-                  <button
-                    disabled={!ready}
-                    title={styles[id].note}
-                    onClick={() => beginFrom(id)}
-                  >
-                    <Specimen design={styles[id].design} />
-                    {styles[id].name.toLowerCase()}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+        <section className="st-more">
+          <h2>or from a site you know</h2>
+          <p>
+            Based on{" "}
+            <a className="link" href={collection.url}>
+              {collection.name}
+            </a>{" "}
+            by {collection.by}, in the closest fonts we have. None of these
+            companies is involved.
+          </p>
+          <ul>
+            {siteIds.map((id) => (
+              <li key={id}>
+                <button
+                  disabled={!ready}
+                  title={styles[id].note}
+                  onClick={() => beginFrom(id)}
+                >
+                  <Specimen design={styles[id].design} />
+                  {styles[id].name.toLowerCase()}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
         <section>
           <h2>or from something of yours</h2>
           <ul className="st-ways">

@@ -1,7 +1,7 @@
 // Starting styles, the ways to blend them, and the directions Studio suggests. All of it is
 // written by hand and repeats exactly. Nothing here learns from anyone.
 import { fromLch, mix, toLch } from "./color";
-import { more, sites, type Look } from "./studio-looks";
+import { sites, type Look } from "./studio-looks";
 import {
   changesIn,
   cleanPart,
@@ -315,7 +315,7 @@ export type BasicId = keyof typeof basic;
 /** The eight styles that directions draw from. */
 export const styleIds = Object.keys(basic) as BasicId[];
 /** Everything that can be tried on by name. */
-export const styles = { ...basic, ...sites, ...more };
+export const styles = { ...basic, ...sites };
 export type StyleId = keyof typeof styles;
 export const linkOf = (id: StyleId) => (styles[id] as Look).url;
 
