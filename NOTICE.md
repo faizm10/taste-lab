@@ -32,14 +32,14 @@ The pictures in `public/studio/` are cropped, resized copies of public domain wo
 | `rain`      | [Sudden Shower over Shin-Ōhashi Bridge and Atake, from One Hundred Famous Views of Edo](https://clevelandart.org/art/1921.318)                                          | Utagawa Hiroshige          | 1857           |
 | `window`    | [The Open Window](https://clevelandart.org/art/1987.49)                                                                                                                 | Edward Alexander Wadsworth | c. 1914        |
 
-## Styles inspired by awesome-design-skills
+## Looks based on awesome-design-md
 
-Terracotta, Clay, Matrix, Riso, Cafe and Neon in Taste Studio start from the main color, font and mood of entries in [awesome-design-skills](https://github.com/bergside/awesome-design-skills) by Bergside. The remaining values are ours. No files or pictures were copied. Its license:
+Sixteen looks in Taste Studio start from the colors, type and corners recorded in [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) by VoltAgent. The remaining values are ours. No files or pictures were copied. Its license:
 
 ```text
 MIT License
 
-Copyright (c) 2026 Bergside
+Copyright (c) 2026 VoltAgent
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -62,4 +62,4 @@ SOFTWARE.
 
 ## Looks named after sites
 
-Vercel, Linear, Stripe, Notion, GitHub, Apple, Spotify and Airbnb are trademarks of their owners, who have no part in Taste Lab and don’t endorse it. These looks are our own reading of public home pages. They include no logos, brand fonts, pictures or text from those sites. [How they were made](docs/looks.md).
+Vercel, Linear, Stripe, Notion, GitHub, Apple, Spotify, Airbnb, Claude, Figma, Wise, The Verge, Nike, Starbucks, Ferrari and PlanetScale are trademarks of their owners, who have no part in Taste Lab and don’t endorse it. The looks include no logos, brand fonts, pictures or text from those sites. [How they were made](docs/looks.md).

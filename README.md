@@ -20,7 +20,7 @@ In our own benchmark, Claude Code built six websites with and without a profile.
 
 ## Thanks
 
-[awesome-design-skills](https://github.com/bergside/awesome-design-skills) by Bergside inspired six styles in Taste Studio: Terracotta, Clay, Matrix, Riso, Cafe and Neon. Eight more looks are [our reading of well-known sites](docs/looks.md), which have no part in Taste Lab.
+[awesome-design-md](https://github.com/VoltAgent/awesome-design-md) by VoltAgent is the source for sixteen looks in Taste Studio, from Vercel and Linear to Nike and Ferrari. [See what came from it](docs/looks.md). The companies themselves have no part in Taste Lab.
 
 ## Run it locally
 

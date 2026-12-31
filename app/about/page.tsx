@@ -133,13 +133,12 @@ export default function About() {
         <section>
           <h2>With thanks</h2>
           <p>
-            Six styles in Taste Studio were inspired by{" "}
-            <a href="https://github.com/bergside/awesome-design-skills">
-              awesome-design-skills
+            Sixteen looks in Taste Studio are based on{" "}
+            <a href="https://github.com/VoltAgent/awesome-design-md">
+              awesome-design-md
             </a>
-            , an open collection by Bergside. The looks named after sites are
-            our own reading of their public pages. Those companies have no part
-            in Taste Lab.
+            , an open collection by VoltAgent. The companies they’re named after
+            have no part in Taste Lab.
           </p>
         </section>
         <section>
