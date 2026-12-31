@@ -23,6 +23,7 @@ import {
 } from "../../lib/studio";
 import { openFile } from "../../lib/studio-export";
 import { list, load, remove, save, type Summary } from "../../lib/studio-store";
+import { isSample, sampleProfile } from "../../lib/showcase-profiles";
 import { styles, type StyleId } from "../../lib/studio-styles";
 import type { TemplateId } from "../../lib/studio-templates";
 import { Preview } from "./Preview";
@@ -76,6 +77,7 @@ export function Studio() {
   const heading = useRef<HTMLHeadingElement>(null);
   const current = useRef<string | null>(null);
   const firstPage = useRef<TemplateId>("terminal");
+  const newcomer = useRef(false);
 
   const show = (p: Profile | null) => {
     current.current = p?.id ?? null;
@@ -96,11 +98,31 @@ export function Studio() {
     const follow = async () => {
       const id = location.hash.slice(1);
       if (id && id === current.current) return;
+      // The showcase links to a profile by name. A copy opens, and the same copy next time.
+      const sample = id.replace(/^try-/, "");
+      if (id !== sample && isSample(sample)) {
+        const made = sampleProfile(sample);
+        const known = await list().catch(() => null);
+        const mine = known?.profiles.find((p) => p.source === made.source);
+        newcomer.current = !known?.profiles.length;
+        const kept = mine && (await load(mine.id).catch(() => null));
+        const rev = kept ? 0 : await save(made, 0).catch(() => 0);
+        const opened = kept || { ...made, rev };
+        if (opened.rev) history.replaceState(null, "", `#${opened.id}`);
+        show(opened);
+        delete document.documentElement.dataset.opening;
+        return setReady(true);
+      }
       const found = id ? await load(id).catch(() => null) : null;
       if (id !== location.hash.slice(1)) return;
       setNote(id && !found ? "That profile isn’t saved in this browser." : "");
       if (id && !found) history.replaceState(null, "", "/studio");
       const left = current.current;
+      if (found)
+        newcomer.current = await list().then(
+          (all) => all.profiles.length < 2,
+          () => false,
+        );
       show(found);
       if (!found) await refresh();
       delete document.documentElement.dataset.opening;
@@ -119,6 +141,7 @@ export function Studio() {
   /** Without storage the profile still opens, and the workspace says it isn’t saved. */
   async function begin(p: Profile, page: TemplateId = "terminal") {
     firstPage.current = page;
+    newcomer.current = !saved.length;
     try {
       const rev = await save(p, 0);
       show({ ...p, rev });
@@ -149,6 +172,7 @@ export function Studio() {
         key={open.id}
         profile={open}
         firstPage={firstPage.current}
+        newcomer={newcomer.current}
         onLeave={() => {
           if (location.hash) history.pushState(null, "", "/studio");
           show(null);
@@ -172,7 +196,11 @@ export function Studio() {
         </h1>
         <p>
           Mix styles on fourteen live pages, change anything, and hand the
-          result to your coding agent.
+          result to your coding agent. Or{" "}
+          <a className="link" href="/showcase">
+            open a profile we tested
+          </a>
+          .
         </p>
         {blocked && (
           <p className="warning" role="alert">

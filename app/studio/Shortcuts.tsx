@@ -20,10 +20,12 @@ const always: [string, string][] = [
 export function Shortcuts({
   on,
   setOn,
+  onGuide,
   onClose,
 }: {
   on: boolean;
   setOn: (on: boolean) => void;
+  onGuide: () => void;
   onClose: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -63,6 +65,15 @@ export function Shortcuts({
         />
         single-key shortcuts
       </label>
+      <button
+        className="st-link"
+        onClick={() => {
+          onGuide();
+          dialog.current?.close();
+        }}
+      >
+        take the walkthrough again
+      </button>
     </dialog>
   );
 }
