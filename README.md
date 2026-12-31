@@ -21,4 +21,4 @@ npm ci
 npm run dev
 ```
 
-[Guide](docs/guide.md) · [How it works](docs/architecture.md) · [Privacy and hosting](docs/hosting.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE) · [Notices](NOTICE.md)
+[Guide](docs/guide.md) · [Changelog](CHANGELOG.md) · [How it works](docs/architecture.md) · [Privacy and hosting](docs/hosting.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE) · [Notices](NOTICE.md)
