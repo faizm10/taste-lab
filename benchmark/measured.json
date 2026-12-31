@@ -114,14 +114,14 @@
   "match": 1,
   "axe": {},
   "overflow": {
-   "320": 78,
-   "390": 8,
+   "320": 0,
+   "390": 0,
    "768": 0,
    "1280": 0
   },
   "small": 0,
   "targets": 8,
-  "tight": 1,
+  "tight": 0,
   "asked": 10,
   "missing": [],
   "habits": [
@@ -202,14 +202,14 @@
   "match": 1,
   "axe": {},
   "overflow": {
-   "320": 13,
+   "320": 0,
    "390": 0,
-   "768": 41,
+   "768": 0,
    "1280": 0
   },
   "small": 0,
   "targets": 8,
-  "tight": 1,
+  "tight": 0,
   "asked": 10,
   "missing": [],
   "habits": [],
@@ -415,7 +415,7 @@
    "1280": 0
   },
   "small": 0,
-  "targets": 11,
+  "targets": 6,
   "tight": 0,
   "asked": 9,
   "missing": [],
@@ -537,13 +537,13 @@
   "match": 1,
   "axe": {},
   "overflow": {
-   "320": 13,
+   "320": 0,
    "390": 0,
    "768": 0,
    "1280": 0
   },
   "small": 0,
-  "targets": 5,
+  "targets": 2,
   "tight": 0,
   "asked": 7,
   "missing": [],
@@ -621,7 +621,12 @@
    "text size": 1
   },
   "match": 1,
-  "axe": {},
+  "axe": {
+   "color-contrast": [
+    "serious",
+    3
+   ]
+  },
   "overflow": {
    "320": 0,
    "390": 0,
@@ -736,14 +741,14 @@
    "text font": 1,
    "background": 1,
    "accent": 1,
-   "palette": 0.9825021872265967,
+   "palette": 0.9831223628691983,
    "corners": 1,
-   "shadows": 0,
+   "shadows": 1,
    "heading case": 1,
    "alignment": 1,
    "text size": 1
   },
-  "match": 0.8982502187226598,
+  "match": 0.9983122362869199,
   "axe": {},
   "overflow": {
    "320": 0,
@@ -752,8 +757,8 @@
    "1280": 0
   },
   "small": 0,
-  "targets": 11,
-  "tight": 6,
+  "targets": 12,
+  "tight": 0,
   "asked": 12,
   "missing": [],
   "habits": [
@@ -819,15 +824,20 @@
    "text font": 1,
    "background": 1,
    "accent": 1,
-   "palette": 0.933184855233853,
+   "palette": 0.9713672154617037,
    "corners": 1,
    "shadows": 0,
    "heading case": 1,
    "alignment": 1,
    "text size": 1
   },
-  "match": 0.8933184855233854,
-  "axe": {},
+  "match": 0.8971367215461704,
+  "axe": {
+   "label-content-name-mismatch": [
+    "serious",
+    3
+   ]
+  },
   "overflow": {
    "320": 0,
    "390": 0,
@@ -836,12 +846,11 @@
   },
   "small": 0,
   "targets": 11,
-  "tight": 3,
+  "tight": 0,
   "asked": 12,
   "missing": [],
   "habits": [
-   "three equal cards",
-   "gradients"
+   "three equal cards"
   ],
   "looks": {
    "paper": "#ffc9de",
@@ -953,9 +962,9 @@
    "shadows": 0,
    "heading case": 1,
    "alignment": 1,
-   "text size": 1
+   "text size": 0
   },
-  "match": 0.9,
+  "match": 0.8,
   "axe": {},
   "overflow": {
    "320": 0,
@@ -964,8 +973,8 @@
    "1280": 0
   },
   "small": 0,
-  "targets": 5,
-  "tight": 0,
+  "targets": 6,
+  "tight": 4,
   "asked": 10,
   "missing": [],
   "habits": [],
@@ -1025,7 +1034,7 @@
   "version": "export",
   "fidelity": {
    "heading font": 1,
-   "text font": 0,
+   "text font": 1,
    "background": 1,
    "accent": 1,
    "palette": 1,
@@ -1035,7 +1044,7 @@
    "alignment": 1,
    "text size": 0
   },
-  "match": 0.8,
+  "match": 0.9,
   "axe": {},
   "overflow": {
    "320": 0,
@@ -1044,15 +1053,15 @@
    "1280": 0
   },
   "small": 0,
-  "targets": 0,
-  "tight": 0,
+  "targets": 4,
+  "tight": 4,
   "asked": 10,
   "missing": [],
   "habits": [],
   "looks": {
    "paper": "#14110d",
    "heading": "Syne",
-   "text": "JetBrains Mono"
+   "text": "Space Grotesk"
   },
   "errors": []
  },
@@ -1159,15 +1168,20 @@
    "text size": 1
   },
   "match": 1,
-  "axe": {},
+  "axe": {
+   "definition-list": [
+    "serious",
+    1
+   ]
+  },
   "overflow": {
-   "320": 302,
-   "390": 372,
-   "768": 722,
-   "1280": 1234
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
   },
   "small": 0,
-  "targets": 3,
+  "targets": 5,
   "tight": 1,
   "asked": 6,
   "missing": [],
@@ -1237,14 +1251,14 @@
    "text font": 1,
    "background": 1,
    "accent": 1,
-   "palette": 1,
+   "palette": 0.9944211994421199,
    "corners": 1,
    "shadows": 1,
    "heading case": 1,
    "alignment": 1,
    "text size": 0
   },
-  "match": 0.9,
+  "match": 0.8994421199442119,
   "axe": {},
   "overflow": {
    "320": 0,

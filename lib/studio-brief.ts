@@ -449,6 +449,16 @@ export function briefFile(p: Profile, taste: Taste): string {
         : []),
     ),
     ...section(
+      "The page comes first",
+      "This file changes how a page looks. It never makes the page say less or work less well.",
+      "",
+      "- Include everything you would without this file: the details people look for, such as times, prices, limits and what happens next, and every state and helpful link.",
+      "- At 1280 by 800 and at 390 by 844, the first screen shows what this is, the facts people came for and the main action. Make the title smaller if they don’t fit.",
+      "- Large type and generous spacing never leave an empty area where the next thing should be. Put the text, a picture or the main action there.",
+      "- Set times, prices, names and numbers people compare at `--text-base` or larger. Use the label style only for what someone could skip.",
+      "- When the brief has warnings, make them unmistakable. If the accent doesn’t read as a warning, add one red for that and nothing else.",
+    ),
+    ...section(
       "How sure each choice is",
       "- **[confirmed]** is something I set myself. Follow it exactly, unless the brief says otherwise.",
       "- No mark means it came from a style I started with or a guess from my earlier taste. Start there. If the brief gives you a reason to change it, do, and tell me.",

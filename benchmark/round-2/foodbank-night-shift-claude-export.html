@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift lead dashboard – Harbour van has no driver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:wght@100..800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-paper: #14110d;
+  --color-surface: #211d19;
+  --color-ink: #f3ead9;
+  --color-muted: #aca598;
+  --color-line: #37332d;
+  --color-accent: #ffb02e;
+  --color-on-accent: #14110d;
+  --color-support: #5fc9b8;
+  --color-on-support: #14110d;
+  --color-block: #292520;
+  --color-on-block: #f3ead9;
+  --font-display: "Syne", "Syne Variable", system-ui, sans-serif;
+  --font-display-weight: 600;
+  --font-text: "Space Grotesk", "Space Grotesk Variable", system-ui, sans-serif;
+  --font-label: "JetBrains Mono", "JetBrains Mono Variable", ui-monospace, monospace;
+  --text-sm: 13.13px;
+  --text-base: 15px;
+  --text-lg: 20.4px;
+  --text-xl: 27.74px;
+  --text-2xl: 37.73px;
+  --text-3xl: 51.32px;
+  --text-4xl: 69.79px;
+  --leading-text: 1.5;
+  --leading-display: 1.1;
+  --tracking-display: -0.03em;
+  --measure: 62ch;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+  --space-7: 64px;
+  --button-fill: transparent;
+  --button-text: #f3ead9;
+  --button-border: 1px solid #f3ead9;
+  --button-hover-fill: #ffb02e;
+  --button-hover-text: #14110d;
+  --focus-ring: 2px solid #ffb02e;
+  --duration: 140ms;
+  --ease: cubic-bezier(0.3, 0, 0.2, 1);
+}
+@media (max-width: 600px) {
+  :root { --text-2xl: 32px; --text-3xl: 40px; --text-4xl: 50px; }
+}
+
+*{box-sizing:border-box;margin:0}
+html{background:var(--color-paper)}
+body{background:var(--color-paper);color:var(--color-ink);font:var(--text-base)/var(--leading-text) var(--font-text);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--font-display-weight);letter-spacing:var(--tracking-display);line-height:var(--leading-display)}
+.mono{font-family:var(--font-label);font-size:var(--text-sm);line-height:1.4}
+.muted{color:var(--color-muted)}
+a{color:inherit}
+:focus-visible{outline:var(--focus-ring);outline-offset:3px}
+
+.frame{max-width:1280px;margin:0 auto;border-left:1px solid var(--color-line);border-right:1px solid var(--color-line)}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-3) var(--space-5);padding:var(--space-4) var(--space-5);border-bottom:1px solid var(--color-line)}
+nav .links{display:flex;flex-wrap:wrap;gap:var(--space-5)}
+nav a{text-decoration:none;padding-bottom:2px;border-bottom:2px solid transparent}
+nav a[aria-current]{border-bottom-color:var(--color-accent)}
+nav a:hover{border-bottom-color:var(--color-muted)}
+
+.hero{padding:var(--space-7) var(--space-5) var(--space-6);border-bottom:1px solid var(--color-line)}
+.hero h1{font-size:var(--text-4xl);max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--color-accent)}
+.hero p{margin-top:var(--space-5);max-width:var(--measure);font-size:var(--text-lg);line-height:1.4}
+.btn{display:inline-block;margin-top:var(--space-5);padding:var(--space-3) var(--space-5);background:var(--button-fill);color:var(--button-text);border:var(--button-border);border-radius:0;font-family:var(--font-label);font-size:var(--text-sm);text-decoration:none;cursor:pointer;transition:background var(--duration) var(--ease),color var(--duration) var(--ease)}
+.btn:hover{background:var(--button-hover-fill);color:var(--button-hover-text)}
+.btn:active{transform:translateY(1px)}
+
+.grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.cell{padding:var(--space-5);border-bottom:1px solid var(--color-line);min-width:0}
+.grid>.cell:nth-child(odd){border-right:1px solid var(--color-line)}
+.cell h2{font-size:var(--text-2xl);margin-bottom:var(--space-5)}
+.big{font-family:var(--font-display);font-weight:600;letter-spacing:var(--tracking-display);line-height:1;font-size:var(--text-3xl)}
+
+.nums{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-3) var(--space-5);margin-bottom:var(--space-5)}
+.nums .big{font-size:var(--text-4xl)}
+.dots{display:grid;grid-template-rows:repeat(16,auto);grid-auto-flow:column;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;max-width:640px}
+.dots i{display:block;aspect-ratio:1;width:100%;max-width:12px;margin:auto;border:1px solid var(--color-line)}
+.dots i.y{background:var(--color-muted);border-color:var(--color-muted)}
+.dots i.t{background:var(--color-ink);border-color:var(--color-ink)}
+.key{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);margin-top:var(--space-4)}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:var(--space-2);border:1px solid var(--color-line)}
+.key .k1::before{background:var(--color-muted);border-color:var(--color-muted)}
+.key .k2::before{background:var(--color-ink);border-color:var(--color-ink)}
+
+.rows{list-style:none;padding:0}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-2) var(--space-4);align-items:baseline;padding:var(--space-4) 0;border-top:1px solid var(--color-line)}
+.rows li:first-child{border-top:0;padding-top:0}
+.rows h3{font-size:var(--text-xl)}
+.flag{color:var(--color-accent);font-family:var(--font-label);font-size:var(--text-sm)}
+.flag::before{content:"▲ "}
+.rows li.alert{border-left:2px solid var(--color-accent);padding-left:var(--space-3)}
+li.alert .big{color:var(--color-accent)}
+.stock .big{font-size:var(--text-2xl)}
+.stock .sub{grid-column:1/-1}
+.vans .time{font-family:var(--font-label);font-size:var(--text-sm);color:var(--color-muted);display:block;margin-top:var(--space-2)}
+.vans .ok{color:var(--color-support);font-family:var(--font-label);font-size:var(--text-sm)}
+.vans .ok::before{content:"✓ "}
+
+.crew{display:flex;flex-wrap:wrap;gap:6px;margin:var(--space-4) 0}
+.crew i{width:14px;height:14px;background:var(--color-support);display:block}
+.crew i.due{background:none;border:1px solid var(--color-support)}
+footer{padding:var(--space-4) var(--space-5)}
+
+@media (max-width:820px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .grid>.cell:nth-child(odd){border-right:0}
+}
+@media (max-width:600px){
+  .hero{padding:var(--space-6) var(--space-4) var(--space-5)}
+  .cell,nav,footer{padding-left:var(--space-4);padding-right:var(--space-4)}
+  .frame{border-left:0;border-right:0}
+  .dots{gap:2px}
+  .dots i{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="frame">
+<nav class="mono">
+  <span>Night shift · Food bank warehouse</span>
+  <span class="links"><a href="#parcels" aria-current="page">Parcels</a><a href="#vans">Vans</a><a href="#stock">Stock</a><a href="#crew">Crew</a></span>
+  <span class="muted" id="clock">Shift lead</span>
+</nav>
+
+<header class="hero">
+  <h1><em>Harbour van</em> has no driver.</h1>
+  <p>It leaves at 13:30. Northside (11:00) and Eastgate (15:00) are covered. Baby formula is down to 12 and needs restocking too.</p>
+  <a class="btn" href="#vans">Go to vans</a>
+</header>
+
+<main class="grid">
+  <section class="cell" id="parcels" aria-labelledby="h-parcels">
+    <h2 id="h-parcels">Parcels packed</h2>
+    <div class="nums">
+      <span class="big">214<span class="muted"> / 320</span></span>
+      <span class="mono">106 to go · +26 on yesterday’s 188 at this time</span>
+    </div>
+    <div class="dots" id="dots" role="img" aria-label="320 dots, one per parcel. 214 packed today, of which 188 were also packed by this time yesterday. 106 remain."></div>
+    <p class="key mono"><span class="k1">188 yesterday at this time</span><span class="k2">214 today</span><span>target 320</span></p>
+  </section>
+
+  <section class="cell vans" id="vans" aria-labelledby="h-vans">
+    <h2 id="h-vans">Vans today</h2>
+    <ul class="rows">
+      <li><div><h3>Northside</h3><span class="time">11:00</span></div><span class="ok">Driver set</span></li>
+      <li class="alert"><div><h3>Harbour</h3><span class="time">13:30</span></div><span class="flag">No driver</span></li>
+      <li><div><h3>Eastgate</h3><span class="time">15:00</span></div><span class="ok">Driver set</span></li>
+    </ul>
+  </section>
+
+  <section class="cell stock" id="stock" aria-labelledby="h-stock">
+    <h2 id="h-stock">Running low</h2>
+    <ul class="rows">
+      <li class="alert"><h3>Baby formula</h3><span class="big">12</span><span class="flag sub">Lowest</span></li>
+      <li><h3>Pasta</h3><span class="big">40</span></li>
+      <li><h3>Tinned tomatoes</h3><span class="big">65</span></li>
+      <li><h3>Rice</h3><span class="big">80</span></li>
+    </ul>
+  </section>
+
+  <section class="cell" id="crew" aria-labelledby="h-crew">
+    <h2 id="h-crew">Volunteers</h2>
+    <div class="nums"><span class="big">9</span><span class="mono">signed in</span></div>
+    <div class="crew" role="img" aria-label="9 volunteers signed in, 2 more due at 12:00"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="due"></i><i class="due"></i></div>
+    <p class="mono muted">Outlined: 2 more due at 12:00, making 11.</p>
+  </section>
+</main>
+<footer class="mono muted">Figures as reported for today.</footer>
+</div>
+<script>
+(function(){
+  var d=document.getElementById('dots'),h='';
+  for(var i=0;i<320;i++)h+='<i class="'+(i<188?'y':i<214?'t':'')+'"></i>';
+  d.innerHTML=h;
+  var c=document.getElementById('clock');
+  function t(){c.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+  t();setInterval(t,30000);
+})();
+</script>
+</body>
+</html>

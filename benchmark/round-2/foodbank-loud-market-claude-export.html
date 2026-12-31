@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift lead dashboard · Food bank warehouse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-paper: #ffc9de; --color-surface: #ebb9cc; --color-ink: #17110f; --color-muted: #2e2323;
+  --color-line: #ac8894; --color-accent: #0b5b38; --color-on-accent: #ffc9de; --color-support: #ffd23f;
+  --color-on-support: #17110f; --color-block: #0b5b38; --color-on-block: #ffc9de;
+  --font-display: "Anton", system-ui, sans-serif; --font-text: "Space Mono", ui-monospace, monospace;
+  --text-sm: 12.25px; --text-base: 14px; --text-xl: 31.5px; --text-2xl: 47.25px; --text-4xl: 106.31px;
+  --leading-text: 1.45; --leading-display: 1.03; --measure: 58ch;
+  --space-1: 3px; --space-2: 6px; --space-3: 10px; --space-4: 13px; --space-5: 19px; --space-6: 32px; --space-7: 51px;
+  --border-width: 2px; --rule-width: 3px; --rule-color: #17110f; --shadow: 5px 5px 0 #17110f;
+  --focus-ring: 2px solid #0b5b38; --image-ratio: 3 / 2;
+}
+@media (max-width: 600px) { :root { --text-xl: 28px; --text-2xl: 32px; --text-4xl: 50px; } }
+
+* { box-sizing: border-box; border-radius: 0; margin: 0; }
+body { background: var(--color-paper); color: var(--color-ink); font: var(--text-base)/var(--leading-text) var(--font-text); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; line-height: var(--leading-display); letter-spacing: 0; }
+h1 { font-size: var(--text-4xl); }
+h2 { font-size: var(--text-2xl); }
+h3 { font-size: var(--text-xl); }
+.label { font-size: var(--text-sm); line-height: 1.4; text-transform: uppercase; letter-spacing: .05em; }
+.muted { color: var(--color-muted); }
+.page { max-width: 1280px; margin: 0 auto; border-left: var(--rule-width) solid var(--rule-color); border-right: var(--rule-width) solid var(--rule-color); }
+@media (max-width: 1286px) { .page { border-left: 0; border-right: 0; } }
+:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+
+nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-5); padding: var(--space-3) var(--space-5); border-bottom: var(--rule-width) solid var(--rule-color); }
+nav a { color: inherit; text-decoration: none; padding-bottom: 2px; }
+nav a:hover { border-bottom: 2px solid var(--color-accent); }
+
+.hero { background: var(--color-block); color: var(--color-on-block); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); border-bottom: var(--rule-width) solid var(--rule-color); }
+.hero .copy { padding: var(--space-6) var(--space-5) var(--space-5); display: flex; flex-direction: column; gap: var(--space-5); justify-content: space-between; min-height: 60vh; }
+.hero p { max-width: var(--measure); }
+.hero .art { border-left: var(--rule-width) solid var(--rule-color); display: flex; align-items: flex-end; padding: var(--space-5); }
+.hero svg { width: 100%; height: auto; display: block; aspect-ratio: var(--image-ratio); }
+.todo { list-style: none; padding: 0; border-top: 2px solid var(--color-on-block); }
+.todo li { display: flex; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 2px solid var(--color-on-block); }
+.todo b { flex: none; min-width: 11ch; background: var(--color-support); color: var(--color-on-support); padding: 0 var(--space-3); align-self: flex-start; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+section { padding: var(--space-5); border-bottom: var(--rule-width) solid var(--rule-color); min-width: 0; }
+.grid > section:nth-child(odd) { border-right: var(--rule-width) solid var(--rule-color); }
+section > h2 { margin-bottom: var(--space-5); }
+.big { font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1; text-transform: uppercase; }
+.sub { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-bottom: var(--space-5); align-items: baseline; }
+
+.bars { display: grid; gap: var(--space-4); }
+.bar { display: grid; grid-template-columns: 9ch minmax(0, 1fr); gap: var(--space-3); align-items: center; }
+.bar .track { position: relative; background: var(--color-surface); border: 2px solid var(--color-ink); height: 34px; }
+.bar .fill { height: 100%; background: var(--color-ink); display: flex; align-items: center; justify-content: flex-end; padding-right: var(--space-2); color: var(--color-paper); min-width: 3ch; }
+.bar.hot .fill { background: var(--color-accent); }
+.bar.old .fill { background: var(--color-line); color: var(--color-ink); }
+.bar .fill span { font-weight: 700; }
+.bar .out { position: absolute; left: calc(var(--w) + 8px); top: 50%; transform: translateY(-50%); font-weight: 700; }
+.stock .row { display: grid; grid-template-columns: 11ch minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; padding: var(--space-3) 0; border-bottom: var(--rule-width) solid var(--rule-color); }
+.stock .row:first-of-type { border-top: var(--rule-width) solid var(--rule-color); }
+.stock .track { height: 22px; background: var(--color-surface); border: 2px solid var(--color-ink); }
+.stock .fill { height: 100%; background: var(--color-ink); }
+.stock .row.crit .fill { background: var(--color-accent); }
+.stock .row.crit .name { font-weight: 700; }
+.stock .qty { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1; min-width: 3ch; text-align: right; }
+.tag { display: inline-block; padding: 0 var(--space-2); border: 2px solid var(--color-ink); }
+.tag.warn { background: var(--color-support); color: var(--color-on-support); }
+
+.vans { list-style: none; padding: 0; }
+.vans li { display: grid; grid-template-columns: 8ch minmax(0, 1fr) auto; gap: var(--space-3); align-items: baseline; padding: var(--space-3) 0; border-bottom: var(--rule-width) solid var(--rule-color); }
+.vans li:first-child { border-top: var(--rule-width) solid var(--rule-color); }
+.vans .time { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1; }
+.vans li.gap { background: var(--color-support); color: var(--color-on-support); padding-left: var(--space-3); padding-right: var(--space-3); margin: 0 calc(-1 * var(--space-3)); }
+form { margin-top: var(--space-5); display: grid; gap: var(--space-3); max-width: 44ch; }
+label { display: block; }
+input { width: 100%; font: inherit; background: var(--color-paper); color: var(--color-ink); border: 2px solid var(--color-ink); padding: var(--space-3); }
+.err { min-height: 1.4em; font-weight: 700; }
+button { font: 700 var(--text-sm)/1.4 var(--font-text); text-transform: uppercase; letter-spacing: .05em; background: var(--color-accent); color: var(--color-on-accent); border: 2px solid var(--color-ink); padding: var(--space-4) var(--space-5); text-align: center; cursor: pointer; justify-self: start; }
+button:hover { background: var(--color-ink); color: var(--color-on-accent); }
+button:active { transform: translateY(1px); }
+
+.crew { display: flex; gap: var(--space-5); flex-wrap: wrap; align-items: flex-end; }
+.crew .n { font-family: var(--font-display); font-size: var(--text-4xl); line-height: 1; }
+.dots { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); max-width: 44ch; }
+.dots i { width: 28px; height: 28px; background: var(--color-ink); display: block; }
+.dots i.soon { background: transparent; border: 2px dashed var(--color-ink); }
+footer { padding: var(--space-3) var(--space-5); }
+
+@media (max-width: 800px) {
+  .hero, .grid { grid-template-columns: minmax(0, 1fr); }
+  .hero .copy { min-height: 0; }
+  .hero .art { border-left: 0; border-top: var(--rule-width) solid var(--rule-color); }
+  .grid > section:nth-child(odd) { border-right: 0; }
+  .todo b { min-width: 9ch; }
+}
+@media (max-width: 420px) {
+  .bar { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .stock .row { grid-template-columns: minmax(0, 1fr) auto; }
+  .stock .row .track { grid-column: 1 / -1; order: 3; }
+  .vans li { grid-template-columns: 7ch minmax(0, 1fr); }
+  .vans li > :last-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+<nav class="label" aria-label="Sections">
+  <strong>Shift lead · Warehouse</strong>
+  <a href="#parcels">Parcels</a><a href="#stock">Stock</a><a href="#vans">Vans</a><a href="#crew">Crew</a>
+</nav>
+
+<header class="hero">
+  <div class="copy">
+    <div>
+      <h1 id="headline">Harbour van has no driver</h1>
+    </div>
+    <div>
+      <p id="lead" class="label" style="margin-bottom:var(--space-3)">It leaves at 13:30. 3 things need you:</p>
+      <ul class="todo" id="todo">
+        <li data-van><b class="label">Van, 13:30</b><span>Harbour has no driver. Assign one below.</span></li>
+        <li><b class="label">Stock, 12 left</b><span>Baby formula is the lowest item.</span></li>
+        <li><b class="label">Stock, 40 left</b><span>Pasta. Tinned tomatoes (65) and rice (80) are low too.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 300 200" fill="none">
+      <rect x="0" y="0" width="300" height="200" fill="#0b5b38"/>
+      <rect x="20" y="50" width="170" height="95" fill="#ffc9de"/>
+      <path d="M190 75h50l35 35v35h-85z" fill="#ffc9de"/>
+      <path d="M200 85h35l22 25h-57z" fill="#0b5b38"/>
+      <rect x="35" y="65" width="40" height="30" fill="#0b5b38"/><rect x="85" y="65" width="40" height="30" fill="#0b5b38"/>
+      <rect x="135" y="65" width="40" height="30" fill="#0b5b38"/><rect x="35" y="102" width="40" height="30" fill="#0b5b38"/>
+      <rect x="85" y="102" width="40" height="30" fill="#ffd23f"/>
+      <circle cx="70" cy="150" r="20" fill="#17110f"/><circle cx="70" cy="150" r="8" fill="#ffc9de"/>
+      <circle cx="230" cy="150" r="20" fill="#17110f"/><circle cx="230" cy="150" r="8" fill="#ffc9de"/>
+      <rect x="0" y="170" width="300" height="6" fill="#ffc9de"/>
+    </svg>
+  </div>
+</header>
+
+<div class="grid">
+<section id="parcels">
+  <h2>Parcels packed</h2>
+  <div class="sub"><span class="big">214 / 320</span><span class="label">106 to go · 67% of target · 26 ahead of yesterday</span></div>
+  <div class="bars" role="img" aria-label="Today 214 parcels, yesterday at this time 188, target 320">
+    <div class="bar hot"><span class="label">Today</span><div class="track"><div class="fill" style="width:66.9%"><span>214</span></div></div></div>
+    <div class="bar old"><span class="label">Yesterday</span><div class="track"><div class="fill" style="width:58.75%"><span>188</span></div></div></div>
+    <div class="bar"><span class="label">Target</span><div class="track" style="background:var(--color-paper)"><div class="fill" style="width:100%;background:transparent;color:var(--color-ink)"><span>320</span></div></div></div>
+  </div>
+</section>
+
+<section id="stock" class="stock">
+  <h2>Running low</h2>
+  <p class="label muted" style="margin-bottom:var(--space-3)">Lowest first · bar scale 0 to 100 units</p>
+  <div class="row crit"><span class="name label">Baby formula</span><div class="track"><div class="fill" style="width:12%"></div></div><span class="qty">12</span></div>
+  <div class="row"><span class="name label">Pasta</span><div class="track"><div class="fill" style="width:40%"></div></div><span class="qty">40</span></div>
+  <div class="row"><span class="name label">Tinned tomatoes</span><div class="track"><div class="fill" style="width:65%"></div></div><span class="qty">65</span></div>
+  <div class="row"><span class="name label">Rice</span><div class="track"><div class="fill" style="width:80%"></div></div><span class="qty">80</span></div>
+</section>
+
+<section id="vans">
+  <h2>Vans today</h2>
+  <ul class="vans" id="vanlist">
+    <li><span class="time">11:00</span><span class="label">Northside</span><span class="label">Driver set</span></li>
+    <li class="gap" id="harbour"><span class="time">13:30</span><span class="label">Harbour</span><span class="label tag" id="hstat" style="background:var(--color-ink);color:var(--color-paper)">No driver</span></li>
+    <li><span class="time">15:00</span><span class="label">Eastgate</span><span class="label">Driver set</span></li>
+  </ul>
+  <form id="f" novalidate>
+    <label class="label" for="drv">Harbour driver name</label>
+    <input id="drv" name="drv" autocomplete="off" aria-describedby="err">
+    <div class="err label" id="err" role="alert"></div>
+    <button type="submit">Assign driver</button>
+  </form>
+</section>
+
+<section id="crew">
+  <h2>Volunteers</h2>
+  <div class="crew"><span class="n">9</span><span class="label" style="padding-bottom:6px">signed in now</span></div>
+  <p class="label" style="margin-top:var(--space-3)">+2 due at 12:00 · 11 in total<br><span class="muted">Northside (11:00) leaves before they arrive.</span></p>
+  <div class="dots" role="img" aria-label="9 volunteers signed in, 2 more due at noon">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="soon"></i><i class="soon"></i>
+  </div>
+  <p class="label muted" style="margin-top:var(--space-3)">Solid: here · dashed: due at noon</p>
+</section>
+</div>
+<footer class="label muted">Figures as supplied for today’s shift. Yesterday compares the same time of day.</footer>
+</div>
+
+<script>
+document.getElementById('f').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var v = document.getElementById('drv').value.trim();
+  var err = document.getElementById('err');
+  if (!v) { err.textContent = 'Enter a driver name to assign Harbour.'; return; }
+  err.textContent = '';
+  var tag = document.getElementById('hstat');
+  tag.textContent = v;
+  tag.style.background = 'var(--color-ink)';
+  document.getElementById('harbour').classList.remove('gap');
+  document.getElementById('harbour').style.margin = '0';
+  document.getElementById('harbour').style.padding = 'var(--space-3) 0';
+  document.getElementById('headline').textContent = 'Baby formula is nearly out';
+  document.getElementById('lead').textContent = 'All three vans have drivers. 2 things need you:';
+  document.querySelector('[data-van]').remove();
+  this.querySelector('button').disabled = true;
+  this.querySelector('button').style.opacity = '.45';
+  this.querySelector('button').style.cursor = 'default';
+  document.getElementById('drv').disabled = true;
+  err.textContent = 'Harbour is covered.';
+});
+</script>
+</body>
+</html>

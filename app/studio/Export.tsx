@@ -155,21 +155,18 @@ export function Export({ p, onClose }: { p: Profile; onClose: () => void }) {
             </li>
           </>
         ) : agent.file ? (
-          <>
-            <li>
-              <p>
-                Unzip it into the root of your project, then add this line to{" "}
-                <code>{agent.file}</code>:
-              </p>
-              <Copied text={line} what="Line" />
-            </li>
-            <li>
-              <p>
-                Or do both at once on a Mac or Linux, from the project’s folder:
-              </p>
-              <Copied text={projectCommand(pack, agent.file)} what="Command" />
-            </li>
-          </>
+          <li>
+            <p>
+              On a Mac or Linux, paste this in a terminal in your project’s
+              folder:
+            </p>
+            <Copied text={projectCommand(pack, agent.file)} what="Command" />
+            <p className="st-or">
+              Or unzip it there yourself and add this line to{" "}
+              <code>{agent.file}</code>:
+            </p>
+            <Copied text={line} what="Line" />
+          </li>
         ) : (
           <li>
             <p>

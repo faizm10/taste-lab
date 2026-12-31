@@ -69,7 +69,9 @@ test("images become a taste file with the keyboard alone", async ({ page }) => {
       outside.push(r.url());
   });
   await page.goto("/");
-  await page.getByRole("link", { name: /add what you love/ }).click();
+  await page
+    .getByRole("link", { name: /Add sites and images you love/ })
+    .click();
   await expect(page).toHaveURL(/\/drop$/);
   const before = await page.evaluate(() => JSON.stringify(localStorage));
   await expect(by(page, "continue")).toBeDisabled();

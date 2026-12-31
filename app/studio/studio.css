@@ -108,6 +108,13 @@ body:has(> .st) {
   text-underline-offset: 4px;
   text-decoration-color: var(--underline);
 }
+/* Hidden labels are placed absolutely. Without this they escape and widen the document. */
+.st-left,
+.st-right,
+.st-canvas,
+.st-strip-pages {
+  position: relative;
+}
 .st-left,
 .st-right {
   overflow-y: auto;
@@ -793,9 +800,7 @@ body:has(> .st) {
 }
 .st-shift small {
   display: flex;
-  margin-left: auto;
   align-items: center;
-  justify-content: flex-end;
   flex-wrap: wrap;
   gap: 0 6px;
   text-align: right;
@@ -1754,6 +1759,19 @@ body:has(> .st) {
   }
 }
 @media (max-width: 560px) {
+  .st-tools {
+    gap: 0 8px;
+    padding: 0 12px;
+  }
+  .st-tools .st-tabs {
+    gap: 11px;
+  }
+  .st-tools .st-view {
+    gap: 2px;
+  }
+  .st-tools .st-size.is-tablet {
+    display: none;
+  }
   .st-home span,
   .st-bar .theme {
     display: none;
@@ -1834,6 +1852,9 @@ body:has(> .st) {
 }
 .st-export .st-agents p {
   margin: 0;
+}
+.st-export .st-agents .st-or {
+  margin-top: 12px;
 }
 .st-copy {
   display: flex;

@@ -43,7 +43,7 @@ try {
   page.on("pageerror", (e) => errors.push(e.message));
   const response = await page.goto("http://127.0.0.1:3198");
   assert.equal(response.status(), 200);
-  await page.getByRole("button", { name: /compare designs/ }).click();
+  await page.getByRole("button", { name: /find your taste/ }).click();
   await page.getByRole("progressbar").waitFor();
   const families = await page.evaluate(async () => {
     await document.fonts.ready;

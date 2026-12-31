@@ -136,8 +136,15 @@ async function main() {
         (v) => measured[`${at}-${v}`],
       );
       for (const m of pair) {
-        await sharp(`${shots}${m.id}-full.png`)
-          .resize(1280, 1280, { fit: "cover", position: "top" })
+        // A page shorter than the frame keeps its size and ends in its own background.
+        const page = sharp(`${shots}${m.id}-full.png`);
+        const height = Math.min(1280, (await page.metadata()).height!);
+        const top = await page
+          .extract({ left: 0, top: 0, width: 1280, height })
+          .extend({ bottom: 1280 - height, background: m.looks.paper })
+          .png()
+          .toBuffer();
+        await sharp(top)
           .resize(1000)
           .webp({ quality: 74 })
           .toFile(`${out}${m.id}.webp`);

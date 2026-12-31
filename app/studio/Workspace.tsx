@@ -560,7 +560,7 @@ export function Workspace({
             {sizes.map(([x, Icon]) => (
               <button
                 key={x}
-                className="st-size"
+                className={`st-size is-${x}`}
                 aria-label={`${x} width`}
                 title={`${x} width`}
                 aria-pressed={x === width}
