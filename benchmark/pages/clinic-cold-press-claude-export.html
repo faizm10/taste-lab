@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alder Physio, Galway: back, neck and sports injury physiotherapy</title>
+<meta name="description" content="Alder Physio, 14 Quay Street, Galway. Mara Quinn treats sports injuries, Tom Hale treats backs and necks. First visit 50 minutes, 65 euros. Open Monday to Friday, 8:00 to 18:30.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,200..800;1,200..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ---- tokens.css (pasted) ---- */
+:root {
+  --color-paper: #e6ecf0;
+  --color-surface: #d9e0e4;
+  --color-ink: #14202b;
+  --color-muted: #424e58;
+  --color-line: #b4bcc2;
+  --color-accent: #a8321c;
+  --color-on-accent: #e6ecf0;
+  --color-support: #4d6a7c;
+  --color-on-support: #e6ecf0;
+  --color-block: #d0d7dc;
+  --color-on-block: #14202b;
+  --font-display: "Newsreader", "Newsreader Variable", Georgia, serif;
+  --font-display-weight: 500;
+  --font-text: "Newsreader", "Newsreader Variable", Georgia, serif;
+  --font-label: "Instrument Serif", Georgia, serif;
+  --text-xs: 13.5px;
+  --text-sm: 15.75px;
+  --text-base: 18px;
+  --text-lg: 24.84px;
+  --text-xl: 34.28px;
+  --text-2xl: 47.31px;
+  --text-3xl: 65.28px;
+  --text-4xl: 90.09px;
+  --leading-text: 1.6;
+  --leading-display: 1.09;
+  --tracking-display: -0.025em;
+  --measure: 64ch;
+  --space-1: 5px;
+  --space-2: 9px;
+  --space-3: 14px;
+  --space-4: 18px;
+  --space-5: 28px;
+  --space-6: 46px;
+  --space-7: 74px;
+  --space-8: 120px;
+  --image-ratio: 4 / 5;
+  --rule-width: 1px;
+  --rule-color: #b4bcc2;
+  --button-border: 1px solid #14202b;
+  --button-hover-line: inset 0 -4px #a8321c;
+  --focus-ring: 2px solid #a8321c;
+  --duration: 360ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --texture: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'180'%20height%3D'180'%3E%3Cfilter%20id%3D'n'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'.85'%20numOctaves%3D'2'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20values%3D'0%200%200%200%200.08%200%200%200%200%200.13%200%200%200%200%200.17%200%200%200%200.2%20-.18'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'180'%20height%3D'180'%20filter%3D'url(%23n)'%2F%3E%3C%2Fsvg%3E");
+}
+@media (max-width: 600px) {
+  :root { --text-xl: 28px; --text-2xl: 32px; --text-3xl: 40px; --text-4xl: 50px; }
+}
+
+/* ---- page ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: var(--text-base);
+  line-height: var(--leading-text);
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
+  margin: 0;
+}
+h1 { font-size: var(--text-3xl); max-width: 15ch; }
+h2 { font-size: var(--text-2xl); }
+h3 { font-size: var(--text-xl); }
+p { margin: 0 0 var(--space-4); max-width: var(--measure); }
+a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+.label { font-family: var(--font-label); font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); }
+.data { font-family: var(--font-label); font-size: var(--text-lg); line-height: 1.3; }
+
+:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* hung column: labels left, content on one shared line */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+  column-gap: var(--space-6);
+  padding-inline: var(--space-6);
+  max-width: 1280px;
+  margin-inline: auto;
+}
+.row > .label { padding-top: 0.6em; }
+section { padding-block: var(--space-7); border-top: var(--rule-width) solid var(--rule-color); }
+
+/* nav */
+header.bar { position: sticky; top: 0; z-index: 5; background: var(--color-paper); border-bottom: var(--rule-width) solid var(--rule-color); }
+header.bar .row { align-items: center; padding-block: var(--space-3); }
+.brand { font-family: var(--font-display); font-weight: 500; font-size: var(--text-lg); letter-spacing: var(--tracking-display); color: var(--color-ink); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); }
+nav a { font-family: var(--font-label); font-size: var(--text-sm); color: var(--color-ink); text-decoration: none; padding-block: 4px; border-bottom: 2px solid transparent; }
+nav a:hover { border-bottom-color: var(--color-line); }
+nav a[aria-current="true"] { border-bottom-color: var(--color-accent); }
+
+/* hero */
+.hero { border-top: 0; padding-block: var(--space-7) var(--space-6); background-image: var(--texture); }
+.hero h1 { margin-bottom: var(--space-5); }
+.lede { font-size: var(--text-lg); line-height: 1.4; max-width: 34ch; margin-bottom: var(--space-5); }
+.facts { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); margin: 0 0 var(--space-5); padding: 0; list-style: none; }
+.facts li { font-family: var(--font-label); font-size: var(--text-lg); line-height: 1.3; }
+.facts span { display: block; font-size: var(--text-sm); color: var(--color-muted); }
+
+/* button */
+.btn {
+  display: inline-block; font: inherit; font-family: var(--font-label); font-size: var(--text-lg);
+  color: var(--color-ink); background: transparent; border: var(--button-border); border-radius: 0;
+  padding: var(--space-3) var(--space-5); text-decoration: none; cursor: pointer;
+  transition: box-shadow var(--duration) var(--ease), transform var(--duration) var(--ease);
+}
+.btn:hover { box-shadow: var(--button-hover-line); }
+.btn:active { transform: translateY(1px); }
+.btn[disabled] { opacity: .45; pointer-events: none; }
+
+/* who we treat */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: var(--space-6); align-items: start; }
+.person { padding-block: var(--space-5); border-top: var(--rule-width) solid var(--rule-color); }
+.person:first-child { border-top: 0; padding-top: 0; }
+.person h3 { margin-bottom: var(--space-3); }
+.person .label { margin-bottom: var(--space-2); display: block; }
+.art { aspect-ratio: var(--image-ratio); width: 100%; background: var(--color-surface); }
+.art svg { display: block; width: 100%; height: 100%; }
+.note { background: var(--color-surface); padding: var(--space-5); margin-top: var(--space-5); max-width: var(--measure); }
+.note p:last-child { margin-bottom: 0; }
+
+/* price + hours rows */
+.rows { margin: 0; padding: 0; list-style: none; max-width: 760px; }
+.rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-5); align-items: baseline; padding-block: var(--space-4); border-top: var(--rule-width) solid var(--rule-color); }
+.rows li:first-child { border-top: 0; padding-top: 0; }
+.rows b { font-weight: 500; font-size: var(--text-lg); font-family: var(--font-label); display: block; }
+.rows small { font-size: var(--text-base); color: var(--color-muted); }
+.rows .data { text-align: right; white-space: nowrap; }
+.rows .price { font-size: var(--text-xl); color: var(--color-ink); }
+
+/* form */
+form { max-width: 620px; }
+.field { margin-bottom: var(--space-5); }
+.field label { display: block; font-family: var(--font-label); font-size: var(--text-base); margin-bottom: var(--space-1); }
+.field input, .field textarea {
+  width: 100%; font: inherit; color: var(--color-ink); background: transparent;
+  border: 0; border-bottom: 1px solid var(--color-ink); border-radius: 0; padding: var(--space-2) 0;
+  transition: box-shadow var(--duration) var(--ease);
+}
+.field textarea { min-height: 7em; resize: vertical; }
+.field input:focus, .field textarea:focus { outline: none; box-shadow: 0 3px 0 var(--color-accent); }
+.field input:focus-visible, .field textarea:focus-visible { outline: var(--focus-ring); outline-offset: 3px; box-shadow: none; }
+.hint { font-family: var(--font-label); font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-1); }
+.err { font-size: var(--text-base); color: var(--color-accent); margin-top: var(--space-1); min-height: 0; }
+.err:empty { display: none; }
+.field [aria-invalid="true"] { border-bottom-color: var(--color-accent); border-bottom-width: 2px; }
+.done { background: var(--color-surface); padding: var(--space-5); max-width: 620px; }
+.done h3 { margin-bottom: var(--space-3); }
+.done p:last-child { margin-bottom: 0; }
+[hidden] { display: none !important; }
+
+footer { border-top: var(--rule-width) solid var(--rule-color); padding-block: var(--space-6); }
+footer p { margin: 0; }
+
+/* phone */
+@media (max-width: 760px) {
+  .row { grid-template-columns: minmax(0, 1fr); padding-inline: var(--space-4); }
+  .row > .label { padding-top: 0; margin-bottom: var(--space-3); }
+  header.bar .row { row-gap: var(--space-2); }
+  section { padding-block: var(--space-6); }
+  .hero { padding-block: var(--space-5) var(--space-5); }
+  .lede { font-size: var(--text-base); margin-bottom: var(--space-4); }
+  .facts { gap: var(--space-2) var(--space-5); margin-bottom: var(--space-4); }
+  .facts li { font-size: var(--text-base); }
+  .split { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .art { max-width: 320px; }
+  .rows li { gap: var(--space-3); }
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="row">
+    <a class="brand" href="#top">Alder Physio</a>
+    <nav aria-label="Main">
+      <a href="#who">Who treats what</a>
+      <a href="#visits">Visits and prices</a>
+      <a href="#find">Hours and location</a>
+      <a href="#book">Book</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h-top">
+    <div class="row">
+      <div class="label">Galway, 14 Quay Street</div>
+      <div>
+        <h1 id="h-top">Physio for backs, necks and sports injuries.</h1>
+        <p class="lede">Two physiotherapists, one small clinic. Tell us what hurts and we will say honestly whether we can help.</p>
+        <ul class="facts">
+          <li><span>First visit</span>50 min, €65</li>
+          <li><span>Follow-ups</span>30 min, €48</li>
+          <li><span>Open</span>Mon to Fri, 8:00 to 18:30</li>
+        </ul>
+        <a class="btn" href="#book">Request a booking</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="who" aria-labelledby="h-who">
+    <div class="row">
+      <div class="label">Who treats what</div>
+      <div>
+        <h2 id="h-who">Two physios, two kinds of pain.</h2>
+        <div class="split" style="margin-top: var(--space-6)">
+          <div>
+            <div class="person">
+              <span class="label">Sports injuries</span>
+              <h3>Mara Quinn</h3>
+              <p>Mara treats sports injuries: the sprained ankle, the sore knee, the shoulder that stopped working after a match or a run.</p>
+            </div>
+            <div class="person">
+              <span class="label">Backs and necks</span>
+              <h3>Tom Hale</h3>
+              <p>Tom treats backs and necks: stiff mornings, a back that locked up, a neck that aches after a day at a desk.</p>
+            </div>
+            <div class="note">
+              <p><strong>Not sure who to see?</strong> Write it in the form below. We will point you to Mara or Tom, or tell you if you would be better seen elsewhere.</p>
+            </div>
+          </div>
+          <div class="art" role="img" aria-label="Drawing of a spine, with one vertebra marked in red">
+            <svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <g fill="none" stroke="#4d6a7c" stroke-width="1.5">
+                <path d="M160 24 C 130 90, 130 150, 160 200 S 190 310, 160 380" stroke-width="1" stroke="#b4bcc2"/>
+              </g>
+              <g fill="#e6ecf0" stroke="#4d6a7c" stroke-width="1.5">
+                <rect x="141" y="38"  width="36" height="16" transform="rotate(-6 159 46)"/>
+                <rect x="136" y="62"  width="42" height="17" transform="rotate(-9 157 70)"/>
+                <rect x="131" y="87"  width="46" height="18" transform="rotate(-10 154 96)"/>
+                <rect x="128" y="113" width="50" height="19" transform="rotate(-8 153 122)"/>
+                <rect x="127" y="140" width="54" height="20" transform="rotate(-4 154 150)"/>
+                <rect x="129" y="168" width="58" height="21" transform="rotate(1 158 178)"/>
+                <rect x="133" y="197" width="62" height="22" transform="rotate(5 164 208)" fill="#a8321c" stroke="#a8321c"/>
+                <rect x="138" y="227" width="64" height="23" transform="rotate(8 170 238)"/>
+                <rect x="141" y="258" width="64" height="23" transform="rotate(9 173 270)"/>
+                <rect x="141" y="289" width="62" height="23" transform="rotate(7 172 300)"/>
+                <rect x="140" y="320" width="58" height="22" transform="rotate(4 169 331)"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visits" aria-labelledby="h-visits">
+    <div class="row">
+      <div class="label">Visits and prices</div>
+      <div>
+        <h2 id="h-visits" style="margin-bottom: var(--space-6)">What a visit takes and costs.</h2>
+        <ul class="rows">
+          <li>
+            <div><b>First visit</b><small>50 minutes. We listen, examine, explain what is going on and start treatment.</small></div>
+            <div class="data price">€65</div>
+          </li>
+          <li>
+            <div><b>Follow-up</b><small>30 minutes. Treatment and a plan for what to do between visits.</small></div>
+            <div class="data price">€48</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="find" aria-labelledby="h-find">
+    <div class="row">
+      <div class="label">Hours and location</div>
+      <div>
+        <h2 id="h-find" style="margin-bottom: var(--space-6)">Open weekdays on Quay Street.</h2>
+        <ul class="rows">
+          <li><div><b>Monday to Friday</b></div><div class="data">8:00 to 18:30</div></li>
+          <li><div><b>Saturday and Sunday</b></div><div class="data">Closed</div></li>
+          <li><div><b>Address</b></div><div class="data">14 Quay Street, Galway</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" aria-labelledby="h-book">
+    <div class="row">
+      <div class="label">Book</div>
+      <div>
+        <h2 id="h-book" style="margin-bottom: var(--space-5)">Ask for an appointment.</h2>
+        <p>Three questions are enough. We will reply by email to agree a time within opening hours.</p>
+
+        <form id="bf" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+            <div class="err" id="e-name" role="alert"></div>
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+            <div class="err" id="e-email" role="alert"></div>
+          </div>
+          <div class="field">
+            <label for="hurts">What hurts?</label>
+            <textarea id="hurts" name="hurts" required aria-describedby="h-hurts e-hurts"></textarea>
+            <div class="hint" id="h-hurts">Where it is, how long, and what makes it worse.</div>
+            <div class="err" id="e-hurts" role="alert"></div>
+          </div>
+          <button class="btn" type="submit">Send booking request</button>
+        </form>
+
+        <div class="done" id="done" hidden tabindex="-1">
+          <h3>Request received.</h3>
+          <p>Thank you, <span id="d-name"></span>. We will email <span id="d-email"></span> to agree a time.</p>
+          <p class="label">If your pain is severe or sudden, or comes with numbness, weakness or chest pain, seek urgent medical care instead of waiting for an appointment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="row">
+    <div class="label">Alder Physio</div>
+    <p class="label">14 Quay Street, Galway. Monday to Friday, 8:00 to 18:30.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('bf');
+  var done = document.getElementById('done');
+  var rules = {
+    name:  function (v) { return v.trim() ? '' : 'Please enter your name.'; },
+    email: function (v) { return !v.trim() ? 'Please enter your email address.' : (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'That email address looks incomplete. It should look like name@example.com.'); },
+    hurts: function (v) { return v.trim() ? '' : 'Please tell us briefly what hurts.'; }
+  };
+  function check(id) {
+    var el = document.getElementById(id), msg = rules[id](el.value);
+    document.getElementById('e-' + id).textContent = msg;
+    if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    return !msg;
+  }
+  Object.keys(rules).forEach(function (id) {
+    document.getElementById(id).addEventListener('blur', function () { check(id); });
+    document.getElementById(id).addEventListener('input', function () { if (this.getAttribute('aria-invalid')) check(id); });
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bad = Object.keys(rules).filter(function (id) { return !check(id); });
+    if (bad.length) { document.getElementById(bad[0]).focus(); return; }
+    document.getElementById('d-name').textContent = document.getElementById('name').value.trim();
+    document.getElementById('d-email').textContent = document.getElementById('email').value.trim();
+    form.hidden = true; done.hidden = false; done.focus();
+  });
+
+  // current section in nav
+  var links = [].slice.call(document.querySelectorAll('nav a'));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function mark() {
+    var y = window.scrollY + 120, cur = -1;
+    secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
+    links.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  window.addEventListener('scroll', mark, { passive: true }); mark();
+})();
+</script>
+</body>
+</html>

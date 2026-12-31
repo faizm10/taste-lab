@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tailspin: search ten gigabytes of logs in four seconds</title>
+<meta name="description" content="Tailspin is a command line tool that searches log files on your own computer. Install with brew install tailspin. Free, open source, MIT licensed. Never uploads anything.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,200..800;1,200..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* tokens.css */
+:root {
+  --color-paper: #e6ecf0;
+  --color-surface: #d9e0e4;
+  --color-ink: #14202b;
+  --color-muted: #424e58;
+  --color-line: #b4bcc2;
+  --color-accent: #a8321c;
+  --color-on-accent: #e6ecf0;
+  --color-support: #4d6a7c;
+  --font-display: "Newsreader", "Newsreader Variable", Georgia, serif;
+  --font-display-weight: 500;
+  --font-text: "Newsreader", "Newsreader Variable", Georgia, serif;
+  --font-label: "Instrument Serif", Georgia, serif;
+  --text-sm: 15.75px;
+  --text-base: 18px;
+  --text-xl: 34.28px;
+  --text-2xl: 47.31px;
+  --text-4xl: 90.09px;
+  --leading-text: 1.6;
+  --leading-display: 1.09;
+  --tracking-display: -0.025em;
+  --measure: 64ch;
+  --space-1: 5px; --space-2: 9px; --space-3: 14px; --space-4: 18px;
+  --space-5: 28px; --space-6: 46px; --space-7: 74px; --space-8: 120px;
+  --rule-width: 1px;
+  --rule-color: #b4bcc2;
+  --button-border: 1px solid #14202b;
+  --button-hover-line: inset 0 -4px #a8321c;
+  --focus-ring: 2px solid #a8321c;
+  --duration: 360ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --texture: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'180'%20height%3D'180'%3E%3Cfilter%20id%3D'n'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'.85'%20numOctaves%3D'2'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20values%3D'0%200%200%200%200.08%200%200%200%200%200.13%200%200%200%200%200.17%200%200%200%200.2%20-.18'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'180'%20height%3D'180'%20filter%3D'url(%23n)'%2F%3E%3C%2Fsvg%3E");
+}
+@media (max-width: 600px) {
+  :root { --text-xl: 28px; --text-2xl: 32px; --text-4xl: 50px; }
+}
+
+/* page */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-paper) var(--texture);
+  color: var(--color-ink);
+  font: 400 var(--text-base)/var(--leading-text) var(--font-text);
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  margin: 0;
+}
+h1 { font-size: var(--text-4xl); }
+h2 { font-size: var(--text-2xl); }
+p { margin: 0; }
+a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+
+.frame { max-width: 1280px; margin: 0 auto; padding: 0 var(--space-6); }
+.row {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  column-gap: var(--space-5);
+}
+.label {
+  font-family: var(--font-label);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+.row > .label { padding-top: 0.6em; }
+
+/* nav */
+nav { border-bottom: var(--rule-width) solid var(--rule-color); }
+nav .row { align-items: center; padding: var(--space-4) 0; }
+.brand { font-family: var(--font-display); font-weight: 500; font-size: var(--text-xl); letter-spacing: var(--tracking-display); line-height: 1; color: var(--color-ink); text-decoration: none; }
+.links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font-family: var(--font-label); font-size: var(--text-sm); }
+.links a { color: var(--color-ink); text-decoration: none; padding-bottom: 2px; transition: box-shadow var(--duration) var(--ease); }
+.links a:hover { box-shadow: 0 4px 0 var(--color-accent); }
+
+/* hero */
+.hero { padding: var(--space-7) 0 var(--space-7); }
+.hero h1 { max-width: 13ch; }
+.lede { margin-top: var(--space-5); max-width: var(--measure); }
+.install { margin-top: var(--space-6); display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--space-4); }
+.cmd {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: var(--text-base);
+}
+.install code {
+  display: flex; align-items: center;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  white-space: nowrap;
+}
+.install code i { font-style: normal; color: var(--color-accent); margin-right: var(--space-3); user-select: none; }
+.btn {
+  appearance: none; background: transparent; color: var(--color-ink);
+  border: var(--button-border); border-radius: 0;
+  font-family: var(--font-label); font-size: var(--text-base); line-height: 1.4;
+  padding: var(--space-3) var(--space-5); min-width: 8.5em;
+  cursor: pointer; text-align: center;
+  transition: box-shadow var(--duration) var(--ease);
+}
+.btn:hover { box-shadow: var(--button-hover-line); }
+.btn:active { transform: translateY(1px); }
+.note { margin-top: var(--space-3); }
+
+.facts { margin: var(--space-6) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--space-5); border-top: var(--rule-width) solid var(--rule-color); }
+.facts li { padding-top: var(--space-4); }
+.facts b { display: block; font-family: var(--font-display); font-weight: 500; font-size: var(--text-xl); line-height: var(--leading-display); letter-spacing: var(--tracking-display); }
+.facts span { font-family: var(--font-label); font-size: var(--text-base); color: var(--color-muted); }
+
+/* sections */
+section { border-top: var(--rule-width) solid var(--rule-color); padding: var(--space-7) 0; }
+section h2 { max-width: 20ch; }
+.body { margin-top: var(--space-5); max-width: var(--measure); }
+
+.term {
+  margin: var(--space-6) 0 0;
+  background: var(--color-surface);
+  padding: var(--space-5);
+  overflow-x: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 14.5px; line-height: 1.7;
+  white-space: pre;
+}
+.term .p { color: var(--color-accent); }
+.term .f { color: var(--color-muted); }
+.term .m { color: var(--color-accent); font-weight: 700; }
+.term .s { color: var(--color-support); }
+.caption { margin-top: var(--space-3); }
+
+dl { margin: var(--space-6) 0 0; }
+.def { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--space-5); padding: var(--space-4) 0; border-top: var(--rule-width) solid var(--rule-color); }
+.def:last-child { border-bottom: var(--rule-width) solid var(--rule-color); }
+dt { font-family: var(--font-display); font-weight: 500; font-size: var(--text-lg, 24.84px); line-height: 1.2; letter-spacing: var(--tracking-display); }
+dd { margin: 0; max-width: 52ch; }
+
+footer { border-top: var(--rule-width) solid var(--rule-color); padding: var(--space-5) 0 var(--space-6); }
+
+@media (max-width: 820px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-4); }
+}
+@media (max-width: 600px) {
+  .frame { padding: 0 var(--space-4); }
+  .row { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2); }
+  .row > .label { padding-top: 0; }
+  nav .row { row-gap: var(--space-3); }
+  .hero { padding: var(--space-6) 0; }
+  section { padding: var(--space-6) 0; }
+  .install { flex-direction: column; }
+  .install code { font-size: 16px; }
+  .btn { width: 100%; }
+  .def { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-1); }
+  .term { padding: var(--space-4); font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="frame">
+    <div class="row">
+      <a class="brand" href="#top">Tailspin</a>
+      <div class="links">
+        <a href="#example">Example</a>
+        <a href="#facts">Details</a>
+        <a href="#install">Install</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <div class="frame">
+    <div class="hero row">
+      <div class="label">A command line tool<br>for searching logs</div>
+      <div>
+        <h1>Search ten gigabytes of logs in four seconds.</h1>
+        <p class="lede">Tailspin searches the log files on your own computer. Nothing is uploaded, ever. Free and open source.</p>
+
+        <div class="install">
+          <code class="cmd" id="cmd"><i aria-hidden="true">$</i>brew install tailspin</code>
+          <button class="btn" type="button" id="copy" aria-describedby="status">Copy command</button>
+        </div>
+        <p class="label note" id="status" role="status" aria-live="polite">Installs with Homebrew.</p>
+
+        <ul class="facts">
+          <li><b>~4 seconds</b><span>to search 10 GB</span></li>
+          <li><b>0 bytes</b><span>uploaded, ever</span></li>
+          <li><b>Free</b><span>no account, no plan</span></li>
+          <li><b>MIT</b><span>open source license</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <section id="example">
+    <div class="frame">
+      <div class="row">
+        <div class="label">Example</div>
+        <div>
+          <h2>One command, matches with file and line.</h2>
+          <p class="body">Point Tailspin at a folder and give it something to find. It prints each match with where it lives, then tells you how long the search took.</p>
+<pre class="term" tabindex="0" aria-label="Example terminal session"><span class="p">$</span> tailspin "connection refused" ./logs
+
+<span class="f">logs/api-2026-12-29.log:48213</span>   12:04:51 ERROR upstream: <span class="m">connection refused</span> (db-primary:5432)
+<span class="f">logs/api-2026-12-29.log:48214</span>   12:04:51 WARN  retry 1/3 in 200ms
+<span class="f">logs/api-2026-12-29.log:91770</span>   18:22:07 ERROR cache: <span class="m">connection refused</span> (redis:6379)
+<span class="f">logs/worker-2026-12-30.log:6602</span>  03:11:44 ERROR queue: <span class="m">connection refused</span> (amqp:5672)
+
+<span class="s">4 matches in 3 files · 10.2 GB searched · 4.1s</span></pre>
+          <p class="label caption">Sample output, shown to illustrate the format. Your files, paths and timings will differ.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="facts">
+    <div class="frame">
+      <div class="row">
+        <div class="label">Details</div>
+        <div>
+          <h2>Built for the files already on your disk.</h2>
+          <dl>
+            <div class="def"><dt>Speed</dt><dd>About four seconds to search ten gigabytes of logs.</dd></div>
+            <div class="def"><dt>Privacy</dt><dd>Everything runs on your computer. Tailspin never uploads your logs or anything else.</dd></div>
+            <div class="def"><dt>Price</dt><dd>Free.</dd></div>
+            <div class="def"><dt>License</dt><dd>Open source under the MIT license. Read it, fork it, ship it.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="frame">
+      <div class="row">
+        <div class="label">Install</div>
+        <div>
+          <h2>Install it, then search.</h2>
+          <p class="body">One line with Homebrew. Then run <span class="cmd">tailspin</span> with a search term and a folder.</p>
+          <div class="install">
+            <code class="cmd" id="cmd2"><i aria-hidden="true">$</i>brew install tailspin</code>
+            <a href="#top" class="label" style="align-self:center">Back to top</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="row">
+      <div class="label">Tailspin</div>
+      <p class="label">Free and open source under the MIT license. Never uploads anything.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy');
+  var status = document.getElementById('status');
+  var text = 'brew install tailspin';
+  var timer;
+  function done(ok) {
+    btn.textContent = ok ? 'Copied' : 'Copy failed';
+    status.textContent = ok ? 'Copied to clipboard.' : 'Select the command and copy it by hand.';
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      btn.textContent = 'Copy command';
+      status.textContent = 'Installs with Homebrew.';
+    }, 2200);
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    done(ok);
+  }
+  btn.addEventListener('click', function () {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>

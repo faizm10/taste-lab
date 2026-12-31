@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift board – food bank warehouse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Design tokens from Taste Studio */
+:root {
+  --color-paper: #ffc9de;
+  --color-surface: #ebb9cc;
+  --color-ink: #17110f;
+  --color-muted: #2e2323;
+  --color-line: #ac8894;
+  --color-accent: #0b5b38;
+  --color-on-accent: #ffc9de;
+  --color-support: #ffd23f;
+  --color-on-support: #17110f;
+  --color-block: #0b5b38;
+  --color-on-block: #ffc9de;
+  --font-display: "Anton", system-ui, sans-serif;
+  --font-display-weight: 400;
+  --font-display-case: uppercase;
+  --font-text: "Space Mono", ui-monospace, monospace;
+  --font-label: "Space Mono", ui-monospace, monospace;
+  --font-label-case: uppercase;
+  --font-label-tracking: 0.05em;
+  --text-sm: 12.25px;
+  --text-base: 14px;
+  --text-lg: 21px;
+  --text-xl: 31.5px;
+  --text-2xl: 47.25px;
+  --text-4xl: 106.31px;
+  --leading-text: 1.45;
+  --leading-display: 1.03;
+  --tracking-display: 0em;
+  --space-1: 3px;
+  --space-2: 6px;
+  --space-3: 10px;
+  --space-4: 13px;
+  --space-5: 19px;
+  --space-6: 32px;
+  --rule-width: 3px;
+  --rule-color: #17110f;
+  --focus-ring: 2px solid #0b5b38;
+  /* The one warning red the brief asks for (TASTE: add one red for warnings only) */
+  --color-warn: #b00e0e;
+  --color-on-warn: #fff1f6;
+}
+@media (max-width: 600px) {
+  :root { --text-xl: 28px; --text-2xl: 32px; --text-4xl: 50px; }
+}
+
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: var(--text-base)/var(--leading-text) var(--font-text);
+}
+h1, h2, h3, .num {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  text-transform: var(--font-display-case);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
+}
+.label {
+  font-family: var(--font-label);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  text-transform: var(--font-label-case);
+  letter-spacing: var(--font-label-tracking);
+}
+.data { font-weight: 700; text-transform: uppercase; letter-spacing: var(--font-label-tracking); }
+:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+
+.page { max-width: 1280px; margin: 0 auto; border-left: var(--rule-width) solid var(--rule-color); border-right: var(--rule-width) solid var(--rule-color); }
+.page > section, .page > header { border-bottom: var(--rule-width) solid var(--rule-color); }
+
+/* nav bar */
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-5); padding: var(--space-3) var(--space-5); }
+.bar b { font-size: var(--text-base); }
+
+/* alerts */
+.alerts { background: var(--color-warn); color: var(--color-on-warn); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.alerts .a { padding: var(--space-5); display: grid; gap: var(--space-2); align-content: start; }
+.alerts .a + .a { border-left: var(--rule-width) solid var(--rule-color); }
+.alerts h2 { font-size: var(--text-2xl); }
+.alerts .a p { font-weight: 700; }
+.alerts .tag { background: var(--color-on-warn); color: var(--color-warn); justify-self: start; padding: 1px var(--space-3); font-weight: 700; }
+
+/* hero */
+.hero { background: var(--color-block); color: var(--color-on-block); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.hero > div { padding: var(--space-5); }
+.hero > div + div { border-left: var(--rule-width) solid var(--rule-color); display: grid; gap: var(--space-5); align-content: start; }
+.hero h1 { font-size: var(--text-4xl); }
+.hero h1 span { display: block; }
+.hero .sub { margin-top: var(--space-4); max-width: 58ch; }
+.bars { display: grid; gap: var(--space-4); }
+.bars .row { display: grid; gap: var(--space-2); }
+.bars .row > .label { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--text-base); }
+.track { height: 34px; border: 2px solid var(--color-ink); background: var(--color-block); position: relative; }
+.fill { height: 100%; background: var(--color-on-block); }
+.old .fill { background: #cf9fb3; }
+.old > .label { opacity: .95; }
+.kpis { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: var(--rule-width) solid var(--rule-color); }
+.kpis > div { padding-top: var(--space-4); }
+.kpis > div + div { border-left: var(--rule-width) solid var(--rule-color); padding-left: var(--space-4); }
+.kpis .num { font-size: var(--text-2xl); display: block; }
+
+/* three columns */
+.cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, .8fr); }
+.cols > div { padding: var(--space-5); display: grid; gap: var(--space-4); align-content: start; }
+.cols > div + div { border-left: var(--rule-width) solid var(--rule-color); }
+.cols h2 { font-size: var(--text-2xl); }
+.list { list-style: none; padding: 0; display: grid; }
+.list li { padding: var(--space-4) 0; border-top: var(--rule-width) solid var(--rule-color); }
+
+.van { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-1) var(--space-4); align-items: baseline; }
+.van .num { font-size: var(--text-xl); }
+.van .name { font-size: var(--text-base); font-weight: 700; text-transform: uppercase; letter-spacing: var(--font-label-tracking); }
+.van .st { grid-column: 2; }
+.van.bad { background: var(--color-warn); color: var(--color-on-warn); margin: 0 calc(var(--space-5) * -1); padding-left: var(--space-5); padding-right: var(--space-5); }
+.van.bad .st { font-weight: 700; }
+
+.stock { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2) var(--space-4); align-items: baseline; }
+.stock .num { font-size: var(--text-xl); text-align: right; }
+.stock .t { grid-column: 1 / -1; height: 16px; border: 2px solid var(--color-ink); }
+.stock .t i { display: block; height: 100%; background: var(--color-accent); }
+.stock.bad .num, .stock.bad .nm { color: var(--color-warn); }
+.stock.bad .t i { background: var(--color-warn); }
+.note { color: var(--color-muted); font-size: var(--text-sm); }
+
+.crew { display: grid; grid-template-columns: repeat(auto-fill, 34px); gap: var(--space-2); }
+.crew i { width: 34px; height: 34px; background: var(--color-accent); border: 2px solid var(--color-ink); }
+.crew i.soon { background: transparent; border-style: dashed; }
+.big { font-size: var(--text-4xl); line-height: 1; }
+.van-art { width: 100%; height: auto; display: block; border: 2px solid var(--color-ink); }
+
+@media (max-width: 800px) {
+  .alerts, .hero, .cols { grid-template-columns: minmax(0, 1fr); }
+  .alerts .a + .a, .hero > div + div, .cols > div + div { border-left: 0; border-top: var(--rule-width) solid var(--rule-color); }
+}
+@media (max-width: 600px) {
+  .page { border-left: 0; border-right: 0; }
+  .alerts .a, .hero > div, .cols > div { padding: var(--space-4); }
+  .van.bad { margin: 0 calc(var(--space-4) * -1); padding-left: var(--space-4); padding-right: var(--space-4); }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="bar label">
+  <b>Shift board · Food bank warehouse</b>
+  <span id="clock" class="data">Now --:--</span>
+</header>
+
+<section class="alerts" aria-labelledby="alerts-h">
+  <div class="a">
+    <span class="tag label">Needs a person</span>
+    <h2 id="alerts-h">Harbour van: no driver</h2>
+    <p>Leaves 13:30. <span id="harbour-in"></span> Assign a driver.</p>
+  </div>
+  <div class="a">
+    <span class="tag label">Nearly out</span>
+    <h2>Baby formula: 12 left</h2>
+    <p>Lowest of four low items. Pasta, tinned tomatoes and rice are also running low.</p>
+  </div>
+</section>
+
+<section class="hero" aria-labelledby="packed-h">
+  <div>
+    <h1 id="packed-h"><span>214 of 320</span><span>parcels packed</span></h1>
+    <p class="sub">106 still to pack today. We are 26 parcels ahead of this time yesterday.</p>
+  </div>
+  <div>
+    <div class="bars" role="img" aria-label="Today 214 parcels of 320 target. Yesterday at this time 188.">
+      <div class="row">
+        <span class="label"><span>Today</span><span class="data">214</span></span>
+        <div class="track"><div class="fill" style="width:66.875%"></div></div>
+      </div>
+      <div class="row old">
+        <span class="label"><span>Yesterday, same time</span><span class="data">188</span></span>
+        <div class="track"><div class="fill" style="width:58.75%"></div></div>
+      </div>
+      <span class="label" style="display:flex;justify-content:space-between"><span>0</span><span>Target 320</span></span>
+    </div>
+    <div class="kpis">
+      <div><span class="num">+26</span><span class="label">vs yesterday</span></div>
+      <div><span class="num">106</span><span class="label">left to pack</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cols">
+  <div>
+    <h2>Vans out today</h2>
+    <ul class="list">
+      <li class="van" data-t="11:00"><span class="num">11:00</span><span class="name">Northside</span><span class="st label">Driver assigned <b class="in"></b></span></li>
+      <li class="van bad" data-t="13:30"><span class="num">13:30</span><span class="name">Harbour</span><span class="st label">No driver yet <b class="in"></b></span></li>
+      <li class="van" data-t="15:00"><span class="num">15:00</span><span class="name">Eastgate</span><span class="st label">Driver assigned <b class="in"></b></span></li>
+    </ul>
+    <svg class="van-art" viewBox="0 0 300 100" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <rect width="300" height="100" fill="#ebb9cc"/>
+      <rect x="0" y="82" width="300" height="4" fill="#17110f"/>
+      <rect x="40" y="26" width="140" height="52" fill="#0b5b38" stroke="#17110f" stroke-width="3"/>
+      <path d="M180 40h40l22 20v18h-62z" fill="#0b5b38" stroke="#17110f" stroke-width="3"/>
+      <path d="M190 46h26l14 14h-40z" fill="#ffc9de" stroke="#17110f" stroke-width="2"/>
+      <rect x="54" y="38" width="30" height="24" fill="#ffd23f" stroke="#17110f" stroke-width="2"/>
+      <rect x="90" y="38" width="30" height="24" fill="#ffd23f" stroke="#17110f" stroke-width="2"/>
+      <rect x="126" y="38" width="30" height="24" fill="#ffd23f" stroke="#17110f" stroke-width="2"/>
+      <circle cx="80" cy="80" r="11" fill="#17110f"/><circle cx="212" cy="80" r="11" fill="#17110f"/>
+    </svg>
+  </div>
+
+  <div>
+    <h2>Running low</h2>
+    <ul class="list">
+      <li><div class="stock bad"><span class="nm label">Baby formula · lowest</span><span class="num">12</span><span class="t"><i style="width:12%"></i></span></div></li>
+      <li><div class="stock"><span class="nm label">Pasta</span><span class="num">40</span><span class="t"><i style="width:40%"></i></span></div></li>
+      <li><div class="stock"><span class="nm label">Tinned tomatoes</span><span class="num">65</span><span class="t"><i style="width:65%"></i></span></div></li>
+      <li><div class="stock"><span class="nm label">Rice</span><span class="num">80</span><span class="t"><i style="width:80%"></i></span></div></li>
+    </ul>
+    <p class="note">Units left. Bars share one scale, full bar = 100.</p>
+  </div>
+
+  <div>
+    <h2>Volunteers</h2>
+    <span class="num big">9</span>
+    <p class="data">Signed in now</p>
+    <div class="crew" role="img" aria-label="9 signed in, 2 more due at noon">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="soon"></i><i class="soon"></i>
+    </div>
+    <p><b>+2 due at 12:00</b><br>11 on the floor after noon.</p>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function () {
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function tick() {
+    var now = new Date();
+    document.getElementById("clock").textContent = "Now " + pad(now.getHours()) + ":" + pad(now.getMinutes());
+    var mins = now.getHours() * 60 + now.getMinutes();
+    document.querySelectorAll(".van").forEach(function (el) {
+      var p = el.dataset.t.split(":");
+      var d = (+p[0]) * 60 + (+p[1]) - mins;
+      var txt = d <= 0 ? "· time has passed" : "· leaves in " + (d >= 60 ? Math.floor(d / 60) + "h " : "") + (d % 60) + "m";
+      el.querySelector(".in").textContent = txt;
+      if (el.dataset.t === "13:30") {
+        document.getElementById("harbour-in").textContent = d <= 0 ? "Departure time has passed." : "In " + (d >= 60 ? Math.floor(d / 60) + "h " : "") + (d % 60) + "m.";
+      }
+    });
+  }
+  tick();
+  setInterval(tick, 30000);
+})();
+</script>
+</body>
+</html>

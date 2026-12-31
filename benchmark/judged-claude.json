@@ -1,0 +1,218 @@
+{
+ "clinic-soft-ground-claude-export|clinic-soft-ground-claude-none": {
+  "quality": "2",
+  "original": "1",
+  "brief": "2",
+  "taste": "1"
+ },
+ "clinic-soft-ground-claude-none|clinic-soft-ground-claude-export": {
+  "quality": "1",
+  "original": "2",
+  "brief": "1",
+  "taste": "2"
+ },
+ "clinic-cold-press-claude-none|clinic-cold-press-claude-export": {
+  "quality": "1",
+  "original": "2",
+  "brief": "1",
+  "taste": "2"
+ },
+ "clinic-soft-ground-claude-sentence|clinic-soft-ground-claude-export": {
+  "quality": "1",
+  "original": "2",
+  "brief": "2",
+  "taste": "1"
+ },
+ "clinic-soft-ground-claude-export|clinic-soft-ground-claude-sentence": {
+  "quality": "2",
+  "original": "1",
+  "brief": "2",
+  "taste": "2"
+ },
+ "clinic-cold-press-claude-export|clinic-cold-press-claude-none": {
+  "quality": "2",
+  "original": "1",
+  "brief": "2",
+  "taste": "1"
+ },
+ "festival-loud-market-claude-export|festival-loud-market-claude-none": {
+  "quality": "2",
+  "original": "1",
+  "brief": "2",
+  "taste": "1"
+ },
+ "festival-loud-market-claude-none|festival-loud-market-claude-export": {
+  "quality": "1",
+  "original": "2",
+  "brief": "tie",
+  "taste": "2"
+ },
+ "festival-loud-market-claude-sentence|festival-loud-market-claude-export": {
+  "quality": "2",
+  "original": "1",
+  "brief": "1",
+  "taste": "1"
+ },
+ "festival-loud-market-claude-export|festival-loud-market-claude-sentence": {
+  "quality": "2",
+  "original": "2",
+  "brief": "2",
+  "taste": "2"
+ },
+ "festival-night-shift-claude-none|festival-night-shift-claude-export": {
+  "quality": "1",
+  "original": "2",
+  "brief": "1",
+  "taste": "2"
+ },
+ "festival-night-shift-claude-export|festival-night-shift-claude-none": {
+  "quality": "2",
+  "original": "1",
+  "brief": "2",
+  "taste": "1"
+ },
+ "logs-night-shift-claude-sentence|logs-night-shift-claude-export": {
+  "quality": "1",
+  "original": "2",
+  "brief": "1",
+  "taste": "1"
+ },
+ "logs-night-shift-claude-none|logs-night-shift-claude-export": {
+  "quality": "2",
+  "original": "2",
+  "brief": "1",
+  "taste": "2"
+ },
+ "logs-night-shift-claude-export|logs-night-shift-claude-none": {
+  "quality": "1",
+  "original": "1",
+  "brief": "2",
+  "taste": "1"
+ },
+ "logs-night-shift-claude-export|logs-night-shift-claude-sentence": {
+  "quality": "2",
+  "original": "1",
+  "brief": "2",
+  "taste": "2"
+ },
+ "logs-cold-press-claude-none|logs-cold-press-claude-export": {
+  "quality": "2",
+  "original": "2",
+  "brief": "1",
+  "taste": "2"
+ },
+ "logs-cold-press-claude-export|logs-cold-press-claude-none": {
+  "quality": "1",
+  "original": "1",
+  "brief": "2",
+  "taste": "1"
+ },
+ "shop-soft-ground-claude-none|shop-soft-ground-claude-export": {
+  "quality": "1",
+  "original": "2",
+  "brief": "1",
+  "taste": "2"
+ },
+ "shop-soft-ground-claude-export|shop-soft-ground-claude-none": {
+  "quality": "2",
+  "original": "1",
+  "brief": "2",
+  "taste": "1"
+ },
+ "shop-soft-ground-claude-sentence|shop-soft-ground-claude-export": {
+  "quality": "1",
+  "original": "2",
+  "brief": "tie",
+  "taste": "1"
+ },
+ "shop-soft-ground-claude-export|shop-soft-ground-claude-sentence": {
+  "quality": "2",
+  "original": "1",
+  "brief": "2",
+  "taste": "2"
+ },
+ "shop-loud-market-claude-none|shop-loud-market-claude-export": {
+  "quality": "1",
+  "original": "2",
+  "brief": "tie",
+  "taste": "2"
+ },
+ "shop-loud-market-claude-export|shop-loud-market-claude-none": {
+  "quality": "2",
+  "original": "1",
+  "brief": "1",
+  "taste": "1"
+ },
+ "foodbank-loud-market-claude-none|foodbank-loud-market-claude-export": {
+  "quality": "2",
+  "original": "2",
+  "brief": "2",
+  "taste": "2"
+ },
+ "foodbank-loud-market-claude-export|foodbank-loud-market-claude-none": {
+  "quality": "1",
+  "original": "1",
+  "brief": "1",
+  "taste": "1"
+ },
+ "foodbank-night-shift-claude-none|foodbank-night-shift-claude-export": {
+  "quality": "1",
+  "original": "2",
+  "brief": "1",
+  "taste": "2"
+ },
+ "foodbank-loud-market-claude-export|foodbank-loud-market-claude-sentence": {
+  "quality": "1",
+  "original": "1",
+  "brief": "1",
+  "taste": "2"
+ },
+ "foodbank-loud-market-claude-sentence|foodbank-loud-market-claude-export": {
+  "quality": "1",
+  "original": "2",
+  "brief": "2",
+  "taste": "1"
+ },
+ "foodbank-night-shift-claude-export|foodbank-night-shift-claude-none": {
+  "quality": "2",
+  "original": "1",
+  "brief": "2",
+  "taste": "1"
+ },
+ "article-cold-press-claude-none|article-cold-press-claude-export": {
+  "quality": "2",
+  "original": "2",
+  "brief": "2",
+  "taste": "2"
+ },
+ "article-cold-press-claude-export|article-cold-press-claude-none": {
+  "quality": "1",
+  "original": "1",
+  "brief": "1",
+  "taste": "1"
+ },
+ "article-soft-ground-claude-none|article-soft-ground-claude-export": {
+  "quality": "1",
+  "original": "2",
+  "brief": "1",
+  "taste": "2"
+ },
+ "article-cold-press-claude-export|article-cold-press-claude-sentence": {
+  "quality": "1",
+  "original": "2",
+  "brief": "1",
+  "taste": "2"
+ },
+ "article-cold-press-claude-sentence|article-cold-press-claude-export": {
+  "quality": "2",
+  "original": "1",
+  "brief": "2",
+  "taste": "1"
+ },
+ "article-soft-ground-claude-export|article-soft-ground-claude-none": {
+  "quality": "2",
+  "original": "2",
+  "brief": "2",
+  "taste": "1"
+ }
+}

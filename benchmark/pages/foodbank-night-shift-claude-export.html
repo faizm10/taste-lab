@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shift dashboard · Food bank warehouse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:wght@100..800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-paper: #14110d;
+  --color-surface: #211d19;
+  --color-ink: #f3ead9;
+  --color-muted: #aca598;
+  --color-line: #37332d;
+  --color-accent: #ffb02e;
+  --color-on-accent: #14110d;
+  --color-support: #5fc9b8;
+  --color-block: #292520;
+  --font-display: "Syne", "Syne Variable", system-ui, sans-serif;
+  --font-display-weight: 600;
+  --font-text: "Space Grotesk", "Space Grotesk Variable", system-ui, sans-serif;
+  --font-label: "JetBrains Mono", "JetBrains Mono Variable", ui-monospace, monospace;
+  --text-sm: 13.13px;
+  --text-base: 15px;
+  --text-lg: 20.4px;
+  --text-xl: 27.74px;
+  --text-2xl: 37.73px;
+  --text-3xl: 51.32px;
+  --text-4xl: 69.79px;
+  --leading-text: 1.5;
+  --leading-display: 1.1;
+  --tracking-display: -0.03em;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+  --field-fill: #211d19;
+  --focus-ring: 2px solid #ffb02e;
+  --duration: 140ms;
+  --ease: cubic-bezier(0.3, 0, 0.2, 1);
+  /* one red, for warnings only (TASTE.md: accent does not read as warning on orange page) */
+  --color-alert: #ff5a47;
+}
+@media (max-width: 600px) {
+  :root { --text-2xl: 32px; --text-3xl: 40px; --text-4xl: 50px; }
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--color-paper);color:var(--color-ink);font:var(--text-base)/var(--leading-text) var(--font-text)}
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--font-display-weight);letter-spacing:var(--tracking-display);line-height:var(--leading-display)}
+h2{font-size:var(--text-2xl)}h3{font-size:var(--text-xl)}
+.mono{font-family:var(--font-label);font-size:var(--text-sm);line-height:1.4}
+.muted{color:var(--color-muted)}
+:focus-visible{outline:var(--focus-ring);outline-offset:3px}
+.frame{max-width:1280px;margin:0 auto;border-left:1px solid var(--color-line);border-right:1px solid var(--color-line)}
+.box{border-bottom:1px solid var(--color-line);padding:var(--space-5)}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-2) var(--space-5);padding:var(--space-4) var(--space-5);border-bottom:1px solid var(--color-line)}
+nav a{color:var(--color-ink);text-decoration:none;padding-bottom:4px;margin-right:var(--space-5);display:inline-block}
+nav a[aria-current]{border-bottom:2px solid var(--color-accent)}
+nav a:hover{text-decoration:underline}
+.alerts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.alert{padding:var(--space-5);border-bottom:1px solid var(--color-line);border-left:6px solid var(--color-alert)}
+.alert .tag{color:var(--color-alert);font-family:var(--font-label);font-size:var(--text-sm);font-weight:700}
+.alert h3{margin:var(--space-2) 0}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.hero>*{padding:var(--space-5)}
+.hero .big{border-right:1px solid var(--color-line);border-bottom:1px solid var(--color-line)}
+.hero h1{font-size:var(--text-4xl);margin:var(--space-3) 0}
+.hero h1 .of{color:var(--color-muted)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:var(--space-5);border-top:1px solid var(--color-line);padding-top:var(--space-3)}
+.stats b{display:block;font:600 var(--text-xl)/1.1 var(--font-display);letter-spacing:var(--tracking-display)}
+.chart{border-bottom:1px solid var(--color-line);display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-4)}
+.dots{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:4px}
+.dots i{aspect-ratio:1;border:1px solid var(--color-line)}
+.dots i.old{background:var(--color-muted);border-color:var(--color-muted)}
+.dots i.new{background:var(--color-accent);border-color:var(--color-accent)}
+.key{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5)}
+.sw{display:inline-block;width:10px;height:10px;margin-right:var(--space-2);border:1px solid var(--color-line)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols>section{padding:var(--space-5);border-bottom:1px solid var(--color-line)}
+.cols>section:first-child{border-right:1px solid var(--color-line)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-3);flex-wrap:wrap;margin-bottom:var(--space-5)}
+.row{padding:var(--space-4) 0;border-top:1px solid var(--color-line)}
+.row-top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-3)}
+.row .name{font:600 var(--text-xl)/1.1 var(--font-display);letter-spacing:var(--tracking-display)}
+.row .qty{font:700 var(--text-xl)/1 var(--font-label)}
+.sd{display:flex;flex-wrap:wrap;gap:3px;margin-top:var(--space-3)}
+.sd i{width:6px;height:12px;background:var(--color-muted)}
+.row.crit .sd i{background:var(--color-alert)}
+.row.crit .qty,.row.crit .state{color:var(--color-alert)}
+.state{font-family:var(--font-label);font-size:var(--text-sm)}
+.van{padding:var(--space-4) 0;border-top:1px solid var(--color-line);display:grid;grid-template-columns:7ch minmax(0,1fr) auto;gap:var(--space-3);align-items:baseline}
+.van .t{font:600 var(--text-xl)/1.1 var(--font-label)}
+.van .n{font:600 var(--text-xl)/1.1 var(--font-display);letter-spacing:var(--tracking-display)}
+.van .s{font-family:var(--font-label);font-size:var(--text-base)}
+.van.bad{border-left:6px solid var(--color-alert);padding-left:var(--space-3)}
+.van.bad .t,.van.bad .s{color:var(--color-alert)}
+.btn{font:var(--text-sm)/1.4 var(--font-label);background:transparent;color:var(--color-ink);border:1px solid var(--color-ink);border-radius:0;padding:var(--space-3) var(--space-5);cursor:pointer;transition:background var(--duration) var(--ease),color var(--duration) var(--ease)}
+.btn:hover{background:var(--color-accent);color:var(--color-on-accent);border-color:var(--color-accent)}
+.btn:active{transform:translateY(1px)}
+.assign{display:none;margin-top:var(--space-4);padding-top:var(--space-4);border-top:1px solid var(--color-line)}
+.assign.open{display:block}
+label{display:block;font:var(--text-sm)/1.4 var(--font-label);margin-bottom:var(--space-2)}
+input{width:100%;max-width:340px;background:var(--field-fill);border:0;border-radius:0;color:var(--color-ink);font:var(--text-base) var(--font-text);padding:var(--space-3)}
+.err{color:var(--color-alert);font-family:var(--font-label);font-size:var(--text-sm);min-height:1.4em;margin:var(--space-2) 0}
+.linkbtn{background:none;border:0;color:var(--color-ink);font:600 var(--text-sm) var(--font-label);cursor:pointer;padding:var(--space-3)}
+.linkbtn:hover{text-decoration:underline}
+.crew{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-4) 0}
+.crew i{width:28px;height:28px;border:1px solid var(--color-ink);background:var(--color-ink)}
+.crew i.due{background:transparent;border:1px dashed var(--color-support)}
+.crew-n{font:600 var(--text-3xl)/1 var(--font-display);letter-spacing:var(--tracking-display)}
+.sup{color:var(--color-support)}
+footer{padding:var(--space-4) var(--space-5)}
+@media (max-width:900px){
+ .hero,.cols,.alerts{grid-template-columns:minmax(0,1fr)}
+ .hero .big{border-right:0}
+ .cols>section:first-child{border-right:0}
+ .dots{grid-template-columns:repeat(20,minmax(0,1fr))}
+}
+@media (max-width:600px){
+ .box,.alert,.hero>*,.cols>section{padding:var(--space-4)}
+ nav{padding:var(--space-3) var(--space-4)}
+ .van{grid-template-columns:6ch minmax(0,1fr)}
+ .van .s{grid-column:2}
+ .stats b{font-size:var(--text-lg)}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:active{transform:none}}
+</style></head>
+<body><div class="frame">
+<nav class="mono"><div><a href="#now" aria-current="page">Today</a><a href="#vans">Vans</a><a href="#crew">Crew</a><a href="#stock">Stock</a></div><span class="muted">Shift lead · warehouse floor</span></nav>
+
+<div class="alerts" id="alerts" role="region" aria-label="Needs attention">
+ <div class="alert" id="alertVan"><span class="tag">Needs action · van at 13:30</span><h3>Harbour van has no driver</h3><p>Assign one in the vans section below.</p></div>
+ <div class="alert"><span class="tag">Critical stock</span><h3>Baby formula: 12 left</h3><p>Lowest item. Pasta (40), tinned tomatoes (65) and rice (80) are low too.</p></div>
+</div>
+
+<main id="now">
+<div class="hero">
+ <div class="big">
+  <p class="mono muted">Parcels packed today</p>
+  <h1>214 <span class="of">of 320</span></h1>
+  <p>106 still to pack. That is 26 ahead of yesterday at this time.</p>
+  <div class="stats mono">
+   <div><b>67%</b>of target</div><div><b>+26</b>vs yesterday</div><div><b>106</b>to go</div>
+  </div>
+ </div>
+ <div class="chart">
+  <div class="dots" id="dots" role="img" aria-label="320 dots, one per parcel. 188 packed by yesterday's count, 26 more packed today, 106 still to pack."></div>
+  <div class="key mono">
+   <span><span class="sw" style="background:var(--color-muted);border-color:var(--color-muted)"></span>188 · yesterday at this time</span>
+   <span><span class="sw" style="background:var(--color-accent);border-color:var(--color-accent)"></span>+26 ahead today</span>
+   <span><span class="sw"></span>106 left</span>
+  </div>
+ </div>
+</div>
+
+<div class="cols">
+ <section id="vans">
+  <div class="sec-head"><h2>Vans out today</h2><span class="mono muted">3 vans</span></div>
+  <div class="van"><span class="t">11:00</span><span class="n">Northside</span><span class="s">Driver set</span></div>
+  <div class="van bad" id="harbour"><span class="t">13:30</span><span class="n">Harbour</span><span class="s" id="hs">No driver yet</span></div>
+  <div class="van"><span class="t">15:00</span><span class="n">Eastgate</span><span class="s">Driver set</span></div>
+  <div style="margin-top:var(--space-4)" id="assignWrap">
+   <button class="btn" id="open" aria-expanded="false" aria-controls="assign">Assign Harbour driver</button>
+   <form class="assign" id="assign" novalidate>
+    <label for="drv">Driver name</label>
+    <input id="drv" autocomplete="off">
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Confirm driver</button>
+    <button class="linkbtn" type="button" id="cancel">Cancel</button>
+   </form>
+  </div>
+ </section>
+
+ <section id="crew">
+  <div class="sec-head"><h2>Volunteers</h2><span class="mono muted">11 expected</span></div>
+  <div class="crew-n">9 <span class="muted">signed in</span></div>
+  <div class="crew" role="img" aria-label="9 volunteers signed in, 2 more due at noon"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="due"></i><i class="due"></i></div>
+  <p><span class="sup mono">+2 due at 12:00</span> · solid square is signed in, dashed is still to arrive.</p>
+ </section>
+</div>
+
+<section class="box" id="stock">
+ <div class="sec-head"><h2>Running low</h2><span class="mono muted">one mark = 1 unit · lowest first</span></div>
+ <div class="row crit"><div class="row-top"><span class="name">Baby formula</span><span class="qty">12</span></div><div class="state">Critical · lowest stock</div><div class="sd" data-n="12"></div></div>
+ <div class="row"><div class="row-top"><span class="name">Pasta</span><span class="qty">40</span></div><div class="state muted">Low</div><div class="sd" data-n="40"></div></div>
+ <div class="row"><div class="row-top"><span class="name">Tinned tomatoes</span><span class="qty">65</span></div><div class="state muted">Low</div><div class="sd" data-n="65"></div></div>
+ <div class="row"><div class="row-top"><span class="name">Rice</span><span class="qty">80</span></div><div class="state muted">Low</div><div class="sd" data-n="80"></div></div>
+</section>
+</main>
+</div>
+<script>
+const d=document.getElementById('dots');
+for(let i=1;i<=320;i++){const e=document.createElement('i');e.className=i<=188?'old':i<=214?'new':'';d.appendChild(e)}
+document.querySelectorAll('.sd').forEach(s=>{for(let i=0;i<+s.dataset.n;i++)s.appendChild(document.createElement('i'))});
+const f=document.getElementById('assign'),o=document.getElementById('open'),inp=document.getElementById('drv'),err=document.getElementById('err');
+function tog(v){f.classList.toggle('open',v);o.setAttribute('aria-expanded',v);if(v)inp.focus();else o.focus()}
+o.onclick=()=>tog(!f.classList.contains('open'));
+document.getElementById('cancel').onclick=()=>tog(false);
+f.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();
+ if(!v){err.textContent='Enter the driver\u2019s name.';inp.focus();return}
+ document.getElementById('hs').textContent='Driver: '+v;
+ document.getElementById('harbour').classList.remove('bad');
+ document.getElementById('alertVan').remove();
+ document.getElementById('alerts').style.gridTemplateColumns='minmax(0,1fr)';
+ document.getElementById('assignWrap').remove()};
+</script></body></html>

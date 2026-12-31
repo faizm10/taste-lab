@@ -78,6 +78,37 @@ const totals = Object.fromEntries(
 );
 
 type Tally = { won: number; lost: number; even: number };
+const score = (measuredFile: string, judgedFile: string) => {
+  const list = (
+    Object.values(JSON.parse(readFileSync(measuredFile, "utf8"))) as Measured[]
+  ).filter((m) => m.agent === "claude" && m.version === "export");
+  const answers: Record<string, Record<string, string>> | null = existsSync(
+    judgedFile,
+  )
+    ? JSON.parse(readFileSync(judgedFile, "utf8"))
+    : null;
+  const won = (q: string) =>
+    answers &&
+    list.filter((m) => {
+      const other = m.id.replace(/-export$/, "-none");
+      return (
+        answers[`${other}|${m.id}`]?.[q] === "2" &&
+        answers[`${m.id}|${other}`]?.[q] === "1"
+      );
+    }).length;
+  const { match, overflow } = sum(list);
+  return {
+    match,
+    fits: list.length - overflow,
+    quality: won("quality"),
+    brief: won("brief"),
+  };
+};
+/** The export changed twice because of what the benchmark showed. Every round stays. */
+const rounds = [1, 2, 3].map((n) => {
+  const from = n < 3 ? `${here}round-${n}/` : here;
+  return score(from + "measured.json", from + "judged-claude.json");
+});
 const judges = ["claude", "codex"].filter((j) =>
   existsSync(`${here}judged-${j}.json`),
 );
@@ -194,6 +225,7 @@ async function main() {
         examples,
         totals,
         judged,
+        rounds,
       },
       null,
       1,
