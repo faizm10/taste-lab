@@ -226,3 +226,31 @@ test("hidden light text does not turn a light site dark", async ({ page }) => {
   await expect(page.getByText(/light/).first()).toBeVisible();
   await expect(page.getByText(/dark/)).toHaveCount(0);
 });
+
+test("nothing done before the page finishes loading is lost", async ({
+  page,
+}) => {
+  let release = () => {};
+  const held = new Promise<void>((done) => (release = done));
+  await page.route("**/_next/static/**/*.js", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("/drop", { waitUntil: "commit" });
+  const ours = page.getByRole("button", { name: "try it with ours" });
+  await expect(ours).toBeDisabled();
+  await expect(page.locator(".drop-add")).toBeDisabled();
+  await page.getByLabel("Website link").fill("example.com");
+  release();
+  await expect(page.locator(".drop-add")).toBeEnabled();
+  await expect(page.getByLabel("Website link")).toHaveValue("example.com");
+  await expect(
+    page.getByRole("button", { name: "add", exact: true }),
+  ).toBeEnabled();
+  await ours.click();
+  await expect(page.locator(".drop-box figure")).toHaveCount(3);
+  // A link typed but not added is still there after a look at the next step.
+  await page.getByRole("button", { name: "continue", exact: true }).click();
+  await page.getByRole("button", { name: "change picks" }).click();
+  await expect(page.getByLabel("Website link")).toHaveValue("example.com");
+});
