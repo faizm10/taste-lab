@@ -437,7 +437,7 @@ export function briefFile(p: Profile, taste: Taste): string {
   return [
     "# TASTE.md",
     "",
-    `How “${p.name}” should look and behave. The brief says what to build and always comes first. This file says how. Read all of it before you design anything.`,
+    `How ${p.name === "Untitled" ? "this project" : `“${p.name}”`} should look and behave. The brief says what to build and always comes first. This file says how. Read all of it before you design anything.`,
     ...section(
       "Direction",
       ...directionOf(d),
