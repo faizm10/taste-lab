@@ -172,6 +172,8 @@ test("reload resumes a study and events survive leaving the page", async ({
   sent,
 }) => {
   await page.goto("/#mixed");
+  // A key pressed before the page is listening is lost.
+  await waitFor(sent, "page_viewed");
   await page.keyboard.press("a");
   await waitFor(sent, "study_started");
   await page.reload();

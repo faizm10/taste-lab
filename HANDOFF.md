@@ -146,6 +146,8 @@ Branch `feat/taste-studio`. `/studio` turns a result, a saved file or plain star
 
 Type check, 39 unit tests, the development font check, the production build, 87 browser tests and 9 analytics tests passed. One phone-only test is skipped on desktop. The offline copy is 2,125,138 bytes and leaves out the Studio. Captures were inspected at 1366, 1100, 390 and 320px, with accessibility scans of the main screens in light and dark. The scans leave out the sample pages, which show the person’s own colors.
 
+The first GitHub run failed one older analytics test, which pressed a key right after loading. In 40 tries each, the build before this branch kept 1 of those presses and this branch kept 9, so it is not new. The test now waits for the page to start. A visitor who votes by key in that first moment can still lose the press.
+
 Problems found and fixed while testing:
 
 - The page crashed on changing views in current Chrome, where `scrollTo` returns a promise.
