@@ -1,4 +1,6 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
+import { inspiredBy, moreIds, readOn, siteIds } from "../../lib/studio-looks";
+import { Shelf } from "./Shelf";
 import {
   changedGroups,
   changesIn,
@@ -15,12 +17,51 @@ import {
   type Profile,
   type Project,
 } from "../../lib/studio";
-import { blend, styleIds, styles, type StyleId } from "../../lib/studio-styles";
+import {
+  blend,
+  linkOf,
+  styleIds,
+  styles,
+  type StyleId,
+} from "../../lib/studio-styles";
 import { applyLook, lookParts, wearLook } from "../../lib/studio-look";
 import { Slider } from "./controls";
 import { countSources, groupTitles } from "./Inspector";
-import { Specimen } from "./Specimen";
 import { Yours } from "./Yours";
+
+const shelves: {
+  name: string;
+  ids: readonly StyleId[];
+  first?: number;
+  about: ReactNode;
+}[] = [
+  {
+    name: "styles",
+    ids: styleIds,
+    about:
+      "Try a style on, then take only the parts you want. Mix as many as you like.",
+  },
+  {
+    name: "from sites",
+    ids: siteIds,
+    first: 4,
+    about: `Our reading of eight home pages on ${readOn}, in the closest fonts we have. None of these companies is involved.`,
+  },
+  {
+    name: "more styles",
+    ids: moreIds,
+    first: 4,
+    about: (
+      <>
+        Inspired by{" "}
+        <a href={inspiredBy.url} target="_blank" rel="noopener noreferrer">
+          {inspiredBy.name}
+        </a>{" "}
+        by {inspiredBy.by}. Thank you.
+      </>
+    ),
+  },
+];
 
 /** A style, or the look of someone’s own references, being tried on. Nothing is kept until it is used. */
 export type Trial = { id: StyleId | "yours"; parts: Group[]; amount: number };
@@ -102,6 +143,7 @@ export function Styles({
     ? changedGroups(changesIn(designFor(p, scope), tried(p, trial, scope)))
     : [];
   const all = trial?.id === "yours" ? lookParts(p, scope) : groupNames;
+  const link = trial && trial.id !== "yours" ? linkOf(trial.id) : undefined;
   const parts = trial && (
     <div className="st-trial-parts">
       <h3>{trialName(trial)}</h3>
@@ -109,6 +151,16 @@ export function Styles({
         {trial.id === "yours"
           ? "Only what your references show. Anything you set yourself stays."
           : styles[trial.id].note}
+        {link && (
+          <>
+            {" "}
+            Inspired by{" "}
+            <a href={link} target="_blank" rel="noopener noreferrer">
+              their site
+            </a>
+            . Not affiliated.
+          </>
+        )}
       </p>
       <Slider
         name="how much"
@@ -163,28 +215,21 @@ export function Styles({
     <div className="st-mix">
       <Yours {...{ p, scope, trial, waiting, onTry, onThings, onOpen }} />
       {trial?.id === "yours" && parts}
-      <h3>styles</h3>
-      <p className="st-hint">
-        Try a style on, then take only the parts you want. Mix as many as you
-        like.
-      </p>
-      <div className="st-shelf" role="group" aria-label="Styles">
-        {styleIds.map((id) => {
-          const d: Design = styles[id].design;
-          return (
-            <button
-              key={id}
-              aria-pressed={trial?.id === id}
-              onClick={() =>
-                setTrial(trial?.id === id ? null : tryOn(p, id, scope))
-              }
-            >
-              <Specimen design={d} />
-              {styles[id].name.toLowerCase()}
-            </button>
-          );
-        })}
-      </div>
+      {shelves.map(({ name, ids, first, about }) => (
+        <section className="st-rack" key={name}>
+          <Shelf
+            {...{ name, ids, first }}
+            picked={trial?.id}
+            using={(id) => fields.some((f) => p.from?.[f] === id)}
+            onPick={(id) =>
+              setTrial(trial?.id === id ? null : tryOn(p, id, scope))
+            }
+          >
+            {about}
+          </Shelf>
+          {trial && (ids as readonly string[]).includes(trial.id) && parts}
+        </section>
+      ))}
       {!trial && !scope && (
         <div className="st-trial-parts">
           <h3>in the mix</h3>
@@ -202,7 +247,7 @@ export function Styles({
               </li>
             ))}
           </ul>
-          {styleIds
+          {(Object.keys(styles) as StyleId[])
             .filter((id) => fields.some((f) => p.from?.[f] === id))
             .map((id) => (
               <button key={id} className="st-link" onClick={() => onDrop(id)}>
@@ -211,7 +256,6 @@ export function Styles({
             ))}
         </div>
       )}
-      {trial && trial.id !== "yours" && parts}
     </div>
   );
 }

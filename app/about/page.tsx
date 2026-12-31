@@ -131,6 +131,18 @@ export default function About() {
           </p>
         </section>
         <section>
+          <h2>With thanks</h2>
+          <p>
+            Six styles in Taste Studio were inspired by{" "}
+            <a href="https://github.com/bergside/awesome-design-skills">
+              awesome-design-skills
+            </a>
+            , an open collection by Bergside. The looks named after sites are
+            our own reading of their public pages. Those companies have no part
+            in Taste Lab.
+          </p>
+        </section>
+        <section>
           <h2>Your data</h2>
           <p>
             Your votes, the images you add and your Studio profiles stay in your

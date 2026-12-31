@@ -29,7 +29,7 @@ import {
   type Profile,
   type Project,
 } from "./studio";
-import { styles, type StyleId } from "./studio-styles";
+import { linkOf, styles, type StyleId } from "./studio-styles";
 import { templates } from "./studio-templates";
 import { endsOf, type Taste, type Trait } from "./taste";
 
@@ -444,7 +444,11 @@ export function briefFile(p: Profile, taste: Taste): string {
       ...(lentBy.length
         ? [
             "",
-            `It borrows from ${and(lentBy.map((id) => `${styles[id].name} (${styles[id].note[0].toLowerCase()}${styles[id].note.slice(1, -1)})`))}. Don’t fill gaps with clichés of ${lentBy.length > 1 ? "those styles" : "that style"}. Follow the lines below.`,
+            `It borrows from ${and(lentBy.map((id) => `${styles[id].name} (${styles[id].note[0].toLowerCase()}${styles[id].note.slice(1, -1)})`))}. Don’t fill gaps with clichés of ${lentBy.length > 1 ? "those styles" : "that style"}. Follow the lines below.${
+              lentBy.some(linkOf)
+                ? " A company’s site is inspiration only. Never use its name, logo, pictures or words."
+                : ""
+            }`,
           ]
         : []),
     ),

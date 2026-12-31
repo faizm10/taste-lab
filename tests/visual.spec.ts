@@ -28,5 +28,7 @@ for (const id of templateIds)
 test("workspace", async ({ page }) => {
   await open(page, "editorial");
   await expect(page).toHaveScreenshot("workspace.png");
-  await expect(page.locator(".st-shelf")).toHaveScreenshot("styles.png");
+  await expect(page.locator(".st-shelf").first()).toHaveScreenshot(
+    "styles.png",
+  );
 });

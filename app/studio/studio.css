@@ -586,6 +586,39 @@ body:has(> .st) {
 }
 
 /* Styles to mix */
+.st-rack + .st-rack {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.st-mix .st-hint a {
+  display: inline;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-underline-offset: 3px;
+}
+.st-more ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
+  gap: 16px 12px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.st-more button {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  font-weight: 550;
+}
+.st-more button:disabled {
+  opacity: 1;
+}
 .st-right[inert] > * {
   opacity: 0.35;
 }
@@ -1634,7 +1667,7 @@ body:has(> .st) {
   body:has(> .st-start) {
     width: min(1040px, 92vw);
   }
-  .st-start main > section:not(:has(.st-styles)) {
+  .st-start main > section:not(:has(.st-styles), .st-more) {
     max-width: 704px;
   }
 }
