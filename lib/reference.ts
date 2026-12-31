@@ -1,3 +1,4 @@
+import { fromLch as hex } from "./color";
 import { channels, oklab, type Measured } from "./measure";
 import type { Face, SiteStyle } from "./styles";
 import { hostOf } from "./link";
@@ -109,38 +110,6 @@ export function fromStyle(style: SiteStyle): Measured {
   };
 }
 
-const encode = (v: number) =>
-  v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055;
-function rgb(L: number, C: number, h: number) {
-  const a = C * Math.cos(h);
-  const b = C * Math.sin(h);
-  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
-  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
-  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  return [
-    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
-    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
-  ];
-}
-function hex(L: number, C: number, h: number) {
-  let c = rgb(L, C, h);
-  // Lower the chroma until the screen can show it.
-  while (C > 0 && c.some((v) => v < -0.0005 || v > 1.0005)) {
-    C = Math.max(0, C - 0.004);
-    c = rgb(L, C, h);
-  }
-  return (
-    "#" +
-    c
-      .map((v) =>
-        Math.round(255 * encode(Math.min(1, Math.max(0, v))))
-          .toString(16)
-          .padStart(2, "0"),
-      )
-      .join("")
-  );
-}
 /** The strongest colors that cover some area across every reference, up to three hues. */
 export function accents(refs: Reference[]) {
   const ranked = refs
