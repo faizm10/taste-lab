@@ -139,3 +139,26 @@ The study length moved under Options. The floating intro and its two analytics e
 Type check, 30 unit tests, the development font check, the production build, 65 browser tests and 9 analytics tests passed. One phone-only test is skipped on desktop. The offline copy is 2,122,876 bytes. Main screens were captured at 1366, 390 and 320px in light and dark, with fixes between rounds and no sideways scroll. New tests cover the start page and Back, saved and challenge visits, settling traits, old saves, phone fit and 44px targets, failed links, very tall images and skipping the questions.
 
 Not tested: Safari, Firefox, physical devices, live Microlink pictures (stand-in responses were used), or whether agents design better with the new file. The Claude Code import comes from its documentation. The Codex and Cursor steps rest on summaries of their documentation, and no agent was run with the new file. The README video still shows the earlier interface.
+
+## Taste Studio
+
+Branch `feat/taste-studio`. `/studio` turns a result, a saved file or plain starting values into an exact design direction. It has a reference board, controls for seven parts of a design, four live pages, changes for one kind of project, directions to compare, saved profiles and an export. Both result pages link to it. The study, its saves, its model and replay are unchanged. Six open-license fonts were added as packages. No analytics event was added. See docs/architecture.md for the method.
+
+Type check, 39 unit tests, the development font check, the production build, 87 browser tests and 9 analytics tests passed. One phone-only test is skipped on desktop. The offline copy is 2,125,138 bytes and leaves out the Studio. Captures were inspected at 1366, 1100, 390 and 320px, with accessibility scans of the main screens in light and dark. The scans leave out the sample pages, which show the person’s own colors.
+
+Problems found and fixed while testing:
+
+- The page crashed on changing views in current Chrome, where `scrollTo` returns a promise.
+- Product cards overflowed because of a shared class name.
+- On phones, an opened direction started below the fold.
+- The new footer link squeezed the icons below 44px, so “drop your own” is now “drop”.
+
+Limits:
+
+- Tested in Chrome only. Not tested: Safari, Firefox, physical devices, or dragging to reorder. The arrow buttons that do the same are tested.
+- A link was tested with a stand-in page, not a live site.
+- The sample pages are fixed layouts. They show a direction, not a finished design.
+- `design-tokens.json` does not hold references, so opening it on another device brings the design only.
+- Nobody has measured whether coding agents design better with the extra files.
+
+Draft PR #38 also edits the drop page and this file, so whichever merges second may need a small conflict resolved.

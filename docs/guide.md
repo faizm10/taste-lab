@@ -20,6 +20,18 @@ Tap a side to settle a trait, and tap it again to undo. The designs and file upd
 2. Tell your agent to read TASTE.md before it designs anything.
 3. To use it every time, add `@TASTE.md` to `CLAUDE.md` for [Claude Code](https://code.claude.com/docs/en/memory). For [Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md) or [Cursor](https://cursor.com/docs/rules), add “Read TASTE.md before any design work.” to `AGENTS.md`.
 
+## Taste Studio
+
+Choose **open in Taste Studio** under your result, or go to `/studio` to start from scratch or open a file. Your result stays as it was.
+
+- **References.** Add up to 24 images and links. Open one to say what to take from it and leave a note. Drag to reorder, or use the arrows. **Match the design to these** fills in only what you haven’t set.
+- **Design.** Open a section on the right, or click a part of the page to jump to its controls. **Keep this** confirms a value as it is. **Reset** goes back to your taste.
+- **Kinds of project.** Under **changes apply to**, choose “only dashboards” to make dashboards differ. A dot marks each kind with its own changes.
+- **Directions.** See three takes on the same page. Choose how far to go and which parts to keep. Open one to compare it, then use all of it or only some parts.
+- **Export.** The zip holds `TASTE.md`, `tokens.css`, `design-tokens.json` and your reference images. Open `design-tokens.json` in the Studio to keep working, without the references.
+
+Profiles save in this browser only. Export the ones you want to keep. Undo is Ctrl or ⌘ Z, and lasts until you leave the page.
+
 ## Studies
 
 | Study | Training | Test | Best for |

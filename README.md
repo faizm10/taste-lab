@@ -10,6 +10,8 @@ Or [compare designs](https://tastelab.faizm.ca): pick your favorites and see if 
 
 Both paths end with new designs drawn in your taste and the same kind of file, which keeps what you confirmed apart from what we guessed.
 
+To go further, open your result in **Taste Studio**. Set exact colors, type and spacing on live pages, and export design tokens with your `TASTE.md`.
+
 ## Run it locally
 
 With Node 22.13 or later:

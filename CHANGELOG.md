@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Taste Studio.** Work your result into a full design direction at `/studio`. Collect references, set exact color, type, spacing and more on four live pages, and give each kind of project its own version.
+- **Directions.** Compare three takes on your design and use only the parts you like.
+- **More to hand over.** Export `TASTE.md` with `tokens.css`, `design-tokens.json` and your reference images.
+
 ## 0.1.0 (2026-12-30)
 
 The first release of Taste Lab. Find out what you like, then hand it to your coding agent as a `TASTE.md`. Try it at [tastelab.faizm.ca](https://tastelab.faizm.ca), free and with no account.
