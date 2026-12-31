@@ -296,6 +296,7 @@ body:has(> .st) {
 }
 .st .st-trying button {
   min-height: 0;
+  white-space: nowrap;
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -841,6 +842,13 @@ body:has(> .st) {
   height: 15px;
   margin: 0;
   accent-color: var(--ink);
+}
+.st-tip .st-pick {
+  align-items: flex-start;
+  padding: 4px 0;
+}
+.st-tip .st-pick input {
+  margin-top: 2px;
 }
 .st-motion {
   width: 34px;
@@ -1688,6 +1696,10 @@ body:has(> .st) {
   }
   .st-note {
     bottom: 78px;
+  }
+  /* Little of the page is left here, so the walkthrough waits while something is tried. */
+  .st:has(.st-trying) .st-guide {
+    display: none;
   }
   .st-dock {
     grid-template-columns: minmax(0, 1fr);

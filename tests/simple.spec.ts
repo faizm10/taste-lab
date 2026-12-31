@@ -44,7 +44,11 @@ test("a first visit offers two paths, and the start page keeps progress", async 
   await expect(compare(page)).toBeEnabled();
   await expect(
     page.getByRole("link", { name: /build it by hand/ }),
+  ).toHaveAttribute("href", "/studio");
+  await expect(
+    page.getByRole("link", { name: "Add sites and images you love" }),
   ).toHaveAttribute("href", "/drop");
+  await expect(page.getByRole("slider")).toBeVisible();
   await accessible(page);
   await fits(page);
   // Voting keys do nothing until a pair is on screen.

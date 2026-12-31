@@ -765,8 +765,7 @@ test("the walkthrough follows what someone does, and can be left", async ({
   // It waits until a value is really set by hand.
   await by(page, "show me").click();
   await expect(guide).toContainText("Now overrule it.");
-  await group(page, /^space/).click();
-  await exact(page, "spacing", "1.4");
+  await exact(page, "contrast", "80");
   await expect(guide).toContainText("A dashboard needs");
   // A reload picks up at the same step, once the work is saved.
   await page.waitForTimeout(700);
