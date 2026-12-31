@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **A clearer start.** The start page says what Taste Lab is for, puts simple mode and Taste Studio side by side, and shows one site built with and without a profile.
+- **Showcase.** Compare six website requests built with and without a taste profile at `/showcase`, read the scores, and remix the profiles.
+- **A walkthrough.** Your first time in the Studio, four short steps follow what you do. Skip them or take them again.
+- **Steps for your agent.** The export window has instructions and commands for Claude Code, Codex and Cursor.
+- **One taste, every project.** Download your taste as a skill and install it once.
+- **A better TASTE.md.** It now tells agents to keep pages complete, usable and within the screen. The benchmark showed they needed it.
 - **Taste Studio.** Work your taste into a full design direction at `/studio`. Set exact color, type, spacing, buttons, imagery, motion and more, and see it at once.
 - **Fourteen live pages.** Two layouts each for product sites, portfolios, shops, editorial, dashboards, mobile apps and experiments. See them all on one wall, at desktop, tablet or phone width, or click through them.
 - **Eight styles to mix.** Each one changes the layout, navigation and charts as well as the colors and type. Start from Swiss, brutalist, editorial, minimalist, retro, organic, playful or futuristic, then blend parts of others. The Studio shows which style each part came from.
@@ -10,6 +16,7 @@
 - **Kinds of project.** See what each kind does differently, try suggested settings on the page before you use them, and keep a layout for your agent to follow.
 - **A workspace that fits you.** Resize or hide panels, and work from the keyboard.
 - **More to hand over.** Export `TASTE.md` with `tokens.css`, `design-tokens.json` and your reference images. The file covers direction, states, phone sizes and what to avoid.
+- **Fixed.** Giving a kind of project its own settings no longer makes the workspace scroll sideways.
 - **Fixed.** The dashboard’s Week, Month and Year now change every label, figure and chart.
 
 ## 0.1.0 (2026-12-30)

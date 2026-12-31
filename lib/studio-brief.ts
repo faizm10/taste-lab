@@ -449,6 +449,16 @@ export function briefFile(p: Profile, taste: Taste): string {
         : []),
     ),
     ...section(
+      "The page comes first",
+      "This file changes how a page looks. It never makes the page say less or work less well.",
+      "",
+      "- Include everything you would without this file: the details people look for, such as times, prices, limits and what happens next, and every state and helpful link.",
+      "- At 1280 by 800 and at 390 by 844, the first screen shows what this is, the facts people came for and the main action. Make the title smaller if they don’t fit.",
+      "- Large type and generous spacing never leave an empty area where the next thing should be. Put the text, a picture or the main action there.",
+      "- Set times, prices, names and numbers people compare at `--text-base` or larger. Use the label style only for what someone could skip.",
+      "- When the brief has warnings, make them unmistakable. If the accent doesn’t read as a warning, add one red for that and nothing else.",
+    ),
+    ...section(
       "How sure each choice is",
       "- **[confirmed]** is something I set myself. Follow it exactly, unless the brief says otherwise.",
       "- No mark means it came from a style I started with or a guess from my earlier taste. Start there. If the brief gives you a reason to change it, do, and tell me.",
@@ -573,7 +583,8 @@ export function briefFile(p: Profile, taste: Taste): string {
     ...section(
       "Before you finish",
       "- `tokens.css` holds every value here as a CSS variable, with phone sizes built in. Import it, or paste it into a single-file page, and use the variables instead of retyping values. It names the fonts to load.",
-      "- Look at the page at 1280px and 390px wide. Nothing scrolls sideways and no word is cut off.",
+      "- Nothing is wider than the screen, from 1280px down to 320px. Let navigation wrap or shorten, give grid columns `minmax(0, 1fr)`, let code and tables scroll inside their own box, and never use `100vw` or negative offsets to reach the edges.",
+      "- If you can open the page, look at it at 1280px and 390px wide. No word is cut off.",
       `- Cover the logo. The page should still be recognizable by its ${and([fontOf(d.display).name + " headings", `${colorWord(d.accent)} accent`, `${{ open: "open layout", hang: "hanging column", framed: "ruled boxes", panels: "separate panels" }[d.frame]}`])}.`,
       "- Read **Avoid** once more and fix what slipped in.",
       "- Tell me which unmarked or open choices you changed, and why.",

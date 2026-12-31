@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tailspin: search ten gigabytes of local logs in four seconds</title>
+<meta name="description" content="Tailspin is a free, open source command line tool that searches log files on your own computer. Install with brew install tailspin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:wght@100..800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-paper: #14110d;
+  --color-surface: #211d19;
+  --color-ink: #f3ead9;
+  --color-muted: #aca598;
+  --color-line: #37332d;
+  --color-accent: #ffb02e;
+  --color-on-accent: #14110d;
+  --color-support: #5fc9b8;
+  --color-block: #292520;
+  --color-on-block: #f3ead9;
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-text: "Space Grotesk", system-ui, sans-serif;
+  --font-label: "JetBrains Mono", ui-monospace, monospace;
+  --text-sm: 13.13px;
+  --text-base: 15px;
+  --text-lg: 20.4px;
+  --text-xl: 27.74px;
+  --text-2xl: 37.73px;
+  --text-4xl: 69.79px;
+  --tracking-display: -0.03em;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+  --space-7: 64px;
+  --rule: 1px solid var(--color-line);
+  --button-border: 1px solid var(--color-ink);
+  --focus-ring: 2px solid var(--color-accent);
+  --duration: 140ms;
+  --ease: cubic-bezier(0.3, 0, 0.2, 1);
+}
+@media (max-width: 600px) {
+  :root { --text-2xl: 32px; --text-4xl: 50px; }
+}
+
+* { box-sizing: border-box; margin: 0; border-radius: 0; }
+html { background: var(--color-paper); }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 400 var(--text-base)/1.5 var(--font-text);
+  -webkit-text-size-adjust: 100%;
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.1;
+}
+a { color: inherit; font-weight: 600; text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+.mono { font-family: var(--font-label); font-size: var(--text-sm); line-height: 1.4; }
+.muted { color: var(--color-muted); }
+
+.frame {
+  max-width: 1200px;
+  margin: 0 auto;
+  border-left: var(--rule);
+  border-right: var(--rule);
+}
+.frame > * { border-bottom: var(--rule); }
+
+/* nav */
+nav {
+  display: flex; flex-wrap: wrap; align-items: stretch;
+  font-family: var(--font-label); font-size: var(--text-sm);
+}
+nav .brand {
+  font-family: var(--font-display); font-size: var(--text-lg);
+  letter-spacing: var(--tracking-display); padding: var(--space-4) var(--space-5);
+  border-right: var(--rule);
+}
+nav .links { display: flex; flex-wrap: wrap; margin-left: auto; }
+nav .links a {
+  font-weight: 400; padding: var(--space-4) var(--space-5);
+  border-left: var(--rule); border-bottom: 2px solid transparent;
+  transition: background var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+nav .links a:hover { background: var(--color-ink); color: var(--color-paper); text-decoration: none; }
+nav .links a[aria-current] { border-bottom-color: var(--color-accent); }
+@media (max-width: 600px) {
+  nav .brand { width: 100%; border-right: 0; border-bottom: var(--rule); }
+  nav .links { margin-left: 0; width: 100%; }
+  nav .links a { flex: 1 1 0; padding: var(--space-3); border-left: 0; border-right: var(--rule); }
+  nav .links a:last-child { border-right: 0; }
+}
+
+/* hero */
+.hero { padding: var(--space-7) var(--space-5) var(--space-6); }
+h1 { font-size: var(--text-4xl); max-width: 14em; }
+h1 em { font-style: normal; color: var(--color-accent); }
+.hero p { margin-top: var(--space-5); max-width: 62ch; font-size: var(--text-lg); line-height: 1.5; }
+
+.install { display: flex; flex-wrap: wrap; align-items: stretch; }
+.install .cmd {
+  flex: 1 1 320px; min-width: 0;
+  background: var(--color-surface);
+  padding: var(--space-5);
+  font-family: var(--font-label); font-size: var(--text-base);
+  overflow-x: auto; white-space: nowrap;
+  border-right: var(--rule);
+}
+.install .cmd .prompt { color: var(--color-muted); user-select: none; }
+.install .act {
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  flex: 0 1 auto;
+}
+button.main {
+  appearance: none; cursor: pointer;
+  background: transparent; color: var(--color-ink);
+  border: var(--button-border);
+  font-family: var(--font-label); font-size: var(--text-sm);
+  padding: var(--space-3) var(--space-5);
+  min-width: 11em; text-align: center;
+  transition: background var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+button.main:hover { background: var(--color-accent); color: var(--color-on-accent); border-color: var(--color-accent); }
+button.main:active { transform: translateY(1px); }
+#status { color: var(--color-support); min-width: 0; }
+@media (max-width: 600px) {
+  .install .cmd { border-right: 0; border-bottom: var(--rule); flex-basis: 100%; }
+  .install .act { width: 100%; }
+  button.main { flex: 0 0 auto; }
+}
+
+/* facts */
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0; }
+.fact { padding: var(--space-5); border-left: var(--rule); }
+.fact:first-child { border-left: 0; }
+.fact b {
+  display: block; font-family: var(--font-display); font-weight: 600;
+  font-size: var(--text-xl); letter-spacing: var(--tracking-display); line-height: 1.1;
+}
+.fact span { display: block; margin-top: var(--space-2); }
+.fact.key b { color: var(--color-accent); }
+@media (max-width: 900px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact:nth-child(3) { border-left: 0; }
+  .fact:nth-child(n+3) { border-top: var(--rule); }
+}
+
+/* sections */
+.sec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); padding: 0; }
+.sec > .head { padding: var(--space-6) var(--space-5); border-right: var(--rule); }
+.sec > .body { padding: var(--space-6) var(--space-5); min-width: 0; }
+.sec h2 { font-size: var(--text-2xl); }
+.sec .head p { margin-top: var(--space-4); color: var(--color-muted); max-width: 34ch; }
+@media (max-width: 800px) {
+  .sec { grid-template-columns: minmax(0, 1fr); }
+  .sec > .head { border-right: 0; border-bottom: var(--rule); padding: var(--space-5); }
+  .sec > .body { padding: var(--space-5); }
+}
+
+/* terminal */
+.term { border: var(--rule); background: var(--color-surface); }
+.term .bar {
+  display: flex; justify-content: space-between; gap: var(--space-4);
+  padding: var(--space-3) var(--space-4); border-bottom: var(--rule); color: var(--color-muted);
+}
+.term pre {
+  margin: 0; padding: var(--space-5) var(--space-4); overflow-x: auto;
+  font-family: var(--font-label); font-size: var(--text-sm); line-height: 1.7; color: var(--color-ink);
+}
+.term .p { color: var(--color-muted); }
+.term .f { color: var(--color-support); }
+.term mark { background: none; color: var(--color-accent); font-weight: 700; }
+.term .sum { color: var(--color-ink); }
+
+/* rows */
+.rows > div {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-4); padding: var(--space-4) 0; border-top: var(--rule);
+}
+.rows > div:first-child { border-top: 0; padding-top: 0; }
+.rows > div:last-child { padding-bottom: 0; }
+.rows h3 { font-size: var(--text-xl); }
+.rows p { max-width: 62ch; }
+@media (max-width: 600px) { .rows > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); } }
+
+footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3) var(--space-5);
+  padding: var(--space-5); border-bottom: 0 !important; color: var(--color-muted);
+}
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <nav aria-label="Main">
+    <a class="brand" href="#top">Tailspin</a>
+    <div class="links">
+      <a href="#install" aria-current="page">Install</a>
+      <a href="#example">Example</a>
+      <a href="#details">Details</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <h1>Search ten gigabytes of logs in <em>four seconds.</em></h1>
+    <p>Tailspin is a command line tool that searches the log files on your own computer. Nothing leaves your machine.</p>
+  </header>
+
+  <section class="install" id="install" aria-label="Install">
+    <div class="cmd"><span class="prompt">$ </span><span id="cmd">brew install tailspin</span></div>
+    <div class="act">
+      <button class="main" id="copy" type="button">Copy command</button>
+      <span id="status" class="mono" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="Key facts">
+    <div class="fact key"><b>~4 s</b><span class="mono muted">to search 10 GB</span></div>
+    <div class="fact"><b>0 uploads</b><span class="mono muted">runs on your machine only</span></div>
+    <div class="fact"><b>Free</b><span class="mono muted">no account, no paid tier</span></div>
+    <div class="fact"><b>MIT</b><span class="mono muted">open source license</span></div>
+  </section>
+
+  <section class="sec" id="example">
+    <div class="head">
+      <h2>One command, one pass over your logs.</h2>
+      <p>Point it at a folder and give it a pattern.</p>
+    </div>
+    <div class="body">
+      <div class="term">
+        <div class="bar mono"><span>~/logs</span><span>example output</span></div>
+<pre><span class="p">$</span> tailspin "connection refused" ./logs
+
+<span class="f">api-2026-12-30.log:4182</span>  09:14:07 ERROR upstream <mark>connection refused</mark> host=db-2
+<span class="f">api-2026-12-30.log:4190</span>  09:14:09 WARN  retry 1/3 after <mark>connection refused</mark>
+<span class="f">worker-2026-12-30.log:911</span>  09:14:12 ERROR job 8841 failed: <mark>connection refused</mark>
+<span class="f">api-2026-12-31.log:77</span>  00:02:31 ERROR upstream <mark>connection refused</mark> host=db-2
+
+<span class="sum">4 matches · 10.2 GB scanned · 3.9 s</span></pre>
+      </div>
+      <p class="mono muted" style="margin-top:var(--space-3)">Sample output for illustration. File names, lines and timings in your own logs will differ.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="details">
+    <div class="head">
+      <h2>What you should know before installing.</h2>
+    </div>
+    <div class="body rows">
+      <div><h3>Local only</h3><p>Tailspin never uploads anything. Your logs, your search terms and your results stay on your computer.</p></div>
+      <div><h3>Fast on big files</h3><p>It searches ten gigabytes in about four seconds, so you can check a hunch instead of planning a query.</p></div>
+      <div><h3>Free and open source</h3><p>Released under the MIT license. Read it, change it, ship it.</p></div>
+      <div><h3>Install</h3><p>On macOS with Homebrew, run <span class="mono">brew install tailspin</span>, then run <span class="mono">tailspin</span> in any folder of logs.</p></div>
+    </div>
+  </section>
+
+  <footer class="mono">
+    <span>Tailspin · MIT license</span>
+    <a href="#top">Back to top</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy');
+  var status = document.getElementById('status');
+  var text = document.getElementById('cmd').textContent;
+  var timer;
+  function done(ok) {
+    status.textContent = ok ? 'Copied to clipboard' : 'Press Ctrl+C to copy';
+    clearTimeout(timer);
+    timer = setTimeout(function () { status.textContent = ''; }, 2500);
+  }
+  function fallback() {
+    var r = document.createRange();
+    r.selectNodeContents(document.getElementById('cmd'));
+    var s = window.getSelection();
+    s.removeAllRanges(); s.addRange(r);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    done(ok);
+  }
+  btn.addEventListener('click', function () {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>

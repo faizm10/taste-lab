@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low Light – six short films in an old tram depot, Porto, 9–10 October</title>
+<meta name="description" content="Low Light is a two-day festival of short films in an old tram depot in Porto, 9 and 10 October. Day ticket 12 €, both days 20 €.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* tokens.css (pasted) */
+:root {
+  --color-paper: #ffc9de;
+  --color-surface: #ebb9cc;
+  --color-ink: #17110f;
+  --color-muted: #2e2323;
+  --color-line: #ac8894;
+  --color-accent: #0b5b38;
+  --color-on-accent: #ffc9de;
+  --color-support: #ffd23f;
+  --color-on-support: #17110f;
+  --color-block: #0b5b38;
+  --color-on-block: #ffc9de;
+  --font-display: "Anton", system-ui, sans-serif;
+  --font-display-weight: 400;
+  --font-display-style: normal;
+  --font-display-case: uppercase;
+  --font-text: "Space Mono", ui-monospace, monospace;
+  --font-label: "Space Mono", ui-monospace, monospace;
+  --font-label-case: uppercase;
+  --font-label-tracking: 0.05em;
+  --text-xs: 11px;
+  --text-sm: 12.25px;
+  --text-base: 14px;
+  --text-lg: 21px;
+  --text-xl: 31.5px;
+  --text-2xl: 47.25px;
+  --text-3xl: 70.88px;
+  --text-4xl: 106.31px;
+  --leading-text: 1.45;
+  --leading-display: 1.03;
+  --tracking-display: 0em;
+  --measure: 58ch;
+  --space-1: 3px;
+  --space-2: 6px;
+  --space-3: 10px;
+  --space-4: 13px;
+  --space-5: 19px;
+  --space-6: 32px;
+  --space-7: 51px;
+  --space-8: 83px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-control: 0px;
+  --radius-image: 0px;
+  --image-ratio: 3 / 2;
+  --border-width: 2px;
+  --border-color: #17110f;
+  --rule-width: 3px;
+  --rule-color: #17110f;
+  --shift: 0px;
+  --shadow: 5px 5px 0 #17110f;
+  --button-fill: #0b5b38;
+  --button-text: #ffc9de;
+  --button-border: 2px solid #17110f;
+  --button-line: none;
+  --button-hover-fill: #17110f;
+  --button-hover-text: #ffc9de;
+  --button-hover-move: 0;
+  --button-hover-turn: 0deg;
+  --button-hover-line: none;
+  --focus-ring: 2px solid #0b5b38;
+  --field-fill: #ffc9de;
+  --field-border: 2px;
+  --field-sides: 2px;
+  --field-radius: 0px;
+  --link-line: none;
+  --link-mark: linear-gradient(transparent 62%, #0b5b386b 62%);
+  --duration: 0ms;
+  --ease: cubic-bezier(0, 0, 1, 1);
+  --texture: none;
+}
+@media (max-width: 600px) {
+  :root {
+    --text-xl: 28px;
+    --text-2xl: 32px;
+    --text-3xl: 40px;
+    --text-4xl: 50px;
+  }
+}
+
+/* base */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 400 var(--text-base)/var(--leading-text) var(--font-text);
+}
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  text-transform: var(--font-display-case);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
+}
+h1 { font-size: var(--text-4xl); }
+h2 { font-size: var(--text-2xl); }
+h3 { font-size: var(--text-xl); }
+p { margin: 0; max-width: var(--measure); }
+.label, .data {
+  font-family: var(--font-label);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  text-transform: var(--font-label-case);
+  letter-spacing: var(--font-label-tracking);
+}
+a { color: inherit; }
+a.mark { text-decoration: none; background: var(--link-mark); }
+a.mark:hover { background: var(--color-ink); color: var(--color-paper); }
+:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+.block :focus-visible { outline-color: var(--color-on-block); }
+
+.page { max-width: 1280px; margin: 0 auto; border-inline: var(--rule-width) solid var(--rule-color); }
+.rule-b { border-bottom: var(--rule-width) solid var(--rule-color); }
+
+/* nav */
+.nav {
+  display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between;
+  border-bottom: var(--rule-width) solid var(--rule-color);
+}
+.nav .brand { font-family: var(--font-display); font-size: var(--text-lg); text-transform: uppercase; text-decoration: none; padding: var(--space-4) var(--space-5); }
+.nav ul { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+.nav li a {
+  display: block; padding: var(--space-4) var(--space-5); text-decoration: none;
+  border-left: 2px solid var(--color-ink);
+}
+.nav li a:hover { background: var(--color-ink); color: var(--color-paper); }
+.nav li a[aria-current="true"] { box-shadow: inset 0 -2px 0 var(--color-accent); }
+
+/* hero */
+.hero { padding: var(--space-7) var(--space-5) var(--space-6); }
+.hero h1 { max-width: 9ch; }
+.hero .lede { margin-top: var(--space-6); font-size: var(--text-lg); line-height: 1.3; max-width: 34ch; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.facts > div { padding: var(--space-4) var(--space-5); border-left: 2px solid var(--color-ink); }
+.facts > div:first-child { border-left: 0; }
+.facts b { display: block; font-weight: 700; font-size: var(--text-base); letter-spacing: 0.05em; }
+.facts span { color: var(--color-muted); }
+
+/* picture block */
+.block { background: var(--color-block); color: var(--color-on-block); }
+.feature { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.feature figure { margin: 0; border-right: var(--rule-width) solid var(--rule-color); }
+.feature svg { display: block; width: 100%; height: auto; aspect-ratio: var(--image-ratio); }
+.feature .words { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-5); justify-content: flex-end; }
+.feature .words h2 { color: var(--color-on-block); }
+.feature .words .label { color: var(--color-support); }
+
+/* program */
+.program { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.program > .intro { padding: var(--space-6) var(--space-5); border-right: var(--rule-width) solid var(--rule-color); display: flex; flex-direction: column; gap: var(--space-5); }
+.tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: var(--border-width) solid var(--color-ink); }
+.tab {
+  font: inherit; font-family: var(--font-label); font-size: var(--text-sm); text-transform: uppercase; letter-spacing: var(--font-label-tracking);
+  background: var(--color-paper); color: var(--color-ink); border: 0; border-radius: 0;
+  padding: var(--space-4) var(--space-4); text-align: left; cursor: pointer;
+}
+.tab + .tab { border-left: var(--border-width) solid var(--color-ink); }
+.tab b { display: block; font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl); line-height: 1.03; letter-spacing: 0; }
+.tab[aria-selected="true"] { box-shadow: inset 0 -4px 0 var(--color-accent); }
+.tab[aria-selected="true"] span::after { content: " ●"; color: var(--color-accent); }
+.tab:hover { background: var(--color-ink); color: var(--color-paper); }
+.tab:hover[aria-selected="true"] span::after { color: var(--color-paper); }
+.tab:active { transform: translateY(1px); }
+.day-head { padding: var(--space-5); border-bottom: var(--rule-width) solid var(--rule-color); display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; align-items: baseline; }
+.film { display: grid; grid-template-columns: 120px minmax(0, 1fr); border-bottom: var(--rule-width) solid var(--rule-color); }
+.film:last-child { border-bottom: 0; }
+.film .time { padding: var(--space-5); border-right: 2px solid var(--color-ink); font-family: var(--font-label); font-size: var(--text-lg); letter-spacing: 0.05em; font-weight: 700; }
+.film .what { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
+.film .what .label { color: var(--color-muted); }
+.film:nth-child(3) .time { background: var(--color-support); color: var(--color-on-support); }
+.panel[hidden] { display: none; }
+
+/* tickets */
+.tickets { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.tickets > .intro { padding: var(--space-6) var(--space-5); border-right: var(--rule-width) solid var(--rule-color); display: flex; flex-direction: column; gap: var(--space-5); }
+.prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.price { padding: var(--space-5); border-left: 2px solid var(--color-ink); display: flex; flex-direction: column; gap: var(--space-3); justify-content: space-between; min-height: 210px; }
+.price:first-child { border-left: 0; }
+.price .amount { font-family: var(--font-display); font-size: var(--text-3xl); line-height: 1; }
+.price.best { background: var(--color-surface); }
+.buy { padding: var(--space-5); border-top: var(--rule-width) solid var(--rule-color); display: flex; flex-wrap: wrap; gap: var(--space-5); align-items: center; }
+.btn {
+  display: inline-block; text-decoration: none; background: var(--button-fill); color: var(--button-text);
+  border: var(--button-border); border-radius: 0; padding: var(--space-4) var(--space-6);
+  font-family: var(--font-label); font-size: var(--text-base); font-weight: 700; text-transform: uppercase; letter-spacing: var(--font-label-tracking); text-align: center;
+}
+.btn:hover { background: var(--button-hover-fill); color: var(--button-hover-text); }
+.btn:active { transform: translateY(1px); }
+
+footer { padding: var(--space-5); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); }
+
+@media (max-width: 800px) {
+  .feature, .program, .tickets { grid-template-columns: minmax(0, 1fr); }
+  .feature figure, .program > .intro, .tickets > .intro { border-right: 0; border-bottom: var(--rule-width) solid var(--rule-color); }
+  .prices { grid-template-columns: minmax(0, 1fr); }
+  .price { min-height: 0; border-left: 0; border-top: 2px solid var(--color-ink); }
+  .price:first-child { border-top: 0; }
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .facts > div { border-left: 0; border-top: 2px solid var(--color-ink); }
+  .facts > div:first-child { border-top: 0; }
+}
+@media (max-width: 600px) {
+  .page { border-inline: 0; }
+  .hero { padding: var(--space-6) var(--space-5); }
+  .nav ul { width: 100%; border-top: 2px solid var(--color-ink); }
+  .nav li { flex: 1 1 0; }
+  .nav li:first-child a { border-left: 0; }
+  .film { grid-template-columns: 84px minmax(0, 1fr); }
+  .film .time { font-size: var(--text-base); padding: var(--space-4); }
+  .film .what { padding: var(--space-4); }
+  .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="nav">
+  <a class="brand" href="#top">Low Light</a>
+  <nav aria-label="Main">
+    <ul class="label">
+      <li><a href="#program">Program</a></li>
+      <li><a href="#depot">The depot</a></li>
+      <li><a href="#tickets">Tickets</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero rule-b" aria-labelledby="h1">
+    <h1 id="h1">Low Light</h1>
+    <p class="lede">Six short films, two nights, one old tram depot in Porto. Come when the day goes dark.</p>
+  </section>
+  <div class="facts rule-b label">
+    <div><b>Fri 9 &amp; Sat 10 Oct</b><span>First film 19:00 / 18:00</span></div>
+    <div><b>Old tram depot, Porto</b><span>Three films each night</span></div>
+    <div><b>From 12 €</b><span><a class="mark" href="#tickets">See tickets</a></span></div>
+  </div>
+
+  <section class="block feature rule-b" id="depot" aria-labelledby="depot-h">
+    <figure>
+      <svg viewBox="0 0 900 600" role="img" aria-label="Drawing of a tram standing in the arched doorway of the depot, with a screen glowing above it and rails running toward you.">
+        <rect width="900" height="600" fill="#0b5b38"/>
+        <!-- depot facade -->
+        <rect x="90" y="70" width="720" height="420" fill="#ffc9de"/>
+        <rect x="90" y="70" width="720" height="40" fill="#17110f"/>
+        <!-- sawtooth roof -->
+        <polygon points="90,70 190,10 190,70" fill="#17110f"/>
+        <polygon points="290,70 390,10 390,70" fill="#17110f"/>
+        <polygon points="490,70 590,10 590,70" fill="#17110f"/>
+        <polygon points="690,70 790,10 790,70" fill="#17110f"/>
+        <!-- arch doorway -->
+        <path d="M210 490 V250 A240 190 0 0 1 690 250 V490 Z" fill="#17110f"/>
+        <path d="M250 490 V255 A200 150 0 0 1 650 255 V490 Z" fill="#0b5b38"/>
+        <!-- screen -->
+        <rect x="330" y="190" width="240" height="120" fill="#ffd23f"/>
+        <rect x="330" y="190" width="240" height="120" fill="none" stroke="#17110f" stroke-width="6"/>
+        <!-- tram -->
+        <rect x="300" y="360" width="300" height="100" fill="#ffc9de"/>
+        <rect x="300" y="360" width="300" height="100" fill="none" stroke="#17110f" stroke-width="6"/>
+        <rect x="320" y="378" width="50" height="38" fill="#17110f"/>
+        <rect x="385" y="378" width="50" height="38" fill="#17110f"/>
+        <rect x="450" y="378" width="50" height="38" fill="#17110f"/>
+        <rect x="515" y="378" width="50" height="38" fill="#ffd23f"/>
+        <rect x="300" y="430" width="300" height="8" fill="#17110f"/>
+        <rect x="448" y="330" width="4" height="30" fill="#17110f"/>
+        <polygon points="410,330 490,330 450,318" fill="#17110f"/>
+        <circle cx="350" cy="466" r="14" fill="#17110f"/>
+        <circle cx="550" cy="466" r="14" fill="#17110f"/>
+        <!-- ground + rails -->
+        <rect x="0" y="490" width="900" height="110" fill="#17110f"/>
+        <polygon points="340,490 560,490 700,600 200,600" fill="#0b5b38"/>
+        <polygon points="440,490 460,490 520,600 380,600" fill="#17110f"/>
+        <polygon points="352,490 362,490 270,600 224,600" fill="#ffc9de"/>
+        <polygon points="538,490 548,490 676,600 630,600" fill="#ffc9de"/>
+        <!-- sleepers -->
+        <rect x="320" y="520" width="260" height="8" fill="#ffc9de"/>
+        <rect x="290" y="548" width="320" height="10" fill="#ffc9de"/>
+        <rect x="250" y="580" width="400" height="12" fill="#ffc9de"/>
+      </svg>
+    </figure>
+    <div class="words">
+      <p class="label">The place</p>
+      <h2 id="depot-h">Where trams slept, films wake up</h2>
+      <p>Low Light takes over an old tram depot in Porto for two evenings. Rails in the floor, a high roof, the lights turned down. Short films, one after another, until it is late.</p>
+    </div>
+  </section>
+
+  <section class="program rule-b" id="program" aria-labelledby="prog-h">
+    <div class="intro">
+      <h2 id="prog-h">The program</h2>
+      <p>Three short films each evening. Pick a day to see the running order.</p>
+      <div class="tabs" role="tablist" aria-label="Festival day">
+        <button class="tab" role="tab" id="tab-fri" aria-controls="panel-fri" aria-selected="true"><span class="label">Friday 9 Oct</span><b>Friday</b></button>
+        <button class="tab" role="tab" id="tab-sat" aria-controls="panel-sat" aria-selected="false" tabindex="-1"><span class="label">Saturday 10 Oct</span><b>Saturday</b></button>
+      </div>
+    </div>
+    <div class="days">
+      <div class="panel" id="panel-fri" role="tabpanel" aria-labelledby="tab-fri">
+        <div class="day-head label"><span>Friday 9 October</span><span>3 films</span></div>
+        <div class="film"><div class="time">19:00</div><div class="what"><h3>The Salt Road</h3></div></div>
+        <div class="film"><div class="time">20:30</div><div class="what"><h3>Night Bus</h3></div></div>
+        <div class="film"><div class="time">22:00</div><div class="what"><h3>Paper Boats</h3><span class="label">Last film of the night</span></div></div>
+      </div>
+      <div class="panel" id="panel-sat" role="tabpanel" aria-labelledby="tab-sat">
+        <div class="day-head label"><span>Saturday 10 October</span><span>3 films</span></div>
+        <div class="film"><div class="time">18:00</div><div class="what"><h3>Second Floor</h3></div></div>
+        <div class="film"><div class="time">19:30</div><div class="what"><h3>Moth</h3></div></div>
+        <div class="film"><div class="time">21:00</div><div class="what"><h3>The Long Rehearsal</h3><span class="label">Last film of the night</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tickets" id="tickets" aria-labelledby="t-h">
+    <div class="intro">
+      <h2 id="t-h">Tickets</h2>
+      <p>One evening is 12 €. Both evenings are 20 €, which is 4 € less than two day tickets.</p>
+    </div>
+    <div>
+      <div class="prices">
+        <div class="price"><span class="label">Friday 9 Oct</span><span class="amount">12 €</span><span class="label">Day ticket</span></div>
+        <div class="price"><span class="label">Saturday 10 Oct</span><span class="amount">12 €</span><span class="label">Day ticket</span></div>
+        <div class="price best"><span class="label">Both days</span><span class="amount">20 €</span><span class="label">Save 4 €</span></div>
+      </div>
+      <div class="buy">
+        <a class="btn" href="#tickets">Get tickets</a>
+        <span class="label">Pick a day or both at checkout</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="label rule-t" style="border-top: var(--rule-width) solid var(--rule-color)">
+  <span>Low Light</span>
+  <span>Old tram depot, Porto · 9–10 October</span>
+</footer>
+</div>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  function show(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t); });
+    t.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') n = tabs[(i + tabs.length - 1) % tabs.length];
+      if (e.key === 'Home') n = tabs[0];
+      if (e.key === 'End') n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); show(n, true); }
+    });
+  });
+  show(tabs[0]);
+})();
+</script>
+</body>
+</html>

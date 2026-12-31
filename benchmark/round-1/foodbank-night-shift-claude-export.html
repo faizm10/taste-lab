@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shift dashboard – Harbour van has no driver</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:wght@100..800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* tokens.css */
+      :root {
+        --color-paper: #14110d;
+        --color-surface: #211d19;
+        --color-ink: #f3ead9;
+        --color-muted: #aca598;
+        --color-line: #37332d;
+        --color-accent: #ffb02e;
+        --color-on-accent: #14110d;
+        --color-support: #5fc9b8;
+        --color-block: #292520;
+        --color-on-block: #f3ead9;
+        --font-display: "Syne", system-ui, sans-serif;
+        --font-text: "Space Grotesk", system-ui, sans-serif;
+        --font-label: "JetBrains Mono", ui-monospace, monospace;
+        --text-sm: 13.13px;
+        --text-base: 15px;
+        --text-lg: 20.4px;
+        --text-xl: 27.74px;
+        --text-2xl: 37.73px;
+        --text-4xl: 69.79px;
+        --tracking-display: -0.03em;
+        --space-1: 4px;
+        --space-2: 8px;
+        --space-3: 12px;
+        --space-4: 16px;
+        --space-5: 24px;
+        --space-6: 40px;
+        --space-7: 64px;
+        --duration: 140ms;
+        --ease: cubic-bezier(0.3, 0, 0.2, 1);
+        --focus-ring: 2px solid #ffb02e;
+      }
+      @media (max-width: 600px) {
+        :root {
+          --text-2xl: 32px;
+          --text-4xl: 50px;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        background: var(--color-paper);
+        color: var(--color-ink);
+        font: 400 var(--text-base)/1.5 var(--font-text);
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        letter-spacing: var(--tracking-display);
+        line-height: 1.1;
+      }
+      .mono {
+        font-family: var(--font-label);
+        font-size: var(--text-sm);
+        line-height: 1.4;
+      }
+      .muted {
+        color: var(--color-muted);
+      }
+      a:focus-visible {
+        outline: var(--focus-ring);
+        outline-offset: 3px;
+      }
+
+      .frame {
+        max-width: 1280px;
+        margin: 0 auto;
+        border-left: 1px solid var(--color-line);
+        border-right: 1px solid var(--color-line);
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-4);
+        padding: var(--space-3) var(--space-5);
+        border-bottom: 1px solid var(--color-line);
+        flex-wrap: wrap;
+      }
+      nav b {
+        font-weight: 600;
+      }
+      nav .cur {
+        border-bottom: 2px solid var(--color-accent);
+        padding-bottom: 2px;
+      }
+
+      .cell {
+        padding: var(--space-5);
+        border-bottom: 1px solid var(--color-line);
+      }
+      .grid {
+        display: grid;
+      }
+
+      /* hero */
+      .hero {
+        grid-template-columns: 7fr 5fr;
+        min-height: min(78vh, 760px);
+      }
+      .hero-main {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: var(--space-6);
+        border-right: 1px solid var(--color-line);
+        padding: var(--space-6) var(--space-5) var(--space-5);
+        border-bottom: 1px solid var(--color-line);
+      }
+      .hero h1 {
+        font-size: calc(var(--text-4xl) * 1.45);
+        max-width: 9ch;
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: var(--color-accent);
+      }
+      .hero-main p {
+        max-width: 46ch;
+        color: var(--color-muted);
+        font-size: var(--text-lg);
+        line-height: 1.4;
+      }
+      .hero-main p strong {
+        color: var(--color-ink);
+        font-weight: 600;
+      }
+      .attn {
+        list-style: none;
+        padding: 0;
+        border-bottom: 1px solid var(--color-line);
+        display: flex;
+        flex-direction: column;
+      }
+      .attn li {
+        display: grid;
+        grid-template-columns: 2.5ch 1fr;
+        gap: var(--space-3);
+        padding: var(--space-5);
+        border-bottom: 1px solid var(--color-line);
+        flex: 1;
+        align-content: center;
+      }
+      .attn li:last-child {
+        border-bottom: 0;
+      }
+      .attn li.top {
+        border-left: 4px solid var(--color-accent);
+      }
+      .attn h2 {
+        font-size: var(--text-xl);
+      }
+      .attn li.top h2 {
+        color: var(--color-accent);
+      }
+      .attn p {
+        color: var(--color-muted);
+        margin-top: var(--space-1);
+      }
+
+      /* sections */
+      .sec-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: var(--space-4);
+        flex-wrap: wrap;
+        margin-bottom: var(--space-5);
+      }
+      .sec-head h2 {
+        font-size: var(--text-2xl);
+      }
+      .row2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .row2 > .cell:first-child {
+        border-right: 1px solid var(--color-line);
+      }
+
+      /* parcels */
+      .big {
+        font-family: var(--font-display);
+        font-weight: 600;
+        letter-spacing: var(--tracking-display);
+        line-height: 1;
+        font-size: var(--text-4xl);
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border: 1px solid var(--color-line);
+        margin-bottom: var(--space-5);
+      }
+      .stats > div {
+        padding: var(--space-3) var(--space-4);
+        border-right: 1px solid var(--color-line);
+      }
+      .stats > div:last-child {
+        border-right: 0;
+      }
+      .stats .n {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: var(--text-xl);
+        letter-spacing: var(--tracking-display);
+        display: block;
+      }
+      .sw {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-right: 6px;
+        vertical-align: baseline;
+      }
+      svg.dots {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      /* vans */
+      .van {
+        display: grid;
+        grid-template-columns: 8ch 1fr auto;
+        gap: var(--space-4);
+        align-items: baseline;
+        padding: var(--space-4) 0;
+        border-top: 1px solid var(--color-line);
+      }
+      .van:first-of-type {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .van h3 {
+        font-size: var(--text-xl);
+      }
+      .van .time {
+        font-size: var(--text-lg);
+        font-family: var(--font-label);
+      }
+      .van.warn {
+        background: var(--color-surface);
+        border-left: 4px solid var(--color-accent);
+        padding-left: var(--space-3);
+        padding-right: var(--space-3);
+        margin-left: calc(var(--space-3) * -1);
+        margin-right: calc(var(--space-3) * -1);
+      }
+      .van.warn .state {
+        color: var(--color-accent);
+        font-weight: 700;
+      }
+      .van .state::before {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin-right: 8px;
+        background: var(--color-support);
+      }
+      .van.warn .state::before {
+        background: var(--color-accent);
+      }
+
+      /* volunteers */
+      .vol {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        margin: var(--space-5) 0 var(--space-4);
+      }
+      .vol i {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--color-ink);
+        display: block;
+      }
+      .vol i.due {
+        background: none;
+        border: 2px dashed var(--color-muted);
+      }
+      .vol-count {
+        display: flex;
+        align-items: baseline;
+        gap: var(--space-4);
+      }
+
+      /* stock */
+      .stock {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .stock > div {
+        padding: var(--space-5);
+        border-right: 1px solid var(--color-line);
+        border-bottom: 1px solid var(--color-line);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+      }
+      .stock > div:last-child {
+        border-right: 0;
+      }
+      .stock .low {
+        font-weight: 600;
+      }
+      .stock .crit .n,
+      .stock .crit .low {
+        color: var(--color-accent);
+      }
+      .stock .n {
+        font-size: var(--text-4xl);
+      }
+      .stock svg {
+        margin-top: auto;
+      }
+
+      footer {
+        padding: var(--space-5);
+      }
+
+      @media (max-width: 900px) {
+        .hero,
+        .row2 {
+          grid-template-columns: 1fr;
+        }
+        .hero-main,
+        .row2 > .cell:first-child {
+          border-right: 0;
+        }
+        .hero {
+          min-height: 0;
+        }
+        .stock {
+          grid-template-columns: 1fr 1fr;
+        }
+        .stock > div:nth-child(2) {
+          border-right: 0;
+        }
+      }
+      @media (max-width: 600px) {
+        .cell,
+        .attn li,
+        nav,
+        footer {
+          padding-left: var(--space-4);
+          padding-right: var(--space-4);
+        }
+        .hero-main {
+          padding: var(--space-5) var(--space-4);
+          gap: var(--space-5);
+        }
+        .hero h1 {
+          font-size: 58px;
+        }
+        .hero-main p {
+          font-size: var(--text-base);
+        }
+        .van {
+          grid-template-columns: 1fr auto;
+          row-gap: 0;
+        }
+        .van .time {
+          grid-column: 2;
+          grid-row: 1;
+        }
+        .van h3 {
+          grid-column: 1;
+          grid-row: 1;
+        }
+        .van .state {
+          grid-column: 1 / -1;
+          grid-row: 2;
+        }
+        .stats > div {
+          padding: var(--space-3) var(--space-2);
+        }
+        .stock .n {
+          font-size: 50px;
+        }
+        .stock > div {
+          padding: var(--space-4);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <nav class="mono">
+        <b>Food bank warehouse · shift lead</b>
+        <span class="cur">Today</span>
+      </nav>
+
+      <header class="grid hero">
+        <div class="hero-main">
+          <h1>Harbour van has <em>no driver.</em></h1>
+          <p>
+            It leaves at <strong>13:30</strong>. Baby formula is down to
+            <strong>12</strong>. Packing is <strong>26 parcels ahead</strong> of
+            yesterday.
+          </p>
+        </div>
+        <ol class="attn">
+          <li class="top">
+            <span class="mono">1</span>
+            <div>
+              <h2>Find a Harbour driver</h2>
+              <p class="mono">
+                Leaves at 13:30. Two more volunteers arrive at 12:00.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="mono">2</span>
+            <div>
+              <h2>Baby formula: 12 left</h2>
+              <p class="mono">Lowest of the four low items.</p>
+            </div>
+          </li>
+          <li>
+            <span class="mono">3</span>
+            <div>
+              <h2>Pasta 40, tomatoes 65, rice 80</h2>
+              <p class="mono">All three are running low.</p>
+            </div>
+          </li>
+        </ol>
+      </header>
+
+      <section class="cell" aria-labelledby="h-parcels">
+        <div class="sec-head">
+          <h2 id="h-parcels">Parcels packed</h2>
+          <span class="mono muted">Target 320 · 106 to go</span>
+        </div>
+        <div class="stats mono">
+          <div><span class="n">214</span>packed now</div>
+          <div><span class="n muted">188</span>yesterday, same time</div>
+          <div><span class="n">+26</span>ahead of yesterday</div>
+        </div>
+        <svg
+          class="dots"
+          id="parcels"
+          role="img"
+          aria-label="320 dots, one per parcel. 188 filled in grey (yesterday's pace), 26 more filled in bright (today's lead), 106 empty."
+        ></svg>
+        <p class="mono muted" style="margin-top: var(--space-3)">
+          <span class="sw" style="background: var(--color-muted)"></span>188
+          packed by yesterday's pace &nbsp;
+          <span class="sw" style="background: var(--color-ink)"></span>26 extra
+          today &nbsp;
+          <span class="sw" style="border: 1.5px solid var(--color-muted)"></span
+          >106 left
+        </p>
+      </section>
+
+      <div class="grid row2">
+        <section class="cell" aria-labelledby="h-vans">
+          <div class="sec-head">
+            <h2 id="h-vans">Vans today</h2>
+            <span class="mono muted">3 going out</span>
+          </div>
+          <div class="van">
+            <span class="time">11:00</span>
+            <h3>Northside</h3>
+            <span class="mono state">Driver assigned</span>
+          </div>
+          <div class="van warn">
+            <span class="time">13:30</span>
+            <h3>Harbour</h3>
+            <span class="mono state">No driver</span>
+          </div>
+          <div class="van">
+            <span class="time">15:00</span>
+            <h3>Eastgate</h3>
+            <span class="mono state">Driver assigned</span>
+          </div>
+        </section>
+
+        <section class="cell" aria-labelledby="h-vol">
+          <div class="sec-head">
+            <h2 id="h-vol">Volunteers</h2>
+            <span class="mono muted">2 more at 12:00</span>
+          </div>
+          <div class="vvol-count vol-count">
+            <span class="big">9</span
+            ><span class="mono muted">signed in now</span>
+          </div>
+          <div
+            class="vol"
+            role="img"
+            aria-label="9 volunteers signed in, 2 due at noon"
+          >
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+            ><i class="due"></i><i class="due"></i>
+          </div>
+          <p class="mono muted">
+            Solid: here now. Dashed: due at 12:00, making 11.
+          </p>
+        </section>
+      </div>
+
+      <section aria-labelledby="h-stock">
+        <div class="cell" style="padding-bottom: var(--space-4)">
+          <div class="sec-head" style="margin-bottom: 0">
+            <h2 id="h-stock">Running low</h2>
+            <span class="mono muted">One dot = one unit · lowest first</span>
+          </div>
+        </div>
+        <div class="grid stock" id="stock"></div>
+      </section>
+
+      <footer class="mono muted">
+        Figures as given for this shift. Counts do not update by themselves.
+      </footer>
+    </div>
+
+    <script>
+      const NS = "http://www.w3.org/2000/svg";
+      function dots(svg, total, filled, rows, pitch, r, colorFn, outlineColor) {
+        const cols = Math.ceil(total / rows);
+        svg.setAttribute("viewBox", `0 0 ${cols * pitch} ${rows * pitch}`);
+        for (let i = 0; i < total; i++) {
+          const c = document.createElementNS(NS, "circle");
+          c.setAttribute("cx", (Math.floor(i / rows) + 0.5) * pitch);
+          c.setAttribute("cy", (rows - 1 - (i % rows) + 0.5) * pitch);
+          c.setAttribute("r", r);
+          const f = colorFn(i);
+          if (f) c.setAttribute("fill", f);
+          else {
+            c.setAttribute("fill", "none");
+            c.setAttribute("stroke", outlineColor);
+            c.setAttribute("stroke-width", 1.2);
+          }
+          svg.appendChild(c);
+        }
+      }
+      dots(
+        document.getElementById("parcels"),
+        320,
+        214,
+        10,
+        20,
+        6.5,
+        (i) => (i < 188 ? "#aca598" : i < 214 ? "#f3ead9" : null),
+        "#37332d".replace("37332d", "6b665c"),
+      );
+
+      const items = [
+        ["Baby formula", 12, true],
+        ["Pasta", 40],
+        ["Tinned tomatoes", 65],
+        ["Rice", 80],
+      ];
+      const stock = document.getElementById("stock");
+      items.forEach(([name, n, crit]) => {
+        const d = document.createElement("div");
+        if (crit) d.className = "crit";
+        d.innerHTML = `<h3 style="font-size:var(--text-xl)">${name}</h3><span class="big n">${n}</span><span class="mono low">${crit ? "Lowest · 12 left" : n + " left"}</span>`;
+        const s = document.createElementNS(NS, "svg");
+        s.setAttribute("class", "dots");
+        s.setAttribute("role", "img");
+        s.setAttribute("aria-label", n + " units");
+        // fixed scale across items: 10 rows, 8 columns max
+        const rows = 10,
+          cols = Math.ceil(n / rows);
+        s.setAttribute("viewBox", `0 0 ${8 * 16} ${rows * 16}`);
+        s.style.maxWidth = "100%";
+        for (let i = 0; i < n; i++) {
+          const c = document.createElementNS(NS, "circle");
+          c.setAttribute("cx", (Math.floor(i / rows) + 0.5) * 16);
+          c.setAttribute("cy", (rows - 1 - (i % rows) + 0.5) * 16);
+          c.setAttribute("r", 5);
+          c.setAttribute("fill", crit ? "#ffb02e" : "#f3ead9");
+          s.appendChild(c);
+        }
+        d.appendChild(s);
+        stock.appendChild(d);
+      });
+    </script>
+  </body>
+</html>

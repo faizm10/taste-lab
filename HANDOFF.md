@@ -213,3 +213,17 @@ Limits:
 - Screenshot tests compare against macOS pictures, so they run locally and not on GitHub.
 - The audit does not measure text on top of pictures.
 - No physical devices and no screen reader were used. No designers have tried it.
+
+## Positioning, walkthrough, benchmark and showcase
+
+Branch `feat/proof`, from `651a257`. The audit of the live site found that the Studio was one line of small print on the start page, that nothing showed what a profile does, that a newcomer to the Studio got no guidance, and that the export gave every agent the same line.
+
+**The overflow at 1280px.** Giving a kind of project its own settings widened the whole document by 297px. A hidden label on the page strip was placed against the stage instead of the strip, so it escaped the strip’s scrolling. Long values in the suggestion list also ran past their box. Both have a regression test at 1280, 1024, 820 and 390px. The phone toolbar no longer scrolls sideways.
+
+**Benchmark.** Method, results and limits are in [benchmark](docs/benchmark.md). It led to two changes in TASTE.md. The judge still prefers the craft of pages made without a profile in 8 of 12 pairs. That is the most useful thing to work on next, with new requests, because the current six have been used for tuning.
+
+**Skill.** In a project folder, Claude Code and Cursor each found the `taste` skill and used its colors and fonts on a sign-in page, without being told about it. This was one run each. The folders under the home directory come from each product’s documentation and were not installed on this machine. Cursor’s documentation now redirects to docs.grok.com.
+
+**Checks.** Type checking, 55 unit tests and the production build passed. 131 desktop and phone tests passed with 3 skipped. 36 passed in Safari’s engine with 3 skipped, 9 analytics tests, 15 visual comparisons with no picture changed, and the development font check. Looked at the start page, showcase, walkthrough, suggestions and export at 1280, 820 and 390px.
+
+**Not verified.** Firefox runs only in hosted checks. No physical phone or screen reader was used. The commands in the export window were tested in a shell on macOS, not on Linux. Nobody new to the Studio has tried the walkthrough.

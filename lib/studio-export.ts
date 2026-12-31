@@ -420,3 +420,19 @@ export function openFile(raw: string): Profile | null {
     layouts: cleanLayouts(saved.layouts),
   };
 }
+
+/** One folder that Claude Code, Codex and Cursor each read in every project. */
+export const skillFile = () => `---
+name: taste
+description: My visual design taste, with exact colors, fonts, spacing and layout rules. Use before designing, building or restyling any website, app screen or component.
+---
+
+# My taste
+
+1. If this project has its own TASTE.md, follow that one and stop here.
+2. Read [TASTE.md](TASTE.md) in this folder before designing anything. The request says what to build. That file says how it should look.
+3. Copy [tokens.css](tokens.css) into the project if it isn't there yet, and use its variables instead of retyping values. If the project already has its own design tokens, change their values instead of adding a second set.
+4. [design-tokens.json](design-tokens.json) holds the same values for tools that read tokens.
+
+If the project already has a clear design of its own, ask before replacing it.
+`;

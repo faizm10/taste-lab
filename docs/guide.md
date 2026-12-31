@@ -1,6 +1,6 @@
 # Guide
 
-The start page offers two paths. **Compare designs** learns from your picks. **Add what you love** reads two to six sites and images. Both end on the same kind of result. A saved study or challenge link opens directly, and the Taste Lab name returns to the start page without losing study progress.
+The start page offers two ways in. **Find your taste** is simple mode, and learns from pairs you pick between. **Build it by hand** opens Taste Studio, where you set everything yourself. If you already have examples, **Add sites and images you love** reads two to six of them. The first and last end on the same kind of result, which opens in the Studio too. A saved study or challenge link opens directly, and the Taste Lab name returns to the start page without losing study progress.
 
 ## Your result
 
@@ -22,7 +22,7 @@ Tap a side to settle a trait, and tap it again to undo. The designs and file upd
 
 ## Taste Studio
 
-Follow **Mix it by hand in Taste Studio** on the start page, or choose **open in Taste Studio** under your result. Start from a style, from scratch, or from a file. Your result stays as it was.
+Follow **Build it by hand** on the start page, or choose **open in Taste Studio** under your result. Start from a style, from scratch, or from a file. Your result stays as it was. The first time, a short walkthrough follows what you do: mix a style, overrule it, fit it to a project and export. Skip it whenever you like, and take it again from the shortcuts window.
 
 - **Pages.** The strip at the bottom holds fourteen layouts, two for each kind of project, all in your current design. **Wall** shows them together and **parts** shows buttons, fields and cards. Switch between desktop, tablet and phone width. **Use the page** lets you click through it.
 - **Styles.** Choose one to try it on. Set how much of it you want and which parts to take, then use it. Add another for a different part. **In the mix** lists which style each part came from, and lets you take one out. Parts you’ve already set start switched off.
@@ -32,9 +32,27 @@ Follow **Mix it by hand in Taste Studio** on the start page, or choose **open in
 - **References.** Add up to 24 images and links. Open one to say what to take from it and leave a note. Drag to reorder, or use the arrows. **Match the design to these** fills in only what you haven’t set.
 - **Words.** Each page has its own sample words. Write yours to see them on every page.
 - **Your workspace.** Drag the edges of the side panels to resize them, or hide any panel. Press **?** for keyboard shortcuts. Hold **B** to see the design before the change you’re trying.
-- **Export.** The window gives you the one line to add to `CLAUDE.md` or `AGENTS.md`. The zip holds `TASTE.md`, `tokens.css`, `design-tokens.json` and your reference images. Open `design-tokens.json` in the Studio to keep working, without the references.
+- **Export.** Choose your agent, and whether the taste is for this project or all of them. See [Hand it to your agent](#hand-it-to-your-agent). The zip holds `TASTE.md`, `tokens.css`, `design-tokens.json` and your reference images. Open `design-tokens.json` in the Studio to keep working, without the references.
 
 Profiles save in this browser only. Export the ones you want to keep. Undo is Ctrl or ⌘ Z, and lasts until you leave the page.
+
+## Hand it to your agent
+
+**In one project.** Unzip the download into the project’s main folder and add one line to the file your agent reads: `CLAUDE.md` for Claude Code, `AGENTS.md` for Codex and Cursor. The export window has the line, and a command that does both on a Mac or Linux. Running the command again updates the files without adding the line twice.
+
+**In all your projects.** Choose **all my projects** and download the skill. It is one folder called `taste`, with the same three files and a `SKILL.md` that tells the agent when to read them.
+
+| Agent | Put `taste` in | Ask for it by name |
+| --- | --- | --- |
+| Claude Code | `~/.claude/skills` | `/taste` |
+| Codex | `~/.agents/skills` | `$taste` |
+| Cursor | `~/.agents/skills` | `/taste` |
+
+Agents load it when the work is visual. If they don’t, ask for it by name. A project with its own TASTE.md keeps it, so one project can still look different. To change your taste everywhere, export again and replace the folder.
+
+## Showcase
+
+[The showcase](https://tastelab.faizm.ca/showcase) holds six website requests, each built with and without a profile. Open any of its four profiles in the Studio to change them. Your copy is saved in this browser, and the link carries only the profile’s name.
 
 ## Studies
 

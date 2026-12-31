@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low Light – short film festival, Porto, 9 and 10 October</title>
+<meta name="description" content="Low Light is two evenings of short films in an old tram depot in Porto, 9 and 10 October. Six films, day tickets 12 €, both days 20 €.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Tokens (from tokens.css) */
+:root {
+  --color-paper: #ffc9de;
+  --color-surface: #ebb9cc;
+  --color-ink: #17110f;
+  --color-muted: #2e2323;
+  --color-line: #ac8894;
+  --color-accent: #0b5b38;
+  --color-on-accent: #ffc9de;
+  --color-support: #ffd23f;
+  --color-on-support: #17110f;
+  --color-block: #0b5b38;
+  --color-on-block: #ffc9de;
+  --font-display: "Anton", system-ui, sans-serif;
+  --font-display-weight: 400;
+  --font-display-style: normal;
+  --font-display-case: uppercase;
+  --font-text: "Space Mono", ui-monospace, monospace;
+  --font-label: "Space Mono", ui-monospace, monospace;
+  --font-label-case: uppercase;
+  --font-label-tracking: 0.05em;
+  --text-xs: 11px;
+  --text-sm: 12.25px;
+  --text-base: 14px;
+  --text-lg: 21px;
+  --text-xl: 31.5px;
+  --text-2xl: 47.25px;
+  --text-3xl: 70.88px;
+  --text-4xl: 106.31px;
+  --leading-text: 1.45;
+  --leading-display: 1.03;
+  --tracking-display: 0em;
+  --measure: 58ch;
+  --space-1: 3px;
+  --space-2: 6px;
+  --space-3: 10px;
+  --space-4: 13px;
+  --space-5: 19px;
+  --space-6: 32px;
+  --space-7: 51px;
+  --space-8: 83px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-control: 0px;
+  --radius-image: 0px;
+  --image-ratio: 3 / 2;
+  --border-width: 2px;
+  --border-color: #17110f;
+  --rule-width: 3px;
+  --rule-color: #17110f;
+  --shift: 0px;
+  --shadow: 5px 5px 0 #17110f;
+  --button-fill: #0b5b38;
+  --button-text: #ffc9de;
+  --button-border: 2px solid #17110f;
+  --button-hover-fill: #17110f;
+  --button-hover-text: #ffc9de;
+  --focus-ring: 2px solid #0b5b38;
+  --field-fill: #ffc9de;
+  --link-mark: linear-gradient(transparent 62%, #0b5b386b 62%);
+  --duration: 0ms;
+}
+@media (max-width: 600px) {
+  :root { --text-xl: 28px; --text-2xl: 32px; --text-3xl: 40px; --text-4xl: 50px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; transition: none !important; animation: none !important; }
+html { scroll-behavior: auto; }
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 400 var(--text-base)/var(--leading-text) var(--font-text);
+}
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  text-transform: var(--font-display-case);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
+}
+p { max-width: var(--measure); }
+a { color: inherit; }
+.label, .nav a, .tab, .data {
+  font-family: var(--font-label);
+  text-transform: var(--font-label-case);
+  letter-spacing: var(--font-label-tracking);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+.block :focus-visible { outline-color: var(--color-on-block); }
+
+.text-link {
+  background: var(--link-mark);
+  text-decoration: none;
+  font-weight: 700;
+}
+.text-link:hover { background: var(--color-ink); color: var(--color-paper); }
+
+.page { border-left: 0; }
+.sec { border-top: var(--rule-width) solid var(--rule-color); padding: var(--space-6) var(--space-5); }
+.sec:first-of-type { border-top: 0; }
+
+/* Nav */
+.nav {
+  display: flex; flex-wrap: wrap; align-items: stretch;
+  border-bottom: var(--rule-width) solid var(--rule-color);
+}
+.nav .brand {
+  font-family: var(--font-display); text-transform: uppercase; font-size: var(--text-lg);
+  text-decoration: none; padding: var(--space-3) var(--space-5); margin-right: auto;
+  line-height: 1.2; display: flex; align-items: center;
+}
+.nav a.item {
+  text-decoration: none; padding: var(--space-3) var(--space-5);
+  border-left: var(--rule-width) solid var(--rule-color);
+  display: flex; align-items: center;
+}
+.nav a.item:hover, .nav .brand:hover { background: var(--color-ink); color: var(--color-paper); }
+.nav a.item[aria-current="true"] { box-shadow: inset 0 -2px 0 var(--color-accent); }
+
+/* Hero */
+.hero { padding: var(--space-6) var(--space-5) 0; }
+.hero h1 { font-size: var(--text-4xl); margin-bottom: var(--space-5); }
+.hero .lede { font-size: var(--text-lg); line-height: 1.3; max-width: 36ch; margin-bottom: var(--space-6); }
+.facts {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: var(--rule-width) solid var(--rule-color);
+  margin: 0 calc(var(--space-5) * -1);
+}
+.facts > div { padding: var(--space-4) var(--space-5); border-left: var(--rule-width) solid var(--rule-color); min-width: 0; }
+.facts > div:first-child { border-left: 0; }
+.facts dt { color: var(--color-muted); margin-bottom: var(--space-1); }
+.facts dd { font-size: var(--text-base); font-weight: 700; }
+.facts .cta-cell { display: flex; align-items: center; padding: 0; }
+.btn {
+  display: inline-block; font-family: var(--font-label); text-transform: uppercase;
+  letter-spacing: var(--font-label-tracking); font-size: var(--text-base); font-weight: 700;
+  background: var(--button-fill); color: var(--button-text); border: var(--button-border);
+  padding: var(--space-4) var(--space-5); text-decoration: none; cursor: pointer; text-align: center;
+  line-height: 1.2;
+}
+.btn:hover { background: var(--button-hover-fill); color: var(--button-hover-text); }
+.btn:active { transform: translateY(1px); }
+.btn[disabled] { opacity: .45; pointer-events: none; }
+.cta-cell .btn { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; border-width: 0; font-size: var(--text-lg); }
+
+/* Picture */
+.picture { padding: 0; }
+.picture svg { display: block; width: 100%; height: auto; aspect-ratio: var(--image-ratio); max-height: 520px; }
+.picture figcaption { padding: var(--space-3) var(--space-5); border-top: var(--rule-width) solid var(--rule-color); color: var(--color-muted); }
+.picture { margin: 0; }
+
+/* About */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; padding: 0; }
+.about > div { padding: var(--space-6) var(--space-5); }
+.about > div + div { border-left: var(--rule-width) solid var(--rule-color); background: var(--color-surface); }
+.about h2 { font-size: var(--text-2xl); }
+.about p + p { margin-top: var(--space-4); }
+.about .stack > * + * { margin-top: var(--space-4); }
+
+/* Program */
+.program-head { padding: var(--space-6) var(--space-5) 0; }
+.program-head h2 { font-size: var(--text-2xl); margin-bottom: var(--space-5); }
+.tabs { display: flex; border-top: var(--rule-width) solid var(--rule-color); margin: 0 calc(var(--space-5) * -1); }
+.tab {
+  flex: 1 1 0; min-width: 0; text-align: left; background: var(--color-paper); color: var(--color-ink);
+  border: 0; border-left: var(--rule-width) solid var(--rule-color); padding: var(--space-4) var(--space-5);
+  cursor: pointer; font-size: var(--text-base); font-weight: 700;
+}
+.tab:first-child { border-left: 0; }
+.tab span { display: block; font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); }
+.tab:hover { background: var(--color-ink); color: var(--color-paper); }
+.tab:hover span { color: var(--color-paper); }
+.tab[aria-selected="true"] { box-shadow: inset 0 -2px 0 var(--color-accent), inset 0 2px 0 var(--color-accent); }
+.tab[aria-selected="true"]::after { content: " ●"; color: var(--color-accent); }
+.tab[aria-selected="true"]:hover::after { color: var(--color-support); }
+
+.block { background: var(--color-block); color: var(--color-on-block); border-top: var(--rule-width) solid var(--rule-color); }
+.day[hidden] { display: none; }
+.day-title { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); flex-wrap: wrap; padding: var(--space-5) var(--space-5); border-bottom: var(--rule-width) solid var(--rule-color); }
+.day-title h3 { font-size: var(--text-xl); }
+.film {
+  display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; align-items: center; gap: var(--space-5);
+  padding: var(--space-5); border-bottom: var(--rule-width) solid var(--rule-color);
+  text-decoration: none; color: inherit;
+}
+.film:last-child { border-bottom: 0; }
+.film:hover { background: var(--color-on-block); color: var(--color-ink); }
+.film .time { font-family: var(--font-label); font-weight: 700; font-size: var(--text-xl); letter-spacing: var(--font-label-tracking); line-height: 1; }
+.film .name { font-family: var(--font-display); text-transform: uppercase; font-size: var(--text-2xl); line-height: var(--leading-display); min-width: 0; overflow-wrap: anywhere; }
+.film .go { font-weight: 700; }
+
+/* Tickets */
+.tickets h2 { font-size: var(--text-2xl); margin-bottom: var(--space-5); }
+.tickets .intro { margin-bottom: var(--space-6); }
+fieldset { border: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: var(--space-3); color: var(--color-muted); }
+.options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); margin-bottom: var(--space-6); }
+.opt { position: relative; display: block; }
+.opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.opt .card {
+  display: block; height: 100%; border: var(--border-width) solid var(--border-color); box-shadow: var(--shadow);
+  padding: var(--space-5); background: var(--color-paper);
+}
+.opt .card .t { font-family: var(--font-display); text-transform: uppercase; font-size: var(--text-xl); line-height: var(--leading-display); display: block; }
+.opt .card .p { font-family: var(--font-label); font-weight: 700; font-size: var(--text-xl); display: block; margin: var(--space-3) 0; letter-spacing: var(--font-label-tracking); }
+.opt .card .d { display: block; }
+.opt:hover .card { background: var(--color-ink); color: var(--color-paper); }
+.opt input:checked + .card { background: var(--color-accent); color: var(--color-on-accent); }
+.opt input:checked:hover + .card { background: var(--color-ink); color: var(--color-paper); }
+.opt input:focus-visible + .card { outline: var(--focus-ring); outline-offset: 3px; }
+.opt .card .sel { display: block; margin-top: var(--space-3); min-height: 1.4em; }
+.order { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-5); border-top: var(--rule-width) solid var(--rule-color); padding-top: var(--space-5); }
+.order .sum { font-weight: 700; font-size: var(--text-lg); }
+.status { margin-top: var(--space-4); font-weight: 700; min-height: 1.45em; }
+.save { margin-top: var(--space-5); padding: var(--space-4) var(--space-5); background: var(--color-support); color: var(--color-on-support); border: var(--border-width) solid var(--border-color); display: inline-block; max-width: var(--measure); }
+
+/* Visit */
+.visit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; background: var(--color-surface); }
+.visit > div { padding: var(--space-6) var(--space-5); }
+.visit > div + div { border-left: var(--rule-width) solid var(--rule-color); }
+.visit h2 { font-size: var(--text-xl); margin-bottom: var(--space-4); }
+.visit li { padding: var(--space-3) 0; border-top: var(--rule-width) solid var(--rule-color); }
+.visit li:first-child { border-top: 0; padding-top: 0; }
+
+footer { border-top: var(--rule-width) solid var(--rule-color); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-5); }
+footer .brand { font-family: var(--font-display); text-transform: uppercase; font-size: var(--text-lg); }
+
+@media (max-width: 900px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts > div:nth-child(3) { border-left: 0; }
+  .facts > div:nth-child(n+3) { border-top: var(--rule-width) solid var(--rule-color); }
+  .options { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .film { grid-template-columns: 110px minmax(0, 1fr); }
+  .film .go { grid-column: 2; }
+}
+@media (max-width: 600px) {
+  .nav .brand { width: 100%; border-bottom: var(--rule-width) solid var(--rule-color); }
+  .nav a.item { flex: 1 1 0; justify-content: flex-start; padding: var(--space-3); }
+  .nav a.item:first-of-type { border-left: 0; }
+  .hero .lede { font-size: var(--text-base); max-width: none; }
+  .about, .visit { grid-template-columns: minmax(0, 1fr); }
+  .about > div + div, .visit > div + div { border-left: 0; border-top: var(--rule-width) solid var(--rule-color); }
+  .film { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .film .go { grid-column: 1; }
+  .film .time { font-size: var(--text-lg); }
+  .film .name { font-size: var(--text-xl); }
+  .order { grid-template-columns: minmax(0, 1fr); }
+  .order .btn { width: 100%; }
+  .tab { padding: var(--space-3); }
+  .tab::after { content: "" !important; }
+  .cta-cell .btn { padding: var(--space-4); }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#top">Low Light</a>
+  <a class="item data" href="#program">Program</a>
+  <a class="item data" href="#about">About</a>
+  <a class="item data" href="#tickets">Tickets</a>
+  <a class="item data" href="#visit">Visit</a>
+</nav>
+
+<header class="sec hero" id="top">
+  <h1>Low Light</h1>
+  <p class="lede">Two evenings of short films, shown in the dark of an old tram depot in Porto.</p>
+  <dl class="facts">
+    <div><dt class="label">When</dt><dd>Fri 9 and Sat 10 October</dd></div>
+    <div><dt class="label">Where</dt><dd>Old tram depot, Porto</dd></div>
+    <div><dt class="label">Tickets</dt><dd>12 € a day, 20 € both days</dd></div>
+    <div class="cta-cell"><a class="btn" href="#tickets">Get tickets</a></div>
+  </dl>
+</header>
+
+<figure class="sec picture">
+  <svg viewBox="0 0 900 600" role="img" aria-labelledby="pic-t" preserveAspectRatio="xMidYMid slice">
+    <title id="pic-t">Drawing of a tram standing in a dark depot bay, its headlight throwing a beam onto a screen</title>
+    <rect width="900" height="600" fill="#0b5b38"/>
+    <!-- depot bays -->
+    <g fill="#17110f">
+      <path d="M0 600V250a90 90 0 0 1 90-90h0a90 90 0 0 1 90 90V600z"/>
+      <path d="M720 600V250a90 90 0 0 1 90-90h0a90 90 0 0 1 90 90V600z"/>
+    </g>
+    <g fill="#0b5b38">
+      <path d="M24 600V252a66 66 0 0 1 132 0V600z"/>
+      <path d="M744 600V252a66 66 0 0 1 132 0V600z"/>
+    </g>
+    <!-- roof trusses -->
+    <g stroke="#17110f" stroke-width="10" fill="none">
+      <path d="M0 70L450 10L900 70"/>
+      <path d="M180 62V160M450 10V160M720 62V160"/>
+    </g>
+    <!-- screen -->
+    <rect x="330" y="120" width="240" height="150" fill="#ffc9de" stroke="#17110f" stroke-width="8"/>
+    <!-- beam -->
+    <path d="M300 440L330 270H570L600 440z" fill="#ffd23f"/>
+    <!-- rails -->
+    <rect x="0" y="520" width="900" height="80" fill="#17110f"/>
+    <g fill="#ffc9de"><rect x="0" y="540" width="900" height="8"/><rect x="0" y="574" width="900" height="8"/></g>
+    <g fill="#17110f"><rect x="60" y="548" width="14" height="26"/><rect x="200" y="548" width="14" height="26"/><rect x="340" y="548" width="14" height="26"/><rect x="480" y="548" width="14" height="26"/><rect x="620" y="548" width="14" height="26"/><rect x="760" y="548" width="14" height="26"/></g>
+    <!-- tram front -->
+    <path d="M270 520V330a40 40 0 0 1 40-40H590a40 40 0 0 1 40 40V520z" fill="#ffc9de" stroke="#17110f" stroke-width="8"/>
+    <rect x="296" y="318" width="308" height="100" fill="#17110f"/>
+    <rect x="296" y="318" width="146" height="100" fill="#0b5b38" stroke="#17110f" stroke-width="6"/>
+    <rect x="458" y="318" width="146" height="100" fill="#0b5b38" stroke="#17110f" stroke-width="6"/>
+    <rect x="270" y="438" width="360" height="14" fill="#0b5b38"/>
+    <circle cx="318" cy="478" r="18" fill="#ffd23f" stroke="#17110f" stroke-width="6"/>
+    <circle cx="582" cy="478" r="18" fill="#ffd23f" stroke="#17110f" stroke-width="6"/>
+    <rect x="392" y="466" width="116" height="26" fill="#17110f"/>
+    <g stroke="#17110f" stroke-width="8"><path d="M450 290V250"/><path d="M450 250L360 200M450 250L540 200"/></g>
+  </svg>
+  <figcaption class="label">Drawing: a tram in its bay, a screen where the track ends.</figcaption>
+</figure>
+
+<section class="sec" id="program" style="padding:0">
+  <div class="program-head">
+    <h2>Program</h2>
+    <p style="margin-bottom:var(--space-5)">Three short films each evening. Pick a day to see the running order.</p>
+    <div class="tabs" role="tablist" aria-label="Festival day">
+      <button class="tab" role="tab" id="tab-fri" aria-controls="day-fri" aria-selected="true" type="button">Friday 9 Oct<span>19:00, 20:30, 22:00</span></button>
+      <button class="tab" role="tab" id="tab-sat" aria-controls="day-sat" aria-selected="false" tabindex="-1" type="button">Saturday 10 Oct<span>18:00, 19:30, 21:00</span></button>
+    </div>
+  </div>
+  <div class="block">
+    <div class="day" id="day-fri" role="tabpanel" aria-labelledby="tab-fri">
+      <div class="day-title"><h3>Friday 9 October</h3><span class="data">Day ticket 12 €</span></div>
+      <a class="film" href="#tickets"><span class="time">19:00</span><span class="name">The Salt Road</span><span class="go data">Get tickets →</span></a>
+      <a class="film" href="#tickets"><span class="time">20:30</span><span class="name">Night Bus</span><span class="go data">Get tickets →</span></a>
+      <a class="film" href="#tickets"><span class="time">22:00</span><span class="name">Paper Boats</span><span class="go data">Get tickets →</span></a>
+    </div>
+    <div class="day" id="day-sat" role="tabpanel" aria-labelledby="tab-sat">
+      <div class="day-title"><h3>Saturday 10 October</h3><span class="data">Day ticket 12 €</span></div>
+      <a class="film" href="#tickets"><span class="time">18:00</span><span class="name">Second Floor</span><span class="go data">Get tickets →</span></a>
+      <a class="film" href="#tickets"><span class="time">19:30</span><span class="name">Moth</span><span class="go data">Get tickets →</span></a>
+      <a class="film" href="#tickets"><span class="time">21:00</span><span class="name">The Long Rehearsal</span><span class="go data">Get tickets →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec about" id="about">
+  <div>
+    <h2>Films that need the dark</h2>
+  </div>
+  <div class="stack">
+    <p>Low Light is a two-day festival of short films in an old tram depot in Porto. Six films, three each evening, shown after the light goes.</p>
+    <p>Come for one evening or stay for both. Friday opens at 19:00 with <strong>The Salt Road</strong>. Saturday starts earlier, at 18:00, with <strong>Second Floor</strong>.</p>
+    <p><a class="text-link" href="#program">See the full program</a></p>
+  </div>
+</section>
+
+<section class="sec tickets" id="tickets">
+  <h2>Tickets</h2>
+  <p class="intro">A day ticket covers all three films that evening. Take both days and save 4 €.</p>
+  <form id="order" novalidate>
+    <fieldset>
+      <legend class="label">Choose your ticket</legend>
+      <div class="options">
+        <label class="opt"><input type="radio" name="t" value="fri" data-price="12" data-name="Friday 9 October">
+          <span class="card"><span class="t">Friday</span><span class="p">12 €</span><span class="d">9 October. The Salt Road 19:00, Night Bus 20:30, Paper Boats 22:00.</span><span class="sel label"></span></span></label>
+        <label class="opt"><input type="radio" name="t" value="sat" data-price="12" data-name="Saturday 10 October">
+          <span class="card"><span class="t">Saturday</span><span class="p">12 €</span><span class="d">10 October. Second Floor 18:00, Moth 19:30, The Long Rehearsal 21:00.</span><span class="sel label"></span></span></label>
+        <label class="opt"><input type="radio" name="t" value="both" data-price="20" data-name="Both days" checked>
+          <span class="card"><span class="t">Both days</span><span class="p">20 €</span><span class="d">9 and 10 October. All six films. 4 € less than two day tickets.</span><span class="sel label"></span></span></label>
+      </div>
+    </fieldset>
+    <div class="order">
+      <p class="sum" id="sum" aria-live="polite">Both days: 20 €</p>
+      <button class="btn" type="submit">Buy ticket</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </form>
+</section>
+
+<section class="sec visit" id="visit">
+  <div>
+    <h2>Good to know</h2>
+    <ul>
+      <li>Friday 9 October: films at 19:00, 20:30 and 22:00.</li>
+      <li>Saturday 10 October: films at 18:00, 19:30 and 21:00.</li>
+      <li>Venue: an old tram depot in Porto.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Prices</h2>
+    <ul>
+      <li><span class="data">Day ticket</span><br><strong>12 €</strong>, Friday or Saturday</li>
+      <li><span class="data">Both days</span><br><strong>20 €</strong>, Friday and Saturday</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <span class="brand">Low Light</span>
+  <span class="data">Short films, Porto, 9 and 10 October</span>
+  <a class="text-link data" href="#top">Back to top</a>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = { 'tab-fri': document.getElementById('day-fri'), 'tab-sat': document.getElementById('day-sat') };
+  function show(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      panels[t.id].hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t); });
+    t.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (e.key === 'Home') n = tabs[0];
+      if (e.key === 'End') n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); show(n, true); }
+    });
+  });
+  show(tabs[0]);
+
+  var form = document.getElementById('order');
+  var sum = document.getElementById('sum');
+  var status = document.getElementById('status');
+  function current() { return form.querySelector('input[name=t]:checked'); }
+  function update() {
+    var c = current();
+    sum.textContent = c.dataset.name + ': ' + c.dataset.price + ' €';
+    Array.prototype.forEach.call(form.querySelectorAll('.sel'), function (s) { s.textContent = ''; });
+    c.parentNode.querySelector('.sel').textContent = 'Selected';
+    status.textContent = '';
+  }
+  form.addEventListener('change', update);
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var c = current();
+    status.textContent = 'Ticket chosen: ' + c.dataset.name + ', ' + c.dataset.price + ' €. Online checkout is not connected yet.';
+  });
+  update();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1299 @@
+{
+ "clinic-soft-ground-claude-none": {
+  "id": "clinic-soft-ground-claude-none",
+  "brief": "clinic",
+  "profile": "soft-ground",
+  "agent": "claude",
+  "version": "none",
+  "fidelity": {
+   "heading font": 0,
+   "text font": 0,
+   "background": 0,
+   "accent": 0,
+   "palette": 0.81994866153282,
+   "corners": 0.5217391304347826,
+   "shadows": 1,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 1
+  },
+  "match": 0.5341687791967603,
+  "axe": {
+   "color-contrast": [
+    "serious",
+    2
+   ]
+  },
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 6,
+  "tight": 0,
+  "asked": 10,
+  "missing": [],
+  "habits": [
+   "mostly rounded boxes",
+   "small capitals above headings",
+   "three equal cards"
+  ],
+  "looks": {
+   "paper": "#f6f3ec",
+   "heading": "Fraunces",
+   "text": "Instrument Sans"
+  },
+  "errors": []
+ },
+ "clinic-soft-ground-claude-sentence": {
+  "id": "clinic-soft-ground-claude-sentence",
+  "brief": "clinic",
+  "profile": "soft-ground",
+  "agent": "claude",
+  "version": "sentence",
+  "fidelity": {
+   "heading font": 0,
+   "text font": 1,
+   "background": 0,
+   "accent": 1,
+   "palette": 0.8166591217745586,
+   "corners": 0.9130434782608695,
+   "shadows": 1,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 0
+  },
+  "match": 0.6729702600035428,
+  "axe": {
+   "color-contrast": [
+    "serious",
+    2
+   ]
+  },
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 5,
+  "tight": 0,
+  "asked": 10,
+  "missing": [],
+  "habits": [
+   "mostly rounded boxes"
+  ],
+  "looks": {
+   "paper": "#c9d8bc",
+   "heading": "Fraunces",
+   "text": "Nunito"
+  },
+  "errors": []
+ },
+ "clinic-soft-ground-claude-export": {
+  "id": "clinic-soft-ground-claude-export",
+  "brief": "clinic",
+  "profile": "soft-ground",
+  "agent": "claude",
+  "version": "export",
+  "fidelity": {
+   "heading font": 1,
+   "text font": 1,
+   "background": 1,
+   "accent": 1,
+   "palette": 1,
+   "corners": 1,
+   "shadows": 1,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 1
+  },
+  "match": 1,
+  "axe": {},
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 9,
+  "tight": 0,
+  "asked": 10,
+  "missing": [],
+  "habits": [
+   "mostly rounded boxes"
+  ],
+  "looks": {
+   "paper": "#dfe8d2",
+   "heading": "Caprasimo",
+   "text": "Nunito"
+  },
+  "errors": []
+ },
+ "clinic-cold-press-claude-none": {
+  "id": "clinic-cold-press-claude-none",
+  "brief": "clinic",
+  "profile": "cold-press",
+  "agent": "claude",
+  "version": "none",
+  "fidelity": {
+   "heading font": 0,
+   "text font": 0,
+   "background": 1,
+   "accent": 0,
+   "palette": 0.5502156500308072,
+   "corners": 0.2,
+   "shadows": 0,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 1
+  },
+  "match": 0.4750215650030807,
+  "axe": {
+   "color-contrast": [
+    "serious",
+    2
+   ]
+  },
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 5,
+  "tight": 0,
+  "asked": 10,
+  "missing": [],
+  "habits": [
+   "mostly rounded boxes",
+   "small capitals above headings"
+  ],
+  "looks": {
+   "paper": "#f7f4ee",
+   "heading": "Fraunces",
+   "text": "Instrument Sans"
+  },
+  "errors": []
+ },
+ "clinic-cold-press-claude-export": {
+  "id": "clinic-cold-press-claude-export",
+  "brief": "clinic",
+  "profile": "cold-press",
+  "agent": "claude",
+  "version": "export",
+  "fidelity": {
+   "heading font": 1,
+   "text font": 1,
+   "background": 1,
+   "accent": 0,
+   "palette": 1,
+   "corners": 1,
+   "shadows": 1,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 1
+  },
+  "match": 0.9,
+  "axe": {},
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 8,
+  "tight": 0,
+  "asked": 10,
+  "missing": [],
+  "habits": [],
+  "looks": {
+   "paper": "#e6ecf0",
+   "heading": "Newsreader",
+   "text": "Newsreader"
+  },
+  "errors": []
+ },
+ "festival-loud-market-claude-none": {
+  "id": "festival-loud-market-claude-none",
+  "brief": "festival",
+  "profile": "loud-market",
+  "agent": "claude",
+  "version": "none",
+  "fidelity": {
+   "heading font": 0,
+   "text font": 0,
+   "background": 0,
+   "accent": 0,
+   "palette": 0.11864406779661017,
+   "corners": 0.29411764705882354,
+   "shadows": 0,
+   "heading case": 0,
+   "alignment": 1,
+   "text size": 0
+  },
+  "match": 0.14127617148554336,
+  "axe": {},
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 8,
+  "tight": 0,
+  "asked": 9,
+  "missing": [],
+  "habits": [
+   "soft shadows",
+   "mostly rounded boxes",
+   "small capitals above headings",
+   "gradients"
+  ],
+  "looks": {
+   "paper": "#0d0b0a",
+   "heading": "Fraunces",
+   "text": "Inter"
+  },
+  "errors": []
+ },
+ "festival-loud-market-claude-sentence": {
+  "id": "festival-loud-market-claude-sentence",
+  "brief": "festival",
+  "profile": "loud-market",
+  "agent": "claude",
+  "version": "sentence",
+  "fidelity": {
+   "heading font": 1,
+   "text font": 1,
+   "background": 0,
+   "accent": 0,
+   "palette": 0,
+   "corners": 1,
+   "shadows": 1,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 0
+  },
+  "match": 0.6,
+  "axe": {},
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 5,
+  "tight": 0,
+  "asked": 9,
+  "missing": [],
+  "habits": [],
+  "looks": {
+   "paper": "#ff5fa8",
+   "heading": "Anton",
+   "text": "Space Mono"
+  },
+  "errors": []
+ },
+ "festival-loud-market-claude-export": {
+  "id": "festival-loud-market-claude-export",
+  "brief": "festival",
+  "profile": "loud-market",
+  "agent": "claude",
+  "version": "export",
+  "fidelity": {
+   "heading font": 1,
+   "text font": 1,
+   "background": 1,
+   "accent": 1,
+   "palette": 1,
+   "corners": 1,
+   "shadows": 1,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 1
+  },
+  "match": 1,
+  "axe": {
+   "definition-list": [
+    "serious",
+    1
+   ]
+  },
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 11,
+  "tight": 0,
+  "asked": 9,
+  "missing": [],
+  "habits": [
+   "gradients"
+  ],
+  "looks": {
+   "paper": "#ffc9de",
+   "heading": "Anton",
+   "text": "Space Mono"
+  },
+  "errors": []
+ },
+ "festival-night-shift-claude-none": {
+  "id": "festival-night-shift-claude-none",
+  "brief": "festival",
+  "profile": "night-shift",
+  "agent": "claude",
+  "version": "none",
+  "fidelity": {
+   "heading font": 0,
+   "text font": 0,
+   "background": 1,
+   "accent": 1,
+   "palette": 0.4946070878274268,
+   "corners": 0.6363636363636364,
+   "shadows": 0,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 0
+  },
+  "match": 0.5130970724191063,
+  "axe": {},
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 20,
+  "targets": 3,
+  "tight": 0,
+  "asked": 9,
+  "missing": [],
+  "habits": [
+   "soft shadows",
+   "small capitals above headings",
+   "three equal cards",
+   "gradients"
+  ],
+  "looks": {
+   "paper": "#0e0c0a",
+   "heading": "Fraunces",
+   "text": "Instrument Sans"
+  },
+  "errors": []
+ },
+ "festival-night-shift-claude-export": {
+  "id": "festival-night-shift-claude-export",
+  "brief": "festival",
+  "profile": "night-shift",
+  "agent": "claude",
+  "version": "export",
+  "fidelity": {
+   "heading font": 1,
+   "text font": 1,
+   "background": 1,
+   "accent": 1,
+   "palette": 1,
+   "corners": 1,
+   "shadows": 1,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 1
+  },
+  "match": 1,
+  "axe": {
+   "definition-list": [
+    "serious",
+    1
+   ]
+  },
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 9,
+  "tight": 0,
+  "asked": 9,
+  "missing": [],
+  "habits": [
+   "three equal cards"
+  ],
+  "looks": {
+   "paper": "#14110d",
+   "heading": "Syne",
+   "text": "Space Grotesk"
+  },
+  "errors": []
+ },
+ "logs-night-shift-claude-none": {
+  "id": "logs-night-shift-claude-none",
+  "brief": "logs",
+  "profile": "night-shift",
+  "agent": "claude",
+  "version": "none",
+  "fidelity": {
+   "heading font": 0,
+   "text font": 0,
+   "background": 1,
+   "accent": 1,
+   "palette": 0.864696734059098,
+   "corners": 0.45454545454545453,
+   "shadows": 0,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 0
+  },
+  "match": 0.5319242188604553,
+  "axe": {
+   "color-contrast": [
+    "serious",
+    7
+   ]
+  },
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 1,
+  "tight": 0,
+  "asked": 7,
+  "missing": [],
+  "habits": [
+   "soft shadows",
+   "three equal cards",
+   "gradients"
+  ],
+  "looks": {
+   "paper": "#0e1116",
+   "heading": "Bricolage Grotesque",
+   "text": "Bricolage Grotesque"
+  },
+  "errors": []
+ },
+ "logs-night-shift-claude-sentence": {
+  "id": "logs-night-shift-claude-sentence",
+  "brief": "logs",
+  "profile": "night-shift",
+  "agent": "claude",
+  "version": "sentence",
+  "fidelity": {
+   "heading font": 0,
+   "text font": 0,
+   "background": 1,
+   "accent": 1,
+   "palette": 0.9418604651162791,
+   "corners": 1,
+   "shadows": 1,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 1
+  },
+  "match": 0.7941860465116279,
+  "axe": {},
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 2,
+  "tight": 0,
+  "asked": 7,
+  "missing": [],
+  "habits": [
+   "small capitals above headings"
+  ],
+  "looks": {
+   "paper": "#14110d",
+   "heading": "Archivo",
+   "text": "Archivo"
+  },
+  "errors": []
+ },
+ "logs-night-shift-claude-export": {
+  "id": "logs-night-shift-claude-export",
+  "brief": "logs",
+  "profile": "night-shift",
+  "agent": "claude",
+  "version": "export",
+  "fidelity": {
+   "heading font": 1,
+   "text font": 1,
+   "background": 1,
+   "accent": 1,
+   "palette": 1,
+   "corners": 1,
+   "shadows": 1,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 1
+  },
+  "match": 1,
+  "axe": {},
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 5,
+  "tight": 0,
+  "asked": 7,
+  "missing": [],
+  "habits": [],
+  "looks": {
+   "paper": "#14110d",
+   "heading": "Syne",
+   "text": "Space Grotesk"
+  },
+  "errors": []
+ },
+ "logs-cold-press-claude-none": {
+  "id": "logs-cold-press-claude-none",
+  "brief": "logs",
+  "profile": "cold-press",
+  "agent": "claude",
+  "version": "none",
+  "fidelity": {
+   "heading font": 0,
+   "text font": 0,
+   "background": 0,
+   "accent": 0,
+   "palette": 0.41057367829021374,
+   "corners": 0.375,
+   "shadows": 0,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 0
+  },
+  "match": 0.27855736782902135,
+  "axe": {
+   "color-contrast": [
+    "serious",
+    7
+   ]
+  },
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 1,
+  "tight": 0,
+  "asked": 7,
+  "missing": [],
+  "habits": [
+   "soft shadows",
+   "mostly rounded boxes"
+  ],
+  "looks": {
+   "paper": "#0e1116",
+   "heading": "Inter",
+   "text": "Inter"
+  },
+  "errors": []
+ },
+ "logs-cold-press-claude-export": {
+  "id": "logs-cold-press-claude-export",
+  "brief": "logs",
+  "profile": "cold-press",
+  "agent": "claude",
+  "version": "export",
+  "fidelity": {
+   "heading font": 1,
+   "text font": 1,
+   "background": 1,
+   "accent": 1,
+   "palette": 1,
+   "corners": 1,
+   "shadows": 1,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 1
+  },
+  "match": 1,
+  "axe": {
+   "color-contrast": [
+    "serious",
+    1
+   ]
+  },
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 5,
+  "tight": 0,
+  "asked": 7,
+  "missing": [],
+  "habits": [],
+  "looks": {
+   "paper": "#e6ecf0",
+   "heading": "Newsreader",
+   "text": "Newsreader"
+  },
+  "errors": []
+ },
+ "shop-soft-ground-claude-none": {
+  "id": "shop-soft-ground-claude-none",
+  "brief": "shop",
+  "profile": "soft-ground",
+  "agent": "claude",
+  "version": "none",
+  "fidelity": {
+   "heading font": 0,
+   "text font": 0,
+   "background": 1,
+   "accent": 0,
+   "palette": 0.7561475409836066,
+   "corners": 0.3888888888888889,
+   "shadows": 0,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 1
+  },
+  "match": 0.5145036429872496,
+  "axe": {},
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 7,
+  "tight": 0,
+  "asked": 12,
+  "missing": [],
+  "habits": [
+   "mostly rounded boxes",
+   "three equal cards"
+  ],
+  "looks": {
+   "paper": "#f5f0e8",
+   "heading": "Fraunces",
+   "text": "Inter"
+  },
+  "errors": []
+ },
+ "shop-soft-ground-claude-sentence": {
+  "id": "shop-soft-ground-claude-sentence",
+  "brief": "shop",
+  "profile": "soft-ground",
+  "agent": "claude",
+  "version": "sentence",
+  "fidelity": {
+   "heading font": 0,
+   "text font": 1,
+   "background": 0,
+   "accent": 1,
+   "palette": 0.4836692147324531,
+   "corners": 1,
+   "shadows": 1,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 1
+  },
+  "match": 0.7483669214732454,
+  "axe": {},
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 6,
+  "tight": 3,
+  "asked": 12,
+  "missing": [],
+  "habits": [
+   "mostly rounded boxes",
+   "three equal cards"
+  ],
+  "looks": {
+   "paper": "#c5d3b3",
+   "heading": "Fraunces",
+   "text": "Nunito"
+  },
+  "errors": []
+ },
+ "shop-soft-ground-claude-export": {
+  "id": "shop-soft-ground-claude-export",
+  "brief": "shop",
+  "profile": "soft-ground",
+  "agent": "claude",
+  "version": "export",
+  "fidelity": {
+   "heading font": 1,
+   "text font": 1,
+   "background": 1,
+   "accent": 1,
+   "palette": 0.9762611275964391,
+   "corners": 1,
+   "shadows": 1,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 1
+  },
+  "match": 0.997626112759644,
+  "axe": {
+   "label-content-name-mismatch": [
+    "serious",
+    3
+   ]
+  },
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 13,
+  "tight": 3,
+  "asked": 12,
+  "missing": [],
+  "habits": [
+   "mostly rounded boxes",
+   "three equal cards"
+  ],
+  "looks": {
+   "paper": "#dfe8d2",
+   "heading": "Caprasimo",
+   "text": "Nunito"
+  },
+  "errors": []
+ },
+ "shop-loud-market-claude-none": {
+  "id": "shop-loud-market-claude-none",
+  "brief": "shop",
+  "profile": "loud-market",
+  "agent": "claude",
+  "version": "none",
+  "fidelity": {
+   "heading font": 0,
+   "text font": 0,
+   "background": 0,
+   "accent": 0,
+   "palette": 0.19331243469174503,
+   "corners": 0.2777777777777778,
+   "shadows": 1,
+   "heading case": 0,
+   "alignment": 1,
+   "text size": 0
+  },
+  "match": 0.2471090212469523,
+  "axe": {},
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 7,
+  "tight": 0,
+  "asked": 12,
+  "missing": [],
+  "habits": [
+   "mostly rounded boxes",
+   "three equal cards"
+  ],
+  "looks": {
+   "paper": "#f6f1e9",
+   "heading": "Fraunces",
+   "text": "Inter"
+  },
+  "errors": []
+ },
+ "shop-loud-market-claude-export": {
+  "id": "shop-loud-market-claude-export",
+  "brief": "shop",
+  "profile": "loud-market",
+  "agent": "claude",
+  "version": "export",
+  "fidelity": {
+   "heading font": 1,
+   "text font": 1,
+   "background": 1,
+   "accent": 1,
+   "palette": 0.9670239076669415,
+   "corners": 1,
+   "shadows": 0,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 1
+  },
+  "match": 0.8967023907666942,
+  "axe": {
+   "label-content-name-mismatch": [
+    "serious",
+    3
+   ]
+  },
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 11,
+  "tight": 3,
+  "asked": 12,
+  "missing": [],
+  "habits": [
+   "three equal cards"
+  ],
+  "looks": {
+   "paper": "#ffc9de",
+   "heading": "Anton",
+   "text": "Space Mono"
+  },
+  "errors": []
+ },
+ "foodbank-loud-market-claude-none": {
+  "id": "foodbank-loud-market-claude-none",
+  "brief": "foodbank",
+  "profile": "loud-market",
+  "agent": "claude",
+  "version": "none",
+  "fidelity": {
+   "heading font": 0,
+   "text font": 0,
+   "background": 0,
+   "accent": 0,
+   "palette": 0.14176974310180782,
+   "corners": 0.35294117647058826,
+   "shadows": 0,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 1
+  },
+  "match": 0.3494710919572396,
+  "axe": {},
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 0,
+  "tight": 0,
+  "asked": 10,
+  "missing": [],
+  "habits": [
+   "mostly rounded boxes"
+  ],
+  "looks": {
+   "paper": "#f4f1ea",
+   "heading": "Barlow Condensed",
+   "text": "Barlow"
+  },
+  "errors": []
+ },
+ "foodbank-loud-market-claude-sentence": {
+  "id": "foodbank-loud-market-claude-sentence",
+  "brief": "foodbank",
+  "profile": "loud-market",
+  "agent": "claude",
+  "version": "sentence",
+  "fidelity": {
+   "heading font": 1,
+   "text font": 1,
+   "background": 0,
+   "accent": 0,
+   "palette": 0,
+   "corners": 0.7380952380952381,
+   "shadows": 1,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 1
+  },
+  "match": 0.6738095238095239,
+  "axe": {
+   "color-contrast": [
+    "serious",
+    1
+   ]
+  },
+  "overflow": {
+   "320": 16,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 35,
+  "targets": 0,
+  "tight": 0,
+  "asked": 10,
+  "missing": [],
+  "habits": [
+   "gradients"
+  ],
+  "looks": {
+   "paper": "#ff7ab8",
+   "heading": "Anton",
+   "text": "Space Mono"
+  },
+  "errors": []
+ },
+ "foodbank-loud-market-claude-export": {
+  "id": "foodbank-loud-market-claude-export",
+  "brief": "foodbank",
+  "profile": "loud-market",
+  "agent": "claude",
+  "version": "export",
+  "fidelity": {
+   "heading font": 1,
+   "text font": 1,
+   "background": 1,
+   "accent": 1,
+   "palette": 0.6857624262847515,
+   "corners": 1,
+   "shadows": 0,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 1
+  },
+  "match": 0.8685762426284752,
+  "axe": {},
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 0,
+  "tight": 0,
+  "asked": 10,
+  "missing": [],
+  "habits": [
+   "small capitals above headings"
+  ],
+  "looks": {
+   "paper": "#ffc9de",
+   "heading": "Anton",
+   "text": "Space Mono"
+  },
+  "errors": []
+ },
+ "foodbank-night-shift-claude-none": {
+  "id": "foodbank-night-shift-claude-none",
+  "brief": "foodbank",
+  "profile": "night-shift",
+  "agent": "claude",
+  "version": "none",
+  "fidelity": {
+   "heading font": 0,
+   "text font": 0,
+   "background": 0,
+   "accent": 0,
+   "palette": 0.44708209693372897,
+   "corners": 0,
+   "shadows": 1,
+   "heading case": 0,
+   "alignment": 1,
+   "text size": 0
+  },
+  "match": 0.2447082096933729,
+  "axe": {},
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 0,
+  "tight": 0,
+  "asked": 10,
+  "missing": [],
+  "habits": [
+   "mostly rounded boxes"
+  ],
+  "looks": {
+   "paper": "#f4f1ea",
+   "heading": "Barlow Condensed",
+   "text": ""
+  },
+  "errors": []
+ },
+ "foodbank-night-shift-claude-export": {
+  "id": "foodbank-night-shift-claude-export",
+  "brief": "foodbank",
+  "profile": "night-shift",
+  "agent": "claude",
+  "version": "export",
+  "fidelity": {
+   "heading font": 1,
+   "text font": 1,
+   "background": 1,
+   "accent": 1,
+   "palette": 0.9648284845853234,
+   "corners": 1,
+   "shadows": 1,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 1
+  },
+  "match": 0.9964828484585324,
+  "axe": {},
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 5,
+  "tight": 3,
+  "asked": 10,
+  "missing": [],
+  "habits": [],
+  "looks": {
+   "paper": "#14110d",
+   "heading": "Syne",
+   "text": "Space Grotesk"
+  },
+  "errors": []
+ },
+ "article-cold-press-claude-none": {
+  "id": "article-cold-press-claude-none",
+  "brief": "article",
+  "profile": "cold-press",
+  "agent": "claude",
+  "version": "none",
+  "fidelity": {
+   "heading font": 1,
+   "text font": 1,
+   "background": 1,
+   "accent": 0,
+   "palette": 0.7601308377248773,
+   "corners": 0.8125,
+   "shadows": 1,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 0
+  },
+  "match": 0.7572630837724877,
+  "axe": {},
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 85,
+  "targets": 0,
+  "tight": 0,
+  "asked": 6,
+  "missing": [],
+  "habits": [
+   "small capitals above headings",
+   "three equal cards"
+  ],
+  "looks": {
+   "paper": "#f7f4ee",
+   "heading": "Newsreader",
+   "text": "Newsreader"
+  },
+  "errors": []
+ },
+ "article-cold-press-claude-sentence": {
+  "id": "article-cold-press-claude-sentence",
+  "brief": "article",
+  "profile": "cold-press",
+  "agent": "claude",
+  "version": "sentence",
+  "fidelity": {
+   "heading font": 0,
+   "text font": 0,
+   "background": 1,
+   "accent": 1,
+   "palette": 1,
+   "corners": 1,
+   "shadows": 1,
+   "heading case": 1,
+   "alignment": 0,
+   "text size": 1
+  },
+  "match": 0.7,
+  "axe": {},
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 38,
+  "targets": 0,
+  "tight": 0,
+  "asked": 6,
+  "missing": [],
+  "habits": [
+   "small capitals above headings",
+   "centered headings"
+  ],
+  "looks": {
+   "paper": "#e3e9ee",
+   "heading": "Playfair Display",
+   "text": "Source Serif 4"
+  },
+  "errors": []
+ },
+ "article-cold-press-claude-export": {
+  "id": "article-cold-press-claude-export",
+  "brief": "article",
+  "profile": "cold-press",
+  "agent": "claude",
+  "version": "export",
+  "fidelity": {
+   "heading font": 1,
+   "text font": 1,
+   "background": 1,
+   "accent": 1,
+   "palette": 1,
+   "corners": 1,
+   "shadows": 1,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 1
+  },
+  "match": 1,
+  "axe": {},
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 0,
+  "tight": 0,
+  "asked": 6,
+  "missing": [],
+  "habits": [],
+  "looks": {
+   "paper": "#e6ecf0",
+   "heading": "Newsreader",
+   "text": "Newsreader"
+  },
+  "errors": []
+ },
+ "article-soft-ground-claude-none": {
+  "id": "article-soft-ground-claude-none",
+  "brief": "article",
+  "profile": "soft-ground",
+  "agent": "claude",
+  "version": "none",
+  "fidelity": {
+   "heading font": 0,
+   "text font": 0,
+   "background": 0,
+   "accent": 0,
+   "palette": 0.9761659555686332,
+   "corners": 0,
+   "shadows": 1,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 0
+  },
+  "match": 0.3976165955568633,
+  "axe": {
+   "color-contrast": [
+    "serious",
+    1
+   ]
+  },
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 39,
+  "targets": 0,
+  "tight": 0,
+  "asked": 6,
+  "missing": [],
+  "habits": [
+   "small capitals above headings",
+   "three equal cards"
+  ],
+  "looks": {
+   "paper": "#f6f3ec",
+   "heading": "Newsreader",
+   "text": "Newsreader"
+  },
+  "errors": []
+ },
+ "article-soft-ground-claude-export": {
+  "id": "article-soft-ground-claude-export",
+  "brief": "article",
+  "profile": "soft-ground",
+  "agent": "claude",
+  "version": "export",
+  "fidelity": {
+   "heading font": 1,
+   "text font": 1,
+   "background": 1,
+   "accent": 1,
+   "palette": 1,
+   "corners": 1,
+   "shadows": 1,
+   "heading case": 1,
+   "alignment": 1,
+   "text size": 0
+  },
+  "match": 0.9,
+  "axe": {},
+  "overflow": {
+   "320": 0,
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "small": 0,
+  "targets": 4,
+  "tight": 0,
+  "asked": 6,
+  "missing": [],
+  "habits": [
+   "mostly rounded boxes"
+  ],
+  "looks": {
+   "paper": "#dfe8d2",
+   "heading": "Caprasimo",
+   "text": "Nunito"
+  },
+  "errors": []
+ }
+}

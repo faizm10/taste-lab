@@ -4,6 +4,10 @@ import { test, expect } from "@playwright/test";
 import { templateIds, templates } from "../lib/studio-templates";
 
 const open = async (page: import("@playwright/test").Page, style: string) => {
+  // Pictures show the workspace someone returns to, without the walkthrough.
+  await page.addInitScript(() =>
+    localStorage.setItem("taste-lab:studio-guide", "done"),
+  );
   await page.goto("/studio");
   await page.getByRole("button", { name: style, exact: true }).click();
   await expect(page.locator(".st-canvas .pv")).toBeVisible();

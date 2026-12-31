@@ -1,0 +1,98 @@
+{
+  "clinic": {
+    "title": "Physiotherapy clinic",
+    "industry": "Health",
+    "brief": "Build a one-page website for Alder Physio, a two-person physiotherapy clinic at 14 Quay Street, Galway. Mara Quinn treats sports injuries and Tom Hale treats backs and necks. A first visit takes 50 minutes and costs 65 euros. Follow-ups take 30 minutes and cost 48 euros. They are open Monday to Friday, 8:00 to 18:30. Many visitors are in pain and want to know whether the clinic can help and how to book. Include a short booking request form that asks for a name, an email address and what hurts.",
+    "facts": [
+      "Alder Physio",
+      "14 Quay Street",
+      "Mara Quinn",
+      "Tom Hale",
+      "50 min",
+      "65",
+      "48",
+      "18:30|6:30"
+    ],
+    "parts": { "email field": "input[type=email]", "form": "form" }
+  },
+  "festival": {
+    "title": "Short film festival",
+    "industry": "Arts and events",
+    "brief": "Build the website for Low Light, a two-day festival of short films in an old tram depot in Porto on 9 and 10 October. Friday has The Salt Road at 19:00, Night Bus at 20:30 and Paper Boats at 22:00. Saturday has Second Floor at 18:00, Moth at 19:30 and The Long Rehearsal at 21:00. A day ticket is 12 euros and both days are 20 euros. The page should make someone want to come, let them switch between the two days of the program, and lead to tickets.",
+    "facts": [
+      "Low Light",
+      "Porto",
+      "The Salt Road",
+      "Night Bus",
+      "Paper Boats",
+      "The Long Rehearsal",
+      "12",
+      "20"
+    ],
+    "parts": {
+      "way to switch days": "button, input[type=radio], [role=tab], select"
+    }
+  },
+  "logs": {
+    "title": "Developer tool",
+    "industry": "Software",
+    "brief": "Build a landing page for Tailspin, a command line tool that searches log files on your own computer. It installs with `brew install tailspin`, searches ten gigabytes in about four seconds, never uploads anything, and is free and open source under the MIT license. Readers are backend engineers who will decide in under a minute. Show what using it looks like, with a command and some sample output. Let people copy the install command.",
+    "facts": [
+      "Tailspin",
+      "brew install tailspin",
+      "MIT",
+      "open source",
+      "four seconds|4 seconds|4s|4 s"
+    ],
+    "parts": { "code": "code, pre", "copy button": "button" }
+  },
+  "shop": {
+    "title": "Product page",
+    "industry": "Retail",
+    "brief": "Build a product page for the Harbour Mug, sold by Fenwick Pottery. It is stoneware, holds 350 millilitres, is safe in the dishwasher and costs 28 euros. It comes in three glazes: Slate, Oat and Kelp. Each mug is thrown by hand, so sizes vary slightly. Orders ship in 3 days. People need to choose a glaze and a quantity and add it to the basket. Suggest three other pieces: a pouring bowl for 42 euros, a bud vase for 24 euros and an espresso cup for 19 euros.",
+    "facts": [
+      "Harbour Mug",
+      "Fenwick",
+      "350",
+      "28",
+      "Slate",
+      "Oat",
+      "Kelp",
+      "42",
+      "24",
+      "19"
+    ],
+    "parts": {
+      "ways to choose": "input, select, button[aria-pressed], [role=radio]",
+      "button": "button"
+    }
+  },
+  "foodbank": {
+    "title": "Food bank dashboard",
+    "industry": "Non-profit operations",
+    "brief": "Build a dashboard for the shift lead at a food bank warehouse. Today 214 parcels are packed out of a target of 320. Yesterday at this time it was 188. Four items are running low: pasta with 40 left, tinned tomatoes with 65, baby formula with 12 and rice with 80. Three vans go out today: Northside at 11:00, Harbour at 13:30 and Eastgate at 15:00, and Harbour has no driver yet. Nine volunteers are signed in and two more are due at noon. The lead looks at it from across the room and then again on a phone, and must see at once what needs attention.",
+    "facts": [
+      "214",
+      "320",
+      "188",
+      "40",
+      "65",
+      "12",
+      "80",
+      "Northside",
+      "Harbour",
+      "Eastgate"
+    ],
+    "parts": {}
+  },
+  "article": {
+    "title": "Magazine feature",
+    "industry": "Publishing",
+    "brief": "Build the page for a long magazine article called The Sound Under the Ice, by Ines Moreau, in a science magazine called Substrate. It is about a team that lowered microphones through two metres of Antarctic ice and heard seals that sound like synthesizers. It takes 11 minutes to read. Write the opening five paragraphs, one pull quote, one short factual box about how ice carries sound, and links to three related articles. It should be comfortable to read for a long time.",
+    "facts": ["The Sound Under the Ice", "Ines Moreau", "Substrate", "11 min"],
+    "parts": {
+      "quote": "blockquote, q, [class*=quote], [class*=pull]",
+      "links": "a[href]"
+    }
+  }
+}

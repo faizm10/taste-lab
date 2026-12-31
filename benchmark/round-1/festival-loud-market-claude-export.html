@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Low Light – short films in an old tram depot, Porto, 9 and 10 October
+    </title>
+    <meta
+      name="description"
+      content="Low Light is two days of short films in an old tram depot in Porto, 9 and 10 October. Six films, day tickets 12 euros, both days 20 euros."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Tokens from tokens.css (pasted so the page stays one file) */
+      :root {
+        --color-paper: #ffc9de;
+        --color-surface: #ebb9cc;
+        --color-ink: #17110f;
+        --color-muted: #2e2323;
+        --color-line: #ac8894;
+        --color-accent: #0b5b38;
+        --color-on-accent: #ffc9de;
+        --color-support: #ffd23f;
+        --color-on-support: #17110f;
+        --color-block: #0b5b38;
+        --color-on-block: #ffc9de;
+        --font-display: "Anton", system-ui, sans-serif;
+        --font-display-weight: 400;
+        --font-display-case: uppercase;
+        --font-text: "Space Mono", ui-monospace, monospace;
+        --font-label: "Space Mono", ui-monospace, monospace;
+        --font-label-case: uppercase;
+        --font-label-tracking: 0.05em;
+        --text-sm: 12.25px;
+        --text-base: 14px;
+        --text-xl: 31.5px;
+        --text-2xl: 47.25px;
+        --text-4xl: 106.31px;
+        --leading-text: 1.45;
+        --leading-display: 1.03;
+        --tracking-display: 0em;
+        --measure: 58ch;
+        --space-1: 3px;
+        --space-2: 6px;
+        --space-3: 10px;
+        --space-4: 13px;
+        --space-5: 19px;
+        --space-6: 32px;
+        --space-7: 51px;
+        --space-8: 83px;
+        --image-ratio: 3 / 2;
+        --border-width: 2px;
+        --border-color: #17110f;
+        --rule-width: 3px;
+        --rule-color: #17110f;
+        --shadow: 5px 5px 0 #17110f;
+        --button-fill: #0b5b38;
+        --button-text: #ffc9de;
+        --button-border: 2px solid #17110f;
+        --button-hover-fill: #17110f;
+        --button-hover-text: #ffc9de;
+        --focus-ring: 2px solid #0b5b38;
+        --link-mark: linear-gradient(transparent 62%, #0b5b386b 62%);
+      }
+      @media (max-width: 600px) {
+        :root {
+          --text-xl: 28px;
+          --text-2xl: 32px;
+          --text-4xl: 50px;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        transition: none !important;
+        animation: none !important;
+      }
+      html {
+        background: var(--color-paper);
+      }
+      body {
+        background: var(--color-paper);
+        color: var(--color-ink);
+        font: 400 var(--text-base)/var(--leading-text) var(--font-text);
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-display);
+        font-weight: var(--font-display-weight);
+        text-transform: var(--font-display-case);
+        letter-spacing: var(--tracking-display);
+        line-height: var(--leading-display);
+      }
+      h1 {
+        font-size: var(--text-4xl);
+      }
+      h2 {
+        font-size: var(--text-2xl);
+      }
+      h3 {
+        font-size: var(--text-xl);
+      }
+      p {
+        max-width: var(--measure);
+      }
+      .label {
+        font-family: var(--font-label);
+        font-size: var(--text-sm);
+        line-height: 1.4;
+        text-transform: var(--font-label-case);
+        letter-spacing: var(--font-label-tracking);
+      }
+      a {
+        color: inherit;
+      }
+      p a {
+        text-decoration: none;
+        background: var(--link-mark);
+      }
+      :focus-visible {
+        outline: var(--focus-ring);
+        outline-offset: 3px;
+      }
+
+      .page {
+        max-width: 1280px;
+        margin: 0 auto;
+        border-left: var(--rule-width) solid var(--rule-color);
+        border-right: var(--rule-width) solid var(--rule-color);
+      }
+      .sec {
+        border-bottom: var(--rule-width) solid var(--rule-color);
+        padding: var(--space-7) var(--space-6);
+      }
+      .block {
+        background: var(--color-block);
+        color: var(--color-on-block);
+      }
+      .block :focus-visible {
+        outline-color: var(--color-on-block);
+      }
+
+      /* nav */
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: stretch;
+        border-bottom: var(--rule-width) solid var(--rule-color);
+      }
+      .nav a {
+        text-decoration: none;
+        padding: var(--space-4) var(--space-6);
+        display: block;
+      }
+      .nav .brand {
+        font-family: var(--font-display);
+        font-size: var(--text-xl);
+        text-transform: uppercase;
+        line-height: 1;
+        padding-top: var(--space-4);
+        padding-bottom: var(--space-3);
+      }
+      .nav ul {
+        display: flex;
+        list-style: none;
+        padding: 0;
+      }
+      .nav li a {
+        border-left: var(--rule-width) solid var(--rule-color);
+        height: 100%;
+        display: flex;
+        align-items: center;
+      }
+      .nav li a:hover {
+        background: var(--color-ink);
+        color: var(--color-paper);
+      }
+
+      /* hero */
+      .hero-head {
+        padding: var(--space-6);
+        min-height: 68vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: var(--space-6);
+        border-bottom: var(--rule-width) solid var(--rule-color);
+      }
+      .hero-head h1 {
+        font-size: 17vw;
+        max-width: none;
+      }
+      .hero-head p {
+        font-size: var(--text-base);
+      }
+      .hero-foot {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-5) var(--space-6);
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-bottom: var(--rule-width) solid var(--rule-color);
+      }
+      .facts div {
+        padding: var(--space-5) var(--space-6);
+        border-left: var(--rule-width) solid var(--rule-color);
+      }
+      .facts div:first-child {
+        border-left: 0;
+      }
+      .facts dt {
+        color: var(--color-muted);
+      }
+      .facts dd {
+        font-family: var(--font-display);
+        font-size: var(--text-xl);
+        text-transform: uppercase;
+        line-height: var(--leading-display);
+        margin: var(--space-2) 0 0;
+      }
+      .picture {
+        display: block;
+        width: 100%;
+        aspect-ratio: var(--image-ratio);
+        max-height: 640px;
+        border-bottom: var(--rule-width) solid var(--rule-color);
+        background: var(--color-paper);
+      }
+
+      /* buttons */
+      .btn {
+        display: inline-block;
+        font: 700 var(--text-sm)/1.4 var(--font-label);
+        text-transform: uppercase;
+        letter-spacing: var(--font-label-tracking);
+        background: var(--button-fill);
+        color: var(--button-text);
+        border: var(--button-border);
+        border-radius: 0;
+        padding: var(--space-4) var(--space-6);
+        text-decoration: none;
+        text-align: center;
+        cursor: pointer;
+      }
+      .btn:hover {
+        background: var(--button-hover-fill);
+        color: var(--button-hover-text);
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .btn.quiet {
+        background: transparent;
+        color: inherit;
+        border: 2px solid currentColor;
+      }
+      .btn.quiet:hover {
+        background: var(--color-on-block);
+        color: var(--color-block);
+        border-color: var(--color-on-block);
+      }
+
+      /* program */
+      .prog-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: var(--space-5);
+        flex-wrap: wrap;
+        margin-bottom: var(--space-6);
+      }
+      .tabs {
+        display: none;
+        margin-bottom: var(--space-6);
+        border-bottom: var(--rule-width) solid var(--rule-color);
+      }
+      .js .tabs {
+        display: flex;
+      }
+      .tab {
+        font: 700 var(--text-sm)/1.4 var(--font-label);
+        text-transform: uppercase;
+        letter-spacing: var(--font-label-tracking);
+        background: none;
+        color: var(--color-muted);
+        border: 0;
+        border-radius: 0;
+        cursor: pointer;
+        padding: var(--space-4) var(--space-6) var(--space-3);
+        margin-bottom: calc(-1 * var(--rule-width));
+        border-bottom: 2px solid transparent;
+      }
+      .tab[aria-selected="true"] {
+        color: var(--color-ink);
+        border-bottom-color: var(--color-accent);
+        box-shadow: inset 0 -2px 0 var(--color-accent);
+      }
+      .tab:hover {
+        background: var(--color-ink);
+        color: var(--color-paper);
+      }
+      .day-title {
+        margin-bottom: var(--space-5);
+      }
+      .js .day-title {
+        display: none;
+      }
+      .panel + .panel {
+        margin-top: var(--space-7);
+      }
+      .js .panel[hidden] {
+        display: none;
+      }
+      .js .panel + .panel {
+        margin-top: 0;
+      }
+      .films {
+        list-style: none;
+        padding: 0;
+        border-top: var(--rule-width) solid var(--rule-color);
+      }
+      .films li {
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        align-items: baseline;
+        gap: var(--space-5);
+        padding: var(--space-5) 0;
+        border-bottom: var(--rule-width) solid var(--rule-color);
+      }
+      .films time {
+        font-family: var(--font-label);
+        font-size: var(--text-base);
+        font-weight: 700;
+        letter-spacing: var(--font-label-tracking);
+      }
+      .panel-note {
+        margin-top: var(--space-5);
+      }
+
+      /* about */
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .split > * {
+        padding: var(--space-7) var(--space-6);
+      }
+      .split > * + * {
+        border-left: var(--rule-width) solid var(--rule-color);
+      }
+      .block .split > * + * {
+        border-left-color: var(--color-on-block);
+      }
+      .about p + p {
+        margin-top: var(--space-4);
+      }
+      .about h2 {
+        margin-bottom: var(--space-5);
+      }
+      .nopad {
+        padding: 0;
+      }
+
+      /* tickets */
+      .ticket-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-top: var(--space-6);
+        border: var(--rule-width) solid var(--color-on-block);
+      }
+      .ticket {
+        padding: var(--space-6);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+        align-items: flex-start;
+      }
+      .ticket + .ticket {
+        border-left: var(--rule-width) solid var(--color-on-block);
+      }
+      .price {
+        font-family: var(--font-display);
+        font-size: var(--text-4xl);
+        line-height: var(--leading-display);
+      }
+      .ticket.best {
+        background: var(--color-support);
+        color: var(--color-on-support);
+      }
+      .ticket.best .btn.quiet:hover {
+        background: var(--color-ink);
+        color: var(--color-paper);
+        border-color: var(--color-ink);
+      }
+      .ticket.best :focus-visible {
+        outline-color: var(--color-ink);
+      }
+
+      footer {
+        padding: var(--space-6);
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-5);
+        flex-wrap: wrap;
+      }
+      .skip {
+        position: absolute;
+        left: -999px;
+      }
+      .skip:focus {
+        left: 0;
+        top: 0;
+        background: var(--color-paper);
+        padding: var(--space-3);
+        z-index: 5;
+      }
+
+      @media (max-width: 760px) {
+        .sec,
+        .split > * {
+          padding: var(--space-6) var(--space-5);
+        }
+        .nav a {
+          padding: var(--space-4) var(--space-5);
+        }
+        .nav li a {
+          padding: var(--space-4) var(--space-4);
+        }
+        .hero-head {
+          padding: var(--space-5);
+          min-height: 62vh;
+        }
+        .hero-head h1 {
+          font-size: 27vw;
+        }
+        .facts {
+          grid-template-columns: 1fr;
+        }
+        .facts div {
+          border-left: 0;
+          border-top: var(--rule-width) solid var(--rule-color);
+          padding: var(--space-4) var(--space-5);
+        }
+        .facts div:first-child {
+          border-top: 0;
+        }
+        .split,
+        .ticket-grid {
+          grid-template-columns: 1fr;
+        }
+        .split > * + *,
+        .ticket + .ticket {
+          border-left: 0;
+          border-top: var(--rule-width) solid var(--rule-color);
+        }
+        .block .split > * + *,
+        .ticket + .ticket {
+          border-top-color: var(--color-on-block);
+        }
+        .tab {
+          flex: 1;
+          padding-left: var(--space-3);
+          padding-right: var(--space-3);
+        }
+        .films li {
+          grid-template-columns: 1fr;
+          gap: var(--space-2);
+        }
+        .picture {
+          aspect-ratio: var(--image-ratio);
+        }
+        .ticket {
+          padding: var(--space-5);
+        }
+        .nav .brand {
+          font-size: 24px;
+        }
+        footer {
+          padding: var(--space-5);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip label" href="#program">Skip to program</a>
+    <div class="page">
+      <header>
+        <nav class="nav label" aria-label="Main">
+          <a class="brand" href="#top">Low Light</a>
+          <ul>
+            <li><a href="#program">Program</a></li>
+            <li><a href="#tickets">Tickets</a></li>
+          </ul>
+        </nav>
+
+        <div class="hero-head" id="top">
+          <h1>Low<br />Light</h1>
+          <div class="hero-foot">
+            <p>
+              Six short films in an old tram depot in Porto. Two evenings, the
+              lights down, the screen the only bright thing in the building.
+            </p>
+            <a class="btn" href="#tickets">Get tickets</a>
+          </div>
+        </div>
+
+        <dl class="facts label">
+          <div>
+            <dt>When</dt>
+            <dd>Fri 9 &amp; Sat 10 October</dd>
+          </div>
+          <div>
+            <dt>Where</dt>
+            <dd>Old tram depot, Porto</dd>
+          </div>
+          <div>
+            <dt>From</dt>
+            <dd>12 € a day</dd>
+          </div>
+        </dl>
+
+        <svg
+          class="picture"
+          viewBox="0 0 900 600"
+          preserveAspectRatio="xMidYMid slice"
+          role="img"
+          aria-label="A tram standing inside a dark depot hall, its windows lit, with a bright screen at the far end"
+        >
+          <rect width="900" height="600" fill="#0b5b38" />
+          <!-- depot roof arches -->
+          <g fill="none" stroke="#ffc9de" stroke-width="6">
+            <path d="M-20 330 V150 Q150 20 320 150 V330" />
+            <path d="M290 330 V150 Q450 20 610 150 V330" />
+            <path d="M580 330 V150 Q740 20 920 150 V330" />
+          </g>
+          <!-- screen -->
+          <rect x="330" y="170" width="240" height="130" fill="#ffd23f" />
+          <rect x="344" y="184" width="212" height="102" fill="#ffc9de" />
+          <polygon points="430,208 430,262 480,235" fill="#0b5b38" />
+          <!-- floor -->
+          <rect y="420" width="900" height="180" fill="#17110f" />
+          <!-- tram -->
+          <rect x="90" y="300" width="720" height="130" fill="#ffc9de" />
+          <rect x="90" y="300" width="720" height="22" fill="#17110f" />
+          <rect x="90" y="400" width="720" height="14" fill="#17110f" />
+          <g fill="#17110f">
+            <rect x="116" y="338" width="90" height="52" />
+            <rect x="226" y="338" width="90" height="52" />
+            <rect x="336" y="338" width="90" height="52" />
+            <rect x="446" y="338" width="90" height="52" />
+            <rect x="556" y="338" width="90" height="52" />
+            <rect x="666" y="338" width="110" height="52" />
+          </g>
+          <g fill="#ffd23f">
+            <rect x="236" y="346" width="70" height="36" />
+            <rect x="456" y="346" width="70" height="36" />
+            <rect x="676" y="346" width="90" height="36" />
+          </g>
+          <rect x="440" y="270" width="6" height="30" fill="#ffc9de" />
+          <path
+            d="M443 270 L300 236 M443 270 L590 236"
+            stroke="#ffc9de"
+            stroke-width="5"
+            fill="none"
+          />
+          <circle cx="180" cy="436" r="18" fill="#ffc9de" />
+          <circle cx="260" cy="436" r="18" fill="#ffc9de" />
+          <circle cx="640" cy="436" r="18" fill="#ffc9de" />
+          <circle cx="720" cy="436" r="18" fill="#ffc9de" />
+          <!-- rails -->
+          <g fill="#ffc9de">
+            <rect y="462" width="900" height="6" />
+            <rect y="520" width="900" height="6" />
+          </g>
+          <g fill="#ffc9de">
+            <rect x="60" y="468" width="10" height="52" />
+            <rect x="200" y="468" width="10" height="52" />
+            <rect x="340" y="468" width="10" height="52" />
+            <rect x="480" y="468" width="10" height="52" />
+            <rect x="620" y="468" width="10" height="52" />
+            <rect x="760" y="468" width="10" height="52" />
+          </g>
+        </svg>
+      </header>
+
+      <main>
+        <section class="sec" id="program" aria-labelledby="prog-h">
+          <div class="prog-top">
+            <h2 id="prog-h">The program</h2>
+            <p class="label">Doors open before the first film</p>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Choose a day">
+            <button
+              class="tab"
+              role="tab"
+              id="tab-fri"
+              aria-controls="panel-fri"
+              aria-selected="true"
+            >
+              Friday 9 Oct
+            </button>
+            <button
+              class="tab"
+              role="tab"
+              id="tab-sat"
+              aria-controls="panel-sat"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              Saturday 10 Oct
+            </button>
+          </div>
+
+          <div
+            class="panel"
+            id="panel-fri"
+            role="tabpanel"
+            aria-labelledby="tab-fri"
+          >
+            <h3 class="day-title">Friday 9 October</h3>
+            <ul class="films">
+              <li>
+                <time datetime="2026-10-09T19:00">19:00</time>
+                <h3>The Salt Road</h3>
+              </li>
+              <li>
+                <time datetime="2026-10-09T20:30">20:30</time>
+                <h3>Night Bus</h3>
+              </li>
+              <li>
+                <time datetime="2026-10-09T22:00">22:00</time>
+                <h3>Paper Boats</h3>
+              </li>
+            </ul>
+            <p class="panel-note">
+              Friday only is 12 €. <a href="#tickets">See tickets</a>.
+            </p>
+          </div>
+
+          <div
+            class="panel"
+            id="panel-sat"
+            role="tabpanel"
+            aria-labelledby="tab-sat"
+          >
+            <h3 class="day-title">Saturday 10 October</h3>
+            <ul class="films">
+              <li>
+                <time datetime="2026-10-10T18:00">18:00</time>
+                <h3>Second Floor</h3>
+              </li>
+              <li>
+                <time datetime="2026-10-10T19:30">19:30</time>
+                <h3>Moth</h3>
+              </li>
+              <li>
+                <time datetime="2026-10-10T21:00">21:00</time>
+                <h3>The Long Rehearsal</h3>
+              </li>
+            </ul>
+            <p class="panel-note">
+              Saturday only is 12 €. <a href="#tickets">See tickets</a>.
+            </p>
+          </div>
+        </section>
+
+        <section
+          class="block"
+          style="border-bottom: var(--rule-width) solid var(--rule-color)"
+          aria-labelledby="why-h"
+        >
+          <div class="split about">
+            <div>
+              <h2 id="why-h">Come for the dark</h2>
+            </div>
+            <div>
+              <p>
+                Low Light is a festival of short films in a place built for
+                trams. High arches, old rails, a screen at the end of the hall.
+              </p>
+              <p>
+                Each evening is three films, an hour and a half apart. Watch one
+                night or both, and take the time between films to talk about
+                what you just saw.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="block"
+          id="tickets"
+          aria-labelledby="tix-h"
+          style="padding: var(--space-7) var(--space-6)"
+        >
+          <h2 id="tix-h">Tickets</h2>
+          <p style="margin-top: var(--space-4)">
+            Pick one evening, or take both and save 4 €.
+          </p>
+          <div class="ticket-grid">
+            <div class="ticket">
+              <h3>One day</h3>
+              <p class="price">12 €</p>
+              <p>Friday 9 or Saturday 10 October. Three films.</p>
+              <a class="btn quiet" href="#tickets" data-ticket="day"
+                >Buy a day ticket</a
+              >
+            </div>
+            <div class="ticket best">
+              <h3>Both days</h3>
+              <p class="price">20 €</p>
+              <p>Friday and Saturday. All six films.</p>
+              <a class="btn quiet" href="#tickets" data-ticket="both"
+                >Buy both days</a
+              >
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="label">
+        <span>Low Light</span>
+        <span>Old tram depot, Porto</span>
+        <span>9 &amp; 10 October</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        document.documentElement.classList.add("js");
+        var tabs = Array.prototype.slice.call(
+          document.querySelectorAll(".tab"),
+        );
+        function show(tab, focus) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute("aria-selected", on);
+            t.tabIndex = on ? 0 : -1;
+            document.getElementById(t.getAttribute("aria-controls")).hidden =
+              !on;
+          });
+          if (focus) tab.focus();
+        }
+        tabs.forEach(function (t, i) {
+          t.addEventListener("click", function () {
+            show(t);
+          });
+          t.addEventListener("keydown", function (e) {
+            var n = null;
+            if (e.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+            if (e.key === "ArrowLeft")
+              n = tabs[(i - 1 + tabs.length) % tabs.length];
+            if (e.key === "Home") n = tabs[0];
+            if (e.key === "End") n = tabs[tabs.length - 1];
+            if (n) {
+              e.preventDefault();
+              show(n, true);
+            }
+          });
+        });
+        show(tabs[0]);
+      })();
+    </script>
+  </body>
+</html>

@@ -745,3 +745,157 @@ test("a profile saved before the newer choices opens unchanged", async ({
     "1 set by you, 1 from a style",
   );
 });
+
+test("the walkthrough follows what someone does, and can be left", async ({
+  page,
+}, info) => {
+  await page.goto("/studio");
+  await by(page, "editorial").click();
+  const guide = page.getByRole("region", { name: "Walkthrough" });
+  await expect(guide).toContainText("Mix in a second style.");
+  await accessible(page);
+  await fits(page);
+  await page.screenshot({
+    path: `artifacts/${info.project.name}-walkthrough.png`,
+  });
+  await by(page, "show me").click();
+  await page.locator(".st-shelf button").first().click();
+  await page.locator(".st-trying").getByText("use it").click();
+  await expect(guide).toContainText("Now overrule it.");
+  // It waits until a value is really set by hand.
+  await by(page, "show me").click();
+  await expect(guide).toContainText("Now overrule it.");
+  await exact(page, "contrast", "80");
+  await expect(guide).toContainText("A dashboard needs");
+  // A reload picks up at the same step, once the work is saved.
+  await page.waitForTimeout(700);
+  if (page.url().includes("#")) {
+    await page.reload();
+    await expect(guide).toContainText("A dashboard needs");
+  }
+  await by(page, "show me").click();
+  await by(page, /^look at \d+ suggested settings$/).click();
+  await page.locator(".st-trying").getByText("use it").click();
+  await expect(guide).toContainText("Hand it over.");
+  await by(page, "show me").click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(guide).toHaveCount(0);
+});
+
+test("skipping the walkthrough is remembered, and it can be taken again", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  await by(page, "retro").click();
+  await by(page, "skip all").click();
+  await expect(page.locator(".st-guide")).toHaveCount(0);
+  await page.goto("/about");
+  await page.goto("/studio");
+  await by(page, "swiss").click();
+  await expect(page.locator(".st-canvas .pv")).toBeVisible();
+  await expect(page.locator(".st-guide")).toHaveCount(0);
+  await page.keyboard.press("?");
+  await by(page, "take the walkthrough again").click();
+  await expect(page.locator(".st-guide")).toContainText("1/4");
+});
+
+test("a dashboard with its own settings never widens the page", async ({
+  page,
+}) => {
+  for (const width of [1280, 1024, 820, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/studio");
+    await by(page, "swiss").click();
+    await side(page, "projects");
+    await by(page, /^dashboards/).click();
+    await by(page, /^look at \d+ suggested settings$/).click();
+    // Every suggestion stays inside its box.
+    expect(
+      await page.locator(".st-tip").evaluate((tip) => {
+        const edge = tip.getBoundingClientRect().right;
+        return [...tip.querySelectorAll("*")].filter(
+          (e) => e.getBoundingClientRect().right > edge,
+        ).length;
+      }),
+    ).toBe(0);
+    await by(page, /^use these$/).click();
+    await expect(page.getByText(/^Used for dashboards/)).toBeVisible();
+    await fits(page);
+    if (width === 390)
+      expect(
+        await page
+          .locator(".st-tools")
+          .evaluate((e) => e.scrollWidth - e.clientWidth),
+      ).toBeLessThanOrEqual(0);
+  }
+});
+
+test("each agent gets its own steps, and the skill holds the same files", async ({
+  page,
+}) => {
+  await scratch(page);
+  await by(page, "export").click();
+  const steps = page.locator(".st-agents");
+  await expect(steps).toContainText("CLAUDE.md");
+  await by(page, "Codex").click();
+  await expect(steps).toContainText("AGENTS.md");
+  await by(page, "all my projects").click();
+  await expect(steps).toContainText("~/.agents/skills");
+  await by(page, "Claude Code").click();
+  await expect(steps).toContainText("~/.claude/skills");
+  await accessible(page);
+  await fits(page);
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    by(page, "download the skill").click(),
+  ]);
+  expect(file.suggestedFilename()).toBe("untitled-skill.zip");
+  const bytes = readFileSync(await file.path()).toString("latin1");
+  for (const name of [
+    "SKILL.md",
+    "TASTE.md",
+    "tokens.css",
+    "design-tokens.json",
+  ])
+    expect(bytes).toContain(`taste/${name}`);
+  await by(page, "Another agent").click();
+  await expect(steps).toContainText("attach TASTE.md");
+  await expect(by(page, "download everything")).toBeVisible();
+});
+
+test("the showcase compares every pair and opens a profile to remix", async ({
+  page,
+}, info) => {
+  await page.goto("/showcase");
+  await expect(page.locator(".example")).toHaveCount(6);
+  await accessible(page);
+  await fits(page);
+  const clinic = page.locator("#clinic");
+  const line = clinic.getByRole("slider");
+  await line.focus();
+  await page.keyboard.press("Home");
+  await expect(line).toHaveValue("0");
+  await clinic.getByRole("button", { name: "phone" }).click();
+  await clinic.getByRole("button", { name: "cold press" }).click();
+  await expect(clinic.locator("img").last()).toHaveAttribute(
+    "src",
+    /clinic-cold-press-.*-export-phone\.webp/,
+  );
+  // Every picture the page can show exists.
+  const missing: string[] = [];
+  page.on("response", (r) => {
+    if (r.url().includes("/showcase/") && r.status() >= 400)
+      missing.push(r.url());
+  });
+  for (const image of await page.locator(".example img").all())
+    await image.scrollIntoViewIfNeeded();
+  expect(missing).toEqual([]);
+  await page.screenshot({
+    path: `artifacts/${info.project.name}-showcase.png`,
+    fullPage: true,
+  });
+  await clinic.getByRole("link", { name: /remix cold press/ }).click();
+  await expect(page.getByLabel("Profile name")).toHaveValue("Cold press");
+  expect(await token(page, "--color-paper")).toBe("#e6ecf0");
+});

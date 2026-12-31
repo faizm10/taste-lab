@@ -6,7 +6,7 @@ import { empty, key, seal, vote, examOf, type Session } from "../lib/study";
 const by = (page: Page, name: string) =>
   page.getByRole("button", { name, exact: true });
 const compare = (page: Page) =>
-  page.getByRole("button", { name: /compare designs/ });
+  page.getByRole("button", { name: /find your taste/ });
 const saved = (page: Page): Promise<Session> =>
   page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), key);
 const save = (page: Page, s: Session) =>
@@ -43,8 +43,12 @@ test("a first visit offers two paths, and the start page keeps progress", async 
   await page.goto("/");
   await expect(compare(page)).toBeEnabled();
   await expect(
-    page.getByRole("link", { name: /add what you love/ }),
+    page.getByRole("link", { name: /build it by hand/ }),
+  ).toHaveAttribute("href", "/studio");
+  await expect(
+    page.getByRole("link", { name: "Add sites and images you love" }),
   ).toHaveAttribute("href", "/drop");
+  await expect(page.getByRole("slider")).toBeVisible();
   await accessible(page);
   await fits(page);
   // Voting keys do nothing until a pair is on screen.

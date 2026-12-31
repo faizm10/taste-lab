@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour Mug – Fenwick Pottery</title>
+<meta name="description" content="The Harbour Mug: hand-thrown stoneware, 350 ml, dishwasher safe, €28. Choose Slate, Oat or Kelp. Ships in 3 days.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Nunito:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+<style>
+/* Design tokens (from tokens.css) */
+:root {
+  --color-paper: #dfe8d2;
+  --color-surface: #d6dec9;
+  --color-ink: #2b2118;
+  --color-muted: #5d574a;
+  --color-line: #bdc2ae;
+  --color-accent: #a13d22;
+  --color-on-accent: #dfe8d2;
+  --color-support: #e2a93b;
+  --color-on-support: #2b2118;
+  --color-block: #a13d22;
+  --color-on-block: #dfe8d2;
+  --font-display: "Caprasimo", Georgia, serif;
+  --font-text: "Nunito", "Nunito Variable", system-ui, sans-serif;
+  --font-label: "Nunito", "Nunito Variable", system-ui, sans-serif;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 22.4px;
+  --text-xl: 31.36px;
+  --text-2xl: 43.9px;
+  --text-3xl: 61.47px;
+  --leading-text: 1.5;
+  --leading-display: 1.08;
+  --tracking-display: -0.01em;
+  --measure: 62ch;
+  --space-1: 5px;
+  --space-2: 10px;
+  --space-3: 15px;
+  --space-4: 20px;
+  --space-5: 30px;
+  --space-6: 50px;
+  --space-7: 80px;
+  --radius-md: 26px;
+  --radius-control: 999px;
+  --radius-image: 58% 42% 38% 62% / 48% 56% 44% 52%;
+  --image-ratio: 4 / 5;
+  --focus-ring: 2px solid #a13d22;
+  --duration: 360ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --texture: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'180'%20height%3D'180'%3E%3Cfilter%20id%3D'n'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'.85'%20numOctaves%3D'2'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20values%3D'0%200%200%200%200.17%200%200%200%200%200.13%200%200%200%200%200.09%200%200%200%200.23%20-.18'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'180'%20height%3D'180'%20filter%3D'url(%23n)'%2F%3E%3C%2Fsvg%3E");
+}
+@media (max-width: 600px) {
+  :root { --text-xl: 28px; --text-2xl: 32px; --text-3xl: 40px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--color-paper);
+  background-image: var(--texture);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: var(--text-base);
+  line-height: var(--leading-text);
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: var(--text-3xl); }
+h2 { font-size: var(--text-2xl); }
+h3 { font-size: var(--text-xl); }
+p { margin: 0; max-width: var(--measure); }
+a { color: var(--color-accent); }
+:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+svg { display: block; }
+
+.page { max-width: 1280px; margin: 0 auto; padding: var(--space-4); display: grid; gap: var(--space-4); }
+.panel { border-radius: var(--radius-md); padding: var(--space-6); background: var(--color-surface); min-width: 0; }
+.panel.plain { background: transparent; padding: var(--space-6) var(--space-5); }
+.panel.block { background: var(--color-block); color: var(--color-on-block); }
+.panel.block a { color: var(--color-on-block); }
+.page > * + .gap { margin-top: var(--space-4); }
+
+/* nav */
+.nav {
+  justify-self: start;
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5);
+  background: var(--color-surface);
+  border-radius: var(--radius-control);
+  padding: var(--space-2) var(--space-5);
+  font-family: var(--font-label); font-size: var(--text-sm); line-height: 1.4;
+}
+.nav .brand { font-family: var(--font-display); font-size: var(--text-base); color: var(--color-ink); text-decoration: none; }
+.nav a { color: var(--color-ink); text-decoration: none; padding: var(--space-1) 0; border-bottom: 2px solid transparent; }
+.nav a[aria-current="page"] { border-bottom-color: var(--color-accent); }
+.nav a:hover:not(.brand) { border-bottom-color: var(--color-line); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--space-6); align-items: center; }
+.pic {
+  background: var(--color-accent);
+  border-radius: var(--radius-image);
+  aspect-ratio: var(--image-ratio);
+  overflow: hidden;
+  max-height: 640px; width: 100%;
+}
+.pic svg { width: 100%; height: 100%; }
+.mug-fill { fill: var(--glaze); transition: fill var(--duration) var(--ease); }
+.buy { display: grid; gap: var(--space-5); }
+.buy .lead { display: grid; gap: var(--space-3); }
+.price { font-size: var(--text-lg); font-weight: 800; }
+.facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.facts li { background: var(--color-surface); border-radius: var(--radius-control); padding: var(--space-1) var(--space-4); font-size: var(--text-base); font-weight: 600; }
+
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend, .label { font-family: var(--font-label); font-size: var(--text-base); font-weight: 700; padding: 0; margin-bottom: var(--space-2); }
+.glazes { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.glaze input { position: absolute; opacity: 0; pointer-events: none; }
+.glaze span {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  background: var(--color-surface); border-radius: var(--radius-control);
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+  cursor: pointer; font-weight: 600;
+  box-shadow: inset 0 0 0 2px transparent;
+  transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+}
+.glaze i { width: 28px; height: 28px; border-radius: 50%; background: var(--sw); display: block; }
+.glaze:hover span { transform: translateY(-2px); }
+.glaze input:checked + span { box-shadow: inset 0 0 0 2px var(--color-accent); }
+.glaze input:focus-visible + span { outline: var(--focus-ring); outline-offset: 3px; }
+.glaze input:active + span { transform: translateY(1px); }
+
+.row { display: flex; flex-wrap: wrap; gap: var(--space-5); align-items: flex-end; }
+.stepper { display: flex; align-items: center; gap: var(--space-2); }
+.stepper button, .stepper input {
+  height: 48px; border: 0; background: var(--color-surface); color: var(--color-ink);
+  font: inherit; font-weight: 700; border-radius: var(--radius-control);
+}
+.stepper button { width: 48px; font-size: var(--text-lg); cursor: pointer; line-height: 1; transition: transform var(--duration) var(--ease); }
+.stepper button:hover:not(:disabled) { transform: translateY(-2px); }
+.stepper button:active:not(:disabled) { transform: translateY(1px); }
+.stepper button:disabled { opacity: .45; cursor: not-allowed; }
+.stepper input { width: 72px; text-align: left; padding: 0 var(--space-4); -moz-appearance: textfield; }
+.stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.error { color: var(--color-accent); font-weight: 700; margin-top: var(--space-2); min-height: 0; }
+.error:empty { display: none; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 52px; padding: 0 var(--space-5);
+  background: var(--color-accent); color: var(--color-on-accent);
+  border: 0; border-radius: var(--radius-control);
+  font: inherit; font-weight: 800; cursor: pointer;
+  transition: transform var(--duration) var(--ease);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(1px); }
+.status { font-weight: 700; }
+.status:empty { display: none; }
+.sub { color: var(--color-muted); font-size: var(--text-sm); line-height: 1.4; }
+
+/* details */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--space-6); align-items: start; }
+.split .intro { display: grid; gap: var(--space-4); }
+dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-4) var(--space-6); }
+dt { color: var(--color-muted); }
+dd { margin: 0; font-weight: 700; }
+.panel.plain dl dt, .panel dl dt { font-weight: 600; }
+
+/* ship */
+.ship { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+.ship .big { font-family: var(--font-display); font-size: var(--text-2xl); line-height: var(--leading-display); }
+.ship .stack { display: grid; gap: var(--space-4); }
+
+/* also */
+.also-head { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.card {
+  display: grid; gap: var(--space-4); align-content: start;
+  background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-4);
+  color: inherit; text-decoration: none;
+  transition: transform var(--duration) var(--ease);
+}
+.card:hover { transform: translateY(-2px); }
+.card:active { transform: translateY(1px); }
+.card .pic { max-height: 300px; aspect-ratio: 4 / 3.4; }
+.card .meta { display: grid; gap: var(--space-1); padding: 0 var(--space-2) var(--space-2); }
+.card .meta span { font-weight: 800; font-size: var(--text-base); }
+.card .meta em { font-style: normal; color: var(--color-accent); text-decoration: underline; }
+
+footer.panel { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); justify-content: space-between; background: transparent; padding: var(--space-5); }
+
+@media (max-width: 900px) {
+  .hero, .split, .ship { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; }
+  .card .pic { aspect-ratio: 1; }
+}
+@media (max-width: 600px) {
+  .page { padding: var(--space-3); gap: var(--space-3); }
+  .panel { padding: var(--space-5) var(--space-4); }
+  .panel.plain { padding: var(--space-5) var(--space-2); }
+  .nav { padding: var(--space-2) var(--space-4); gap: var(--space-1) var(--space-4); }
+  .hero { gap: var(--space-4); }
+  .hero .pic { aspect-ratio: 16 / 7; border-radius: 50% 50% 44% 56% / 60% 50% 50% 40%; }
+  .buy { gap: var(--space-4); }
+  .row { gap: var(--space-4); }
+  dl { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+  dd { margin-bottom: var(--space-3); }
+  .card { grid-template-columns: minmax(0, 1fr); }
+  .card .pic { aspect-ratio: 16 / 9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: color var(--duration) var(--ease), background-color var(--duration) var(--ease) !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top">Fenwick Pottery</a>
+    <a href="#top" aria-current="page">Harbour Mug</a>
+    <a href="#details">Details</a>
+    <a href="#shipping">Shipping</a>
+    <a href="#more">More pieces</a>
+    <a href="#top" id="basket-link">Basket (<span id="basket-count">0</span>)</a>
+  </nav>
+
+  <main style="display:contents">
+  <section class="panel plain" id="top" aria-labelledby="title">
+    <div class="hero">
+      <div class="pic" role="img" aria-label="Drawing of the Harbour Mug, a round stoneware mug with a wave band and a looped handle">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <clipPath id="body"><path d="M104 190 C104 190 100 360 118 388 C132 410 268 410 282 388 C300 360 296 190 296 190 Z"/></clipPath>
+          </defs>
+          <rect width="400" height="500" fill="url(#dots)"/>
+          <ellipse cx="200" cy="414" rx="120" ry="16" fill="#2b2118" opacity=".28"/>
+          <!-- handle -->
+          <path d="M292 226 C352 214 364 316 288 340" fill="none" stroke="#dfe8d2" stroke-width="26" stroke-linecap="round"/>
+          <path class="mug-fill" d="M292 226 C352 214 364 316 288 340" fill="none" stroke="var(--glaze)" stroke-width="20" stroke-linecap="round" style="fill:none;stroke:var(--glaze);transition:stroke var(--duration) var(--ease)"/>
+          <!-- body -->
+          <path d="M104 190 C104 190 100 360 118 388 C132 410 268 410 282 388 C300 360 296 190 296 190 Z" fill="#dfe8d2"/>
+          <g clip-path="url(#body)">
+            <rect class="mug-fill" x="90" y="150" width="220" height="280"/>
+            <path d="M90 300 q27 -18 55 0 t55 0 t55 0 t55 0" fill="none" stroke="#a13d22" stroke-width="7" stroke-linecap="round"/>
+            <path d="M90 326 q27 -18 55 0 t55 0 t55 0 t55 0" fill="none" stroke="#a13d22" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+            <path d="M126 210 C122 280 124 340 134 374" fill="none" stroke="#dfe8d2" stroke-width="9" stroke-linecap="round" opacity=".5"/>
+          </g>
+          <!-- rim -->
+          <ellipse cx="200" cy="190" rx="96" ry="22" fill="#dfe8d2"/>
+          <ellipse cx="200" cy="192" rx="84" ry="16" fill="#a13d22"/>
+          <ellipse cx="200" cy="190" rx="96" ry="22" fill="none" stroke="#dfe8d2" stroke-width="4"/>
+          <!-- steam -->
+          <path d="M170 150 c-14 -22 14 -30 0 -52 M206 146 c-14 -22 14 -30 0 -52 M240 150 c-14 -22 14 -30 0 -52" fill="none" stroke="#dfe8d2" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+        </svg>
+      </div>
+
+      <form class="buy" id="buy" novalidate>
+        <div class="lead">
+          <h1 id="title">The Harbour Mug</h1>
+          <p>A hand-thrown stoneware mug from Fenwick Pottery, with a wide, steady base and a handle that takes two fingers.</p>
+          <p class="price">€28 <span class="sub" style="font-weight:600">each, VAT included</span></p>
+          <ul class="facts" aria-label="Key facts">
+            <li>350 ml</li>
+            <li>Stoneware</li>
+            <li>Dishwasher safe</li>
+            <li>Ships in 3 days</li>
+          </ul>
+        </div>
+
+        <fieldset>
+          <legend>Glaze: <span id="glaze-name">Slate</span></legend>
+          <div class="glazes">
+            <label class="glaze"><input type="radio" name="glaze" value="Slate" checked><span><i style="--sw:color-mix(in srgb, var(--color-ink) 30%, var(--color-paper))"></i>Slate</span></label>
+            <label class="glaze"><input type="radio" name="glaze" value="Oat"><span><i style="--sw:color-mix(in srgb, var(--color-support) 28%, var(--color-paper))"></i>Oat</span></label>
+            <label class="glaze"><input type="radio" name="glaze" value="Kelp"><span><i style="--sw:color-mix(in srgb, var(--color-ink) 62%, var(--color-paper))"></i>Kelp</span></label>
+          </div>
+        </fieldset>
+
+        <div class="row">
+          <div>
+            <label class="label" for="qty" style="display:block">Quantity</label>
+            <div class="stepper">
+              <button type="button" id="minus" aria-label="Decrease quantity">&minus;</button>
+              <input id="qty" name="qty" type="number" inputmode="numeric" min="1" max="12" value="1" aria-describedby="qty-error qty-hint">
+              <button type="button" id="plus" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+          <div>
+            <div class="label">Total</div>
+            <div class="price" id="total" aria-live="polite">€28</div>
+          </div>
+        </div>
+        <p class="error" id="qty-error" role="alert"></p>
+
+        <div style="display:grid;gap:var(--space-3)">
+          <div><button class="btn" type="submit">Add to basket</button></div>
+          <p class="status" id="status" role="status"></p>
+          <p class="sub" id="qty-hint">Up to 12 per order. Each mug is thrown by hand, so sizes vary slightly.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="panel" id="details" aria-labelledby="details-h">
+    <div class="split">
+      <div class="intro">
+        <h2 id="details-h">Made on the wheel, one at a time</h2>
+        <p>Every Harbour Mug is thrown by hand, trimmed and glazed in our studio. That means no two are quite the same: the height, the curve of the handle and the way the glaze pools at the rim will differ a little from mug to mug.</p>
+      </div>
+      <dl>
+        <dt>Material</dt><dd>Stoneware</dd>
+        <dt>Capacity</dt><dd>350 ml</dd>
+        <dt>Dishwasher</dt><dd>Safe</dd>
+        <dt>Glazes</dt><dd>Slate, Oat, Kelp</dd>
+        <dt>Size</dt><dd>Varies slightly, as each mug is thrown by hand</dd>
+        <dt>Price</dt><dd>€28</dd>
+        <dt>Dispatch</dt><dd>Ships in 3 days</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="panel block" id="shipping" aria-labelledby="ship-h">
+    <div class="ship">
+      <div class="stack">
+        <h2 id="ship-h">Ships in 3 days</h2>
+        <p>Your order leaves the studio three days after you place it, wrapped in paper so it arrives in one piece.</p>
+      </div>
+      <div class="stack">
+        <p class="big">Choose a glaze, choose how many, and it is on its way.</p>
+        <p><a href="#top">Back to the Harbour Mug</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel plain" id="more" aria-labelledby="more-h">
+    <div class="also-head">
+      <h2 id="more-h">Also from Fenwick Pottery</h2>
+      <p>Three more pieces that sit well beside the mug.</p>
+    </div>
+    <div class="cards">
+      <a class="card" href="#more" aria-label="Pouring bowl, €42">
+        <div class="pic" aria-hidden="true">
+          <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="340" fill="url(#dots)"/>
+            <ellipse cx="200" cy="278" rx="120" ry="14" fill="#2b2118" opacity=".28"/>
+            <path d="M70 160 C70 250 130 282 200 282 C270 282 330 250 330 160 Z" fill="#dfe8d2"/>
+            <path d="M330 168 l36 -8 l-18 30 Z" fill="#dfe8d2"/>
+            <ellipse cx="200" cy="160" rx="130" ry="26" fill="#dfe8d2"/>
+            <ellipse cx="200" cy="162" rx="112" ry="18" fill="#a13d22"/>
+            <path d="M92 214 q27 -16 54 0 t54 0 t54 0 t54 0" fill="none" stroke="#a13d22" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="meta"><h3>Pouring bowl</h3><span>€42</span><em>View the piece</em></div>
+      </a>
+      <a class="card" href="#more" aria-label="Bud vase, €24">
+        <div class="pic" aria-hidden="true">
+          <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="340" fill="url(#dots)"/>
+            <ellipse cx="200" cy="296" rx="70" ry="10" fill="#2b2118" opacity=".28"/>
+            <path d="M186 70 C186 70 188 120 170 160 C140 210 140 290 200 292 C260 290 260 210 230 160 C212 120 214 70 214 70 Z" fill="#dfe8d2"/>
+            <ellipse cx="200" cy="70" rx="14" ry="5" fill="#a13d22"/>
+            <path d="M152 236 q16 -10 32 0 t32 0 t32 0" fill="none" stroke="#a13d22" stroke-width="5" stroke-linecap="round"/>
+            <path d="M200 66 C200 40 214 24 236 14" fill="none" stroke="#dfe8d2" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="244" cy="12" rx="14" ry="8" transform="rotate(-24 244 12)" fill="#dfe8d2"/>
+          </svg>
+        </div>
+        <div class="meta"><h3>Bud vase</h3><span>€24</span><em>View the piece</em></div>
+      </a>
+      <a class="card" href="#more" aria-label="Espresso cup, €19">
+        <div class="pic" aria-hidden="true">
+          <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="340" fill="url(#dots)"/>
+            <ellipse cx="200" cy="280" rx="110" ry="12" fill="#2b2118" opacity=".28"/>
+            <path d="M268 160 C316 154 322 224 266 230" fill="none" stroke="#dfe8d2" stroke-width="16" stroke-linecap="round"/>
+            <path d="M120 140 C120 140 118 236 134 256 C146 272 254 272 266 256 C282 236 280 140 280 140 Z" fill="#dfe8d2"/>
+            <ellipse cx="200" cy="140" rx="80" ry="16" fill="#dfe8d2"/>
+            <ellipse cx="200" cy="142" rx="68" ry="10" fill="#a13d22"/>
+            <path d="M126 204 q18 -12 37 0 t37 0 t37 0 t37 0" fill="none" stroke="#a13d22" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="200" cy="268" rx="120" ry="14" fill="none" stroke="#dfe8d2" stroke-width="5" opacity=".0"/>
+          </svg>
+        </div>
+        <div class="meta"><h3>Espresso cup</h3><span>€19</span><em>View the piece</em></div>
+      </a>
+    </div>
+  </section>
+  </main>
+
+  <footer class="panel">
+    <p><strong>Fenwick Pottery</strong></p>
+    <p class="sub" style="font-size:var(--text-base)">Hand-thrown stoneware. Ships in 3 days.</p>
+  </footer>
+</div>
+
+<!-- shared pattern for the small pictures -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="2.2" fill="#dfe8d2" opacity=".16"/></pattern></defs>
+</svg>
+
+<script>
+(function () {
+  var PRICE = 28, MAX = 12;
+  var glazes = {
+    Slate: 'color-mix(in srgb, var(--color-ink) 30%, var(--color-paper))',
+    Oat:   'color-mix(in srgb, var(--color-support) 28%, var(--color-paper))',
+    Kelp:  'color-mix(in srgb, var(--color-ink) 62%, var(--color-paper))'
+  };
+  var form = document.getElementById('buy'),
+      qty = document.getElementById('qty'),
+      err = document.getElementById('qty-error'),
+      total = document.getElementById('total'),
+      status = document.getElementById('status'),
+      count = document.getElementById('basket-count'),
+      plus = document.getElementById('plus'),
+      minus = document.getElementById('minus'),
+      gname = document.getElementById('glaze-name'),
+      pic = document.querySelector('.hero .pic'),
+      basket = 0;
+
+  function glaze() { return form.elements.glaze.value; }
+  function setGlaze() {
+    var g = glaze();
+    gname.textContent = g;
+    pic.style.setProperty('--glaze', glazes[g]);
+    pic.setAttribute('aria-label', 'Drawing of the Harbour Mug in ' + g + ', a round stoneware mug with a wave band and a looped handle');
+  }
+  function valid() {
+    var v = qty.value.trim();
+    var n = Number(v);
+    if (v === '' || !Number.isInteger(n)) return 'Enter a whole number of mugs, from 1 to ' + MAX + '.';
+    if (n < 1) return 'Order at least 1 mug.';
+    if (n > MAX) return 'We can send up to ' + MAX + ' mugs per order.';
+    return '';
+  }
+  function refresh() {
+    var m = valid(), n = Number(qty.value);
+    err.textContent = m;
+    qty.setAttribute('aria-invalid', m ? 'true' : 'false');
+    total.textContent = m ? '€' + PRICE : '€' + (n * PRICE);
+    minus.disabled = !(n > 1);
+    plus.disabled = !(n < MAX);
+    return !m;
+  }
+  function step(d) {
+    var n = parseInt(qty.value, 10); if (isNaN(n)) n = 1;
+    qty.value = Math.min(MAX, Math.max(1, n + d));
+    status.textContent = '';
+    refresh();
+  }
+  minus.addEventListener('click', function () { step(-1); });
+  plus.addEventListener('click', function () { step(1); });
+  qty.addEventListener('input', function () { status.textContent = ''; refresh(); });
+  form.addEventListener('change', function (e) { if (e.target.name === 'glaze') { setGlaze(); status.textContent = ''; } });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!refresh()) { qty.focus(); return; }
+    var n = parseInt(qty.value, 10);
+    basket += n;
+    count.textContent = basket;
+    status.textContent = 'Added ' + n + ' × Harbour Mug in ' + glaze() + ' (€' + (n * PRICE) + '). Your basket has ' + basket + (basket === 1 ? ' mug.' : ' mugs.');
+  });
+  setGlaze(); refresh();
+})();
+</script>
+</body>
+</html>

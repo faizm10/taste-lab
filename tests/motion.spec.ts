@@ -73,11 +73,11 @@ test("start page artwork moves in once and never blocks a choice", async ({
   const reduced = info.project.name === "phone";
   await page.goto("/");
   const art = page.locator(".entry-art > span");
-  await expect(art).toHaveCount(6);
+  await expect(art).toHaveCount(5);
   await expect(art.first()).toHaveCSS(
     "animation-name",
     reduced ? "none" : "float-in",
   );
-  await page.getByRole("button", { name: /compare designs/ }).click();
+  await page.getByRole("button", { name: /find your taste/ }).click();
   await expect(page.locator("section.pair")).toBeVisible();
 });

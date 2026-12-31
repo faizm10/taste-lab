@@ -72,7 +72,7 @@ test("a full study reports each action once without any design choice", async ({
     await done;
   };
   await page.goto("/?utm_source=private");
-  await page.getByRole("button", { name: /compare designs/ }).click();
+  await page.getByRole("button", { name: /find your taste/ }).click();
   await by(page, "How it works").click();
   await by(page, "Close").click();
   for (const name of ["Switch to full", "Switch to quick"]) {

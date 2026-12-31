@@ -46,29 +46,28 @@ main .entry p {
   right: 5%;
   --turn: 3deg;
 }
-.entry-collect > span:nth-child(1) {
-  width: 52%;
+.entry-mix img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.entry-mix > span:nth-child(1) {
+  width: 56%;
   left: 5%;
-  top: 9%;
+  top: 8%;
   --turn: -4deg;
 }
-.entry-collect > span:nth-child(2) {
-  width: 40%;
-  right: 4%;
-  top: 14%;
-  --turn: 5deg;
+.entry-mix > span:nth-child(2) {
+  width: 50%;
+  right: 5%;
+  top: 25%;
+  --turn: 4deg;
 }
-.entry-collect > span:nth-child(3) {
-  width: 41%;
-  left: 12%;
-  bottom: 6%;
-  --turn: 3deg;
-}
-.entry-collect > span:nth-child(4) {
-  width: 43%;
-  right: 6%;
-  bottom: 9%;
-  --turn: -5deg;
+.entry-mix > span:nth-child(3) {
+  width: 58%;
+  left: 15%;
+  bottom: 7%;
+  --turn: -2deg;
 }
 .entry-name {
   display: flex;
@@ -91,10 +90,11 @@ main .entry p {
 .entry-paths > a:hover {
   text-decoration: none;
 }
-.entry-studio {
-  margin: 26px 0 0;
+.entry-more {
+  margin: 22px 0 0;
 }
-.entry-studio a {
+.entry-more a,
+.entry-proof .entry-all {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -102,6 +102,33 @@ main .entry p {
   text-decoration: underline;
   text-decoration-color: var(--underline);
   text-underline-offset: 4px;
+}
+.entry-proof {
+  margin-top: 64px;
+}
+.entry-proof .compare {
+  margin-top: 18px;
+}
+.entry-proof dl {
+  margin: 14px 0 10px;
+}
+.entry-proof dl > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.entry-proof dt {
+  color: var(--muted);
+  font:
+    12px/1.6 ui-monospace,
+    "SF Mono",
+    Menlo,
+    monospace;
+}
+.entry-proof dd {
+  margin: 0;
 }
 @media (max-width: 680px) and (orientation: portrait) {
   .entry h1 {
@@ -111,6 +138,9 @@ main .entry p {
     grid-template-columns: 1fr;
     gap: 20px;
     margin-top: 18px;
+  }
+  .entry-proof dl > div {
+    grid-template-columns: 1fr;
   }
   /* Both paths stay on the first screen. */
   .entry-art {

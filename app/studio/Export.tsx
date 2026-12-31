@@ -1,17 +1,25 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { X } from "lucide-react";
+import {
+  agents,
+  everywhereCommand,
+  line,
+  projectCommand,
+  type Agent,
+  type AgentId,
+} from "../../lib/agents";
 import { download } from "../../lib/download";
 import { fileOf } from "../../lib/reference";
-import { studioFile, tokensCss, tokensJson } from "../../lib/studio-export";
+import {
+  skillFile,
+  studioFile,
+  tokensCss,
+  tokensJson,
+} from "../../lib/studio-export";
 import type { Profile } from "../../lib/studio";
 import { zip } from "../../lib/zip";
 
-const line =
-  "Before designing or changing any interface, read TASTE.md and use the variables in tokens.css.";
-const agents = [
-  ["CLAUDE.md", "Claude Code"],
-  ["AGENTS.md", "Codex and Cursor"],
-];
+const reach = { project: "this project", all: "all my projects" } as const;
 
 export function Export({ p, onClose }: { p: Profile; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -26,24 +34,49 @@ export function Export({ p, onClose }: { p: Profile; onClose: () => void }) {
   type Name = keyof typeof files;
   const [name, setName] = useState<Name>("TASTE.md");
   const [note, setNote] = useState("");
+  const [who, setWho] = useState<AgentId>("claude");
+  const [where, setWhere] = useState<keyof typeof reach>("project");
   useEffect(() => dialog.current?.showModal(), []);
   const pictures = p.board.filter((r) => r.image);
-  async function all() {
-    const out: [string, Uint8Array<ArrayBuffer>][] = Object.entries(files).map(
-      ([file, text]) => [file, new TextEncoder().encode(text)],
-    );
-    for (const r of pictures)
-      out.push([
-        `references/${fileOf(p.board, r)}`,
-        new Uint8Array(await r.image!.blob.arrayBuffer()),
-      ]);
-    const slug = p.name
+  const agent: Agent = agents[who];
+  const everywhere = where === "all" && !!agent.skills;
+  const slug =
+    p.name
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "");
-    download(`${slug || "taste"}-design.zip`, zip(out));
+      .replace(/^-|-$/g, "") || "taste";
+  const pack = `${slug}-${everywhere ? "skill" : "design"}.zip`;
+  async function all() {
+    const folder = everywhere ? "taste/" : "";
+    const out: [string, Uint8Array<ArrayBuffer>][] = Object.entries({
+      ...(everywhere ? { "SKILL.md": skillFile() } : {}),
+      ...files,
+    }).map(([file, text]) => [folder + file, new TextEncoder().encode(text)]);
+    for (const r of pictures)
+      out.push([
+        `${folder}references/${fileOf(p.board, r)}`,
+        new Uint8Array(await r.image!.blob.arrayBuffer()),
+      ]);
+    download(pack, zip(out));
     setNote("Downloaded.");
   }
+  const copy = (text: string, what: string, instead: string) =>
+    navigator.clipboard.writeText(text).then(
+      () => setNote(`${what} copied.`),
+      () => setNote(`Copying is blocked. ${instead}`),
+    );
+  const Copied = ({ text, what }: { text: string; what: string }) => (
+    <div className="st-copy">
+      <code>{text}</code>
+      <button
+        className="st-link"
+        aria-label={`Copy the ${what.toLowerCase()}`}
+        onClick={() => copy(text, what, "Select the text instead.")}
+      >
+        copy
+      </button>
+    </div>
+  );
   return (
     <dialog
       ref={dialog}
@@ -58,46 +91,94 @@ export function Export({ p, onClose }: { p: Profile; onClose: () => void }) {
       >
         <X />
       </button>
-      <h2 id="st-export-title">take it with you</h2>
-      <p>
-        Unzip this into the root of your project. TASTE.md says how it should
-        look and behave, and the other two hold the exact values.
-        {pictures.length > 0 &&
-          ` It includes ${pictures.length === 1 ? "your reference image" : `your ${pictures.length} reference images`}.`}
-      </p>
-      <div className="st-export-row">
-        <button className="st-primary" onClick={all}>
-          download everything
-        </button>
-        <span role="status">{note}</span>
-      </div>
-      <div className="st-agents">
-        <p>
-          Then tell your agent once. Add this line to{" "}
-          {agents.map(([file, who], i) => (
-            <span key={file}>
-              <code>{file}</code> for {who}
-              {i < agents.length - 1 ? ", " : ". "}
-            </span>
-          ))}
-          For anything else, start your request with it.
-        </p>
-        <div>
-          <code>{line}</code>
-          <button
-            className="st-link"
-            onClick={() =>
-              navigator.clipboard.writeText(line).then(
-                () => setNote("Line copied."),
-                () => setNote("Copying is blocked. Select the line instead."),
-              )
-            }
-          >
-            copy
+      <h2 id="st-export-title">hand it to your agent</h2>
+      <div className="st-tabs" role="group" aria-label="Your agent">
+        {(Object.keys(agents) as AgentId[]).map((id) => (
+          <button key={id} aria-pressed={id === who} onClick={() => setWho(id)}>
+            {agents[id].name}
           </button>
-        </div>
+        ))}
       </div>
-      <div className="st-tabs" role="group" aria-label="File to show">
+      {agent.skills && (
+        <div className="st-reach" role="group" aria-label="Where to use it">
+          <span>use it in</span>
+          {(Object.keys(reach) as (keyof typeof reach)[]).map((x) => (
+            <button
+              key={x}
+              aria-pressed={x === where}
+              onClick={() => setWhere(x)}
+            >
+              {reach[x]}
+            </button>
+          ))}
+        </div>
+      )}
+      <ol className="st-agents">
+        <li>
+          <div className="st-export-row">
+            <button className="st-primary" onClick={all}>
+              download {everywhere ? "the skill" : "everything"}
+            </button>
+            <span role="status">{note}</span>
+          </div>
+          {pictures.length > 0 && (
+            <p>
+              It includes{" "}
+              {pictures.length === 1
+                ? "your reference image"
+                : `your ${pictures.length} reference images`}
+              .
+            </p>
+          )}
+        </li>
+        {everywhere ? (
+          <>
+            <li>
+              <p>
+                Unzip it into <code>{agent.skills}</code>. On a Mac or Linux,
+                paste this in a terminal:
+              </p>
+              <Copied
+                text={everywhereCommand(pack, agent.skills!)}
+                what="Command"
+              />
+            </li>
+            <li>
+              <p>
+                Ask for a page in any project. {agent.name} reads your taste
+                when the work is visual, or when you type{" "}
+                <code>{agent.call}</code>. A project with its own TASTE.md keeps
+                it.
+                {who !== "claude" &&
+                  " Codex and Cursor share this folder, so do it once for both."}
+              </p>
+            </li>
+          </>
+        ) : agent.file ? (
+          <li>
+            <p>
+              On a Mac or Linux, paste this in a terminal in your project’s
+              folder:
+            </p>
+            <Copied text={projectCommand(pack, agent.file)} what="Command" />
+            <p className="st-or">
+              Or unzip it there yourself and add this line to{" "}
+              <code>{agent.file}</code>:
+            </p>
+            <Copied text={line} what="Line" />
+          </li>
+        ) : (
+          <li>
+            <p>
+              Unzip it into the root of your project and start your request with
+              this line. If your agent can’t read files, attach TASTE.md and
+              tokens.css.
+            </p>
+            <Copied text={line} what="Line" />
+          </li>
+        )}
+      </ol>
+      <div className="st-tabs st-files" role="group" aria-label="File to show">
         {(Object.keys(files) as Name[]).map((f) => (
           <button
             key={f}
@@ -117,12 +198,7 @@ export function Export({ p, onClose }: { p: Profile; onClose: () => void }) {
       <div className="st-export-row">
         <button
           className="st-link"
-          onClick={() =>
-            navigator.clipboard.writeText(files[name]).then(
-              () => setNote(`${name} copied.`),
-              () => setNote("Copying is blocked. Download it instead."),
-            )
-          }
+          onClick={() => copy(files[name], name, "Download it instead.")}
         >
           copy {name}
         </button>

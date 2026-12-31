@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LOW LIGHT — Short film festival, Porto, 9–10 October</title>
+    <meta
+      name="description"
+      content="Two nights of short films in an old tram depot in Porto. 9 and 10 October. Day ticket 12 €, both days 20 €."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --pink: #ff5fa8;
+        --pink-lt: #ffa3cf;
+        --green: #0c4a34;
+        --ink: #000;
+        --paper: #fff0f7;
+        --b: 4px;
+        --sh: 6px 6px 0 var(--ink);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--pink);
+        color: var(--ink);
+        font-family: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+        font-size: 16px;
+        line-height: 1.5;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      .display {
+        font-family: Anton, Impact, "Arial Narrow", sans-serif;
+        font-weight: 400;
+        text-transform: uppercase;
+        line-height: 0.88;
+        letter-spacing: 0.005em;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 4px solid var(--green);
+        outline-offset: 3px;
+        background: var(--paper);
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* buttons */
+      .btn {
+        display: inline-block;
+        font:
+          700 1rem "Space Mono",
+          monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+        color: var(--paper);
+        background: var(--green);
+        border: var(--b) solid var(--ink);
+        box-shadow: var(--sh);
+        padding: 14px 22px;
+        cursor: pointer;
+        transition:
+          transform 0.08s,
+          box-shadow 0.08s;
+      }
+      .btn:hover {
+        transform: translate(3px, 3px);
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+      .btn:active {
+        transform: translate(6px, 6px);
+        box-shadow: 0 0 0 var(--ink);
+      }
+      .btn.alt {
+        background: var(--paper);
+        color: var(--ink);
+      }
+
+      /* top bar */
+      .bar {
+        background: var(--ink);
+        color: var(--pink);
+        border-bottom: var(--b) solid var(--ink);
+      }
+      .bar .wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+      .bar b {
+        font-family: Anton, Impact, sans-serif;
+        font-weight: 400;
+        letter-spacing: 0.06em;
+        font-size: 1.25rem;
+        text-transform: uppercase;
+      }
+      .bar a {
+        font-weight: 700;
+        text-transform: uppercase;
+        text-decoration: none;
+        background: var(--pink);
+        color: var(--ink);
+        padding: 4px 12px;
+        border: 3px solid var(--pink);
+        font-size: 0.9rem;
+      }
+      .bar a:hover {
+        background: var(--ink);
+        color: var(--pink);
+      }
+
+      /* hero */
+      .hero {
+        padding: 40px 0 56px;
+        position: relative;
+      }
+      .hero .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+      .tag {
+        display: inline-block;
+        background: var(--paper);
+        border: 3px solid var(--ink);
+        box-shadow: 4px 4px 0 var(--ink);
+        padding: 4px 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+      }
+      .tag.g {
+        background: var(--green);
+        color: var(--paper);
+      }
+      h1 {
+        font-size: clamp(5.2rem, 27vw, 17rem);
+        color: var(--green);
+        text-shadow: 6px 6px 0 var(--ink);
+        -webkit-text-stroke: 3px var(--ink);
+        paint-order: stroke fill;
+        overflow-wrap: anywhere;
+      }
+      h1 span {
+        display: block;
+      }
+      h1 .l2 {
+        margin-left: 0.12em;
+      }
+      .hero p.lede {
+        font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+        font-weight: 700;
+        max-width: 34em;
+        margin: 28px 0 28px;
+        background: var(--paper);
+        border: var(--b) solid var(--ink);
+        box-shadow: var(--sh);
+        padding: 18px 20px;
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+      .tram {
+        display: block;
+        width: min(100%, 560px);
+        height: auto;
+        margin-top: 44px;
+      }
+      @media (min-width: 900px) {
+        .hero .wrap {
+          position: relative;
+        }
+        .tram {
+          position: absolute;
+          right: 20px;
+          bottom: 0;
+          margin: 0;
+          width: min(46%, 520px);
+        }
+      }
+
+      /* marquee */
+      .marq {
+        background: var(--ink);
+        color: var(--pink);
+        border-block: var(--b) solid var(--ink);
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .marq div {
+        display: inline-block;
+        padding: 10px 0;
+        animation: m 28s linear infinite;
+        font-family: Anton, Impact, sans-serif;
+        text-transform: uppercase;
+        font-size: 1.6rem;
+        letter-spacing: 0.05em;
+      }
+      .marq span {
+        margin: 0 18px;
+      }
+      .marq i {
+        color: var(--paper);
+        font-style: normal;
+      }
+      @keyframes m {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      section {
+        padding: 64px 0;
+      }
+      h2 {
+        font-size: clamp(3.6rem, 15vw, 9rem);
+        margin-bottom: 28px;
+        overflow-wrap: anywhere;
+      }
+      h2 em {
+        font-style: normal;
+        color: var(--green);
+        -webkit-text-stroke: 2px var(--ink);
+        paint-order: stroke fill;
+        text-shadow: 5px 5px 0 var(--ink);
+      }
+
+      /* about */
+      .about .grid {
+        display: grid;
+        gap: 28px;
+        grid-template-columns: 1fr;
+      }
+      .card {
+        background: var(--paper);
+        border: var(--b) solid var(--ink);
+        box-shadow: var(--sh);
+        padding: 22px;
+      }
+      .card.dark {
+        background: var(--green);
+        color: var(--paper);
+      }
+      .card p + p {
+        margin-top: 12px;
+      }
+      .facts {
+        list-style: none;
+        display: grid;
+        gap: 12px;
+      }
+      .facts li {
+        display: flex;
+        gap: 12px;
+        align-items: baseline;
+        border-bottom: 3px dashed currentColor;
+        padding-bottom: 10px;
+      }
+      .facts li:last-child {
+        border: 0;
+        padding: 0;
+      }
+      .facts b {
+        font-family: Anton, Impact, sans-serif;
+        font-weight: 400;
+        font-size: 2.4rem;
+        line-height: 1;
+        min-width: 2.3em;
+      }
+      @media (min-width: 900px) {
+        .about .grid {
+          grid-template-columns: 1.3fr 1fr;
+        }
+      }
+
+      /* program */
+      .program {
+        background: var(--paper);
+        border-block: var(--b) solid var(--ink);
+      }
+      .tabs {
+        display: flex;
+        gap: 0;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+      }
+      .tab {
+        flex: 1 1 220px;
+        text-align: left;
+        cursor: pointer;
+        font-family: Anton, Impact, sans-serif;
+        text-transform: uppercase;
+        font-size: clamp(1.8rem, 6vw, 3rem);
+        line-height: 1;
+        padding: 16px 18px;
+        background: var(--pink);
+        color: var(--ink);
+        border: var(--b) solid var(--ink);
+        margin: 0 -2px -2px 0;
+      }
+      .tab small {
+        display: block;
+        font:
+          700 0.85rem "Space Mono",
+          monospace;
+        letter-spacing: 0.04em;
+        margin-top: 6px;
+      }
+      .tab[aria-selected="true"] {
+        background: var(--green);
+        color: var(--paper);
+        box-shadow: var(--sh);
+        position: relative;
+        z-index: 1;
+      }
+      .tab:hover:not([aria-selected="true"]) {
+        background: var(--pink-lt);
+      }
+      .js .panel[hidden] {
+        display: none;
+      }
+      .panel h3 {
+        font-size: clamp(2.4rem, 9vw, 4.5rem);
+        margin-bottom: 22px;
+      }
+      .nojs-only {
+        display: none;
+      }
+      html:not(.js) .nojs-only {
+        display: block;
+      }
+      html:not(.js) .tabs {
+        display: none;
+      }
+      .films {
+        list-style: none;
+        display: grid;
+        gap: 20px;
+      }
+      .film {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0;
+        background: var(--pink);
+        border: var(--b) solid var(--ink);
+        box-shadow: var(--sh);
+      }
+      .film .time {
+        background: var(--ink);
+        color: var(--pink);
+        font-family: Anton, Impact, sans-serif;
+        font-size: clamp(2rem, 8vw, 3.6rem);
+        line-height: 1;
+        padding: 16px 16px;
+        display: flex;
+        align-items: center;
+      }
+      .film .name {
+        font-family: Anton, Impact, sans-serif;
+        text-transform: uppercase;
+        line-height: 0.95;
+        font-size: clamp(2rem, 8vw, 3.8rem);
+        padding: 16px 18px;
+        overflow-wrap: anywhere;
+        display: flex;
+        align-items: center;
+      }
+      .film .no {
+        display: none;
+      }
+      @media (min-width: 700px) {
+        .film {
+          grid-template-columns: 220px 1fr 90px;
+        }
+        .film .no {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-left: var(--b) solid var(--ink);
+          font-family: Anton, Impact, sans-serif;
+          font-size: 2.6rem;
+          background: var(--paper);
+        }
+      }
+      .note {
+        margin-top: 26px;
+        font-weight: 700;
+      }
+
+      /* tickets */
+      .tickets .opts {
+        display: grid;
+        gap: 26px;
+        grid-template-columns: 1fr;
+      }
+      .opt {
+        position: relative;
+        text-align: left;
+        cursor: pointer;
+        color: var(--ink);
+        font: inherit;
+        background: var(--paper);
+        border: var(--b) solid var(--ink);
+        box-shadow: var(--sh);
+        padding: 22px 22px 24px;
+        transition:
+          transform 0.08s,
+          box-shadow 0.08s;
+      }
+      .opt:hover {
+        transform: translate(3px, 3px);
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+      .opt .n {
+        font-family: Anton, Impact, sans-serif;
+        text-transform: uppercase;
+        font-size: 2.2rem;
+        line-height: 1;
+        display: block;
+      }
+      .opt .p {
+        font-family: Anton, Impact, sans-serif;
+        font-size: clamp(5rem, 20vw, 8rem);
+        line-height: 0.95;
+        display: block;
+        color: var(--green);
+        -webkit-text-stroke: 2px var(--ink);
+        paint-order: stroke fill;
+      }
+      .opt .d {
+        display: block;
+        font-weight: 700;
+      }
+      .opt[aria-checked="true"] {
+        background: var(--green);
+        color: var(--paper);
+      }
+      .opt[aria-checked="true"] .p {
+        color: var(--pink);
+      }
+      .opt[aria-checked="true"]::after {
+        content: "PICKED";
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        background: var(--pink);
+        color: var(--ink);
+        border: var(--b) solid var(--ink);
+        font-weight: 700;
+        padding: 2px 10px;
+        font-size: 0.85rem;
+      }
+      .best {
+        position: absolute;
+        top: -18px;
+        left: 16px;
+        background: var(--pink);
+        border: 3px solid var(--ink);
+        padding: 0 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        transform: rotate(-3deg);
+      }
+      @media (min-width: 800px) {
+        .tickets .opts {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      .checkout {
+        margin-top: 40px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--ink);
+        color: var(--paper);
+        border: var(--b) solid var(--ink);
+        box-shadow: var(--sh);
+        padding: 20px;
+      }
+      .checkout output {
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+      .checkout output b {
+        color: var(--pink);
+      }
+      .checkout .btn {
+        background: var(--pink);
+        color: var(--ink);
+        border-color: var(--paper);
+      }
+
+      /* find */
+      .find .grid {
+        display: grid;
+        gap: 28px;
+        grid-template-columns: 1fr;
+      }
+      .map {
+        width: 100%;
+        height: auto;
+        display: block;
+        border: var(--b) solid var(--ink);
+        box-shadow: var(--sh);
+        background: var(--paper);
+      }
+      @media (min-width: 900px) {
+        .find .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      footer {
+        background: var(--ink);
+        color: var(--pink);
+        padding: 40px 0;
+        border-top: var(--b) solid var(--ink);
+      }
+      footer .big {
+        font-family: Anton, Impact, sans-serif;
+        text-transform: uppercase;
+        font-size: clamp(3rem, 13vw, 8rem);
+        line-height: 0.9;
+        overflow-wrap: anywhere;
+      }
+      footer p {
+        margin-top: 14px;
+        color: var(--paper);
+        font-size: 0.9rem;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .marq div {
+          animation: none;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+        .btn,
+        .opt {
+          transition: none;
+        }
+      }
+      @media (max-width: 480px) {
+        .wrap {
+          padding: 0 16px;
+        }
+        .film .time {
+          padding: 12px;
+        }
+        .film .name {
+          padding: 12px;
+        }
+        .btn {
+          width: 100%;
+          text-align: center;
+        }
+        .card {
+          padding: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="wrap">
+        <b>Low Light</b>
+        <a href="#tickets">Tickets</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" style="padding-top: 40px">
+        <div class="wrap">
+          <div class="meta">
+            <span class="tag g">9 + 10 Oct</span>
+            <span class="tag">Porto</span>
+            <span class="tag">6 short films</span>
+          </div>
+          <h1><span>Low</span><span class="l2">Light</span></h1>
+          <p class="lede">
+            Two nights. Six short films. One old tram depot with the lights
+            turned down. Come sit on the cold floor and watch something real.
+          </p>
+          <div class="cta">
+            <a class="btn" href="#tickets">Get tickets</a>
+            <a class="btn alt" href="#program">See the program</a>
+          </div>
+
+          <svg
+            class="tram"
+            viewBox="0 0 520 260"
+            role="img"
+            aria-label="Drawing of an old tram glowing in a dark depot"
+          >
+            <rect x="0" y="200" width="520" height="14" fill="#000" />
+            <rect x="0" y="214" width="520" height="6" fill="#0c4a34" />
+            <!-- light beam -->
+            <polygon
+              points="40,110 -20,170 -20,60"
+              fill="#fff0f7"
+              opacity=".55"
+            />
+            <!-- body -->
+            <rect
+              x="40"
+              y="50"
+              width="440"
+              height="130"
+              fill="#0c4a34"
+              stroke="#000"
+              stroke-width="6"
+            />
+            <rect x="40" y="50" width="440" height="22" fill="#000" />
+            <!-- pole -->
+            <line
+              x1="300"
+              y1="50"
+              x2="360"
+              y2="10"
+              stroke="#000"
+              stroke-width="6"
+            />
+            <line
+              x1="320"
+              y1="10"
+              x2="420"
+              y2="10"
+              stroke="#000"
+              stroke-width="6"
+            />
+            <!-- windows -->
+            <g fill="#fff0f7" stroke="#000" stroke-width="5">
+              <rect x="64" y="88" width="64" height="48" />
+              <rect x="144" y="88" width="64" height="48" />
+              <rect x="224" y="88" width="64" height="48" />
+              <rect x="304" y="88" width="64" height="48" />
+              <rect x="384" y="88" width="64" height="48" />
+            </g>
+            <g fill="#ff5fa8" stroke="#000" stroke-width="5">
+              <rect x="224" y="88" width="64" height="48" />
+            </g>
+            <text
+              x="260"
+              y="62"
+              text-anchor="middle"
+              font-family="Anton,Impact,sans-serif"
+              font-size="18"
+              fill="#ff5fa8"
+              letter-spacing="3"
+            >
+              LOW LIGHT · 9–10 OCT
+            </text>
+            <!-- stripe -->
+            <rect
+              x="40"
+              y="150"
+              width="440"
+              height="12"
+              fill="#ff5fa8"
+              stroke="#000"
+              stroke-width="4"
+            />
+            <!-- wheels -->
+            <g fill="#000">
+              <circle cx="120" cy="192" r="18" />
+              <circle cx="200" cy="192" r="18" />
+              <circle cx="340" cy="192" r="18" />
+              <circle cx="420" cy="192" r="18" />
+            </g>
+            <g fill="#ff5fa8">
+              <circle cx="120" cy="192" r="6" />
+              <circle cx="200" cy="192" r="6" />
+              <circle cx="340" cy="192" r="6" />
+              <circle cx="420" cy="192" r="6" />
+            </g>
+            <!-- headlight -->
+            <circle
+              cx="40"
+              cy="112"
+              r="10"
+              fill="#fff0f7"
+              stroke="#000"
+              stroke-width="4"
+            />
+          </svg>
+        </div>
+      </section>
+
+      <div class="marq" aria-hidden="true">
+        <div>
+          <span>Friday 9 Oct</span><i>■</i><span>Saturday 10 Oct</span><i>■</i
+          ><span>Old tram depot</span><i>■</i><span>Porto</span><i>■</i
+          ><span>Lights down</span><i>■</i> <span>Friday 9 Oct</span><i>■</i
+          ><span>Saturday 10 Oct</span><i>■</i><span>Old tram depot</span
+          ><i>■</i><span>Porto</span><i>■</i><span>Lights down</span><i>■</i>
+        </div>
+      </div>
+
+      <section class="about" id="about">
+        <div class="wrap">
+          <h2>Watch it <em>dark</em></h2>
+          <div class="grid">
+            <div class="card">
+              <p>
+                <b>Low Light</b> is a festival of short films, shown in a Porto
+                tram depot that stopped running trams a long time ago. Concrete,
+                steel, echo. No red carpet.
+              </p>
+              <p>
+                Each night, three films, back to back. The room goes dark, the
+                screen does the rest. Short films are where people take risks,
+                and we think you should see them big and loud, with strangers.
+              </p>
+            </div>
+            <div class="card dark">
+              <ul class="facts">
+                <li><b>2</b><span>nights, 9 and 10 October</span></li>
+                <li><b>6</b><span>short films, three per night</span></li>
+                <li><b>1</b><span>depot, zero velvet seats</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="program" id="program">
+        <div class="wrap">
+          <h2>The <em>program</em></h2>
+
+          <div class="tabs" role="tablist" aria-label="Choose a day">
+            <button
+              class="tab"
+              role="tab"
+              id="tab-fri"
+              aria-controls="panel-fri"
+              aria-selected="true"
+            >
+              Friday<small>9 October · 3 films</small>
+            </button>
+            <button
+              class="tab"
+              role="tab"
+              id="tab-sat"
+              aria-controls="panel-sat"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              Saturday<small>10 October · 3 films</small>
+            </button>
+          </div>
+
+          <div
+            class="panel"
+            role="tabpanel"
+            id="panel-fri"
+            aria-labelledby="tab-fri"
+          >
+            <h3 class="nojs-only">Friday 9 October</h3>
+            <ol class="films">
+              <li class="film">
+                <span class="time">19:00</span
+                ><span class="name">The Salt Road</span
+                ><span class="no">01</span>
+              </li>
+              <li class="film">
+                <span class="time">20:30</span
+                ><span class="name">Night Bus</span><span class="no">02</span>
+              </li>
+              <li class="film">
+                <span class="time">22:00</span
+                ><span class="name">Paper Boats</span><span class="no">03</span>
+              </li>
+            </ol>
+          </div>
+
+          <div
+            class="panel"
+            role="tabpanel"
+            id="panel-sat"
+            aria-labelledby="tab-sat"
+            style="margin-top: 40px"
+          >
+            <h3 class="nojs-only">Saturday 10 October</h3>
+            <ol class="films">
+              <li class="film">
+                <span class="time">18:00</span
+                ><span class="name">Second Floor</span
+                ><span class="no">01</span>
+              </li>
+              <li class="film">
+                <span class="time">19:30</span><span class="name">Moth</span
+                ><span class="no">02</span>
+              </li>
+              <li class="film">
+                <span class="time">21:00</span
+                ><span class="name">The Long Rehearsal</span
+                ><span class="no">03</span>
+              </li>
+            </ol>
+          </div>
+
+          <p class="note">
+            Can't pick? Both days is 20 € instead of 24 €.
+            <a href="#tickets"><b>Tickets ↓</b></a>
+          </p>
+        </div>
+      </section>
+
+      <section class="tickets" id="tickets">
+        <div class="wrap">
+          <h2>Get in <em>now</em></h2>
+          <div class="opts" role="radiogroup" aria-label="Choose a ticket">
+            <button
+              class="opt"
+              role="radio"
+              aria-checked="false"
+              data-name="Friday day ticket"
+              data-price="12"
+            >
+              <span class="n">Friday</span><span class="p">12€</span
+              ><span class="d">9 Oct · 3 films</span>
+            </button>
+            <button
+              class="opt"
+              role="radio"
+              aria-checked="true"
+              data-name="Both days"
+              data-price="20"
+            >
+              <span class="best">Best deal</span>
+              <span class="n">Both days</span><span class="p">20€</span
+              ><span class="d">9 + 10 Oct · 6 films</span>
+            </button>
+            <button
+              class="opt"
+              role="radio"
+              aria-checked="false"
+              data-name="Saturday day ticket"
+              data-price="12"
+            >
+              <span class="n">Saturday</span><span class="p">12€</span
+              ><span class="d">10 Oct · 3 films</span>
+            </button>
+          </div>
+          <div class="checkout">
+            <output id="sum" aria-live="polite"
+              >Picked: <b>Both days</b> — <b>20 €</b></output
+            >
+            <!-- Replace this mailto with your real ticket shop URL -->
+            <a
+              class="btn"
+              id="buy"
+              href="mailto:tickets@lowlight.example?subject=Tickets%20Low%20Light%20-%20Both%20days"
+              >Buy tickets →</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="find" id="find" style="padding-top: 0">
+        <div class="wrap">
+          <h2>The <em>depot</em></h2>
+          <div class="grid">
+            <div class="card">
+              <p><b>Where:</b> an old tram depot, Porto, Portugal.</p>
+              <p>
+                <b>When:</b> Friday 9 and Saturday 10 October. First film at
+                19:00 on Friday, 18:00 on Saturday.
+              </p>
+              <p><b>Bring:</b> a jacket. Old depots are drafty after dark.</p>
+            </div>
+            <svg
+              class="map"
+              viewBox="0 0 400 260"
+              role="img"
+              aria-label="Sketch of the depot floor: three tram tracks leading to a screen"
+            >
+              <rect width="400" height="260" fill="#fff0f7" />
+              <rect
+                x="20"
+                y="20"
+                width="360"
+                height="220"
+                fill="none"
+                stroke="#000"
+                stroke-width="6"
+              />
+              <rect
+                x="120"
+                y="30"
+                width="160"
+                height="22"
+                fill="#0c4a34"
+                stroke="#000"
+                stroke-width="4"
+              />
+              <text
+                x="200"
+                y="47"
+                text-anchor="middle"
+                font-family="Anton,Impact,sans-serif"
+                fill="#ff5fa8"
+                font-size="16"
+                letter-spacing="3"
+              >
+                SCREEN
+              </text>
+              <g stroke="#000" stroke-width="5">
+                <line x1="110" y1="70" x2="90" y2="240" />
+                <line x1="130" y1="70" x2="115" y2="240" />
+                <line x1="190" y1="70" x2="190" y2="240" />
+                <line x1="210" y1="70" x2="210" y2="240" />
+                <line x1="270" y1="70" x2="285" y2="240" />
+                <line x1="290" y1="70" x2="310" y2="240" />
+              </g>
+              <g fill="#ff5fa8" stroke="#000" stroke-width="3">
+                <rect x="140" y="110" width="40" height="14" />
+                <rect x="220" y="110" width="40" height="14" />
+                <rect x="150" y="150" width="40" height="14" />
+                <rect x="215" y="150" width="40" height="14" />
+                <rect x="130" y="190" width="40" height="14" />
+                <rect x="230" y="190" width="40" height="14" />
+              </g>
+              <text
+                x="200"
+                y="256"
+                text-anchor="middle"
+                font-family="Space Mono,monospace"
+                font-weight="700"
+                font-size="11"
+                fill="#000"
+                transform="translate(0,-4)"
+              >
+                SIT ON THE TRACKS
+              </text>
+            </svg>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="big">Low Light</div>
+        <p>
+          Short films · Old tram depot · Porto · 9–10 October ·
+          <a href="#tickets">Tickets</a>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        document.documentElement.classList.add("js");
+
+        /* day tabs */
+        var tabs = [].slice.call(document.querySelectorAll(".tab"));
+        function show(tab, focus) {
+          tabs.forEach(function (t) {
+            var on = t === tab,
+              p = document.getElementById(t.getAttribute("aria-controls"));
+            t.setAttribute("aria-selected", on);
+            t.tabIndex = on ? 0 : -1;
+            p.hidden = !on;
+          });
+          if (focus) tab.focus();
+        }
+        tabs.forEach(function (t, i) {
+          t.addEventListener("click", function () {
+            show(t);
+          });
+          t.addEventListener("keydown", function (e) {
+            var n = null;
+            if (e.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+            if (e.key === "ArrowLeft")
+              n = tabs[(i - 1 + tabs.length) % tabs.length];
+            if (e.key === "Home") n = tabs[0];
+            if (e.key === "End") n = tabs[tabs.length - 1];
+            if (n) {
+              e.preventDefault();
+              show(n, true);
+            }
+          });
+        });
+        document.getElementById("panel-sat").style.marginTop = "0";
+        show(tabs[0]);
+
+        /* day from URL hash: #saturday */
+        if (location.hash === "#saturday") show(tabs[1]);
+
+        /* ticket picker */
+        var opts = [].slice.call(document.querySelectorAll(".opt"));
+        var sum = document.getElementById("sum"),
+          buy = document.getElementById("buy");
+        function pick(o) {
+          opts.forEach(function (x) {
+            x.setAttribute("aria-checked", x === o);
+            x.tabIndex = x === o ? 0 : -1;
+          });
+          var name = o.dataset.name,
+            price = o.dataset.price;
+          sum.innerHTML = "Picked: <b></b> — <b></b>";
+          sum.children[0].textContent = name;
+          sum.children[1].textContent = price + " €";
+          buy.href =
+            "mailto:tickets@lowlight.example?subject=" +
+            encodeURIComponent("Tickets Low Light - " + name);
+        }
+        opts.forEach(function (o, i) {
+          o.addEventListener("click", function () {
+            pick(o);
+          });
+          o.addEventListener("keydown", function (e) {
+            var d =
+              e.key === "ArrowRight" || e.key === "ArrowDown"
+                ? 1
+                : e.key === "ArrowLeft" || e.key === "ArrowUp"
+                  ? -1
+                  : 0;
+            if (d) {
+              e.preventDefault();
+              var n = opts[(i + d + opts.length) % opts.length];
+              pick(n);
+              n.focus();
+            }
+          });
+        });
+        pick(opts[1]);
+      })();
+    </script>
+  </body>
+</html>

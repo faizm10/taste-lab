@@ -25,6 +25,8 @@ export function Links() {
           <span aria-hidden>/</span>
           <a href="/studio">studio</a>
           <span aria-hidden>/</span>
+          <a href="/showcase">showcase</a>
+          <span aria-hidden>/</span>
           <a href="/about">about</a>
           <span aria-hidden>/</span>
         </>

@@ -108,6 +108,13 @@ body:has(> .st) {
   text-underline-offset: 4px;
   text-decoration-color: var(--underline);
 }
+/* Hidden labels are placed absolutely. Without this they escape and widen the document. */
+.st-left,
+.st-right,
+.st-canvas,
+.st-strip-pages {
+  position: relative;
+}
 .st-left,
 .st-right {
   overflow-y: auto;
@@ -137,7 +144,7 @@ body:has(> .st) {
 .st-stage {
   grid-area: stage;
   display: grid;
-  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr);
   position: relative;
   min-width: 0;
   margin: 0;
@@ -176,7 +183,49 @@ body:has(> .st) {
   border-radius: 50%;
   background: currentColor;
 }
+.st-guide {
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 20px;
+  margin: 8px 18px 0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: var(--raised);
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+.st .st-guide p {
+  flex: 1 1 300px;
+  margin: 0;
+  color: var(--muted);
+  font: inherit;
+  text-transform: none;
+}
+.st-guide b {
+  color: var(--ink);
+  font-weight: 550;
+}
+.st-guide p span {
+  margin-right: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.st-guide div {
+  display: flex;
+  gap: 16px;
+}
+.st .st-guide button {
+  color: var(--muted);
+}
+.st .st-guide button:first-child {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-underline-offset: 4px;
+}
 .st-canvas {
+  grid-row: 3;
   overflow: auto;
   overscroll-behavior: contain;
   padding: 14px 18px 40px;
@@ -247,6 +296,7 @@ body:has(> .st) {
 }
 .st .st-trying button {
   min-height: 0;
+  white-space: nowrap;
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -310,6 +360,7 @@ body:has(> .st) {
 
 /* Every page, small, in the current design */
 .st-dock {
+  grid-row: 4;
   display: grid;
   grid-template-columns: 136px minmax(0, 1fr);
   border-top: 1px solid var(--line);
@@ -741,7 +792,8 @@ body:has(> .st) {
   flex: 1;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 0 12px;
   min-width: 0;
 }
 .st-shift > span {
@@ -750,7 +802,6 @@ body:has(> .st) {
 .st-shift small {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   flex-wrap: wrap;
   gap: 0 6px;
   text-align: right;
@@ -791,6 +842,13 @@ body:has(> .st) {
   height: 15px;
   margin: 0;
   accent-color: var(--ink);
+}
+.st-tip .st-pick {
+  align-items: flex-start;
+  padding: 4px 0;
+}
+.st-tip .st-pick input {
+  margin-top: 2px;
 }
 .st-motion {
   width: 34px;
@@ -1639,6 +1697,10 @@ body:has(> .st) {
   .st-note {
     bottom: 78px;
   }
+  /* Little of the page is left here, so the walkthrough waits while something is tried. */
+  .st:has(.st-trying) .st-guide {
+    display: none;
+  }
   .st-dock {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1709,6 +1771,19 @@ body:has(> .st) {
   }
 }
 @media (max-width: 560px) {
+  .st-tools {
+    gap: 0 8px;
+    padding: 0 12px;
+  }
+  .st-tools .st-tabs {
+    gap: 11px;
+  }
+  .st-tools .st-view {
+    gap: 2px;
+  }
+  .st-tools .st-size.is-tablet {
+    display: none;
+  }
   .st-home span,
   .st-bar .theme {
     display: none;
@@ -1760,27 +1835,56 @@ body:has(> .st) {
 .st-keys .st-pick {
   margin-top: 16px;
 }
+.st-reach {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  align-items: center;
+  margin-top: 10px;
+  color: var(--muted);
+  font: 500 var(--small)/1.5 var(--label);
+}
+.st-reach button {
+  min-height: 34px;
+}
+.st-reach button[aria-pressed="true"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
 .st-agents {
-  margin-top: 16px;
-  padding: 12px 14px;
-  border-radius: 4px;
-  background: var(--panel);
+  display: grid;
+  gap: 14px;
+  margin: 12px 0 0;
+  padding: 0 0 0 20px;
+}
+.st-agents li::marker {
+  color: var(--muted);
+  font: 500 var(--small)/1.5 var(--label);
 }
 .st-export .st-agents p {
-  margin: 0 0 8px;
+  margin: 0;
 }
-.st-agents > div {
+.st-export .st-agents .st-or {
+  margin-top: 12px;
+}
+.st-copy {
   display: flex;
   align-items: center;
   gap: 14px;
+  margin-top: 6px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: var(--panel);
 }
 .st-agents code {
   font:
     12px/1.5 "JetBrains Mono Variable",
     monospace;
 }
-.st-agents > div code {
+.st-copy code {
   flex: 1;
+  overflow-wrap: anywhere;
 }
 .st-export .circle {
   width: 40px;

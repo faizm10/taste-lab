@@ -1,0 +1,931 @@
+{
+ "briefs": {
+  "clinic": {
+   "title": "Physiotherapy clinic",
+   "industry": "Health",
+   "text": "Build a one-page website for Alder Physio, a two-person physiotherapy clinic at 14 Quay Street, Galway. Mara Quinn treats sports injuries and Tom Hale treats backs and necks. A first visit takes 50 minutes and costs 65 euros. Follow-ups take 30 minutes and cost 48 euros. They are open Monday to Friday, 8:00 to 18:30. Many visitors are in pain and want to know whether the clinic can help and how to book. Include a short booking request form that asks for a name, an email address and what hurts."
+  },
+  "festival": {
+   "title": "Short film festival",
+   "industry": "Arts and events",
+   "text": "Build the website for Low Light, a two-day festival of short films in an old tram depot in Porto on 9 and 10 October. Friday has The Salt Road at 19:00, Night Bus at 20:30 and Paper Boats at 22:00. Saturday has Second Floor at 18:00, Moth at 19:30 and The Long Rehearsal at 21:00. A day ticket is 12 euros and both days are 20 euros. The page should make someone want to come, let them switch between the two days of the program, and lead to tickets."
+  },
+  "logs": {
+   "title": "Developer tool",
+   "industry": "Software",
+   "text": "Build a landing page for Tailspin, a command line tool that searches log files on your own computer. It installs with `brew install tailspin`, searches ten gigabytes in about four seconds, never uploads anything, and is free and open source under the MIT license. Readers are backend engineers who will decide in under a minute. Show what using it looks like, with a command and some sample output. Let people copy the install command."
+  },
+  "shop": {
+   "title": "Product page",
+   "industry": "Retail",
+   "text": "Build a product page for the Harbour Mug, sold by Fenwick Pottery. It is stoneware, holds 350 millilitres, is safe in the dishwasher and costs 28 euros. It comes in three glazes: Slate, Oat and Kelp. Each mug is thrown by hand, so sizes vary slightly. Orders ship in 3 days. People need to choose a glaze and a quantity and add it to the basket. Suggest three other pieces: a pouring bowl for 42 euros, a bud vase for 24 euros and an espresso cup for 19 euros."
+  },
+  "foodbank": {
+   "title": "Food bank dashboard",
+   "industry": "Non-profit operations",
+   "text": "Build a dashboard for the shift lead at a food bank warehouse. Today 214 parcels are packed out of a target of 320. Yesterday at this time it was 188. Four items are running low: pasta with 40 left, tinned tomatoes with 65, baby formula with 12 and rice with 80. Three vans go out today: Northside at 11:00, Harbour at 13:30 and Eastgate at 15:00, and Harbour has no driver yet. Nine volunteers are signed in and two more are due at noon. The lead looks at it from across the room and then again on a phone, and must see at once what needs attention."
+  },
+  "article": {
+   "title": "Magazine feature",
+   "industry": "Publishing",
+   "text": "Build the page for a long magazine article called The Sound Under the Ice, by Ines Moreau, in a science magazine called Substrate. It is about a team that lowered microphones through two metres of Antarctic ice and heard seals that sound like synthesizers. It takes 11 minutes to read. Write the opening five paragraphs, one pull quote, one short factual box about how ice carries sound, and links to three related articles. It should be comfortable to read for a long time."
+  }
+ },
+ "profiles": {
+  "cold-press": {
+   "name": "Cold press",
+   "sentence": "Make it look like a well-printed newspaper: serif headings, a cool pale blue-gray background, dark ink, one brick red accent, thin lines, square corners and no shadows.",
+   "colors": [
+    "#e6ecf0",
+    "#14202b",
+    "#a8321c",
+    "#4d6a7c"
+   ]
+  },
+  "night-shift": {
+   "name": "Night shift",
+   "sentence": "Make it dark and technical: warm black background, wide bold headings, monospaced labels, an amber accent, thin lines around everything and outlined buttons.",
+   "colors": [
+    "#14110d",
+    "#f3ead9",
+    "#ffb02e",
+    "#5fc9b8"
+   ]
+  },
+  "loud-market": {
+   "name": "Loud market",
+   "sentence": "Make it loud and raw: pink background, huge condensed uppercase headings, monospaced text, thick black outlines with hard shadows, and a dark green accent.",
+   "colors": [
+    "#ffc9de",
+    "#17110f",
+    "#0b5b38",
+    "#ffd23f"
+   ]
+  },
+  "soft-ground": {
+   "name": "Soft ground",
+   "sentence": "Make it warm and friendly: sage green background, chunky rounded serif headings, clay red accent, very round shapes, pill buttons and lots of space.",
+   "colors": [
+    "#dfe8d2",
+    "#2b2118",
+    "#a13d22",
+    "#e2a93b"
+   ]
+  }
+ },
+ "examples": [
+  {
+   "brief": "clinic",
+   "profile": "soft-ground",
+   "agent": "claude",
+   "rows": [
+    {
+     "name": "heading font",
+     "value": "Caprasimo",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "text font",
+     "value": "Nunito",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "background",
+     "value": "#dfe8d2",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "accent",
+     "value": "#a13d22",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "corners",
+     "value": "26px",
+     "without": 0.52,
+     "with": 1
+    },
+    {
+     "name": "shadows",
+     "value": "none",
+     "without": 1,
+     "with": 1
+    },
+    {
+     "name": "heading case",
+     "value": "as written",
+     "without": 1,
+     "with": 1
+    }
+   ],
+   "match": [
+    0.53,
+    1
+   ],
+   "faults": [
+    1,
+    0
+   ],
+   "missing": [
+    [],
+    []
+   ]
+  },
+  {
+   "brief": "clinic",
+   "profile": "cold-press",
+   "agent": "claude",
+   "rows": [
+    {
+     "name": "heading font",
+     "value": "Newsreader",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "text font",
+     "value": "Newsreader",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "background",
+     "value": "#e6ecf0",
+     "without": 1,
+     "with": 1
+    },
+    {
+     "name": "accent",
+     "value": "#a8321c",
+     "without": 0,
+     "with": 0
+    },
+    {
+     "name": "corners",
+     "value": "square",
+     "without": 0.2,
+     "with": 1
+    },
+    {
+     "name": "shadows",
+     "value": "none",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "heading case",
+     "value": "as written",
+     "without": 1,
+     "with": 1
+    }
+   ],
+   "match": [
+    0.48,
+    0.9
+   ],
+   "faults": [
+    1,
+    0
+   ],
+   "missing": [
+    [],
+    []
+   ]
+  },
+  {
+   "brief": "festival",
+   "profile": "loud-market",
+   "agent": "claude",
+   "rows": [
+    {
+     "name": "heading font",
+     "value": "Anton",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "text font",
+     "value": "Space Mono",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "background",
+     "value": "#ffc9de",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "accent",
+     "value": "#0b5b38",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "corners",
+     "value": "square",
+     "without": 0.29,
+     "with": 1
+    },
+    {
+     "name": "shadows",
+     "value": "hard offset",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "heading case",
+     "value": "uppercase",
+     "without": 0,
+     "with": 1
+    }
+   ],
+   "match": [
+    0.14,
+    1
+   ],
+   "faults": [
+    0,
+    1
+   ],
+   "missing": [
+    [],
+    []
+   ]
+  },
+  {
+   "brief": "festival",
+   "profile": "night-shift",
+   "agent": "claude",
+   "rows": [
+    {
+     "name": "heading font",
+     "value": "Syne",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "text font",
+     "value": "Space Grotesk",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "background",
+     "value": "#14110d",
+     "without": 1,
+     "with": 1
+    },
+    {
+     "name": "accent",
+     "value": "#ffb02e",
+     "without": 1,
+     "with": 1
+    },
+    {
+     "name": "corners",
+     "value": "square",
+     "without": 0.64,
+     "with": 1
+    },
+    {
+     "name": "shadows",
+     "value": "none",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "heading case",
+     "value": "as written",
+     "without": 1,
+     "with": 1
+    }
+   ],
+   "match": [
+    0.51,
+    1
+   ],
+   "faults": [
+    0,
+    1
+   ],
+   "missing": [
+    [],
+    []
+   ]
+  },
+  {
+   "brief": "logs",
+   "profile": "night-shift",
+   "agent": "claude",
+   "rows": [
+    {
+     "name": "heading font",
+     "value": "Syne",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "text font",
+     "value": "Space Grotesk",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "background",
+     "value": "#14110d",
+     "without": 1,
+     "with": 1
+    },
+    {
+     "name": "accent",
+     "value": "#ffb02e",
+     "without": 1,
+     "with": 1
+    },
+    {
+     "name": "corners",
+     "value": "square",
+     "without": 0.45,
+     "with": 1
+    },
+    {
+     "name": "shadows",
+     "value": "none",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "heading case",
+     "value": "as written",
+     "without": 1,
+     "with": 1
+    }
+   ],
+   "match": [
+    0.53,
+    1
+   ],
+   "faults": [
+    1,
+    0
+   ],
+   "missing": [
+    [],
+    []
+   ]
+  },
+  {
+   "brief": "logs",
+   "profile": "cold-press",
+   "agent": "claude",
+   "rows": [
+    {
+     "name": "heading font",
+     "value": "Newsreader",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "text font",
+     "value": "Newsreader",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "background",
+     "value": "#e6ecf0",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "accent",
+     "value": "#a8321c",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "corners",
+     "value": "square",
+     "without": 0.38,
+     "with": 1
+    },
+    {
+     "name": "shadows",
+     "value": "none",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "heading case",
+     "value": "as written",
+     "without": 1,
+     "with": 1
+    }
+   ],
+   "match": [
+    0.28,
+    1
+   ],
+   "faults": [
+    1,
+    1
+   ],
+   "missing": [
+    [],
+    []
+   ]
+  },
+  {
+   "brief": "shop",
+   "profile": "soft-ground",
+   "agent": "claude",
+   "rows": [
+    {
+     "name": "heading font",
+     "value": "Caprasimo",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "text font",
+     "value": "Nunito",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "background",
+     "value": "#dfe8d2",
+     "without": 1,
+     "with": 1
+    },
+    {
+     "name": "accent",
+     "value": "#a13d22",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "corners",
+     "value": "26px",
+     "without": 0.39,
+     "with": 1
+    },
+    {
+     "name": "shadows",
+     "value": "none",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "heading case",
+     "value": "as written",
+     "without": 1,
+     "with": 1
+    }
+   ],
+   "match": [
+    0.51,
+    1
+   ],
+   "faults": [
+    0,
+    1
+   ],
+   "missing": [
+    [],
+    []
+   ]
+  },
+  {
+   "brief": "shop",
+   "profile": "loud-market",
+   "agent": "claude",
+   "rows": [
+    {
+     "name": "heading font",
+     "value": "Anton",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "text font",
+     "value": "Space Mono",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "background",
+     "value": "#ffc9de",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "accent",
+     "value": "#0b5b38",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "corners",
+     "value": "square",
+     "without": 0.28,
+     "with": 1
+    },
+    {
+     "name": "shadows",
+     "value": "hard offset",
+     "without": 1,
+     "with": 0
+    },
+    {
+     "name": "heading case",
+     "value": "uppercase",
+     "without": 0,
+     "with": 1
+    }
+   ],
+   "match": [
+    0.25,
+    0.9
+   ],
+   "faults": [
+    0,
+    1
+   ],
+   "missing": [
+    [],
+    []
+   ]
+  },
+  {
+   "brief": "foodbank",
+   "profile": "loud-market",
+   "agent": "claude",
+   "rows": [
+    {
+     "name": "heading font",
+     "value": "Anton",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "text font",
+     "value": "Space Mono",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "background",
+     "value": "#ffc9de",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "accent",
+     "value": "#0b5b38",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "corners",
+     "value": "square",
+     "without": 0.35,
+     "with": 1
+    },
+    {
+     "name": "shadows",
+     "value": "hard offset",
+     "without": 0,
+     "with": 0
+    },
+    {
+     "name": "heading case",
+     "value": "uppercase",
+     "without": 1,
+     "with": 1
+    }
+   ],
+   "match": [
+    0.35,
+    0.87
+   ],
+   "faults": [
+    0,
+    0
+   ],
+   "missing": [
+    [],
+    []
+   ]
+  },
+  {
+   "brief": "foodbank",
+   "profile": "night-shift",
+   "agent": "claude",
+   "rows": [
+    {
+     "name": "heading font",
+     "value": "Syne",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "text font",
+     "value": "Space Grotesk",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "background",
+     "value": "#14110d",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "accent",
+     "value": "#ffb02e",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "corners",
+     "value": "square",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "shadows",
+     "value": "none",
+     "without": 1,
+     "with": 1
+    },
+    {
+     "name": "heading case",
+     "value": "as written",
+     "without": 0,
+     "with": 1
+    }
+   ],
+   "match": [
+    0.24,
+    1
+   ],
+   "faults": [
+    0,
+    0
+   ],
+   "missing": [
+    [],
+    []
+   ]
+  },
+  {
+   "brief": "article",
+   "profile": "cold-press",
+   "agent": "claude",
+   "rows": [
+    {
+     "name": "heading font",
+     "value": "Newsreader",
+     "without": 1,
+     "with": 1
+    },
+    {
+     "name": "text font",
+     "value": "Newsreader",
+     "without": 1,
+     "with": 1
+    },
+    {
+     "name": "background",
+     "value": "#e6ecf0",
+     "without": 1,
+     "with": 1
+    },
+    {
+     "name": "accent",
+     "value": "#a8321c",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "corners",
+     "value": "square",
+     "without": 0.81,
+     "with": 1
+    },
+    {
+     "name": "shadows",
+     "value": "none",
+     "without": 1,
+     "with": 1
+    },
+    {
+     "name": "heading case",
+     "value": "as written",
+     "without": 1,
+     "with": 1
+    }
+   ],
+   "match": [
+    0.76,
+    1
+   ],
+   "faults": [
+    0,
+    0
+   ],
+   "missing": [
+    [],
+    []
+   ]
+  },
+  {
+   "brief": "article",
+   "profile": "soft-ground",
+   "agent": "claude",
+   "rows": [
+    {
+     "name": "heading font",
+     "value": "Caprasimo",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "text font",
+     "value": "Nunito",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "background",
+     "value": "#dfe8d2",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "accent",
+     "value": "#a13d22",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "corners",
+     "value": "26px",
+     "without": 0,
+     "with": 1
+    },
+    {
+     "name": "shadows",
+     "value": "none",
+     "without": 1,
+     "with": 1
+    },
+    {
+     "name": "heading case",
+     "value": "as written",
+     "without": 1,
+     "with": 1
+    }
+   ],
+   "match": [
+    0.4,
+    0.9
+   ],
+   "faults": [
+    1,
+    0
+   ],
+   "missing": [
+    [],
+    []
+   ]
+  }
+ ],
+ "totals": {
+  "claude": {
+   "all": {
+    "none": {
+     "pages": 12,
+     "match": 0.42,
+     "accessible": 7,
+     "faults": 19,
+     "overflow": 0,
+     "complete": 12,
+     "habits": 2.3
+    },
+    "export": {
+     "pages": 12,
+     "match": 0.96,
+     "accessible": 7,
+     "faults": 9,
+     "overflow": 0,
+     "complete": 12,
+     "habits": 0.7
+    }
+   },
+   "half": {
+    "none": {
+     "pages": 6,
+     "match": 0.47,
+     "accessible": 4,
+     "faults": 9,
+     "overflow": 0,
+     "complete": 6,
+     "habits": 2.5
+    },
+    "sentence": {
+     "pages": 6,
+     "match": 0.7,
+     "accessible": 4,
+     "faults": 3,
+     "overflow": 1,
+     "complete": 6,
+     "habits": 1.2
+    },
+    "export": {
+     "pages": 6,
+     "match": 0.98,
+     "accessible": 4,
+     "faults": 4,
+     "overflow": 0,
+     "complete": 6,
+     "habits": 0.8
+    }
+   }
+  }
+ },
+ "judged": {
+  "claude": {
+   "none": {
+    "quality": {
+     "won": 4,
+     "lost": 8,
+     "even": 0
+    },
+    "original": {
+     "won": 11,
+     "lost": 0,
+     "even": 1
+    },
+    "brief": {
+     "won": 2,
+     "lost": 8,
+     "even": 2
+    },
+    "taste": {
+     "won": 12,
+     "lost": 0,
+     "even": 0
+    }
+   },
+   "sentence": {
+    "quality": {
+     "won": 1,
+     "lost": 3,
+     "even": 2
+    },
+    "original": {
+     "won": 4,
+     "lost": 2,
+     "even": 0
+    },
+    "brief": {
+     "won": 2,
+     "lost": 2,
+     "even": 2
+    },
+    "taste": {
+     "won": 0,
+     "lost": 6,
+     "even": 0
+    }
+   }
+  }
+ },
+ "rounds": [
+  {
+   "match": 0.94,
+   "fits": 8,
+   "quality": null,
+   "brief": null
+  },
+  {
+   "match": 0.95,
+   "fits": 12,
+   "quality": 1,
+   "brief": 0
+  },
+  {
+   "match": 0.96,
+   "fits": 12,
+   "quality": 4,
+   "brief": 2
+  }
+ ]
+}

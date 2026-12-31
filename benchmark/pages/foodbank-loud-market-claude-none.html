@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shift Lead Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f4f1ea;
+        --card: #fff;
+        --ink: #1d2320;
+        --muted: #5a645e;
+        --line: #dcd7cb;
+        --crit: #b3261e;
+        --crit-bg: #fdecea;
+        --warn: #9a5b00;
+        --warn-bg: #fff3d6;
+        --ok: #1f6b45;
+        --ok-bg: #e4f3ea;
+        --info: #2b5a8a;
+        --track: #e6e2d7;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Barlow, system-ui, sans-serif;
+        font-size: 18px;
+        line-height: 1.3;
+        padding: 20px;
+      }
+      .wrap {
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 16px;
+      }
+      h1 {
+        font-family: "Barlow Condensed", Barlow, sans-serif;
+        font-size: 30px;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+      #clock {
+        font-family: "Barlow Condensed", Barlow, sans-serif;
+        font-size: 30px;
+        font-variant-numeric: tabular-nums;
+        color: var(--muted);
+      }
+      h2 {
+        font-family: "Barlow Condensed", Barlow, sans-serif;
+        font-size: 20px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+      .icon {
+        width: 1.2em;
+        height: 1.2em;
+        flex: none;
+      }
+
+      /* attention strip */
+      .attn {
+        background: var(--crit);
+        color: #fff;
+        border-radius: 14px;
+        padding: 16px 20px;
+        margin-bottom: 16px;
+      }
+      .attn h2 {
+        color: #fff;
+        opacity: 0.9;
+        margin-bottom: 8px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .attn ul {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 28px;
+      }
+      .attn li {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.15;
+      }
+      .attn li svg {
+        width: 34px;
+        height: 34px;
+      }
+      .attn small {
+        display: block;
+        font-size: 16px;
+        font-weight: 500;
+        opacity: 0.92;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 16px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px 20px;
+      }
+      .progress {
+        grid-column: span 7;
+      }
+      .vans {
+        grid-column: span 5;
+      }
+      .stock {
+        grid-column: span 7;
+      }
+      .crew {
+        grid-column: span 5;
+      }
+
+      /* progress */
+      .big {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .big .n {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 110px;
+        line-height: 0.9;
+        font-variant-numeric: tabular-nums;
+      }
+      .big .of {
+        font-size: 30px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .big .pct {
+        margin-left: auto;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 48px;
+        color: var(--info);
+      }
+      .bar {
+        position: relative;
+        height: 30px;
+        background: var(--track);
+        border-radius: 8px;
+        margin: 28px 0 30px;
+      }
+      .bar .fill {
+        position: absolute;
+        inset: 0 auto 0 0;
+        background: var(--info);
+        border-radius: 8px 4px 4px 8px;
+      }
+      .bar .yest {
+        position: absolute;
+        top: -8px;
+        bottom: -8px;
+        width: 3px;
+        background: var(--ink);
+      }
+      .bar .yest span {
+        position: absolute;
+        top: calc(100% + 2px);
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+        color: var(--ink);
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .stat {
+        border-top: 2px solid var(--line);
+        padding-top: 8px;
+      }
+      .stat b {
+        display: block;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 38px;
+        line-height: 1;
+      }
+      .stat span {
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .up {
+        color: var(--ok);
+      }
+
+      /* vans */
+      .van {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 4px 14px;
+        align-items: center;
+        padding: 12px 12px;
+        border-radius: 10px;
+        border: 2px solid transparent;
+        margin-bottom: 8px;
+        background: #f8f6f1;
+      }
+      .van .t {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 36px;
+        font-variant-numeric: tabular-nums;
+      }
+      .van .name {
+        font-weight: 700;
+        font-size: 22px;
+      }
+      .van .drv {
+        font-size: 16px;
+        color: var(--muted);
+        grid-column: 2;
+      }
+      .van.bad {
+        background: var(--crit-bg);
+        border-color: var(--crit);
+      }
+      .van.bad .drv {
+        color: var(--crit);
+        font-weight: 700;
+      }
+      .van.ok .badge {
+        color: var(--ok);
+      }
+      .badge {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        font-weight: 700;
+        font-size: 16px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .bad .badge {
+        color: var(--crit);
+      }
+      .van svg.vi {
+        width: 44px;
+        height: 28px;
+      }
+
+      /* stock */
+      .item {
+        display: grid;
+        grid-template-columns: 150px 1fr auto;
+        gap: 14px;
+        align-items: center;
+        padding: 10px 0;
+        border-top: 1px solid var(--line);
+      }
+      .item:first-of-type {
+        border-top: 0;
+      }
+      .item .nm {
+        font-weight: 700;
+        font-size: 22px;
+      }
+      .meter {
+        height: 16px;
+        background: var(--track);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .meter i {
+        display: block;
+        height: 100%;
+        border-radius: 6px 3px 3px 6px;
+      }
+      .item .q {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 44px;
+        line-height: 1;
+        min-width: 150px;
+        text-align: right;
+      }
+      .item .q small {
+        font-family: Barlow, sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        display: block;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .item.crit .q,
+      .item.crit .tag {
+        color: var(--crit);
+      }
+      .item.low .q,
+      .item.low .tag {
+        color: var(--warn);
+      }
+      .item.crit .meter i {
+        background: var(--crit);
+      }
+      .item.low .meter i {
+        background: var(--warn);
+      }
+      .tag {
+        display: inline-flex;
+        gap: 5px;
+        align-items: center;
+      }
+      .note {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+
+      /* crew */
+      .crewrow {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+      }
+      .crew .n {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 96px;
+        line-height: 0.9;
+      }
+      .crew .lbl {
+        font-size: 18px;
+        color: var(--muted);
+      }
+      .dots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 16px 0 8px;
+      }
+      .dots svg {
+        width: 30px;
+        height: 30px;
+      }
+      .next {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        background: var(--warn-bg);
+        color: var(--warn);
+        font-weight: 700;
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-top: 10px;
+      }
+      .legend {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      @media (max-width: 900px) {
+        .progress,
+        .vans,
+        .stock,
+        .crew {
+          grid-column: 1/-1;
+        }
+      }
+      @media (max-width: 600px) {
+        body {
+          padding: 12px;
+          font-size: 16px;
+        }
+        h1,
+        #clock {
+          font-size: 22px;
+        }
+        .attn {
+          padding: 14px;
+        }
+        .attn ul {
+          grid-template-columns: 1fr;
+        }
+        .attn li {
+          font-size: 22px;
+        }
+        .big .n {
+          font-size: 84px;
+        }
+        .big .of {
+          font-size: 24px;
+        }
+        .big .pct {
+          font-size: 36px;
+        }
+        .stats {
+          gap: 8px;
+        }
+        .stat b {
+          font-size: 30px;
+        }
+        .item {
+          grid-template-columns: 1fr auto;
+          gap: 6px 10px;
+        }
+        .item .meter {
+          grid-column: 1/-1;
+          order: 3;
+        }
+        .item .q {
+          font-size: 38px;
+          min-width: 0;
+        }
+        .van .t {
+          font-size: 30px;
+        }
+        .card {
+          padding: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-alert" viewBox="0 0 24 24">
+          <path
+            d="M12 2.5 22.5 21h-21z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M12 9v5.5M12 17.2v.6"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <circle
+            cx="12"
+            cy="12"
+            r="10"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+          />
+          <path
+            d="m7 12.5 3.4 3.4L17 9"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+          <circle
+            cx="12"
+            cy="12"
+            r="10"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+          />
+          <path
+            d="M12 6.5V12l3.5 2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="i-van" viewBox="0 0 44 28">
+          <path
+            d="M2 5a2 2 0 0 1 2-2h22v18H2zM26 8h8l7 7v6H26z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linejoin="round"
+          />
+          <circle
+            cx="11"
+            cy="22"
+            r="4"
+            fill="#fff"
+            stroke="currentColor"
+            stroke-width="2.2"
+          />
+          <circle
+            cx="33"
+            cy="22"
+            r="4"
+            fill="#fff"
+            stroke="currentColor"
+            stroke-width="2.2"
+          />
+        </symbol>
+        <symbol id="i-person" viewBox="0 0 24 24">
+          <circle cx="12" cy="7.5" r="4.2" fill="currentColor" />
+          <path d="M3.5 22c0-5 3.8-8 8.5-8s8.5 3 8.5 8z" fill="currentColor" />
+        </symbol>
+        <symbol id="i-person-o" viewBox="0 0 24 24">
+          <circle
+            cx="12"
+            cy="7.5"
+            r="3.6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-dasharray="3 2.2"
+          />
+          <path
+            d="M4.5 21c0-4.4 3.3-7 7.5-7s7.5 2.600 7.500 7z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-dasharray="3 2.2"
+            stroke-linejoin="round"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="wrap">
+      <header>
+        <h1>Shift dashboard · Packing floor</h1>
+        <div id="clock" aria-label="Current time"></div>
+      </header>
+
+      <section class="attn" aria-label="Needs attention now">
+        <h2>
+          <svg class="icon"><use href="#i-alert" /></svg> Needs attention · 2
+        </h2>
+        <ul>
+          <li>
+            <svg><use href="#i-van" /></svg>
+            <div>Harbour van has no driver<small>Leaves 13:30</small></div>
+          </li>
+          <li>
+            <svg><use href="#i-alert" /></svg>
+            <div>
+              Baby formula: only 12 left<small
+                >Lowest stock · 3 more items running low</small
+              >
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <div class="grid">
+        <section class="card progress" aria-label="Parcels packed">
+          <h2>Parcels packed today</h2>
+          <div class="big">
+            <span class="n">214</span><span class="of">of 320</span
+            ><span class="pct">67%</span>
+          </div>
+          <div
+            class="bar"
+            role="img"
+            aria-label="214 of 320 parcels packed; yesterday at this time was 188"
+          >
+            <div class="fill" style="width: 66.875%"></div>
+            <div class="yest" style="left: 58.75%">
+              <span>Yesterday 188</span>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <b class="up">+26</b><span>vs. yesterday</span>
+            </div>
+            <div class="stat"><b>106</b><span>still to pack</span></div>
+            <div class="stat"><b>320</b><span>daily target</span></div>
+          </div>
+        </section>
+
+        <section class="card vans" aria-label="Van departures">
+          <h2>Vans out today · 3</h2>
+          <div class="van ok">
+            <span class="t">11:00</span><span class="name">Northside</span>
+            <span class="badge"
+              ><svg class="icon"><use href="#i-check" /></svg>Ready</span
+            >
+            <span class="drv">Driver assigned</span>
+          </div>
+          <div class="van bad">
+            <span class="t">13:30</span><span class="name">Harbour</span>
+            <span class="badge"
+              ><svg class="icon"><use href="#i-alert" /></svg>No driver</span
+            >
+            <span class="drv">Assign a driver</span>
+          </div>
+          <div class="van ok">
+            <span class="t">15:00</span><span class="name">Eastgate</span>
+            <span class="badge"
+              ><svg class="icon"><use href="#i-check" /></svg>Ready</span
+            >
+            <span class="drv">Driver assigned</span>
+          </div>
+        </section>
+
+        <section class="card stock" aria-label="Low stock">
+          <h2>Running low · 4 items</h2>
+          <div id="stock"></div>
+          <p class="note">
+            Bars show units left on a 0–100 scale. Lowest item flagged critical.
+          </p>
+        </section>
+
+        <section class="card crew" aria-label="Volunteers">
+          <h2>Volunteers</h2>
+          <div class="crewrow">
+            <div>
+              <div class="n">9</div>
+              <div class="lbl">signed in</div>
+            </div>
+            <div>
+              <div class="n" style="color: var(--warn)">+2</div>
+              <div class="lbl">due at 12:00</div>
+            </div>
+          </div>
+          <div
+            class="dots"
+            id="dots"
+            role="img"
+            aria-label="9 volunteers present, 2 expected"
+          ></div>
+          <div class="legend">Solid = here now · Dashed = arriving</div>
+          <div class="next">
+            <svg class="icon"><use href="#i-clock" /></svg>11 on the floor from
+            12:00
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      const items = [
+        { n: "Baby formula", q: 12, c: "crit" },
+        { n: "Pasta", q: 40, c: "low" },
+        { n: "Tinned tomatoes", q: 65, c: "low" },
+        { n: "Rice", q: 80, c: "low" },
+      ];
+      document.getElementById("stock").innerHTML = items
+        .map(
+          (i) =>
+            `<div class="item ${i.c}"><span class="nm">${i.n}</span>
+  <div class="meter"><i style="width:${i.q}%"></i></div>
+  <span class="q">${i.q}<small class="tag"><svg class="icon"><use href="#i-alert"/></svg>${i.c === "crit" ? "Critical" : "Low"}</small></span></div>`,
+        )
+        .join("");
+      document.getElementById("dots").innerHTML =
+        '<svg style="color:var(--ink)"><use href="#i-person"/></svg>'
+          .repeat(9)
+          .replace(/<svg /g, '<svg viewBox="0 0 24 24" ') +
+        '<svg viewBox="0 0 24 24" style="color:var(--warn)"><use href="#i-person-o"/></svg>'.repeat(
+          2,
+        );
+      function tick() {
+        document.getElementById("clock").textContent =
+          new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+      }
+      tick();
+      setInterval(tick, 30000);
+    </script>
+  </body>
+</html>

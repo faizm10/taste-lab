@@ -28,6 +28,7 @@ import {
   only as pick,
   projectNames,
   projects,
+  type Field,
   settle,
   type Brief,
   type Group,
@@ -51,6 +52,7 @@ import {
   type Search,
 } from "./Directions";
 import { Export } from "./Export";
+import { Guide, useGuide, type Step } from "./Guide";
 import { Inspector } from "./Inspector";
 import { applyTip, keepLayout, Kinds, tipChanges, type Tip } from "./Kinds";
 import { Divider, useRoom } from "./panels";
@@ -91,11 +93,14 @@ const typing = (target: EventTarget | null) =>
 export function Workspace({
   profile,
   firstPage,
+  newcomer,
   onLeave,
   onOpen,
 }: {
   profile: Profile;
   firstPage: TemplateId;
+  /** Offers the walkthrough, unless it was finished or skipped before. */
+  newcomer: boolean;
   onLeave: () => void;
   /** Opens a new profile, such as a copy. */
   onOpen: (p: Profile) => void;
@@ -112,6 +117,7 @@ export function Workspace({
   );
   const [live, setLive] = useState(false);
   const { room, setRoom, toggle } = useRoom();
+  const guide = useGuide(newcomer);
   const bare = room.hidden.length === 3;
   const reveal = (x: "left" | "right") => room.hidden.includes(x) && toggle(x);
   // A style or some suggested settings can be tried on, one at a time.
@@ -227,6 +233,25 @@ export function Workspace({
       ?.querySelector("[aria-pressed=true]")
       ?.scrollIntoView({ block: "nearest", inline: "center" });
   }, [page]);
+  // Any value set by hand counts, shared or for one kind of project.
+  const byHand =
+    Object.values(p.origins).filter((o) => o === "set").length +
+    projects.reduce(
+      (n, x) =>
+        n +
+        (Object.keys(p.projects[x] ?? {}) as Field[]).filter(
+          (f) => !p.lent?.[x]?.[f],
+        ).length,
+      0,
+    );
+  const hands = useRef(byHand);
+  useEffect(() => {
+    if (byHand > hands.current) guide.did("own");
+    hands.current = byHand;
+  }, [byHand]);
+  useEffect(() => {
+    if (exporting) guide.did("export");
+  }, [exporting]);
   const goTo = (group: Group) => {
     setOpen(group);
     setSide("design");
@@ -250,6 +275,18 @@ export function Workspace({
     if (tip && tip.project !== templates[x].project) setTip(null);
     if (mode === "wall" || mode === "parts") setMode("page");
   };
+  const showStep = (step: Step) => {
+    if (step === "export") return setExporting(true);
+    if (step === "own") {
+      setTrial(null);
+      if (mode !== "page") goMode("page");
+      return goTo("color");
+    }
+    setSide(step === "mix" ? "styles" : "projects");
+    reveal("left");
+    if (step === "project" && view !== "dashboard")
+      goPage(p.layouts?.dashboard ?? templatesFor("dashboard")[0]);
+  };
   const scope = only ? view : undefined;
   // A style being tried shows everywhere it would apply.
   const shownFor = (x: Project) =>
@@ -264,6 +301,7 @@ export function Workspace({
   const useTrial = () => {
     if (tip) {
       change((x) => applyTip(x, tip));
+      guide.did("project");
       say(
         `Used for ${projectNames[tip.project].toLowerCase()}. Undo goes back.`,
       );
@@ -271,6 +309,7 @@ export function Workspace({
     }
     if (!trial) return;
     change((x) => applyStyle(x, trial, scope));
+    guide.did("mix");
     say(`${styles[trial.id].name} is mixed in. Undo goes back.`);
     setTrial(null);
   };
@@ -521,7 +560,7 @@ export function Workspace({
             {sizes.map(([x, Icon]) => (
               <button
                 key={x}
-                className="st-size"
+                className={`st-size is-${x}`}
                 aria-label={`${x} width`}
                 title={`${x} width`}
                 aria-pressed={x === width}
@@ -547,6 +586,7 @@ export function Workspace({
             </span>
           </div>
         </div>
+        <Guide guide={guide} onShow={showStep} />
         <div
           className={`st-canvas${mode === "page" ? " st-solo" : ""}`}
           ref={canvas}
@@ -684,6 +724,7 @@ export function Workspace({
         <Shortcuts
           on={room.keys}
           setOn={(keys) => setRoom((r) => ({ ...r, keys }))}
+          onGuide={guide.restart}
           onClose={() => setHelping(false)}
         />
       )}

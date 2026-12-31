@@ -695,8 +695,12 @@ footer {
 .links > a[href="/studio"]:not(:nth-last-child(4)) {
   margin-right: -3px;
 }
+.links > a[href="/showcase"]:not(:nth-last-child(4)) {
+  margin-right: 0;
+}
 .links > a:first-child {
   justify-content: flex-start;
+  margin-right: -12px;
 }
 .links > span {
   opacity: 0.55;
@@ -769,13 +773,22 @@ main.about > p {
   text-decoration-color: var(--line);
   text-underline-offset: 3px;
 }
-/* The smallest phones have no room for both groups on one line. */
-@media (max-width: 340px) {
+/* Phones have no room for both groups on one line, so the icons get their own. */
+@media (max-width: 480px) {
   .links {
     flex-wrap: wrap;
   }
-  /* Leaves too little room for one icon, so all three move down together. */
-  .links > a:nth-last-child(4) {
-    margin-right: 60px;
+  .links::after {
+    content: "";
+    order: 1;
+    flex-basis: 100%;
+  }
+  .links > :is(.icon, .theme) {
+    order: 2;
+  }
+}
+@media (max-width: 360px) {
+  .links {
+    column-gap: 4px;
   }
 }
