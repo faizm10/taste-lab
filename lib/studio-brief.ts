@@ -573,7 +573,8 @@ export function briefFile(p: Profile, taste: Taste): string {
     ...section(
       "Before you finish",
       "- `tokens.css` holds every value here as a CSS variable, with phone sizes built in. Import it, or paste it into a single-file page, and use the variables instead of retyping values. It names the fonts to load.",
-      "- Look at the page at 1280px and 390px wide. Nothing scrolls sideways and no word is cut off.",
+      "- Nothing is wider than the screen, from 1280px down to 320px. Let navigation wrap or shorten, give grid columns `minmax(0, 1fr)`, let code and tables scroll inside their own box, and never use `100vw` or negative offsets to reach the edges.",
+      "- If you can open the page, look at it at 1280px and 390px wide. No word is cut off.",
       `- Cover the logo. The page should still be recognizable by its ${and([fontOf(d.display).name + " headings", `${colorWord(d.accent)} accent`, `${{ open: "open layout", hang: "hanging column", framed: "ruled boxes", panels: "separate panels" }[d.frame]}`])}.`,
       "- Read **Avoid** once more and fix what slipped in.",
       "- Tell me which unmarked or open choices you changed, and why.",
