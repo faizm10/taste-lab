@@ -120,6 +120,8 @@ Pixel measurements of spacing, centering and photography reached only 59–65% o
 | lib/studio-brief.ts | Writes the Studio’s TASTE.md |
 | lib/studio-export.ts | Writes tokens.css and design-tokens.json, and opens files |
 | lib/studio-store.ts | Saves profiles in IndexedDB, under `taste-lab-studio` |
+| lib/agents.ts | What to tell each coding agent, in one project or in all |
+| lib/showcase-profiles.ts | The four public sample profiles |
 | app/studio/ | The workspace |
 | app/studio/templates/ | Fourteen sample pages, two for each kind of project |
 | app/studio/Parts.tsx | Every small piece on one sheet, such as buttons and fields |
@@ -149,6 +151,12 @@ Pixel measurements of spacing, centering and photography reached only 59–65% o
 **Workspace.** Panel sizes and the shortcut switch are kept in local storage under `taste-lab:studio-room`, apart from any design. Trying a style or suggestion never touches the profile until it is used, and using it is one undo step.
 
 **The brief.** TASTE.md states each choice once, with its value and how sure it is. The Avoid section keeps two lists apart: things that contradict this design, and general habits of generated pages, which are labelled as not the person’s words.
+
+**Walkthrough.** `app/studio/Guide.tsx` moves on when the step’s action really happens, not when a button is pressed. It keeps the current step in local storage under `taste-lab:studio-guide`. It opens for someone with no other saved profile.
+
+**Skill.** The same files in a `taste` folder with a `SKILL.md`. It uses only `name` and `description`, the fields all three agents share.
+
+**Showcase.** `/showcase` is static. It reads lib/showcase.json, which `benchmark/publish.ts` writes from the [benchmark](benchmark.md). A link such as `/studio#try-cold-press` makes a private copy of a sample profile and carries nothing about the visitor. The sample profiles and requests are separate from the study’s training and test designs.
 
 The Studio sends no analytics events of its own. Links are read the same way as on the drop page. The offline challenge leaves out the Studio.
 
