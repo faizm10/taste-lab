@@ -54,6 +54,7 @@ The task asked to compare today with last week. Both Codex dashboards with the n
 - **The sample is small.** It covers one design, two tasks and one or two runs of each. Differences of a few tenths mean nothing.
 - **Old and new differ in more than wording.** The new export also carries choices the old one didn’t have, such as page frame, navigation and chart type.
 - **Two Cursor runs didn’t exit.** Their pages were finished, and the runs were stopped by hand and by a ten-minute limit.
+- **Codex couldn’t see its own pages.** Its sandbox stops browsers from opening, so its attempts to check a page crashed. This was the same for all three versions. To repeat the test on a Mac, tell agents not to open a browser, or macOS shows a crash report for each attempt.
 - The contrast check covers text on plain backgrounds only.
 
 A better test would use several designs, more runs, and designers who don’t know what is being compared.
