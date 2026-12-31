@@ -1,6 +1,6 @@
 // What we know about someone's taste, whichever way they told us. The comparisons
-// (lib/profile.ts) and the references (lib/reference.ts) each build one of these. The
-// reveal and TASTE.md read nothing else.
+// (lib/profile.ts) and the references (lib/reference.ts) each build one of these, and
+// Taste Studio (lib/studio-export.ts) refines one. The reveal and TASTE.md read nothing else.
 import type { Format } from "./gallery";
 
 /** `bit` is the trait's place in a style code, shared by every design we draw. */
@@ -41,7 +41,7 @@ export type TasteReference = {
   colors: string[];
 };
 export type Taste = {
-  from: "comparisons" | "references";
+  from: "comparisons" | "references" | "studio";
   name?: string;
   traits: Trait[];
   colors: string[];
@@ -49,6 +49,14 @@ export type Taste = {
   pairs: { light: Side; colors: Colors }[];
   references: TasteReference[];
   evidence: string[];
+  /** Exact values worked out in Taste Studio, sorted by how firm they are. */
+  system?: {
+    confirmed: string[];
+    inferred: string[];
+    open: string[];
+    tokens: { name: string; value: string; status: Trait["status"] }[];
+    projects: { title: string; lines: string[] }[];
+  };
 };
 
 export function weigh(
@@ -160,6 +168,10 @@ export function tasteFile(taste: Taste) {
   const inferred = by("inferred");
   const open = by("open");
   const pictures = taste.references.filter((r) => r.file).length;
+  const { system } = taste;
+  const bullets = (list: string[] = []) => list.map((line) => `- ${line}`);
+  const orNone = (list: string[], none: string) =>
+    list.length ? list : [none];
   return [
     "# TASTE.md",
     "",
@@ -169,6 +181,16 @@ export function tasteFile(taste: Taste) {
       "- **Confirmed** is what I told you directly. Follow it.",
       "- **Inferred** is a guess from what I picked. Start there, and drop it if the brief points elsewhere.",
       "- **Open** is undecided. Never choose for me without saying so. Show me both, or ask.",
+      ...(system
+        ? [
+            "- Use the values under **Tokens** by name. If `tokens.css` or `design-tokens.json` came with this file, import it.",
+          ]
+        : []),
+      ...(system?.projects.length
+        ? [
+            "- For a kind of project listed under **Projects**, follow that section where it differs.",
+          ]
+        : []),
       ...(taste.references.length
         ? [
             "- Borrow the feeling of my references. Never copy a layout, logo, image or sentence.",
@@ -183,32 +205,73 @@ export function tasteFile(taste: Taste) {
     ),
     ...section(
       "Confirmed",
-      ...(confirmed.length
-        ? confirmed.map(
+      ...orNone(
+        [
+          ...confirmed.map(
             (t) =>
-              `- ${leaning(t)}${t.against ? `. My ${taste.from === "references" ? "references lean" : "picks leaned"} the other way. Follow this.` : ""}`,
-          )
-        : ["Nothing yet."]),
+              `- ${leaning(t)}${t.against ? `. My ${taste.from === "references" ? "references lean" : taste.from === "studio" ? "earlier taste leaned" : "picks leaned"} the other way. Follow this.` : ""}`,
+          ),
+          ...bullets(system?.confirmed),
+        ],
+        "Nothing yet.",
+      ),
     ),
     ...section(
       "Inferred",
-      ...(inferred.length
-        ? inferred.map((t) => `- ${leaning(t)} (${t.detail})`)
-        : ["Nothing yet."]),
+      ...orNone(
+        [
+          ...inferred.map((t) => `- ${leaning(t)} (${t.detail})`),
+          ...bullets(system?.inferred),
+        ],
+        "Nothing yet.",
+      ),
     ),
     ...section(
       "Open",
-      ...(open.length
-        ? open.map((t) => {
-            const [low, high] = endsOf(t.key);
-            return `- ${low} or ${lower(high)} (${t.detail})`;
-          })
-        : ["Nothing. Every trait has a direction."]),
+      ...orNone(
+        open.map((t) => {
+          const [low, high] = endsOf(t.key);
+          return `- ${low} or ${lower(high)} (${t.detail})`;
+        }),
+        system?.open.length ? "" : "Nothing. Every trait has a direction.",
+      ).filter(Boolean),
+      ...(system?.open.length
+        ? [
+            ...(open.length ? [""] : []),
+            "These only have a starting value, so change them freely:",
+            "",
+            ...bullets(system.open),
+          ]
+        : []),
     ),
+    ...(system?.projects.length
+      ? section(
+          "Projects",
+          "What changes for each kind of project. Everything else stays as above.",
+          ...system.projects.flatMap(({ title, lines }) => [
+            "",
+            `### ${title}`,
+            "",
+            ...bullets(lines),
+          ]),
+        )
+      : []),
+    ...(system
+      ? section(
+          "Tokens",
+          "| Token | Value | How sure |",
+          "| --- | --- | --- |",
+          ...system.tokens.map(
+            (t) => `| \`${t.name}\` | ${t.value} | ${t.status} |`,
+          ),
+        )
+      : []),
     ...(taste.colors.length
       ? section(
           "Colors",
-          `From ${taste.from === "references" ? "my references" : "designs I picked"}, strongest first. Use them as a palette to draw from, not a rule.`,
+          system
+            ? "Other colors from my taste, strongest first. The tokens above come first."
+            : `From ${taste.from === "references" ? "my references" : "designs I picked"}, strongest first. Use them as a palette to draw from, not a rule.`,
           "",
           taste.colors.join(", "),
         )

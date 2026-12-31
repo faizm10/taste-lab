@@ -83,6 +83,12 @@ export function Board({
           },
         }}
         onTextTaken={() => track("profile_exported", { format: "markdown" })}
+        studio={async () =>
+          (await import("../lib/open-studio")).openStudio(
+            p.name,
+            tasteOf(session, p),
+          )
+        }
         onAnswer={(key, answer) => {
           const { [key]: _, ...rest } = session.confirmed ?? {};
           update({

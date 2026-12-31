@@ -145,3 +145,26 @@ Not tested: Safari, Firefox, physical devices, live Microlink pictures (stand-in
 Branch `fix/drop-early-click`. The drop page arrives before its code. Until the code loaded, a click on “choose images” or “try it with ours” did nothing, and a typed link was cleared. Both buttons are now disabled until the page can respond, and dim only if that takes longer than 0.4 seconds. The link field keeps text typed early. A browser test holds back the scripts to check this on desktop and phone sizes. Dropping a file onto the page before its code loads is still handled by the browser.
 
 Type check, 30 unit tests, the development font check, the production build, 67 browser tests and 9 analytics tests passed. One phone-only test is skipped on desktop. Reviewed in Chrome only.
+
+## Taste Studio
+
+Branch `feat/taste-studio`. `/studio` turns a result, a saved file or plain starting values into an exact design direction. It has a reference board, controls for seven parts of a design, four live pages, changes for one kind of project, directions to compare, saved profiles and an export. Both result pages link to it. The study, its saves, its model and replay are unchanged. Six open-license fonts were added as packages. No analytics event was added. See docs/architecture.md for the method.
+
+Type check, 39 unit tests, the development font check, the production build, 87 browser tests and 9 analytics tests passed. After merging the early-click fix, type check, unit tests, the build and all 89 browser tests passed again. One phone-only test is skipped on desktop. The offline copy is 2,125,138 bytes and leaves out the Studio. Captures were inspected at 1366, 1100, 390 and 320px, with accessibility scans of the main screens in light and dark. The scans leave out the sample pages, which show the person’s own colors.
+
+The first GitHub run failed one older analytics test, which pressed a key right after loading. In 40 tries each, the build before this branch kept 1 of those presses and this branch kept 9, so it is not new. The test now waits for the page to start. A visitor who votes by key in that first moment can still lose the press.
+
+Problems found and fixed while testing:
+
+- The page crashed on changing views in current Chrome, where `scrollTo` returns a promise.
+- Product cards overflowed because of a shared class name.
+- On phones, an opened direction started below the fold.
+- The new footer link squeezed the icons below 44px, so “drop your own” is now “drop”.
+
+Limits:
+
+- Tested in Chrome only. Not tested: Safari, Firefox, physical devices, or dragging to reorder. The arrow buttons that do the same are tested.
+- A link was tested with a stand-in page, not a live site.
+- The sample pages are fixed layouts. They show a direction, not a finished design.
+- `design-tokens.json` does not hold references, so opening it on another device brings the design only.
+- Nobody has measured whether coding agents design better with the extra files.

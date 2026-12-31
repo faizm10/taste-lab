@@ -15,6 +15,8 @@ const result = await build({
  `,
   },
   bundle: true,
+  // The Studio needs the site, so its link is hidden in the offline copy.
+  external: ["*/open-studio"],
   write: false,
   outfile: "challenge.js",
   minify: true,

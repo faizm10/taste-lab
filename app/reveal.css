@@ -253,3 +253,9 @@
   transform: scale(1.08);
   transform-origin: center top;
 }
+.studio-link {
+  margin-top: 6px;
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-underline-offset: 5px;
+}

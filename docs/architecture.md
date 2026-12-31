@@ -60,7 +60,7 @@ lib/taste.ts defines `Taste`: traits, colors, preview palettes, references and e
 
 Traits settled on a study’s result are saved as the optional `confirmed` field, which `restore` accepts only after the test is finished and only with known traits and values. Nothing in the fit, sampler, lock, score, replay or blind vote reads it. Saves without it load unchanged, and earlier builds ignore it.
 
-A future Taste Studio should attach here. It can edit or combine `Taste` values, or add another function that builds one, and reuse the result and file as they are. It should not reach into a session or change how a study replays. Nothing for it exists yet.
+[Taste Studio](#taste-studio) attaches here. It turns a `Taste` into exact values and back into a `Taste`, so it reuses the same file and never reaches into a session.
 
 ## Start page
 
@@ -106,6 +106,33 @@ The route accepts same-origin POST requests only. It allows http and https on de
 On 30 December 2026, a comparison with live Chrome at 1280px covered 20 sites. The route could read 16. Three refused it and one had no readable text. Among those 16, the heading font matched on 15, text font on 13, page background on 15 (compared with a screenshot), serif or sans on 13 of 14 and centering on 12 of 14. Sites that draw themselves with scripts, or show different versions to different visitors, are the usual misses. The 20 sites were used while tuning, so expect lower results elsewhere. A second set of 14 developer-tool sites in the style of Vercel read 13, with both fonts right on all 13 and the background on 12. The remaining difference is Railway, whose colored hero sits inside a darker edge. That set exposed three faults, now fixed: themes chosen by a next-themes script, digit fonts listed first, and hidden white text outvoting the page. A third set of 12 similar sites, not used for tuning before its first run, read all 12 with fonts and background right. Its corners matched on 12 and centering on 11.
 
 Pixel measurements of spacing, centering and photography reached only 59–65% on rendered designs, so those are asked instead.
+
+## Taste Studio
+
+`/studio` refines a taste by hand. Nothing in it trains, scores or reads the model. It only reads a finished study to offer its result, and never writes to a study’s save.
+
+| File | Does |
+| --- | --- |
+| lib/studio.ts | The design values, their limits, per-project changes, directions and tokens. Pure |
+| lib/studio-export.ts | Writes TASTE.md, tokens.css and design-tokens.json, and opens files |
+| lib/studio-store.ts | Saves profiles in IndexedDB, under `taste-lab-studio` |
+| app/studio/ | The workspace |
+
+**One source for values.** `tokens` in lib/studio.ts produces the CSS variables. The live pages use only those variables, and tokens.css prints the same ones, so the screen and the file agree. design-tokens.json follows the 2025.10 Design Tokens format, and its `$extensions` hold the editable profile so the file opens again. References and pictures are not in it.
+
+**Where a value came from.** Each value is set by hand, taken from the imported taste, or a plain starting value. TASTE.md lists them as confirmed, inferred and open. A trait changed by hand becomes a direct answer. When the new value fits neither side of the trait, the trait is left out and the exact value speaks instead.
+
+**Kinds of project.** A project stores only what differs from the shared design. Setting a value back to the shared one removes the difference.
+
+**Directions.** Eight fixed recipes change the current design by a chosen amount, three at a time. The same design, round, strength and kept parts always give the same three. They are written rules, not a model, and choosing one teaches the study nothing.
+
+**Contrast.** Text on background and labels on accent are checked at 4.5:1, and accent on background at 3:1. The fix makes the smallest lightness change that passes. A design that fails can still be exported.
+
+**Saving.** Each save checks a counter, so two tabs cannot overwrite each other. The second one is offered the other version or a copy. The address holds only a random record name. A record from a newer version is counted and left alone. When storage is blocked, work stays in memory and the page says so.
+
+**Opening files.** Every value is checked against its limits and names are stripped of markup. A trait’s wording is always replaced, because it ends up in a file that a coding agent reads.
+
+The Studio sends no analytics events of its own. Links are read the same way as on the drop page. The offline challenge leaves out the Studio.
 
 ## Light and dark
 
