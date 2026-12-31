@@ -1590,7 +1590,7 @@ body:has(> .st) {
 }
 @media (max-width: 1100px) {
   .st {
-    grid-template-columns: min(var(--left), 216px) minmax(0, 1fr) min(
+    grid-template-columns: min(var(--left), 248px) minmax(0, 1fr) min(
         var(--right),
         264px
       );

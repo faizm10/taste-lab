@@ -637,19 +637,19 @@ test("panels resize, hide and stay that way", async ({ page, isMobile }) => {
   await line.press("ArrowRight");
   expect(await wide()).toBe(first - 16);
   await line.press("Home");
-  expect(await wide()).toBeGreaterThan(first);
+  expect(await wide()).toBe(first);
   const box = (await line.boundingBox())!;
   await page.mouse.move(box.x + 4, 400);
   await page.mouse.down();
   await page.mouse.move(box.x + 64, 420, { steps: 4 });
   await page.mouse.up();
-  await expect(line).toHaveAttribute("aria-valuenow", "268");
+  await expect(line).toHaveAttribute("aria-valuenow", "308");
   await by(page, "Design panel").click();
   await expect(page.locator(".st-right")).toBeHidden();
   await page.reload();
   await expect(page.locator(".st-canvas .pv")).toBeVisible();
   await expect(page.locator(".st-right")).toBeHidden();
-  await expect(line).toHaveAttribute("aria-valuenow", "268");
+  await expect(line).toHaveAttribute("aria-valuenow", "308");
   await accessible(page);
   // Pressing part of the page brings its controls back.
   await page.locator(".st-canvas .pv .pv-t1").first().click();

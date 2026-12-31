@@ -2,7 +2,7 @@
 // habit of this browser, not part of any design, so it stays out of profiles and files.
 import { useEffect, useState } from "react";
 
-const limits = { left: [208, 420, 248], right: [248, 460, 288] } as const;
+const limits = { left: [248, 420, 248], right: [248, 460, 288] } as const;
 export type Edge = keyof typeof limits;
 export type Room = Record<Edge, number> & {
   hidden: ("left" | "right" | "strip")[];
