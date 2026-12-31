@@ -91,6 +91,18 @@ main .entry p {
 .entry-paths > a:hover {
   text-decoration: none;
 }
+.entry-studio {
+  margin: 26px 0 0;
+}
+.entry-studio a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-underline-offset: 4px;
+}
 @media (max-width: 680px) and (orientation: portrait) {
   .entry h1 {
     font-size: 24px;
