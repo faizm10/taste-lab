@@ -237,3 +237,15 @@ Branch `feat/studio-yours`, on top of `feat/proof`. Dropped, pasted or chosen si
 **Checks.** Type checking, 57 unit tests and the production build passed. 137 desktop and phone tests passed with 3 skipped, 39 in Safari’s engine with 3 skipped, and 9 analytics tests. One visual picture, the workspace, was reviewed and updated for the new panel. Looked at 1280px in light and dark, 820px and 390px. One real link, nextjs.org, was read and tried on in under four seconds.
 
 **Not verified.** Dragging was tested with simulated browser events, not a real pointer from another window. Firefox runs only in hosted checks. No physical phone was used.
+
+## Looks from sites
+
+Branch `feat/studio-sites`, on top of `feat/studio-yours`. Sixteen looks in `lib/studio-looks.ts` sit beside the eight styles and work the same way. They are based on [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) by VoltAgent, credited in the Studio, README, about page and NOTICE.md. This replaced a first version with six styles from another collection. [What came from each file](docs/looks.md). Geist is a new font package under the SIL Open Font License.
+
+**Kept the same.** A fingerprint of 288 sets of directions, the exports of the four sample profiles and the eight styles was identical before and after. Directions don’t suggest the new looks or Geist, so earlier suggestions repeat.
+
+**Fixed on the way.** The menu on the newspaper page now wraps on phones. Wide capital labels were cut off there.
+
+**Checks.** Type checking, 58 unit tests and the production build passed. 171 desktop and phone tests passed with 3 skipped. In Safari’s engine 56 passed with 3 skipped. Every look was checked on all fourteen pages for cut-off, faint or overlapping text, in both. 9 analytics tests, 15 visual comparisons and the development font check passed. All 64 colors were found in the collection’s files. Looked at each look on one page, the panel at 1280px dark and 820px light, and the start screen at 1280px dark and 390px light.
+
+**Not verified.** Firefox runs only in hosted checks. The looks were compared with the collection’s files, not with the live sites. No one from these companies or from VoltAgent has reviewed this.

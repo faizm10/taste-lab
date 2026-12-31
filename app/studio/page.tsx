@@ -9,6 +9,7 @@ import "@fontsource-variable/cormorant/index.css";
 import "@fontsource-variable/cormorant/wght-italic.css";
 import "@fontsource-variable/fraunces/index.css";
 import "@fontsource-variable/fraunces/wght-italic.css";
+import "@fontsource-variable/geist/index.css";
 import "@fontsource-variable/jetbrains-mono/index.css";
 import "@fontsource-variable/jetbrains-mono/wght-italic.css";
 import "@fontsource-variable/newsreader/index.css";

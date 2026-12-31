@@ -115,6 +115,7 @@ Pixel measurements of spacing, centering and photography reached only 59–65% o
 | --- | --- |
 | lib/studio.ts | The design values, their limits, per-project changes and tokens. Pure |
 | lib/studio-styles.ts | Starting styles, blending, advice by kind of project and directions. Pure |
+| lib/studio-looks.ts | Looks based on awesome-design-md. Directions never use them. Pure |
 | lib/studio-look.ts | The look of someone’s own references: what they show, trying it on and keeping it. Pure |
 | lib/studio-templates.ts | What each sample page is, its words, and the layout line for TASTE.md |
 | lib/studio-pictures.ts | The pictures sample pages may use, and where to crop them |

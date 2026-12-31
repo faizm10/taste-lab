@@ -2,7 +2,7 @@
 
 The [MIT license](LICENSE) covers the project’s original code, documentation, procedural SVG, paper texture and gallery preview to the extent the contributors hold rights. The nine monochrome image plates in `public/plate*.webp` were made for Taste Lab using OpenAI image generation. They are included on the same terms to the extent rights exist. The briefs and hotel are fictional.
 
-Inter, Manrope, DM Sans, Archivo, Bodoni Moda, Fraunces, Instrument Serif, Newsreader, Space Grotesk, Bricolage Grotesque, JetBrains Mono, Anton, Caprasimo, Cormorant, Nunito, Space Mono, Syne and Unbounded are supplied by Fontsource under their bundled SIL Open Font License terms. Lucide icons have their own license. Builds with usage analytics include posthog-js under the Apache License 2.0 and MIT terms. React and the other dependencies retain their respective notices. See the installed packages’ LICENSE files. The offline challenge embeds notices for its bundled fonts, icons and runtime.
+Inter, Manrope, DM Sans, Archivo, Bodoni Moda, Fraunces, Geist, Instrument Serif, Newsreader, Space Grotesk, Bricolage Grotesque, JetBrains Mono, Anton, Caprasimo, Cormorant, Nunito, Space Mono, Syne and Unbounded are supplied by Fontsource under their bundled SIL Open Font License terms. Lucide icons have their own license. Builds with usage analytics include posthog-js under the Apache License 2.0 and MIT terms. React and the other dependencies retain their respective notices. See the installed packages’ LICENSE files. The offline challenge embeds notices for its bundled fonts, icons and runtime.
 
 ## Pictures in Taste Studio
 
@@ -31,3 +31,35 @@ The pictures in `public/studio/` are cropped, resized copies of public domain wo
 | `amaryllis` | [Amaryllis](https://clevelandart.org/art/1923.2490)                                                                                                                     | Charles Demuth             | c. 1923        |
 | `rain`      | [Sudden Shower over Shin-Ōhashi Bridge and Atake, from One Hundred Famous Views of Edo](https://clevelandart.org/art/1921.318)                                          | Utagawa Hiroshige          | 1857           |
 | `window`    | [The Open Window](https://clevelandart.org/art/1987.49)                                                                                                                 | Edward Alexander Wadsworth | c. 1914        |
+
+## Looks based on awesome-design-md
+
+Sixteen looks in Taste Studio start from the colors, type and corners recorded in [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) by VoltAgent. The remaining values are ours. No files or pictures were copied. Its license:
+
+```text
+MIT License
+
+Copyright (c) 2026 VoltAgent
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Looks named after sites
+
+Vercel, Linear, Stripe, Notion, GitHub, Apple, Spotify, Airbnb, Claude, Figma, Wise, The Verge, Nike, Starbucks, Ferrari and PlanetScale are trademarks of their owners, who have no part in Taste Lab and don’t endorse it. The looks include no logos, brand fonts, pictures or text from those sites. [How they were made](docs/looks.md).

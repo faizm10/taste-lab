@@ -44,9 +44,11 @@ import {
   tokensCss,
   tokensJson,
 } from "../lib/studio-export";
+import { siteIds, sites } from "../lib/studio-looks";
 import {
   advice,
   blend,
+  cleanSources,
   directions,
   strengths,
   styleIds,
@@ -478,6 +480,53 @@ test("starting styles are complete, readable and unlike each other", () => {
           `${id} and ${other}`,
         );
   }
+});
+
+test("every extra look is complete, readable, distinct and survives a file", () => {
+  const extra = siteIds;
+  assert.equal(extra.length, 16);
+  // Suggested directions keep drawing from the first eight only.
+  assert.equal(styleIds.length, 8);
+  assert.ok(!extra.some((id) => (styleIds as string[]).includes(id)));
+  const everything = [...styleIds, ...extra];
+  for (const id of extra) {
+    const d = styles[id].design;
+    assert.deepEqual(settle(d), d, id);
+    assert.deepEqual(cleanPart(d), d, id);
+    for (const c of checks(d)) assert.ok(c.ok, `${id}: ${c.name} ${c.ratio}`);
+    const c = palette(d);
+    for (const [on, under] of [
+      ["on-block", "block"],
+      ["on-support", "support"],
+      ["on-accent", "accent"],
+      ["muted", "paper"],
+    ] as const)
+      assert.ok(contrast(c[on], c[under]) >= 4.5, `${id}: ${on}`);
+    for (const other of everything) {
+      if (other === id) continue;
+      const apart = Object.keys(changesIn(d, styles[other].design)).length;
+      assert.ok(apart > 12, `${id} and ${other}: ${apart}`);
+      for (const amount of [0.1, 0.5, 1])
+        for (const [a, b] of [
+          [id, other],
+          [other, id],
+        ] as const) {
+          const mixed = blend(styles[a].design, { color: b }, amount);
+          assert.ok(checks(mixed)[0].ok, `${a} to ${b} at ${amount}`);
+        }
+    }
+    const p = edit(newProfile("M"), d, undefined, "style", id);
+    assert.deepEqual(openFile(tokensJson(p))!.from, p.from, id);
+    const file = studioFile(p);
+    assert.ok(file.includes(`It borrows from ${styles[id].name} (`), id);
+    // A company’s name comes with a warning not to copy it.
+    assert.ok(file.includes("inspiration only"), id);
+    assert.match(styles[id].url!, /awesome-design-md\/blob\/[0-9a-f]{40}\//);
+  }
+  // A look this version doesn’t know is forgotten, and its values stay.
+  const p = edit(newProfile("M"), sites.vercel.design, undefined, "style");
+  const read = cleanSources(p, { paper: "someday" }, undefined);
+  assert.deepEqual(read, {});
 });
 
 test("styles blend by part and by amount", () => {

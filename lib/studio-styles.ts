@@ -1,6 +1,7 @@
 // Starting styles, the ways to blend them, and the directions Studio suggests. All of it is
 // written by hand and repeats exactly. Nothing here learns from anyone.
 import { fromLch, mix, toLch } from "./color";
+import { sites, type Look } from "./studio-looks";
 import {
   changesIn,
   cleanPart,
@@ -23,13 +24,12 @@ import {
   type Project,
 } from "./studio";
 
-export type Style = { name: string; note: string; design: Design };
-const style = (name: string, note: string, part: Partial<Design>): Style => ({
+const style = (name: string, note: string, part: Partial<Design>): Look => ({
   name,
   note,
   design: complete(part),
 });
-export const styles = {
+const basic = {
   swiss: style("Swiss", "A strict grid, one loud color and nothing extra.", {
     paper: "#ffffff",
     ink: "#111111",
@@ -310,9 +310,14 @@ export const styles = {
       motion: "quick",
     },
   ),
-} satisfies Record<string, Style>;
+} satisfies Record<string, Look>;
+export type BasicId = keyof typeof basic;
+/** The eight styles that directions draw from. */
+export const styleIds = Object.keys(basic) as BasicId[];
+/** Everything that can be tried on by name. */
+export const styles = { ...basic, ...sites };
 export type StyleId = keyof typeof styles;
-export const styleIds = Object.keys(styles) as StyleId[];
+export const linkOf = (id: StyleId) => (styles[id] as Look).url;
 
 const turn = (from: number, to: number, t: number) =>
   from + Math.atan2(Math.sin(to - from), Math.cos(to - from)) * t;
@@ -422,7 +427,10 @@ const shade = (hex: string, to: { L?: number; C?: number; h?: number }) => {
   );
 };
 const otherFont = (now: string, kinds: FontKind[], n: number) => {
-  const list = fonts.filter((f) => kinds.includes(f.kind) && f.id !== now);
+  const list = fonts.filter(
+    // Geist came later. Leaving it out keeps every earlier suggestion the same.
+    (f) => kinds.includes(f.kind) && f.id !== now && f.id !== "geist",
+  );
   return list[(n * 3 + 1) % list.length];
 };
 /** Stays close: the same idea, pushed one way. */
@@ -577,7 +585,7 @@ const restructure: Move[] = [
   }),
 ];
 /** Two or three parts of a starting style, laid over the current design. */
-const lends: Record<StyleId, Group[]> = {
+const lends: Record<BasicId, Group[]> = {
   swiss: ["type", "layout", "corners"],
   brutalist: ["corners", "parts", "layout"],
   editorial: ["type", "space", "parts"],

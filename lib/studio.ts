@@ -45,6 +45,7 @@ export const fonts: Font[] = [
   font("Archivo", "sans", [100, 900]),
   font("Bricolage Grotesque", "sans", [200, 800]),
   font("DM Sans", "sans", [100, 900]),
+  font("Geist", "sans", [100, 900]),
   font("Inter", "sans", [100, 900]),
   font("Manrope", "sans", [200, 800]),
   font("Nunito", "sans", [200, 900], true),

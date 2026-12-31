@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { Links } from "../Links";
 import { TasteMark } from "../TasteMark";
@@ -28,7 +28,9 @@ import { styles, type StyleId } from "../../lib/studio-styles";
 import type { TemplateId } from "../../lib/studio-templates";
 import { cleanLink } from "../../lib/link";
 import { useDropping, type Things } from "./dropping";
+import { collection, siteIds } from "../../lib/studio-looks";
 import { Preview } from "./Preview";
+import { Specimen } from "./Specimen";
 import { AddThings, privacy } from "./Yours";
 import { Workspace } from "./Workspace";
 import "./studio.css";
@@ -47,6 +49,22 @@ function finishedStudy(): Session {
 }
 /** The page that shows each starting style at its best. */
 const shown: Record<StyleId, TemplateId> = {
+  vercel: "terminal",
+  linear: "planner",
+  stripe: "terminal",
+  notion: "bento",
+  github: "meter",
+  apple: "house",
+  spotify: "listen",
+  airbnb: "market",
+  claude: "essay",
+  figma: "bento",
+  wise: "bento",
+  verge: "front",
+  nike: "agency",
+  starbucks: "market",
+  ferrari: "house",
+  planetscale: "terminal",
   brutalist: "poster",
   futuristic: "terminal",
   organic: "trail",
@@ -56,6 +74,16 @@ const shown: Record<StyleId, TemplateId> = {
   retro: "rooms",
   swiss: "agency",
 };
+const basics: StyleId[] = [
+  "brutalist",
+  "futuristic",
+  "organic",
+  "editorial",
+  "playful",
+  "minimalist",
+  "retro",
+  "swiss",
+];
 const noWords = { name: "", headline: "", line: "" };
 const ago = (time: number) =>
   new Date(time).toLocaleDateString("en", {
@@ -177,6 +205,11 @@ export function Studio() {
     return good;
   }
   const { over, zone } = useDropping(beginWith, ready && !open);
+  const beginFrom = (id: StyleId) =>
+    begin(
+      edit(newProfile("Untitled"), styles[id].design, undefined, "style", id),
+      shown[id],
+    );
   async function bringResult() {
     const made = newProfile(resultOf(study).name, tasteOf(study));
     const known = saved.find((p) => p.source === made.source);
@@ -328,23 +361,9 @@ export function Studio() {
             {saved.length ? "or another from a style" : "or from a style"}
           </h2>
           <ul className="st-styles">
-            {(Object.keys(shown) as StyleId[]).map((id) => (
+            {basics.map((id) => (
               <li key={id}>
-                <button
-                  disabled={!ready}
-                  onClick={() =>
-                    begin(
-                      edit(
-                        newProfile("Untitled"),
-                        styles[id].design,
-                        undefined,
-                        "style",
-                        id,
-                      ),
-                      shown[id],
-                    )
-                  }
-                >
+                <button disabled={!ready} onClick={() => beginFrom(id)}>
                   <span
                     className="st-style-art"
                     aria-hidden
@@ -360,6 +379,31 @@ export function Studio() {
                   <span>{styles[id].name.toLowerCase()}</span>
                 </button>
                 <p>{styles[id].note}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section className="st-more">
+          <h2>or from a site you know</h2>
+          <p>
+            Based on{" "}
+            <a className="link" href={collection.url}>
+              {collection.name}
+            </a>{" "}
+            by {collection.by}, in the closest fonts we have. None of these
+            companies is involved.
+          </p>
+          <ul>
+            {siteIds.map((id) => (
+              <li key={id}>
+                <button
+                  disabled={!ready}
+                  title={styles[id].note}
+                  onClick={() => beginFrom(id)}
+                >
+                  <Specimen design={styles[id].design} />
+                  {styles[id].name.toLowerCase()}
+                </button>
               </li>
             ))}
           </ul>

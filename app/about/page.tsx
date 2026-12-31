@@ -131,6 +131,17 @@ export default function About() {
           </p>
         </section>
         <section>
+          <h2>With thanks</h2>
+          <p>
+            Sixteen looks in Taste Studio are based on{" "}
+            <a href="https://github.com/VoltAgent/awesome-design-md">
+              awesome-design-md
+            </a>
+            , an open collection by VoltAgent. The companies they’re named after
+            have no part in Taste Lab.
+          </p>
+        </section>
+        <section>
           <h2>Your data</h2>
           <p>
             Your votes, the images you add and your Studio profiles stay in your
