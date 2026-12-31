@@ -1,31 +1,34 @@
 // What Taste Studio hands over: TASTE.md, tokens.css and design-tokens.json. The JSON also
 // carries the editable profile, so the same file can be opened in the Studio again.
+import { cleanLayouts, templates } from "./studio-templates";
 import { channels } from "./measure";
 import { fileOf, siteLines } from "./reference";
 import { hostOf } from "./link";
 import {
+  cleanBrief,
   cleanName,
   cleanPart,
+  complete,
   describe,
   designFor,
   displayLeading,
   fields,
   fontOf,
+  isOrigin,
+  moves,
   newProfile,
   pairsFrom,
   palette,
   projectNames,
   projects,
-  settle,
   spaceSize,
-  start,
-  startBrief,
   tokens,
   traitsOf,
   typeSize,
   typeSteps,
   type Design,
   type Field,
+  type Origin,
   type Origins,
   type Profile,
   type Project,
@@ -49,17 +52,32 @@ const sources: Record<string, Field[]> = {
   "--color-accent": ["accent"],
   "--color-on-accent": ["accent"],
   "--color-support": ["support"],
+  "--color-block": ["coverage", "accent"],
+  "--color-on-block": ["coverage", "accent"],
   "--font-display": ["display"],
   "--font-display-weight": ["weight"],
   "--font-display-style": ["italic"],
+  "--font-display-case": ["casing"],
   "--font-text": ["text"],
+  "--font-label": ["label"],
+  "--font-label-case": ["labels"],
   "--text-base": ["size"],
   "--text-4xl": ["ratio", "size"],
   "--leading-text": ["leading"],
   "--tracking-display": ["tracking"],
+  "--measure": ["measure"],
   "--space-4": ["space"],
   "--radius-md": ["radius"],
   "--radius-control": ["controls", "radius"],
+  "--radius-image": ["shape", "radius"],
+  "--image-ratio": ["crop"],
+  "--border-width": ["surface", "stroke"],
+  "--rule-width": ["rules"],
+  "--shift": ["shift"],
+  "--button-fill": ["button", "accent"],
+  "--field-border": ["field", "stroke"],
+  "--field-radius": ["field", "radius"],
+  "--duration": ["motion"],
 };
 /** A worked-out value is only as firm as the least certain value behind it. */
 function statusOf(p: Profile, list: Field[]): Trait["status"] {
@@ -71,6 +89,9 @@ function statusOf(p: Profile, list: Field[]): Trait["status"] {
       : "open";
 }
 const usedProjects = (p: Profile) => projects.filter((x) => p.projects[x]);
+/** Kinds of project with something of their own to say: other values, or a layout. */
+const toldProjects = (p: Profile) =>
+  projects.filter((x) => p.projects[x] || p.layouts?.[x]);
 /** Only the tokens a project changes. */
 function changed(p: Profile, project: Project) {
   const base = tokens(designFor(p));
@@ -93,11 +114,13 @@ export function studioTaste(p: Profile): Taste {
           ? ["image"]
           : [],
   );
-  const from = (origin?: "set" | "taste") =>
+  // Some lines cover two values. The surest one says it, and nothing repeats it.
+  const told = new Set<string>();
+  const from = (origin?: Origin) =>
     describe(
       d,
       fields.filter((f) => p.origins[f] === origin && !said.includes(f)),
-    );
+    ).filter((line) => !told.has(line) && told.add(line));
   const values = tokens(d);
   return {
     from: "studio",
@@ -119,20 +142,29 @@ export function studioTaste(p: Profile): Taste {
     evidence: p.taste?.evidence ?? [],
     system: {
       confirmed: from("set"),
-      inferred: from("taste").map((line) => `${line} (from my earlier taste)`),
+      inferred: [
+        ...from("taste").map((line) => `${line} (from my earlier taste)`),
+        ...from("style").map((line) => `${line} (from a style)`),
+      ],
       open: from(),
       tokens: Object.entries(sources).map(([name, list]) => ({
         name,
         value: values[name],
         status: statusOf(p, list),
       })),
-      projects: usedProjects(p).map((x) => ({
-        title: projectNames[x],
-        lines: describe(
-          designFor(p, x),
-          Object.keys(p.projects[x]!) as Field[],
-        ),
-      })),
+      projects: toldProjects(p).map((x) => {
+        const layout = p.layouts?.[x];
+        return {
+          title: projectNames[x],
+          lines: [
+            ...(layout ? [`Layout: ${templates[layout].layout}`] : []),
+            ...describe(
+              designFor(p, x),
+              Object.keys(p.projects[x] ?? {}) as Field[],
+            ),
+          ],
+        };
+      }),
     },
   };
 }
@@ -141,7 +173,7 @@ export const studioFile = (p: Profile) => tasteFile(studioTaste(p));
 const packages = (p: Profile) => {
   const all = [undefined, ...usedProjects(p)].flatMap((x) => {
     const d = designFor(p, x);
-    return [d.display, d.text];
+    return [d.display, d.text, d.label];
   });
   return [...new Set(all)].map(fontOf);
 };
@@ -221,6 +253,7 @@ function tokenGroups(d: Design): Record<string, Json> {
     font: group("fontFamily", [
       ["display", families(d.display)],
       ["text", families(d.text)],
+      ["label", families(d.label)],
     ]),
     text: group(
       "dimension",
@@ -251,7 +284,34 @@ function tokenGroups(d: Design): Record<string, Json> {
       ["lg", px(Math.round(d.radius * 1.75))],
       ["control", px(d.controls === "pill" ? 999 : d.radius)],
     ]),
-    border: group("dimension", [["width", px(d.surface === "line" ? 1 : 0)]]),
+    motion: group("duration", [
+      ["duration", { value: moves[d.motion][0], unit: "ms" }],
+    ]),
+    // A curve that passes 1 is allowed here only on its second and fourth numbers.
+    easing: group("cubicBezier", [["standard", moves[d.motion][1]]]),
+    border: group("dimension", [
+      [
+        "width",
+        px(d.surface === "line" || d.surface === "hard" ? d.stroke : 0),
+      ],
+      ["rule", px({ none: 0, thin: 1, heavy: 3 }[d.rules])],
+    ]),
+    grid: group("dimension", [["shift", px(d.shift)]]),
+    ...(d.surface === "hard"
+      ? {
+          shadow: group("shadow", [
+            [
+              "hard",
+              [
+                {
+                  ...shadow(3 + d.stroke, 0, 1),
+                  offsetX: px(3 + d.stroke),
+                },
+              ],
+            ],
+          ]),
+        }
+      : {}),
     ...(d.surface === "raised"
       ? {
           shadow: group("shadow", [
@@ -298,6 +358,7 @@ export function tokensJson(p: Profile) {
           design: p.design,
           origins: p.origins,
           projects: p.projects,
+          layouts: p.layouts,
           brief: p.brief,
           taste: p.taste && {
             traits: p.taste.traits,
@@ -345,10 +406,6 @@ const oldTraits = (list: unknown) =>
     : [];
 const cleanColors = (v: unknown) =>
   Array.isArray(v) ? v.filter(isHex).slice(0, 8) : [];
-const cleanText = (v: unknown, fallback: string, max: number) =>
-  typeof v === "string"
-    ? v.replace(/\s+/g, " ").trim().slice(0, max) || fallback
-    : fallback;
 
 /** Opens design-tokens.json or taste-profile.json. Null means it is neither. */
 export function openFile(raw: string): Profile | null {
@@ -383,14 +440,13 @@ export function openFile(raw: string): Profile | null {
   if (isRecord(saved.origins))
     for (const f of fields) {
       const o = saved.origins[f];
-      if (o === "set" || o === "taste") origins[f] = o;
+      if (isOrigin(o)) origins[f] = o;
     }
   const taste = isRecord(saved.taste) ? saved.taste : null;
-  const brief = isRecord(saved.brief) ? saved.brief : {};
   const own = isRecord(saved.projects) ? saved.projects : {};
   return {
     ...newProfile(cleanName(typeof saved.name === "string" ? saved.name : "")),
-    design: settle({ ...start, ...cleanPart(saved.design) }),
+    design: complete(saved.design),
     origins,
     projects: Object.fromEntries(
       projects.flatMap((x) => {
@@ -399,10 +455,7 @@ export function openFile(raw: string): Profile | null {
       }),
     ),
     taste: taste && make(cleanTraits(taste.traits), cleanColors(taste.colors)),
-    brief: {
-      name: cleanText(brief.name, startBrief.name, 24),
-      headline: cleanText(brief.headline, startBrief.headline, 60),
-      line: cleanText(brief.line, startBrief.line, 140),
-    },
+    brief: cleanBrief(saved.brief),
+    layouts: cleanLayouts(saved.layouts),
   };
 }

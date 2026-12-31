@@ -1,14 +1,15 @@
 // Studio profiles live in this browser's IndexedDB, which can hold pictures. Nothing here
 // touches the saves of a study.
+import { cleanLayouts } from "./studio-templates";
 import {
   boardLimit,
+  cleanBrief,
   cleanName,
   cleanPart,
+  complete,
   fields,
+  isOrigin,
   projects,
-  settle,
-  start,
-  startBrief,
   takes,
   type BoardItem,
   type Origins,
@@ -61,11 +62,11 @@ function unpack(raw: unknown): Profile | null {
     return {
       ...p,
       name: cleanName(p.name),
-      design: settle({ ...start, ...cleanPart(p.design) }),
+      design: complete(p.design),
       origins: Object.fromEntries(
         fields.flatMap((f) => {
           const o = p.origins?.[f];
-          return o === "set" || o === "taste" ? [[f, o]] : [];
+          return isOrigin(o) ? [[f, o]] : [];
         }),
       ) as Origins,
       projects: Object.fromEntries(
@@ -74,7 +75,8 @@ function unpack(raw: unknown): Profile | null {
           return Object.keys(own).length ? [[x, own]] : [];
         }),
       ),
-      brief: { ...startBrief, ...p.brief },
+      brief: cleanBrief(p.brief),
+      layouts: cleanLayouts(p.layouts),
       board: p.board.slice(0, boardLimit).map((r): BoardItem => ({
         ...r,
         take: takes.filter((t) => r.take?.includes(t)),
@@ -119,7 +121,7 @@ export async function list() {
         name: cleanName(name),
         updated,
         source,
-        design: settle({ ...start, ...cleanPart(design) }),
+        design: complete(design),
       }))
       .sort((a, b) => b.updated - a.updated),
   };

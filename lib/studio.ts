@@ -1,6 +1,7 @@
 // Taste Studio's data: one design direction, how each project departs from it, and where
 // every value came from. It starts from a Taste and never reads or changes a study.
-import { contrast, fromLch, isHex, mix, readable, toLch } from "./color";
+import type { Layouts } from "./studio-templates";
+import { contrast, isHex, mix, readable, toLch } from "./color";
 import { accents, colorsFor, tasteFrom, type Reference } from "./reference";
 import {
   endsOf,
@@ -39,17 +40,24 @@ const font = (
 });
 /** Every font here has an open license and ships with the site. */
 export const fonts: Font[] = [
+  font("Anton", "sans", [400, 400], false, false),
   font("Archivo", "sans", [100, 900]),
   font("Bricolage Grotesque", "sans", [200, 800]),
   font("DM Sans", "sans", [100, 900]),
   font("Inter", "sans", [100, 900]),
   font("Manrope", "sans", [200, 800]),
+  font("Nunito", "sans", [200, 900], true),
   font("Space Grotesk", "sans", [300, 700]),
+  font("Syne", "sans", [400, 800]),
+  font("Unbounded", "sans", [200, 900]),
   font("Bodoni Moda", "serif", [500, 500], true, false),
+  font("Caprasimo", "serif", [400, 400], false, false),
+  font("Cormorant", "serif", [300, 700], true),
   font("Fraunces", "serif", [100, 900], true),
   font("Instrument Serif", "serif", [400, 400], true, false),
   font("Newsreader", "serif", [200, 800], true),
   font("JetBrains Mono", "mono", [100, 800], true),
+  font("Space Mono", "mono", [400, 400], false, false),
 ];
 const own = "own:";
 /** A font the person already has. Only letters, digits, spaces and hyphens get through. */
@@ -99,22 +107,35 @@ export const ranges = {
   size: [14, 20, 1],
   leading: [1.3, 1.9, 0.05],
   space: [0.6, 1.6, 0.05],
+  measure: [40, 85, 1],
+  shift: [0, 64, 4],
+  stroke: [1, 6, 1],
   radius: [0, 32, 1],
   amount: [0, 100, 1],
 } as const;
 export const choices = {
   align: ["start", "center"],
   arrange: ["split", "stack", "full"],
+  coverage: ["touches", "blocks"],
+  casing: ["none", "uppercase", "lowercase"],
+  labels: ["none", "uppercase"],
+  rules: ["none", "thin", "heavy"],
   controls: ["match", "pill"],
-  surface: ["flat", "line", "raised"],
-  image: ["photo", "duotone", "graphic", "none"],
-  texture: ["none", "grain", "dots", "lines"],
+  surface: ["flat", "line", "raised", "hard"],
+  button: ["solid", "outline", "plain"],
+  field: ["box", "underline", "filled"],
+  link: ["underline", "plain", "marker"],
+  image: ["photo", "duotone", "screen", "graphic", "none"],
+  crop: ["square", "tall", "wide"],
+  shape: ["match", "arch", "blob"],
+  texture: ["none", "grain", "dots", "lines", "grid", "checks", "glow"],
+  motion: ["still", "gentle", "quick", "springy"],
 } as const;
 type Ranged = keyof typeof ranges;
 type Chosen = keyof typeof choices;
 export const colorFields = ["paper", "ink", "accent", "support"] as const;
 export type ColorField = (typeof colorFields)[number];
-export type Design = Record<ColorField | "display" | "text", string> &
+export type Design = Record<ColorField | "display" | "text" | "label", string> &
   Record<Ranged, number> & {
     [K in Chosen]: (typeof choices)[K][number];
   } & { italic: boolean };
@@ -126,41 +147,61 @@ export const start: Design = {
   accent: "#2f5d50",
   support: "#c9a25e",
   contrast: 50,
+  coverage: "blocks",
   display: "inter",
   italic: false,
   weight: 600,
   tracking: -0.03,
   ratio: 1.28,
+  casing: "none",
   text: "inter",
   size: 16,
   leading: 1.55,
+  measure: 62,
+  label: "inter",
+  labels: "none",
   space: 1,
   align: "start",
   arrange: "split",
+  rules: "thin",
+  shift: 0,
   radius: 6,
   controls: "match",
   surface: "line",
+  stroke: 1,
+  button: "solid",
+  field: "box",
+  link: "underline",
   image: "photo",
+  crop: "square",
+  shape: "match",
   texture: "none",
   amount: 40,
+  motion: "gentle",
 };
 export const groups = {
-  color: ["paper", "ink", "accent", "support", "contrast"],
+  color: ["paper", "ink", "accent", "support", "contrast", "coverage"],
   type: [
     "display",
     "italic",
     "weight",
     "tracking",
     "ratio",
+    "casing",
     "text",
     "size",
     "leading",
+    "measure",
+    "label",
+    "labels",
   ],
   space: ["space"],
-  layout: ["align", "arrange"],
-  corners: ["radius", "controls", "surface"],
-  image: ["image"],
+  layout: ["align", "arrange", "rules", "shift"],
+  corners: ["radius", "controls", "surface", "stroke"],
+  parts: ["button", "field", "link"],
+  image: ["image", "crop", "shape"],
   texture: ["texture", "amount"],
+  motion: ["motion"],
 } as const satisfies Record<string, readonly Field[]>;
 export type Group = keyof typeof groups;
 export const groupNames = Object.keys(groups) as Group[];
@@ -171,18 +212,29 @@ export const groupOf = (field: Field) =>
 export const projects = [
   "landing",
   "portfolio",
+  "shop",
+  "editorial",
   "dashboard",
   "mobile",
+  "experimental",
 ] as const;
 export type Project = (typeof projects)[number];
 export const projectNames: Record<Project, string> = {
-  landing: "Landing pages",
+  landing: "Product sites",
   portfolio: "Portfolios",
+  shop: "Shops",
+  editorial: "Editorial",
   dashboard: "Dashboards",
   mobile: "Mobile apps",
+  experimental: "Experiments",
 };
-/** Whether a value was chosen here or came from the imported taste. Neither means undecided. */
-export type Origin = "set" | "taste";
+/**
+ * Whether a value was chosen here, came from the imported taste, or from the style this
+ * began with. None of them means undecided.
+ */
+export type Origin = "set" | "taste" | "style";
+export const isOrigin = (v: unknown): v is Origin =>
+  v === "set" || v === "taste" || v === "style";
 export type Origins = Partial<Record<Field, Origin>>;
 
 export const takes = ["color", "type", "layout", "imagery", "mood"] as const;
@@ -208,12 +260,34 @@ export type Profile = {
   brief: Brief;
   /** Recognizes the same result when it is opened from Simple Mode twice. */
   source?: string;
+  /** Sample layouts the person kept, by kind of project. */
+  layouts?: Layouts;
 };
-export const startBrief: Brief = {
+/** Empty means each page keeps its own words. */
+export const startBrief: Brief = { name: "", headline: "", line: "" };
+/** Every page once showed these. Saved profiles that never changed them get each page’s own. */
+const oldBrief: Brief = {
   name: "Marrow",
   headline: "Prints for quiet walls",
   line: "Photographs and drawings, printed to order in a small workshop.",
 };
+export const briefLimits = { name: 24, headline: 60, line: 140 } as const;
+export function cleanBrief(value: unknown): Brief {
+  const v = (typeof value === "object" && value ? value : {}) as Partial<Brief>;
+  const one = (key: keyof Brief) => {
+    const text =
+      typeof v[key] === "string"
+        ? v[key].replace(/\s+/g, " ").trim().slice(0, briefLimits[key])
+        : "";
+    return text === oldBrief[key] ? "" : text;
+  };
+  return { name: one("name"), headline: one("headline"), line: one("line") };
+}
+/** Fills in values that didn’t exist when a design was saved. */
+export function complete(value: unknown): Design {
+  const part = cleanPart(value);
+  return settle({ ...start, label: part.text ?? start.label, ...part });
+}
 
 /** Keeps every value that is valid. Anything else is left out. */
 export function cleanPart(value: unknown): Partial<Design> {
@@ -222,7 +296,7 @@ export function cleanPart(value: unknown): Partial<Design> {
   for (const [key, v] of Object.entries(value)) {
     if ((colorFields as readonly string[]).includes(key)) {
       if (isHex(v)) out[key] = v;
-    } else if (key === "display" || key === "text") {
+    } else if (key === "display" || key === "text" || key === "label") {
       if (isFont(v)) out[key] = v;
     } else if (key === "italic") {
       if (typeof v === "boolean") out[key] = v;
@@ -259,6 +333,7 @@ export function edit(
   p: Profile,
   patch: Partial<Design>,
   project?: Project,
+  origin: Origin = "set",
 ): Profile {
   const next = cleanPart(patch);
   if (!project)
@@ -267,7 +342,7 @@ export function edit(
       design: { ...p.design, ...next },
       origins: {
         ...p.origins,
-        ...Object.fromEntries(Object.keys(next).map((k) => [k, "set"])),
+        ...Object.fromEntries(Object.keys(next).map((k) => [k, origin])),
       },
     };
   // A value equal to the general direction isn't a departure from it.
@@ -460,7 +535,7 @@ export function designFrom(taste: Taste, board: Reference[] = []) {
   )[0];
   if (heading) put({ display: heading });
   const text = known(styles.map((s) => s.body?.name))[0];
-  if (text) put({ text });
+  if (text) put({ text, label: text });
   const corners = most(styles.flatMap((s) => (s.corners ? [s.corners] : [])));
   if (corners)
     put({
@@ -575,7 +650,6 @@ export const cleanName = (name: string) =>
 export function palette(d: Design) {
   const c = d.contrast / 100;
   const dark = toLch(d.paper).L < 0.5;
-  const onAccent = [d.paper, d.ink, "#ffffff", "#000000"];
   return {
     paper: d.paper,
     surface: mix(d.paper, d.ink, (dark ? 0.05 : 0.025) + c * 0.05),
@@ -584,10 +658,24 @@ export function palette(d: Design) {
     muted: readable(mix(d.ink, d.paper, 0.42 - c * 0.3), d.paper),
     line: mix(d.paper, d.ink, 0.08 + c * 0.24),
     accent: d.accent,
-    "on-accent":
-      onAccent.find((x) => contrast(x, d.accent) >= 4.5) ??
-      onAccent.sort((a, b) => contrast(b, d.accent) - contrast(a, d.accent))[0],
+    "on-accent": legible(d.accent, [d.paper, d.ink, "#ffffff", "#000000"]),
     support: d.support,
+    "on-support": legible(d.support, [d.ink, d.paper, "#ffffff", "#000000"]),
+    ...block(d, dark, c),
+  };
+}
+const legible = (on: string, options: string[]) =>
+  options.find((x) => contrast(x, on) >= 4.5) ??
+  [...options].sort((a, b) => contrast(b, on) - contrast(a, on))[0];
+/** Whole sections in color, either the accent or a quiet step from the background. */
+function block(d: Design, dark: boolean, c: number) {
+  const fill =
+    d.coverage === "blocks"
+      ? d.accent
+      : mix(d.paper, d.ink, (dark ? 0.09 : 0.06) + c * 0.06);
+  return {
+    block: fill,
+    "on-block": legible(fill, [d.ink, d.paper, "#ffffff", "#000000"]),
   };
 }
 export const typeSteps = ["xs", "sm", "base", "lg", "xl", "2xl", "3xl", "4xl"];
@@ -621,6 +709,14 @@ export function texture(d: Design) {
     case "lines":
       // A gradient this thin disappears when the page is shown smaller.
       return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><path d='M0 .5h22' stroke='${dot}'/></svg>`)}")`;
+    case "grid":
+      return `linear-gradient(${dot} 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, ${dot} 1px, transparent 1px) 0 0 / 40px 40px`;
+    case "checks": {
+      const tint = alpha(d.accent, 0.04 + a * 0.26);
+      return `repeating-conic-gradient(${tint} 0 25%, transparent 0 50%) 0 0 / 48px 48px`;
+    }
+    case "glow":
+      return `radial-gradient(60% 520px at 82% 0, ${alpha(d.accent, 0.12 + a * 0.6)}, transparent), radial-gradient(50% 460px at 0 380px, ${alpha(d.support, 0.08 + a * 0.45)}, transparent)`;
     case "grain": {
       const [r, g, b] = [1, 3, 5].map((i) =>
         round(parseInt(d.ink.slice(i, i + 2), 16) / 255),
@@ -630,9 +726,24 @@ export function texture(d: Design) {
     }
   }
 }
+const imageShapes: Record<Design["shape"], string | undefined> = {
+  match: undefined,
+  arch: "999px 999px 0 0",
+  blob: "58% 42% 38% 62% / 48% 56% 44% 52%",
+};
+const imageRatios = { square: "1", tall: "4 / 5", wide: "3 / 2" };
+export const moves: Record<Design["motion"], [number, number[]]> = {
+  still: [0, [0, 0, 1, 1]],
+  gentle: [360, [0.2, 0.7, 0.2, 1]],
+  quick: [140, [0.3, 0, 0.2, 1]],
+  springy: [420, [0.3, 1.6, 0.5, 1]],
+};
 export function tokens(d: Design): Record<string, string> {
   const px = (v: number) => `${v}px`;
-  const { ink } = palette(d);
+  const c = palette(d);
+  const { ink } = c;
+  const stroke = px(d.stroke);
+  const [duration, ease] = moves[d.motion];
   return {
     ...Object.fromEntries(
       Object.entries(palette(d)).map(([k, v]) => [`--color-${k}`, v]),
@@ -640,13 +751,18 @@ export function tokens(d: Design): Record<string, string> {
     "--font-display": fontList(d.display),
     "--font-display-weight": String(d.weight),
     "--font-display-style": d.italic ? "italic" : "normal",
+    "--font-display-case": d.casing,
     "--font-text": fontList(d.text),
+    "--font-label": fontList(d.label),
+    "--font-label-case": d.labels,
+    "--font-label-tracking": d.labels === "uppercase" ? "0.05em" : "0em",
     ...Object.fromEntries(
       typeSteps.map((s, i) => [`--text-${s}`, px(typeSize(d, i))]),
     ),
     "--leading-text": String(d.leading),
     "--leading-display": String(displayLeading(d)),
     "--tracking-display": `${d.tracking}em`,
+    "--measure": `${d.measure}ch`,
     ...Object.fromEntries(
       spaceSteps.map((_, i) => [`--space-${i + 1}`, px(spaceSize(d, i))]),
     ),
@@ -654,11 +770,50 @@ export function tokens(d: Design): Record<string, string> {
     "--radius-md": px(d.radius),
     "--radius-lg": px(Math.round(d.radius * 1.75)),
     "--radius-control": d.controls === "pill" ? "999px" : px(d.radius),
-    "--border-width": d.surface === "line" ? "1px" : "0px",
+    "--radius-image": imageShapes[d.shape] ?? px(d.radius),
+    "--image-ratio": imageRatios[d.crop],
+    "--border-width":
+      d.surface === "line" || d.surface === "hard" ? stroke : "0px",
+    "--border-color": d.surface === "hard" ? ink : c.line,
+    "--rule-width": { none: "0px", thin: "1px", heavy: "3px" }[d.rules],
+    "--rule-color": d.rules === "heavy" ? ink : c.line,
+    "--shift": px(d.shift),
     "--shadow":
       d.surface === "raised"
         ? `0 1px 2px ${alpha(ink, 0.1)}, 0 10px 28px ${alpha(ink, 0.12)}`
+        : d.surface === "hard"
+          ? `${px(3 + d.stroke)} ${px(3 + d.stroke)} 0 ${ink}`
+          : "none",
+    "--button-fill": d.button === "solid" ? c.accent : "transparent",
+    "--button-text": d.button === "solid" ? c["on-accent"] : ink,
+    "--button-border":
+      d.button === "outline"
+        ? `${px(Math.max(1, d.stroke))} solid ${ink}`
+        : d.button === "solid"
+          ? `${px(d.surface === "hard" ? d.stroke : 1)} solid ${d.surface === "hard" ? ink : c.accent}`
+          : "0px solid transparent",
+    "--button-line": d.button === "plain" ? "underline" : "none",
+    "--field-fill":
+      d.field === "filled"
+        ? c.surface
+        : d.field === "box"
+          ? c.paper
+          : "transparent",
+    "--field-border": d.field === "filled" ? "0px" : stroke,
+    "--field-sides": d.field === "box" ? stroke : "0px",
+    "--field-radius":
+      d.field === "underline"
+        ? "0px"
+        : d.controls === "pill"
+          ? "999px"
+          : px(d.radius),
+    "--link-line": d.link === "underline" ? "underline" : "none",
+    "--link-mark":
+      d.link === "marker"
+        ? `linear-gradient(transparent 62%, ${alpha(d.accent, 0.42)} 62%)`
         : "none",
+    "--duration": `${duration}ms`,
+    "--ease": `cubic-bezier(${ease.join(", ")})`,
     "--texture": texture(d),
   };
 }
@@ -689,21 +844,50 @@ export const fixContrast = (d: Design): Partial<Design> => ({
 // ---- Words, for the interface and TASTE.md.
 
 export const words = {
+  coverage: { touches: "small touches", blocks: "whole sections" },
+  casing: { none: "as written", uppercase: "capitals", lowercase: "lowercase" },
+  labels: { none: "as written", uppercase: "capitals" },
   align: { start: "to one side", center: "centered" },
   arrange: {
     split: "side by side",
     stack: "stacked",
     full: "image across the page",
   },
+  rules: { none: "none", thin: "thin", heavy: "heavy" },
   controls: { match: "same as corners", pill: "pill-shaped" },
-  surface: { flat: "flat", line: "outlined", raised: "raised" },
+  surface: {
+    flat: "flat",
+    line: "outlined",
+    raised: "soft shadow",
+    hard: "hard shadow",
+  },
+  button: { solid: "filled", outline: "outlined", plain: "underlined text" },
+  field: { box: "boxed", underline: "underlined", filled: "filled" },
+  link: { underline: "underlined", plain: "plain", marker: "highlighted" },
   image: {
     photo: "photographs",
     duotone: "two-color photographs",
+    screen: "photographs printed in dots",
     graphic: "graphic shapes",
     none: "type only",
   },
-  texture: { none: "none", grain: "grain", dots: "dots", lines: "ruled lines" },
+  crop: { square: "square", tall: "tall", wide: "wide" },
+  shape: { match: "same as corners", arch: "arched", blob: "soft, uneven" },
+  texture: {
+    none: "none",
+    grain: "grain",
+    dots: "dots",
+    lines: "ruled lines",
+    grid: "graph paper",
+    checks: "checks",
+    glow: "soft glow",
+  },
+  motion: {
+    still: "none",
+    gentle: "slow and smooth",
+    quick: "short and direct",
+    springy: "with a small bounce",
+  },
 } as const;
 const between = (v: number, names: string[], stops: number[]) =>
   names[stops.filter((s) => v > s).length];
@@ -713,7 +897,7 @@ export const spaceWord = (v: number) =>
     ["tight", "snug", "even", "generous", "very open"],
     [0.75, 0.95, 1.05, 1.3],
   );
-const signed = (v: number) => String(v).replace("-", "−");
+export const signed = (v: number) => String(v).replace("-", "−");
 export const lineOf: Record<
   Group,
   (d: Design, has: (f: Field) => boolean) => string[]
@@ -726,6 +910,10 @@ export const lineOf: Record<
       has("support") && `Second accent: ${d.support}, used sparingly`,
       has("contrast") &&
         `Contrast between text, lines and surfaces: ${between(d.contrast, ["soft", "moderate", "strong"], [33, 66])}`,
+      has("coverage") &&
+        (d.coverage === "blocks"
+          ? "Accent use: fills whole sections as well as buttons"
+          : "Accent use: buttons and small touches only, never whole sections"),
     ].filter((x) => x !== false),
   type: (d, has) => {
     const weight = d.italic
@@ -736,34 +924,68 @@ export const lineOf: Record<
       (has("weight") || has("italic") || has("display")) && weight,
       has("tracking") && `letter spacing ${signed(d.tracking)}em`,
       has("ratio") && `each size ${d.ratio}× the last`,
+      has("casing") &&
+        d.casing !== "none" &&
+        (d.casing === "uppercase" ? "all capitals" : "all lowercase"),
     ].filter(Boolean);
     const text = [
       has("text") && fontOf(d.text).name,
       has("size") && `${d.size}px`,
       has("leading") && `line height ${d.leading}`,
+      has("measure") && `lines up to ${d.measure} characters`,
     ].filter(Boolean);
     return [
       ...(heading.length ? [`Headings: ${heading.join(", ")}`] : []),
       ...(text.length ? [`Text: ${text.join(", ")}`] : []),
+      ...(has("label")
+        ? [`Labels, navigation and data: ${fontOf(d.label).name}`]
+        : []),
+      ...(has("labels") && d.labels === "uppercase"
+        ? ["Label case: capitals"]
+        : []),
     ];
   },
   space: (d) => [`Spacing: ${spaceWord(d.space)}, ${d.space}× a 4px base`],
   layout: (d, has) =>
     [
-      has("align") && `Headings: ${words.align[d.align]}`,
+      has("align") && `Heading position: ${words.align[d.align]}`,
       has("arrange") && `Main image and text: ${words.arrange[d.arrange]}`,
+      has("rules") &&
+        `Dividing lines: ${d.rules === "none" ? "none, separate with space" : d.rules === "thin" ? "thin, between sections and rows" : "heavy, in the text color"}`,
+      has("shift") &&
+        `Grid: ${d.shift ? `step alternate items ${d.shift}px off the line` : "keep items on the line"}`,
     ].filter((x) => x !== false),
   corners: (d, has) =>
     [
       (has("radius") || has("controls")) &&
         `Corners: ${d.radius ? `${d.radius}px` : "square"}${d.controls === "pill" ? ", with pill-shaped buttons" : ""}`,
       has("surface") && `Surfaces: ${words.surface[d.surface]}`,
+      has("stroke") &&
+        (d.surface === "line" || d.surface === "hard") &&
+        `Borders: ${d.stroke}px`,
     ].filter((x) => x !== false),
-  image: (d) => [`Imagery: ${words.image[d.image]}`],
+  parts: (d, has) =>
+    [
+      has("button") && `Main buttons: ${words.button[d.button]}`,
+      has("field") && `Form fields: ${words.field[d.field]}`,
+      has("link") && `Links in text: ${words.link[d.link]}`,
+    ].filter((x) => x !== false),
+  image: (d, has) =>
+    [
+      has("image") && `Imagery: ${words.image[d.image]}`,
+      d.image !== "none" && has("crop") && `Image crop: ${words.crop[d.crop]}`,
+      d.image !== "none" &&
+        has("shape") &&
+        d.shape !== "match" &&
+        `Image edges: ${words.shape[d.shape]}`,
+    ].filter((x) => x !== false),
   texture: (d) => [
     d.texture === "none"
       ? "Texture: none"
       : `Texture: ${between(d.amount, ["faint", "light", "heavy"], [33, 66])} ${words.texture[d.texture]}`,
+  ],
+  motion: (d) => [
+    `Motion: ${words.motion[d.motion]}${d.motion === "still" ? "" : `, ${moves[d.motion][0]}ms`}. Respect reduced motion.`,
   ],
 };
 /** One line for each part of the design that includes any of these fields. */
@@ -774,169 +996,71 @@ export const describe = (d: Design, list: Field[]) =>
   });
 export const traitLine = ({ key, side }: Trait) => endsOf(key)[side ?? 0];
 
-// ---- Variations
-
-const wrap = (h: number) => Math.atan2(Math.sin(h), Math.cos(h));
-const shift = (
-  hex: string,
-  to: Partial<{ L: number; C: number; h: number }>,
-) => {
-  const now = toLch(hex);
-  return fromLch(
-    Math.min(1, Math.max(0, to.L ?? now.L)),
-    Math.max(0, to.C ?? now.C),
-    wrap(to.h ?? now.h),
-  );
-};
-type Recipe = {
-  name: string;
-  /** `k` is how far to go, and `n` counts earlier rounds. */
-  make: (d: Design, k: number, n: number) => Partial<Design>;
-};
-const recipes: Recipe[] = [
-  {
-    name: "Quieter",
-    make: (d, k) => ({
-      accent: shift(d.accent, { C: toLch(d.accent).C * (1 - 0.6 * k) }),
-      contrast: d.contrast - 30 * k,
-      weight: d.weight - 180 * k,
-      ratio: d.ratio - 0.12 * k,
-      space: d.space + 0.25 * k,
-      texture: "none",
-    }),
-  },
-  {
-    name: "Louder",
-    make: (d, k) => ({
-      ...(k > 0.6 ? { paper: d.accent, ink: d.paper, accent: d.ink } : {}),
-      contrast: d.contrast + 30 * k,
-      weight: d.weight + 200 * k,
-      ratio: d.ratio + 0.14 * k,
-      tracking: d.tracking - 0.02 * k,
-      arrange: "full",
-    }),
-  },
-  {
-    name: "Turned over",
-    make: (d) => {
-      const { L, C, h } = toLch(d.paper);
-      const dark = L < 0.55;
-      const tint = Math.min(C, 0.03);
-      return {
-        paper: dark ? fromLch(0.965, tint / 2, h) : fromLch(0.2, tint, h),
-        ink: dark ? fromLch(0.24, tint, h) : fromLch(0.94, tint / 2, h),
-      };
-    },
-  },
-  {
-    name: "Another voice",
-    make: (d, k, n) => {
-      const now = fontOf(d.display);
-      const kinds: FontKind[] =
-        now.kind === "serif"
-          ? ["sans"]
-          : k > 0.6
-            ? ["serif", "mono"]
-            : ["serif"];
-      const list = fonts.filter((f) => kinds.includes(f.kind));
-      const next = list[(n * 3 + 1) % list.length];
-      return {
-        display: next.id,
-        italic: next.kind === "serif" && n % 2 === 0,
-        weight: next.kind === "sans" ? 650 : 400,
-        tracking: next.kind === "mono" ? -0.05 : -0.025,
-        text: next.kind === "sans" ? next.id : d.text,
-      };
-    },
-  },
-  {
-    name: "Drafted",
-    make: (d, k) => ({
-      align: "start",
-      arrange: "split",
-      radius: d.radius * (1 - k),
-      controls: "match",
-      surface: "line",
-      space: d.space - 0.25 * k,
-      texture: k > 0.6 ? "lines" : d.texture,
-      amount: 25,
-    }),
-  },
-  {
-    name: "Softer",
-    make: (d, k) => ({
-      align: "center",
-      arrange: "stack",
-      radius: d.radius + 18 * k,
-      controls: "pill",
-      surface: "raised",
-      leading: d.leading + 0.1 * k,
-      weight: d.weight - 80 * k,
-    }),
-  },
-  {
-    name: "New accent",
-    make: (d, k, n) => {
-      const { h, C } = toLch(d.accent);
-      const way = n % 2 ? -1 : 1;
-      return {
-        accent: shift(d.accent, { h: h + way * 2.1 * k, C: Math.max(C, 0.1) }),
-        support: shift(d.accent, {
-          h: h - way * 0.7 * k,
-          C: Math.max(C * 0.7, 0.06),
-        }),
-      };
-    },
-  },
-  {
-    name: "By hand",
-    make: (d, k) => ({
-      texture: "grain",
-      amount: 15 + 20 * k,
-      image: d.image === "graphic" ? "duotone" : "graphic",
-      paper: shift(d.paper, { C: toLch(d.paper).C + 0.02 * k, h: 1.4 }),
-    }),
-  },
-];
-export const strengths = { subtle: 0.35, clear: 0.65, bold: 1 } as const;
-export type Strength = keyof typeof strengths;
-export type Variation = { name: string; changes: Partial<Design> };
-/** The same design, round and locks always give the same three directions. */
-export function variations(
-  design: Design,
-  round: number,
-  strength: Strength,
-  locked: readonly Group[] = [],
-): Variation[] {
-  const out: Variation[] = [];
-  for (let i = 0; i < recipes.length && out.length < 3; i++) {
-    const at = round * 3 + i;
-    const { name, make } = recipes[at % recipes.length];
-    const made = settle({
-      ...design,
-      ...cleanPart(
-        make(design, strengths[strength], Math.floor(at / recipes.length)),
-      ),
-    });
-    const next = {
-      ...made,
-      ...(locked.includes("color") ? {} : fixContrast(made)),
-    };
-    const changes = Object.fromEntries(
-      Object.entries(next).filter(
-        ([k, v]) =>
-          v !== design[k as Field] && !locked.includes(groupOf(k as Field)),
-      ),
-    ) as Partial<Design>;
-    if (Object.keys(changes).length) out.push({ name, changes });
-  }
-  return out;
-}
 export const changedGroups = (changes: Partial<Design>) =>
   groupNames.filter((g) =>
     Object.keys(changes).some((k) => groupOf(k as Field) === g),
   );
-export const onlyGroups = (changes: Partial<Design>, list: readonly Group[]) =>
+export const only = (changes: Partial<Design>, list: readonly Field[]) =>
   Object.fromEntries(
-    Object.entries(changes).filter(([k]) => list.includes(groupOf(k as Field))),
+    Object.entries(changes).filter(([k]) => list.includes(k as Field)),
   ) as Partial<Design>;
+/** One value in words, for comparing two designs. */
+export function valueOf(field: Field, d: Design) {
+  const v = d[field];
+  if (field === "display" || field === "text" || field === "label")
+    return fontOf(v as string).name;
+  if (field === "italic") return v ? "italic" : "upright";
+  if (Object.hasOwn(words, field))
+    return (words[field as keyof typeof words] as Record<string, string>)[
+      v as string
+    ];
+  const unit: Partial<Record<Field, string>> = {
+    tracking: "em",
+    ratio: "×",
+    size: "px",
+    space: "×",
+    shift: "px",
+    radius: "px",
+    stroke: "px",
+    amount: "%",
+  };
+  return signed(v as number) + (unit[field] ?? "");
+}
+export const fieldNames: Record<Field, string> = {
+  paper: "background",
+  ink: "text color",
+  accent: "accent",
+  support: "second accent",
+  contrast: "contrast",
+  coverage: "accent use",
+  display: "heading font",
+  italic: "heading style",
+  weight: "weight",
+  tracking: "letter spacing",
+  ratio: "size steps",
+  casing: "heading case",
+  text: "text font",
+  size: "text size",
+  leading: "line height",
+  measure: "line length",
+  label: "label font",
+  labels: "label case",
+  space: "spacing",
+  align: "headings",
+  arrange: "image and text",
+  rules: "dividing lines",
+  shift: "off the grid",
+  radius: "corner radius",
+  controls: "button corners",
+  surface: "surfaces",
+  stroke: "border",
+  button: "main buttons",
+  field: "form fields",
+  link: "links",
+  image: "pictures",
+  crop: "picture crop",
+  shape: "picture edges",
+  texture: "texture",
+  amount: "texture amount",
+  motion: "motion",
+};
