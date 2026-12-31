@@ -4,6 +4,7 @@
 
 - **A clearer start.** The start page says what Taste Lab is for, puts simple mode and Taste Studio side by side, and shows one site built with and without a profile.
 - **Showcase.** Compare six website requests built with and without a taste profile at `/showcase`, read the scores, and remix the profiles.
+- **Your own on the shelf.** Drop sites and images into the Studio and try their look on a live page, just like a style. You can start a profile that way too. It keeps your mix and everything you set.
 - **A walkthrough.** Your first time in the Studio, four short steps follow what you do. Skip them or take them again.
 - **Steps for your agent.** The export window has instructions and commands for Claude Code, Codex and Cursor.
 - **One taste, every project.** Download your taste as a skill and install it once.
