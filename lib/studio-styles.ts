@@ -669,7 +669,9 @@ export function cleanSources(
       const mine = Object.fromEntries(
         (Object.keys(p.projects[x]!) as Field[]).flatMap((f) => {
           const how = at(at(lent, x), f);
-          return how === "style" || how === "tip" ? [[f, how]] : [];
+          return how === "style" || how === "tip" || how === "taste"
+            ? [[f, how]]
+            : [];
         }),
       );
       return Object.keys(mine).length ? [[x, mine]] : [];

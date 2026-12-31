@@ -26,7 +26,10 @@ import { list, load, remove, save, type Summary } from "../../lib/studio-store";
 import { isSample, sampleProfile } from "../../lib/showcase-profiles";
 import { styles, type StyleId } from "../../lib/studio-styles";
 import type { TemplateId } from "../../lib/studio-templates";
+import { cleanLink } from "../../lib/link";
+import { useDropping, type Things } from "./dropping";
 import { Preview } from "./Preview";
+import { AddThings, privacy } from "./Yours";
 import { Workspace } from "./Workspace";
 import "./studio.css";
 
@@ -78,8 +81,10 @@ export function Studio() {
   const current = useRef<string | null>(null);
   const firstPage = useRef<TemplateId>("terminal");
   const newcomer = useRef(false);
+  const bring = useRef<Things | null>(null);
 
-  const show = (p: Profile | null) => {
+  const show = (p: Profile | null, things: Things | null = null) => {
+    bring.current = things;
     current.current = p?.id ?? null;
     setOpen(p);
     setAsking(null);
@@ -139,19 +144,40 @@ export function Studio() {
   }, []);
 
   /** Without storage the profile still opens, and the workspace says it isn’t saved. */
-  async function begin(p: Profile, page: TemplateId = "terminal") {
+  async function begin(
+    p: Profile,
+    page: TemplateId = "terminal",
+    things: Things | null = null,
+  ) {
     firstPage.current = page;
     newcomer.current = !saved.length;
     try {
       const rev = await save(p, 0);
-      show({ ...p, rev });
+      show({ ...p, rev }, things);
       history.pushState(null, "", `#${p.id}`);
     } catch {
-      show(p);
+      show(p, things);
     }
     window.scrollTo(0, 0);
   }
-  async function bring() {
+  /** Checked here first, so a mistake doesn’t leave an empty profile behind. */
+  function beginWith(things: Things) {
+    const good =
+      typeof things === "string"
+        ? things.split(/\s+/).some(cleanLink)
+        : things.some((f) => f.type.startsWith("image/"));
+    setNote(
+      good
+        ? ""
+        : typeof things === "string"
+          ? "That doesn’t look like a website link."
+          : "Use a JPG, PNG or WebP image.",
+    );
+    if (good) begin(newProfile("Untitled"), "terminal", things);
+    return good;
+  }
+  const { over, zone } = useDropping(beginWith, ready && !open);
+  async function bringResult() {
     const made = newProfile(resultOf(study).name, tasteOf(study));
     const known = saved.find((p) => p.source === made.source);
     if (known) location.hash = known.id;
@@ -173,6 +199,7 @@ export function Studio() {
         profile={open}
         firstPage={firstPage.current}
         newcomer={newcomer.current}
+        bring={bring.current}
         onLeave={() => {
           if (location.hash) history.pushState(null, "", "/studio");
           show(null);
@@ -183,7 +210,7 @@ export function Studio() {
     );
   const finished = study !== empty;
   return (
-    <div className="st-start">
+    <div className="st-start" data-over={over || undefined} {...zone}>
       <header>
         <a className="wordmark" href="/">
           <TasteMark />
@@ -287,8 +314,18 @@ export function Studio() {
           </p>
         )}
         <section>
+          <h2>start from things you love</h2>
+          <AddThings onThings={beginWith} disabled={!ready}>
+            {over ? "drop to start" : "drop sites and images here"}
+            <small>or choose images</small>
+          </AddThings>
+          <p>
+            You’ll see their look on a live page before you use it. {privacy}
+          </p>
+        </section>
+        <section>
           <h2>
-            {saved.length ? "start another from a style" : "start from a style"}
+            {saved.length ? "or another from a style" : "or from a style"}
           </h2>
           <ul className="st-styles">
             {(Object.keys(shown) as StyleId[]).map((id) => (
@@ -332,7 +369,7 @@ export function Studio() {
           <ul className="st-ways">
             {finished && (
               <li>
-                <button disabled={!ready} onClick={bring}>
+                <button disabled={!ready} onClick={bringResult}>
                   bring in your result <ArrowRight />
                 </button>
                 <p>

@@ -248,13 +248,16 @@ export const isOrigin = (v: unknown): v is Origin =>
   v === "set" || v === "taste" || v === "style";
 export type Origins = Partial<Record<Field, Origin>>;
 /** How a value got into one kind of project, when it wasn’t set there by hand. */
-export type Lent = "style" | "tip";
+export type Lent = "style" | "tip" | "taste";
 export type LentBy = Partial<Record<Project, Partial<Record<Field, Lent>>>>;
 
 export const takes = ["color", "type", "layout", "imagery", "mood"] as const;
 export type Take = (typeof takes)[number];
 export type BoardItem = Reference & { take: Take[]; note: string };
 export const boardLimit = 24;
+/** A reference with nothing ticked speaks for everything it shows. */
+export const gives = (r: Reference & { take?: Take[] }, t: Take) =>
+  !r.take?.length || r.take.includes(t);
 
 export type Brief = { name: string; headline: string; line: string };
 export type Profile = {
@@ -378,7 +381,7 @@ export function edit(
   );
   const lent = { ...p.lent?.[project] };
   for (const k of Object.keys(next) as Field[])
-    if (origin === "style" || origin === "tip") lent[k] = origin;
+    if (origin !== "set") lent[k] = origin;
     else delete lent[k];
   return withOwn(p, project, own, lent);
 }
@@ -529,7 +532,10 @@ function pickAccents(colors: string[], [paper, ink]: Colors) {
   return { accent, support };
 }
 /** A first design from a taste. Only traits with a side count as coming from it. */
-export function designFrom(taste: Taste, board: Reference[] = []) {
+export function designFrom(
+  taste: Taste,
+  board: (Reference & { take?: Take[] })[] = [],
+) {
   const design: Design = { ...start };
   const origins: Origins = {};
   const put = (part: Partial<Design>) => {
@@ -538,7 +544,10 @@ export function designFrom(taste: Taste, board: Reference[] = []) {
   };
   const side = (key: TraitKey) => sideOf(taste.traits, key);
   const light = side("light");
-  const pair = taste.pairs.find((x) => x.light === (light ?? 0))?.colors;
+  const pair = (
+    taste.pairs.find((x) => x.light === (light ?? 0)) ??
+    (light === null ? taste.pairs[0] : undefined)
+  )?.colors;
   if (pair) {
     const colors = { paper: pair[0], ink: readable(pair[1], pair[0]) };
     if (light === null) Object.assign(design, colors);
@@ -562,7 +571,9 @@ export function designFrom(taste: Taste, board: Reference[] = []) {
   const image = side("image");
   if (image !== null) put({ image: image ? "graphic" : "photo" });
   // Sites can also show their fonts and corners, which no trait covers.
-  const styles = board.flatMap((r) => (r.site?.style ? [r.site.style] : []));
+  const shown = (t: Take) =>
+    board.flatMap((r) => (r.site?.style && gives(r, t) ? [r.site.style] : []));
+  const styles = shown("type");
   const most = <T extends string>(list: T[]) => {
     const top = [...new Set(list)]
       .map((v) => [v, list.filter((x) => x === v).length] as const)
@@ -582,10 +593,21 @@ export function designFrom(taste: Taste, board: Reference[] = []) {
     styles.map((s) => s.heading?.name),
     type === null ? undefined : type ? "serif" : "sans",
   )[0];
-  if (heading) put({ display: heading });
+  if (heading) {
+    const face = styles.find(
+      (s) => known([s.heading?.name])[0] === heading,
+    )!.heading!;
+    put({
+      display: heading,
+      italic: false,
+      ...cleanPart({ weight: face.weight, tracking: face.tracking }),
+    });
+  }
   const text = known(styles.map((s) => s.body?.name))[0];
   if (text) put({ text, label: text });
-  const corners = most(styles.flatMap((s) => (s.corners ? [s.corners] : [])));
+  const corners = most(
+    shown("layout").flatMap((s) => (s.corners ? [s.corners] : [])),
+  );
   if (corners)
     put({
       radius: { square: 0, soft: 8, pill: 12 }[corners],
@@ -594,52 +616,6 @@ export function designFrom(taste: Taste, board: Reference[] = []) {
   return { design: settle(design), origins };
 }
 
-/** Adds what the board shows to an earlier taste. Direct answers always stay. */
-export function mergeTaste(old: Taste | null, board: Taste): Taste {
-  if (!old) return board;
-  const traits = old.traits.map((t) => {
-    const seen = board.traits.find((x) => x.key === t.key);
-    return t.side === null && t.detail !== "it depends" && seen?.side != null
-      ? seen
-      : t;
-  });
-  const missing = board.traits.filter(
-    (t) => !old.traits.some((x) => x.key === t.key),
-  );
-  const light = sideOf(traits, "light");
-  const pairs = [...board.pairs, ...old.pairs].filter(
-    (x) => light === null || x.light === light,
-  );
-  return {
-    ...old,
-    traits: [...traits, ...missing],
-    colors: [...new Set([...board.colors, ...old.colors])].slice(0, 8),
-    pairs: pairs.length ? pairs : old.pairs,
-  };
-}
-/** Follows the board wherever nothing was chosen by hand. */
-export function matchBoard(p: Profile): Profile {
-  const taste = {
-    ...mergeTaste(p.taste, tasteFrom(p.board, {})),
-    references: [],
-  };
-  const { design, origins } = designFrom(taste, p.board);
-  const next = {
-    ...p,
-    taste,
-    design: { ...p.design },
-    origins: { ...p.origins },
-    ...(p.from ? { from: { ...p.from } } : {}),
-  };
-  for (const field of fields)
-    if (p.origins[field] !== "set") {
-      (next.design as Record<Field, unknown>)[field] = design[field];
-      delete next.from?.[field];
-      if (origins[field]) next.origins[field] = origins[field];
-      else delete next.origins[field];
-    }
-  return { ...next, design: settle(next.design) };
-}
 /** Previews need a background and text color. This makes them from loose colors. */
 export function pairsFrom(colors: string[], traits: Trait[]): Taste["pairs"] {
   const found = accents(

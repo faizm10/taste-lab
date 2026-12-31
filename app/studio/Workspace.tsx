@@ -59,7 +59,16 @@ import { Divider, useRoom } from "./panels";
 import { Preview, type Width } from "./Preview";
 import { References, useReferences } from "./References";
 import { Shortcuts } from "./Shortcuts";
-import { Styles, tried, applyStyle, takeOut, type Trial } from "./Styles";
+import {
+  applyTrial,
+  Styles,
+  takeOut,
+  tried,
+  trialName,
+  tryYours,
+  type Trial,
+} from "./Styles";
+import { useDropping, type Things } from "./dropping";
 import { useProfile } from "./useProfile";
 
 type Mode = "page" | "wall" | "parts" | "directions";
@@ -94,6 +103,7 @@ export function Workspace({
   profile,
   firstPage,
   newcomer,
+  bring,
   onLeave,
   onOpen,
 }: {
@@ -101,6 +111,8 @@ export function Workspace({
   firstPage: TemplateId;
   /** Offers the walkthrough, unless it was finished or skipped before. */
   newcomer: boolean;
+  /** Sites or images to read and try on as soon as it opens. */
+  bring: Things | null;
   onLeave: () => void;
   /** Opens a new profile, such as a copy. */
   onOpen: (p: Profile) => void;
@@ -136,7 +148,7 @@ export function Workspace({
     if (t && mode !== "page") setMode("page");
   };
   const trying = trial
-    ? styles[trial.id].name.toLowerCase()
+    ? trialName(trial)
     : tip
       ? `settings for ${projectNames[tip.project].toLowerCase()}`
       : "";
@@ -149,6 +161,52 @@ export function Workspace({
   const [side, setSide] = useState<Side>("styles");
   const [note, say] = useNote();
   const adding = useReferences(p, change, say);
+  const [reference, setReference] = useState<string | null>(null);
+  const tryOwn = () => {
+    if (trial?.id === "yours") return setTrial(null);
+    const t = tryYours(p, scope);
+    if (t) {
+      if (mode === "directions") goMode("page");
+      setTrial(t);
+    } else
+      say(
+        "Your design already matches these, or you set those parts yourself.",
+      );
+  };
+  const bringIn = (things: Things) => {
+    if (side !== "references") setSide("styles");
+    reveal("left");
+    return typeof things === "string"
+      ? adding.addLinks(things)
+      : adding.addFiles(things);
+  };
+  const { over, zone } = useDropping(bringIn, !exporting && !helping);
+  const brought = useRef(false);
+  useEffect(() => {
+    if (bring && !brought.current) bringIn(bring);
+    brought.current = true;
+  }, []);
+  // Something new is tried on at once, unless that would interrupt other work.
+  useEffect(() => {
+    if (!adding.arrived) return;
+    const t = tryYours(p, scope);
+    const busy =
+      tip ||
+      (trial && trial.id !== "yours") ||
+      mode === "directions" ||
+      exporting ||
+      panel.current?.contains(document.activeElement);
+    if (busy) return say("Added to your own, in styles. Try it on from there.");
+    if (t) setTrial(t);
+    else
+      say(
+        "Your design already matches these, or you set those parts yourself.",
+      );
+  }, [adding.arrived]);
+  useEffect(() => {
+    // Removing the last reference leaves nothing to try.
+    if (trial?.id === "yours" && !p.board.length) setTrial(null);
+  }, [p.board.length]);
   const canvas = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const strips = useRef<HTMLDivElement>(null);
@@ -200,10 +258,10 @@ export function Workspace({
     };
     const paste = (e: ClipboardEvent) => {
       if (typing(e.target) || document.querySelector("dialog[open]")) return;
-      if (e.clipboardData?.files.length) adding.addFiles(e.clipboardData.files);
+      if (e.clipboardData?.files.length) bringIn([...e.clipboardData.files]);
       else {
         const text = e.clipboardData?.getData("text").trim();
-        if (text) adding.addLinks(text);
+        if (text) bringIn(text);
       }
     };
     window.addEventListener("keydown", press);
@@ -295,7 +353,7 @@ export function Workspace({
       : before || !trial || (only && x !== view)
         ? designFor(p, x)
         : settle({
-            ...tried(designFor(p, scope), trial),
+            ...tried(p, trial, scope),
             ...(only ? {} : p.projects[x]),
           });
   const useTrial = () => {
@@ -308,9 +366,13 @@ export function Workspace({
       return setTip(null);
     }
     if (!trial) return;
-    change((x) => applyStyle(x, trial, scope));
+    change((x) => applyTrial(x, trial, scope));
     guide.did("mix");
-    say(`${styles[trial.id].name} is mixed in. Undo goes back.`);
+    say(
+      trial.id === "yours"
+        ? "Your references are mixed in. Undo goes back."
+        : `${styles[trial.id].name} is mixed in. Undo goes back.`,
+    );
     setTrial(null);
   };
   const swatches = useMemo(
@@ -385,16 +447,8 @@ export function Workspace({
           "--right": `${room.right}px`,
         } as CSSProperties
       }
-      onDragOver={(e) => {
-        if (e.dataTransfer.types.includes("Files")) e.preventDefault();
-      }}
-      onDrop={(e) => {
-        if (!e.dataTransfer.files.length) return;
-        e.preventDefault();
-        setSide("references");
-        reveal("left");
-        adding.addFiles([...e.dataTransfer.files]);
-      }}
+      data-over={over || undefined}
+      {...zone}
     >
       <header className="st-bar">
         <button
@@ -475,12 +529,24 @@ export function Workspace({
             </button>
           ))}
         </nav>
+        {trying && note && (
+          <p className="st-hint" role="status">
+            {note}
+          </p>
+        )}
         {(side === "styles" || side === "design") && (
           <>
             <h2 className="sr">styles</h2>
             <Styles
               {...{ p, scope, trial, setTrial }}
               onUse={useTrial}
+              waiting={adding.waiting}
+              onTry={tryOwn}
+              onThings={bringIn}
+              onOpen={(id) => {
+                setReference(id);
+                setSide("references");
+              }}
               onGroup={goTo}
               onDrop={(id) => {
                 change((x) => takeOut(x, id));
@@ -492,7 +558,13 @@ export function Workspace({
         {side === "references" && (
           <>
             <h2 className="sr">references</h2>
-            <References p={p} change={change} say={say} adding={adding} />
+            <References
+              {...{ p, change, say, adding }}
+              open={reference}
+              setOpen={setReference}
+              trying={trial?.id === "yours"}
+              onTry={tryOwn}
+            />
           </>
         )}
         {side === "projects" && (
@@ -587,6 +659,11 @@ export function Workspace({
           </div>
         </div>
         <Guide guide={guide} onShow={showStep} />
+        {over && (
+          <p className="st-over" aria-hidden>
+            drop to try it on
+          </p>
+        )}
         <div
           className={`st-canvas${mode === "page" ? " st-solo" : ""}`}
           ref={canvas}
@@ -679,7 +756,7 @@ export function Workspace({
               hold for before
             </button>
             <button
-              disabled={tip ? !tip.fields.length : false}
+              disabled={tip ? !tip.fields.length : !trial?.parts.length}
               onClick={useTrial}
             >
               use it
