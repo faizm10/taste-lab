@@ -24,10 +24,14 @@ import {
   reset,
   settle,
   start,
-  strengths,
   tokens,
   traitsOf,
-  variations,
+  complete,
+  cleanBrief,
+  groupNames,
+  projects,
+  valueOf,
+  fields,
   type BoardItem,
 } from "../lib/studio";
 import {
@@ -36,6 +40,22 @@ import {
   tokensCss,
   tokensJson,
 } from "../lib/studio-export";
+import {
+  advice,
+  blend,
+  directions,
+  strengths,
+  styleIds,
+  styles,
+  wholeStyle,
+} from "../lib/studio-styles";
+import {
+  cleanLayouts,
+  templateIds,
+  templates,
+  templatesFor,
+  wordsFor,
+} from "../lib/studio-templates";
 import { empty, examOf, seal, vote, type Session } from "../lib/study";
 import { sideOf } from "../lib/taste";
 
@@ -192,8 +212,9 @@ test("both token files say the same as the preview and use valid values", () => 
       texture: "grain" as const,
       controls: "pill" as const,
     },
+    ...styleIds.map((id) => styles[id].design),
   ]) {
-    let p = { ...newProfile("Mine"), design: d };
+    let p: ReturnType<typeof newProfile> = { ...newProfile("Mine"), design: d };
     p = edit(p, { display: "fraunces", italic: true }, "portfolio");
     const css = tokensCss(p);
     for (const [k, v] of Object.entries(tokens(designFor(p))))
@@ -201,7 +222,8 @@ test("both token files say the same as the preview and use valid values", () => 
     const json = JSON.parse(tokensJson(p));
     assert.equal(json.color.paper.$value.hex, d.paper);
     assert.equal(json.color.$type, "color");
-    assert.equal(json.project.portfolio.font.display.$value[0], "Fraunces");
+    if (d.display !== "fraunces")
+      assert.equal(json.project.portfolio.font.display.$value[0], "Fraunces");
     assert.equal(json.project.portfolio.color, undefined);
     // Check every token against the published format.
     const walk = (node: any, type?: string) => {
@@ -213,6 +235,12 @@ test("both token files say the same as the preview and use valid values", () => 
           assert.ok(Number.isFinite(v.value) && v.unit === "px");
         for (const v of values) {
           if (type === "dimension") size(v);
+          else if (type === "duration")
+            assert.ok(v.value >= 0 && v.unit === "ms");
+          else if (type === "cubicBezier")
+            assert.ok(
+              v.length === 4 && [v[0], v[2]].every((x) => x >= 0 && x <= 1),
+            );
           else if (type === "color")
             assert.ok(v.components.every((c: number) => c >= 0 && c <= 1));
           else if (type === "fontFamily") assert.ok(Array.isArray(v));
@@ -289,30 +317,155 @@ test("a file opens again as the same direction, without anyone else's words", ()
     assert.equal(openFile(raw), null);
 });
 
-test("variations repeat exactly, respect locks and stay readable", () => {
+test("directions repeat exactly, respect kept parts and stay readable", () => {
   const seen = new Set<string>();
-  for (let round = 0; round < 24; round++)
-    for (const strength of Object.keys(
-      strengths,
-    ) as (keyof typeof strengths)[]) {
-      const list = variations(start, round, strength);
-      assert.deepEqual(variations(start, round, strength), list);
-      assert.equal(list.length, 3);
-      for (const { name, changes } of list) {
-        seen.add(name);
-        const d = { ...start, ...changes };
-        assert.deepEqual(cleanPart(d), d);
-        assert.deepEqual(settle(d), d);
-        assert.ok(checks(d)[0].ok, name);
+  for (const from of [start, ...styleIds.map((id) => styles[id].design)])
+    for (let round = 0; round < 30; round++)
+      for (const strength of Object.keys(
+        strengths,
+      ) as (keyof typeof strengths)[]) {
+        const list = directions(from, round, strength);
+        assert.deepEqual(directions(from, round, strength), list);
+        assert.equal(list.length, 3);
+        assert.equal(new Set(list.map((x) => x.name)).size, 3);
+        for (const { name, why, changes } of list) {
+          seen.add(name);
+          assert.ok(why.length > 10);
+          const d = settle({ ...from, ...changes });
+          assert.deepEqual(cleanPart(d), d);
+          assert.ok(checks(d)[0].ok, name);
+          // Taking any one change alone still gives a valid design.
+          for (const [k, v] of Object.entries(changes)) {
+            const one = settle({ ...from, [k]: v });
+            assert.deepEqual(cleanPart(one), one);
+          }
+        }
+        for (const { changes } of directions(from, round, strength, [
+          "color",
+          "type",
+        ]))
+          for (const key of ["paper", "ink", "accent", "display", "weight"])
+            assert.ok(!(key in changes));
       }
-      for (const { changes } of variations(start, round, strength, [
-        "color",
-        "type",
-      ]))
-        for (const key of ["paper", "ink", "accent", "display", "weight"])
-          assert.ok(!(key in changes));
+  assert.equal(seen.size, 19);
+  assert.deepEqual(directions(start, 0, "bold", groupNames), []);
+});
+
+test("starting styles are complete, readable and unlike each other", () => {
+  for (const id of styleIds) {
+    const d = styles[id].design;
+    assert.deepEqual(settle(d), d, id);
+    assert.deepEqual(cleanPart(d), d, id);
+    for (const c of checks(d)) assert.ok(c.ok, `${id}: ${c.name} ${c.ratio}`);
+    const c = palette(d);
+    for (const [on, under] of [
+      ["on-block", "block"],
+      ["on-support", "support"],
+      ["on-accent", "accent"],
+      ["muted", "paper"],
+    ] as const)
+      assert.ok(contrast(c[on], c[under]) >= 4.5, `${id}: ${on}`);
+    for (const f of fields) assert.ok(valueOf(f, d), `${id}: ${f}`);
+    for (const other of styleIds)
+      if (other !== id)
+        assert.ok(
+          Object.keys(changesIn(d, styles[other].design)).length > 15,
+          `${id} and ${other}`,
+        );
+  }
+});
+
+test("styles blend by part and by amount", () => {
+  assert.deepEqual(blend(start, wholeStyle("retro")), styles.retro.design);
+  assert.deepEqual(blend(start, {}), start);
+  const mixed = blend(start, { type: "brutalist", corners: "organic" });
+  assert.equal(mixed.display, "anton");
+  assert.equal(mixed.radius, styles.organic.design.radius);
+  assert.equal(mixed.paper, start.paper);
+  assert.equal(mixed.texture, start.texture);
+  for (const a of styleIds)
+    for (const b of styleIds)
+      for (const amount of [0.1, 0.35, 0.5, 0.75, 1]) {
+        const d = blend(styles[a].design, wholeStyle(b), amount);
+        assert.deepEqual(cleanPart(d), d);
+        assert.ok(checks(d)[0].ok, `${a} to ${b} at ${amount}`);
+        // Colors borrowed alone must still be readable on what was there.
+        const only = blend(styles[a].design, { color: b }, amount);
+        assert.ok(checks(only)[0].ok);
+      }
+});
+
+test("templates cover every kind of project, and a kept layout reaches the file", () => {
+  for (const x of projects) {
+    assert.ok(templatesFor(x).length >= 2, x);
+    const d = { ...start, ...advice[x].part };
+    assert.deepEqual(cleanPart(d), settle(d), x);
+  }
+  assert.equal(
+    new Set(templateIds.map((id) => templates[id].layout)).size,
+    templateIds.length,
+  );
+  const brief = cleanBrief({ name: " Own  name ", headline: 5 });
+  assert.equal(wordsFor("index", brief).name, "Own name");
+  assert.equal(
+    wordsFor("index", brief).headline,
+    templates.index.words.headline,
+  );
+  assert.deepEqual(
+    cleanLayouts({ portfolio: "index", shop: "index", mobile: "__proto__" }),
+    { portfolio: "index" },
+  );
+  const p = { ...newProfile("Mine"), layouts: { portfolio: "index" as const } };
+  assert.ok(
+    studioFile(p).includes(
+      `### Portfolios\n\n- Layout: ${templates.index.layout}`,
+    ),
+  );
+  assert.deepEqual(openFile(tokensJson(p))!.layouts, p.layouts);
+});
+
+test("no line is both confirmed and inferred when parts are mixed", () => {
+  for (const id of styleIds)
+    for (const f of fields) {
+      const base = edit(newProfile("M"), styles[id].design, undefined, "style");
+      const p = edit(base, { [f]: base.design[f] });
+      const file = studioFile(p);
+      const lines = file
+        .slice(file.indexOf("## Confirmed"), file.indexOf("## Open"))
+        .split("\n")
+        .filter((l) => l.startsWith("- "))
+        .map((l) => l.replace(" (from a style)", ""));
+      assert.equal(new Set(lines).size, lines.length, `${id}: ${f}`);
     }
-  assert.equal(seen.size, 8);
+});
+
+test("an older profile keeps every value it had", () => {
+  const old: Record<string, unknown> = { ...start, text: "newsreader" };
+  for (const f of ["coverage", "label", "labels", "measure", "motion"])
+    delete old[f];
+  const d = complete(old);
+  assert.equal(d.text, "newsreader");
+  assert.equal(d.label, "newsreader");
+  assert.equal(d.measure, start.measure);
+  assert.deepEqual(
+    cleanBrief({
+      name: "Marrow",
+      headline: "Mine",
+      line: "Photographs and drawings, printed to order in a small workshop.",
+    }),
+    { name: "", headline: "Mine", line: "" },
+  );
+});
+
+test("a style is a starting point, not a confirmed choice", () => {
+  const p = edit(newProfile("Mine"), styles.swiss.design, undefined, "style");
+  const file = studioFile(p);
+  const confirmed = file.slice(
+    file.indexOf("## Confirmed"),
+    file.indexOf("## Inferred"),
+  );
+  assert.doesNotMatch(confirmed, /Main buttons|Imagery|Corners/);
+  assert.match(file, /Main buttons: filled \(from a style\)/);
 });
 
 test("colors stay valid and readable across the whole range", () => {

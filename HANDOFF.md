@@ -168,3 +168,28 @@ Limits:
 - The sample pages are fixed layouts. They show a direction, not a finished design.
 - `design-tokens.json` does not hold references, so opening it on another device brings the design only.
 - Nobody has measured whether coding agents design better with the extra files.
+
+## Studio playground
+
+Branch `feat/studio-playground`. The Studio now has fourteen sample pages in seven kinds of project, eight starting styles that blend by part and amount, a sheet of small parts, a wall of every page, three screen widths, and pages that respond to clicks. Directions grew from eight recipes to nineteen, and single changes can be taken alone. A projects panel lists what each kind does differently, suggests settings and keeps a layout, which TASTE.md then describes. Fourteen design values were added, and all reach the exports. The start page has one new line that links to the Studio. Seven open-license fonts were added as packages. The study, its model, its saves and replay are unchanged. No analytics event was added.
+
+Type check, 45 unit tests, the development font check, the production build, 97 browser tests and 9 analytics tests passed. One phone-only test is skipped on desktop. The offline copy is 2,125,522 bytes and leaves out the Studio. Every page was inspected in its own style, in one style it was not made for, and at phone width. The workspace was inspected at 1440, 1100 and 390px, once in dark mode. In desktop Chrome, dragging a color slider kept a median of 17 ms a frame, also with the processor slowed four times (slowest 5%: 29 ms). Opening another page took about 40 ms.
+
+Problems found and fixed while testing:
+
+- Two of the eight styles failed their own contrast check. A test now holds every style to it.
+- Pages did not shrink to fit, so the canvas ran under the side panel.
+- Layers inside some small pictures covered their buttons and took the taps.
+- One phone screen went blank in some styles, and wide fonts pushed a wordmark off the page.
+- The file could list the same line as confirmed and as a guess.
+
+The first live link in the Studio was also tested, on the public site, with example.com.
+
+Limits:
+
+- Tested in Chrome only. Not tested: Safari, Firefox or physical devices.
+- Fourteen pages in eight styles make 112 pairs. The text cut-off test covers every page in the starting design only. A blend can still make a poor pairing.
+- The accessibility scans leave out the sample pages, which show the person’s own colors. Text on a texture is not measured.
+- Six photographs are shared across all the pages.
+- The styles and suggested settings are written by hand, not drawn from research or testing. No designers have tried them yet.
+- Nobody has measured whether coding agents design better with the extra lines.

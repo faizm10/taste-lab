@@ -1,14 +1,23 @@
+import "@fontsource/anton/latin-400.css";
 import "@fontsource/bodoni-moda/latin-500.css";
+import "@fontsource/caprasimo/latin-400.css";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
+import "@fontsource/space-mono/latin-400.css";
 import "@fontsource-variable/bricolage-grotesque/index.css";
+import "@fontsource-variable/cormorant/index.css";
+import "@fontsource-variable/cormorant/wght-italic.css";
 import "@fontsource-variable/fraunces/index.css";
 import "@fontsource-variable/fraunces/wght-italic.css";
 import "@fontsource-variable/jetbrains-mono/index.css";
 import "@fontsource-variable/jetbrains-mono/wght-italic.css";
 import "@fontsource-variable/newsreader/index.css";
 import "@fontsource-variable/newsreader/wght-italic.css";
+import "@fontsource-variable/nunito/index.css";
+import "@fontsource-variable/nunito/wght-italic.css";
 import "@fontsource-variable/space-grotesk/index.css";
+import "@fontsource-variable/syne/index.css";
+import "@fontsource-variable/unbounded/index.css";
 
 import type { Metadata } from "next";
 import { images, site } from "../site";

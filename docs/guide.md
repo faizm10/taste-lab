@@ -22,12 +22,15 @@ Tap a side to settle a trait, and tap it again to undo. The designs and file upd
 
 ## Taste Studio
 
-Choose **open in Taste Studio** under your result, or go to `/studio` to start from scratch or open a file. Your result stays as it was.
+Follow **Mix it by hand in Taste Studio** on the start page, or choose **open in Taste Studio** under your result. Start from a style, from scratch, or from a file. Your result stays as it was.
 
-- **References.** Add up to 24 images and links. Open one to say what to take from it and leave a note. Drag to reorder, or use the arrows. **Match the design to these** fills in only what you haven’t set.
+- **Pages.** The strip at the bottom holds fourteen layouts, two for each kind of project, all in your current design. **Wall** shows them together and **parts** shows buttons, fields and cards. Switch between desktop, tablet and phone width. **Use the page** lets you click through it.
+- **Styles.** Choose one to try it on. Set how much of it you want and which parts to take, then use it. Add another for a different part. Parts you’ve already set start switched off.
 - **Design.** Open a section on the right, or click a part of the page to jump to its controls. **Keep this** confirms a value as it is. **Reset** goes back to your taste.
-- **Kinds of project.** Under **changes apply to**, choose “only dashboards” to make dashboards differ. A dot marks each kind with its own changes.
-- **Directions.** See three takes on the same page. Choose how far to go and which parts to keep. Open one to compare it, then use all of it or only some parts.
+- **Directions.** See three takes on the same page: one close, one with a different structure and one that borrows a style. Open one to pick single changes, such as only its heading font.
+- **Projects.** See what each kind of project does differently and undo single changes. **Suggest settings** applies what usually helps that kind. **Keep this layout** describes the layout in your file.
+- **References.** Add up to 24 images and links. Open one to say what to take from it and leave a note. Drag to reorder, or use the arrows. **Match the design to these** fills in only what you haven’t set.
+- **Words.** Each page has its own sample words. Write yours to see them on every page.
 - **Export.** The zip holds `TASTE.md`, `tokens.css`, `design-tokens.json` and your reference images. Open `design-tokens.json` in the Studio to keep working, without the references.
 
 Profiles save in this browser only. Export the ones you want to keep. Undo is Ctrl or ⌘ Z, and lasts until you leave the page.

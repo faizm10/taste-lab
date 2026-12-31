@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
+import { templateIds, templates } from "../lib/studio-templates";
 import { empty, examOf, key, seal, vote, type Session } from "../lib/study";
 
 const by = (page: Page, name: string | RegExp) =>
@@ -20,18 +21,26 @@ const fits = async (page: Page) =>
   ).toBeLessThanOrEqual(0);
 const token = (page: Page, name: string) =>
   page
-    .locator(".pv")
+    .locator(".st-canvas .pv")
     .first()
     .evaluate((e, n) => getComputedStyle(e).getPropertyValue(n).trim(), name);
 const scratch = async (page: Page) => {
   await page.goto("/studio");
   await by(page, "start from scratch").click();
-  await expect(page.locator(".pv")).toBeVisible();
+  await expect(page.locator(".st-canvas .pv")).toBeVisible();
+  await side(page, "design");
 };
-const side = async (page: Page, name: "references" | "design") => {
+const side = async (
+  page: Page,
+  name: "styles" | "references" | "projects" | "words" | "design",
+) => {
+  await expect(page.locator(".st-canvas .pv").first()).toBeVisible();
+  // Wide screens always show the design.
   const tab = by(page, name);
   if (await tab.isVisible()) await tab.click();
 };
+const open = (page: Page, name: string) =>
+  page.getByRole("button", { name: new RegExp(`^${name}, `) }).click();
 const group = (page: Page, name: RegExp) =>
   page.locator("h3").getByRole("button", { name });
 const exact = async (page: Page, name: string, value: string) => {
@@ -65,6 +74,7 @@ test("changes show at once, undo as one step and survive a reload", async ({
   await expect(page).toHaveURL(/\/studio#[0-9a-f-]{36}$/);
   await accessible(page);
   await fits(page);
+  await side(page, "design");
 
   const hex = page.getByRole("textbox", { name: "accent hex value" });
   await hex.fill("0044CC");
@@ -93,7 +103,7 @@ test("changes show at once, undo as one step and survive a reload", async ({
   await by(page, "studio, all profiles").click();
   const link = page.getByRole("link", { name: "Night shift" });
   await link.click();
-  await expect(page.locator(".pv")).toBeVisible();
+  await expect(page.locator(".st-canvas .pv")).toBeVisible();
   expect(await token(page, "--radius-md")).toBe("32px");
   await page.reload();
   await expect(name).toHaveValue("Night shift");
@@ -105,17 +115,17 @@ test("changes show at once, undo as one step and survive a reload", async ({
 
 test("one kind of project can differ from the rest", async ({ page }) => {
   await scratch(page);
-  await by(page, "dashboard").click();
+  await open(page, "One big number");
   await page.getByRole("radio", { name: "only dashboards" }).check();
   await group(page, /^spacing/).click();
   await exact(page, "even", "0.7");
   expect(await token(page, "--space-4")).toBe("11px");
-  await by(page, "landing").click();
+  await open(page, "Working terminal");
   expect(await token(page, "--space-4")).toBe("16px");
   await page.getByRole("radio", { name: "every project" }).check();
   await exact(page, "even", "1.3");
   expect(await token(page, "--space-4")).toBe("21px");
-  await by(page, /^dashboard/).click();
+  await open(page, "One big number");
   expect(await token(page, "--space-4")).toBe("11px");
   await expect(page.getByText(/Dashboards has its own spacing/)).toBeVisible();
   await by(page, "Edit only dashboards").click();
@@ -189,27 +199,166 @@ test("a link adds a sketch when only the page can be read", async ({
   );
 });
 
-test("directions compare, and only the chosen parts are used", async ({
+test("directions compare, and single changes can be taken alone", async ({
   page,
 }) => {
   await scratch(page);
-  const paper = await token(page, "--color-paper");
+  const [paper, radius] = [
+    await token(page, "--color-paper"),
+    await token(page, "--radius-md"),
+  ];
   await by(page, "directions").click();
   await expect(page.locator(".st-four .pv")).toHaveCount(4);
-  await page.getByRole("checkbox", { name: "type" }).check();
+  await page.getByRole("checkbox", { name: "type", exact: true }).check();
   await by(page, "show three more").click();
   await by(page, "back to the last three").click();
-  await by(page, "louder").click();
+  await by(page, "a little swiss").click();
   await expect(page.locator(".st-compare .pv")).toHaveCount(2);
   await accessible(page);
-  await expect(page.getByRole("checkbox", { name: "type" })).toHaveCount(0);
-  await page.getByRole("checkbox", { name: "color" }).uncheck();
-  await by(page, "use these parts").click();
-  await expect(page.locator(".pv")).toHaveCount(1);
+  await expect(
+    page.getByRole("checkbox", { name: /heading font/ }),
+  ).toHaveCount(0);
+  const whole = page.getByRole("checkbox", { name: "corners and surfaces" });
+  await whole.uncheck();
+  await page.getByRole("checkbox", { name: /^surfaces/ }).check();
+  await expect(whole).not.toBeChecked();
+  await by(page, /^use \d+ of \d+$/).click();
+  await expect(page.locator(".st-canvas .pv")).toHaveCount(1);
   expect(await token(page, "--color-paper")).toBe(paper);
-  await expect(page.locator(".pv")).toHaveClass(/\bfull\b/);
+  expect(await token(page, "--radius-md")).toBe(radius);
+  await expect(page.locator(".st-canvas .pv")).toHaveClass(/\bflat\b/);
   await by(page, "Undo").click();
-  await expect(page.locator(".pv")).toHaveClass(/\bsplit\b/);
+  await expect(page.locator(".st-canvas .pv")).toHaveClass(/\bline\b/);
+});
+
+test("styles are tried on, mixed by part, and spare what was set by hand", async ({
+  page,
+}) => {
+  await scratch(page);
+  await exact(page, "contrast", "77");
+  await side(page, "styles");
+  const [paper, radius] = [
+    await token(page, "--color-paper"),
+    await token(page, "--radius-md"),
+  ];
+  await by(page, "brutalist").click();
+  // Color was changed by hand, so it starts switched off.
+  await expect(
+    page.getByRole("checkbox", { name: "color", exact: true }),
+  ).not.toBeChecked();
+  expect(await token(page, "--color-paper")).toBe(paper);
+  expect(await token(page, "--font-display")).toContain("Anton");
+  await accessible(page);
+  await by(page, "leave").click();
+  expect(await token(page, "--font-display")).toContain("Inter");
+  await by(page, "brutalist").click();
+  await page.getByRole("checkbox", { name: "corners and surfaces" }).uncheck();
+  await by(page, "use this mix").click();
+  await by(page, "organic").click();
+  await page.getByRole("checkbox", { name: "type", exact: true }).uncheck();
+  await page.getByRole("slider", { name: "how much" }).fill("50");
+  await by(page, "use it").click();
+  expect(await token(page, "--font-display")).toContain("Anton");
+  expect(await token(page, "--color-paper")).toBe(paper);
+  expect(await token(page, "--radius-md")).not.toBe(radius);
+  await by(page, "Undo").click();
+  await by(page, "Undo").click();
+  expect(await token(page, "--font-display")).toContain("Inter");
+});
+
+test("every page opens, can be used, and fits a phone", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await scratch(page);
+  await by(page, "phone width").click();
+  const canvas = page.locator(".st-canvas");
+  for (const id of templateIds) {
+    await open(page, templates[id].name);
+    await expect(canvas.getByRole("img")).toHaveAccessibleName(
+      `${templates[id].name} in this design`,
+    );
+    // Nothing important may be cut off at the edge of a page.
+    expect(
+      await canvas.locator(".pv").evaluate((pv) => {
+        const edge = pv.getBoundingClientRect().right + 1;
+        return [...pv.querySelectorAll("[data-part=type], .pv-button")]
+          .filter((e) => {
+            const range = document.createRange();
+            range.selectNodeContents(e);
+            return range.getBoundingClientRect().right > edge;
+          })
+          .map((e) => e.textContent);
+      }),
+      id,
+    ).toEqual([]);
+  }
+  await open(page, "Busy shelf");
+  await by(page, "use the page").click();
+  await canvas.getByRole("button", { name: "Add Loud poppy" }).press("Enter");
+  await expect(canvas.locator(".mk-bag i")).toHaveText("1");
+  await open(page, "Five doors");
+  await canvas.getByRole("button", { name: "Knots" }).click();
+  await expect(canvas.getByText("Forty ways to stay put.")).toBeVisible();
+  await by(page, "parts").click();
+  await canvas.getByRole("button", { name: "Switch" }).click();
+  await expect(canvas.getByRole("button", { name: "Switch" })).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
+  await by(page, "use the page").click();
+  await canvas.locator(".pa-form").click();
+  await expect(group(page, /^buttons and fields/)).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
+  await by(page, "wall").click();
+  await expect(page.locator(".st-wall .pv")).toHaveCount(templateIds.length);
+  await accessible(page);
+  await by(page, "long read").click();
+  await expect(canvas.getByRole("img")).toHaveAccessibleName(/^Long read/);
+  expect(errors).toEqual([]);
+});
+
+test("kinds of project are managed together, and a kept layout is exported", async ({
+  page,
+}) => {
+  await scratch(page);
+  await side(page, "projects");
+  await by(page, /^dashboards/).click();
+  await by(page, "suggest settings for dashboards").click();
+  expect(await token(page, "--text-base")).toBe("14px");
+  await by(page, "Use the shared text size").click();
+  expect(await token(page, "--text-base")).toBe("16px");
+  await by(page, "keep “one big number”").click();
+  await accessible(page);
+  await by(page, /^mobile apps/).click();
+  await by(page, "copy changes from dashboards").click();
+  await by(page, "use the shared design again").click();
+  await by(page, "export").click();
+  await expect(page.locator("pre")).toContainText("### Dashboards");
+  await expect(page.locator("pre")).toContainText("Lead with one large number");
+  await expect(page.locator("pre")).not.toContainText("### Mobile apps");
+});
+
+test("the start page leads here, and a style opens its own page", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: /Taste Studio/ }).click();
+  await expect(page.locator(".st-styles li")).toHaveCount(8);
+  await by(page, "retro").click();
+  await expect(page.locator(".st-canvas [role=img]")).toHaveAccessibleName(
+    /^Five doors/,
+  );
+  await side(page, "words");
+  const name = page.getByRole("textbox", { name: "name", exact: true });
+  await name.fill("My museum");
+  await name.press("Enter");
+  await expect(page.locator(".st-canvas .pv")).toContainText("My museum");
+  await side(page, "design");
+  await expect(
+    page.getByText("From a style, not confirmed yet."),
+  ).toBeVisible();
 });
 
 test("a finished study comes in whole and stays as it was", async ({
@@ -221,12 +370,14 @@ test("a finished study comes in whole and stays as it was", async ({
   await page.goto("/");
   await by(page, /open in Taste Studio/).click();
   await expect(page).toHaveURL(/\/studio#/);
+  await side(page, "design");
   const address = page.url();
   await expect(page.getByText("A guess from your taste.")).toBeVisible();
   await page.goto("/studio");
   await by(page, "bring in your result").click();
   // The same result opens the same profile instead of making another.
   await expect(page).toHaveURL(address);
+  await side(page, "design");
   await by(page, "keep this").click();
   await expect(page.getByText("Set by you.")).toBeVisible();
   await page.waitForTimeout(700);
@@ -278,7 +429,7 @@ test("the files match the screen and open again", async ({ page }) => {
   });
   await expect(page.locator(".warning")).toContainText("can’t be opened");
   await input.setInputFiles(json.path);
-  await expect(page.locator(".pv")).toBeVisible();
+  await expect(page.locator(".st-canvas .pv")).toBeVisible();
   expect(await token(page, "--color-line")).toBe(line);
 });
 
@@ -300,6 +451,7 @@ test("two tabs never overwrite each other", async ({ page, context }) => {
   await scratch(page);
   const other = await context.newPage();
   await other.goto(page.url());
+  await side(other, "design");
   await exact(other, "contrast", "90");
   await other.waitForTimeout(700);
   await exact(page, "contrast", "10");
@@ -307,10 +459,12 @@ test("two tabs never overwrite each other", async ({ page, context }) => {
   const address = page.url();
   await by(page, "save mine as a copy").click();
   await expect(page).not.toHaveURL(address);
+  await side(page, "design");
   await expect(
     page.getByRole("textbox", { name: "contrast, exact" }),
   ).toHaveValue("10");
   await other.reload();
+  await side(other, "design");
   await expect(
     other.getByRole("textbox", { name: "contrast, exact" }),
   ).toHaveValue("90");
@@ -341,7 +495,14 @@ test("dark mode, small phones and hard-to-read colors", async ({ page }) => {
   await accessible(page);
   await by(page, "fix with the smallest change").click();
   await expect(page.getByText("hard to read")).toHaveCount(0);
-  for (const g of [/^type/, /^composition/, /^imagery/, /^texture/]) {
+  for (const g of [
+    /^type/,
+    /^composition/,
+    /^buttons/,
+    /^imagery/,
+    /^texture/,
+    /^motion/,
+  ]) {
     await group(page, g).click();
     await accessible(page);
   }

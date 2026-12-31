@@ -96,6 +96,12 @@ export function Entry({
           </span>
         </a>
       </div>
+      <p className="entry-studio">
+        Already know your taste?{" "}
+        <a href="/studio">
+          Mix it by hand in Taste Studio <ArrowRight />
+        </a>
+      </p>
     </div>
   );
 }

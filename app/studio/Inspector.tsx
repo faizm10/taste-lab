@@ -14,6 +14,7 @@ import {
   groupNames,
   groups,
   lineOf,
+  moves,
   ownFont,
   projectNames,
   ranges,
@@ -38,8 +39,10 @@ export const groupTitles: Record<Group, string> = {
   space: "spacing",
   layout: "composition",
   corners: "corners and surfaces",
+  parts: "buttons and fields",
   image: "imagery",
   texture: "texture",
+  motion: "motion",
 };
 const colorNames: Record<ColorField, string> = {
   paper: "background",
@@ -172,6 +175,12 @@ function Color({ d, set, swatches }: Panel & { swatches: string[] }) {
           </div>
         ))}
       </dl>
+      <Options
+        name="accent use"
+        value={d.coverage}
+        options={list(words.coverage)}
+        onChange={(coverage) => set({ coverage })}
+      />
       {failing && (
         <button
           className="st-link"
@@ -300,6 +309,12 @@ function Type({ d, set }: Panel) {
         unit="×"
         onChange={(ratio) => set({ ratio }, "ratio")}
       />
+      <Options
+        name="case"
+        value={d.casing}
+        options={list(words.casing)}
+        onChange={(casing) => set({ casing })}
+      />
       <FontPicker
         name="text"
         value={d.text}
@@ -317,6 +332,24 @@ function Type({ d, set }: Panel) {
         value={d.leading}
         range={ranges.leading}
         onChange={(leading) => set({ leading }, "leading")}
+      />
+      <Slider
+        name="line length"
+        value={d.measure}
+        range={ranges.measure}
+        unit="ch"
+        onChange={(measure) => set({ measure }, "measure")}
+      />
+      <FontPicker
+        name="labels"
+        value={d.label}
+        onChange={(label) => set({ label })}
+      />
+      <Options
+        name="label case"
+        value={d.labels}
+        options={list(words.labels)}
+        onChange={(labels) => set({ labels })}
       />
     </>
   );
@@ -390,6 +423,19 @@ function Layout({ d, set }: Panel) {
         options={list(words.align)}
         onChange={(align) => set({ align })}
       />
+      <Options
+        name="dividing lines"
+        value={d.rules}
+        options={list(words.rules)}
+        onChange={(rules) => set({ rules })}
+      />
+      <Slider
+        name="off the grid"
+        value={d.shift}
+        range={ranges.shift}
+        unit="px"
+        onChange={(shift) => set({ shift }, "shift")}
+      />
     </>
   );
 }
@@ -415,6 +461,63 @@ function Corners({ d, set }: Panel) {
         options={list(words.surface)}
         onChange={(surface) => set({ surface })}
       />
+      {(d.surface === "line" || d.surface === "hard") && (
+        <Slider
+          name="border"
+          value={d.stroke}
+          range={ranges.stroke}
+          unit="px"
+          onChange={(stroke) => set({ stroke }, "stroke")}
+        />
+      )}
+    </>
+  );
+}
+function Pieces({ d, set }: Panel) {
+  return (
+    <>
+      <Options
+        name="main buttons"
+        value={d.button}
+        options={list(words.button)}
+        onChange={(button) => set({ button })}
+      />
+      <Options
+        name="form fields"
+        value={d.field}
+        options={list(words.field)}
+        onChange={(field) => set({ field })}
+      />
+      <Options
+        name="links in text"
+        value={d.link}
+        options={list(words.link)}
+        onChange={(link) => set({ link })}
+      />
+    </>
+  );
+}
+function Motion({ d, set }: Panel) {
+  return (
+    <>
+      <Options
+        name="movement"
+        value={d.motion}
+        options={list(words.motion)}
+        onChange={(motion) => set({ motion })}
+      />
+      <div
+        className="st-motion"
+        key={d.motion}
+        aria-hidden
+        style={{
+          animationDuration: `${moves[d.motion][0] * 2 || 1}ms`,
+          animationTimingFunction: `cubic-bezier(${moves[d.motion][1].join()})`,
+        }}
+      />
+      <p className="st-hint">
+        Turn on “use the page” above the canvas to feel it on real controls.
+      </p>
     </>
   );
 }
@@ -427,6 +530,22 @@ function Imagery({ d, set }: Panel) {
         options={list(words.image)}
         onChange={(image) => set({ image })}
       />
+      {d.image !== "none" && (
+        <>
+          <Options
+            name="crop"
+            value={d.crop}
+            options={list(words.crop)}
+            onChange={(crop) => set({ crop })}
+          />
+          <Options
+            name="edges"
+            value={d.shape}
+            options={list(words.shape)}
+            onChange={(shape) => set({ shape })}
+          />
+        </>
+      )}
       <p className="st-hint">
         The pictures are stand-ins. Your file describes the kind to use.
       </p>
@@ -459,6 +578,8 @@ const panels = {
   space: Space,
   layout: Layout,
   corners: Corners,
+  parts: Pieces,
+  motion: Motion,
   image: Imagery,
   texture: Texture,
 };
@@ -477,7 +598,11 @@ const summary = (g: Group, d: Design) =>
             ? words.image[d.image]
             : g === "texture"
               ? words.texture[d.texture]
-              : "";
+              : g === "parts"
+                ? `${words.button[d.button]}, ${words.field[d.field]}`
+                : g === "motion"
+                  ? words.motion[d.motion]
+                  : "";
 
 export function Inspector({
   p,
@@ -530,7 +655,9 @@ export function Inspector({
             : origins.some((o) => o === "set")
               ? "part"
               : origins.some(Boolean)
-                ? "taste"
+                ? origins.some((o) => o === "taste")
+                  ? "taste"
+                  : "style"
                 : "start";
         const isOpen = open === g;
         const Panel = g === "color" ? null : panels[g];
@@ -569,6 +696,7 @@ export function Inspector({
                         set: "Set by you.",
                         part: "Partly set by you.",
                         taste: "A guess from your taste.",
+                        style: "From a style, not confirmed yet.",
                         start: "A starting value, not a preference yet.",
                       }[state]
                     }

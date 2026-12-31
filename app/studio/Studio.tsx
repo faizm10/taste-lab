@@ -15,6 +15,7 @@ import {
 } from "../../lib/study";
 import {
   copyOf,
+  edit,
   fontList,
   newProfile,
   start,
@@ -22,6 +23,9 @@ import {
 } from "../../lib/studio";
 import { openFile } from "../../lib/studio-export";
 import { list, load, remove, save, type Summary } from "../../lib/studio-store";
+import { styles, type StyleId } from "../../lib/studio-styles";
+import type { TemplateId } from "../../lib/studio-templates";
+import { Preview } from "./Preview";
 import { Workspace } from "./Workspace";
 import "./studio.css";
 
@@ -37,6 +41,18 @@ function finishedStudy(): Session {
     }
   return empty;
 }
+/** The page that shows each starting style at its best. */
+const shown: Record<StyleId, TemplateId> = {
+  brutalist: "poster",
+  futuristic: "terminal",
+  organic: "trail",
+  editorial: "front",
+  playful: "market",
+  minimalist: "index",
+  retro: "rooms",
+  swiss: "agency",
+};
+const noWords = { name: "", headline: "", line: "" };
 const ago = (time: number) =>
   new Date(time).toLocaleDateString("en", {
     month: "short",
@@ -59,6 +75,7 @@ export function Studio() {
   const file = useRef<HTMLInputElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const current = useRef<string | null>(null);
+  const firstPage = useRef<TemplateId>("terminal");
 
   const show = (p: Profile | null) => {
     current.current = p?.id ?? null;
@@ -100,7 +117,8 @@ export function Studio() {
   }, []);
 
   /** Without storage the profile still opens, and the workspace says it isn’t saved. */
-  async function begin(p: Profile) {
+  async function begin(p: Profile, page: TemplateId = "terminal") {
+    firstPage.current = page;
     try {
       const rev = await save(p, 0);
       show({ ...p, rev });
@@ -130,12 +148,13 @@ export function Studio() {
       <Workspace
         key={open.id}
         profile={open}
+        firstPage={firstPage.current}
         onLeave={() => {
           if (location.hash) history.pushState(null, "", "/studio");
           show(null);
           refresh().then(() => heading.current?.focus());
         }}
-        onOpen={begin}
+        onOpen={(p) => begin(p)}
       />
     );
   const finished = study !== empty;
@@ -152,9 +171,8 @@ export function Studio() {
           taste studio
         </h1>
         <p>
-          Work your taste into a full design direction. Set it on live pages,
-          change it for each kind of project, and hand the files to your coding
-          agent.
+          Mix styles on fourteen live pages, change anything, and hand the
+          result to your coding agent.
         </p>
         {blocked && (
           <p className="warning" role="alert">
@@ -241,7 +259,47 @@ export function Studio() {
           </p>
         )}
         <section>
-          <h2>{saved.length ? "start another" : "where to start"}</h2>
+          <h2>
+            {saved.length ? "start another from a style" : "start from a style"}
+          </h2>
+          <ul className="st-styles">
+            {(Object.keys(shown) as StyleId[]).map((id) => (
+              <li key={id}>
+                <button
+                  disabled={!ready}
+                  onClick={() =>
+                    begin(
+                      edit(
+                        newProfile("Untitled"),
+                        styles[id].design,
+                        undefined,
+                        "style",
+                      ),
+                      shown[id],
+                    )
+                  }
+                >
+                  <span
+                    className="st-style-art"
+                    aria-hidden
+                    style={{ background: styles[id].design.paper }}
+                  >
+                    <Preview
+                      design={styles[id].design}
+                      page={shown[id]}
+                      brief={noWords}
+                      label=""
+                    />
+                  </span>
+                  <span>{styles[id].name.toLowerCase()}</span>
+                </button>
+                <p>{styles[id].note}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section>
+          <h2>or from something of yours</h2>
           <ul className="st-ways">
             {finished && (
               <li>

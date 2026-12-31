@@ -13,7 +13,7 @@ body:has(> .st) {
       0,
       1fr
     )
-    / 264px minmax(0, 1fr) 316px;
+    / 288px minmax(0, 1fr) 316px;
   height: 100dvh;
   font: 500 var(--small)/1.5 var(--label);
 }
@@ -137,7 +137,7 @@ body:has(> .st) {
 .st-stage {
   grid-area: stage;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
   position: relative;
   min-width: 0;
   margin: 0;
@@ -225,7 +225,8 @@ body:has(> .st) {
 .st-note {
   position: absolute;
   left: 50%;
-  bottom: 16px;
+  bottom: 118px;
+  z-index: 2;
   translate: -50%;
   width: max-content;
   max-width: calc(100% - 32px);
@@ -237,6 +238,350 @@ body:has(> .st) {
 }
 .st-note:empty {
   display: none;
+}
+
+.st-trying {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.st .st-trying button {
+  min-height: 0;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.st-view {
+  gap: 10px;
+}
+.st-view .st-size {
+  width: 28px;
+  justify-content: center;
+}
+.st-view .st-size:nth-of-type(2) {
+  margin-left: 8px;
+}
+.st[data-wide] {
+  grid-template-columns: 0 minmax(0, 1fr) 0;
+}
+.st[data-wide] > aside {
+  visibility: hidden;
+  overflow: hidden;
+}
+.st-wall {
+  columns: 3 220px;
+  column-gap: 18px;
+}
+.st-wall figure {
+  break-inside: avoid;
+  margin-bottom: 20px;
+}
+.st-wall .pv-frame {
+  max-height: 460px;
+}
+
+/* Every page, small, in the current design */
+.st-dock {
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.st-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 3px 18px 0;
+}
+.st-caption b {
+  font-weight: 550;
+}
+.st-strip-pages {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding: 0 18px 10px;
+  scrollbar-width: none;
+}
+.st-strip-pages > div {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 3px 5px;
+  flex: none;
+}
+.st-strip-pages > div > span:first-child {
+  grid-column: 1/-1;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.st-strip-pages > div > span:first-child i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 0 2px 5px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.st-thumb {
+  position: relative;
+  width: 76px;
+  height: 50px;
+}
+.st-thumb > span {
+  display: block;
+  isolation: isolate;
+  pointer-events: none;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.st .st-thumb button {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+.st .st-thumb button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 1.5px var(--paper),
+    0 0 0 3.5px var(--ink);
+}
+/* Color and corners settle into place, except while a slider or picker is in use. */
+@media (prefers-reduced-motion: no-preference) {
+  .st:not(:has(input:is([type="range"], [type="color"]):active))
+    .st-canvas
+    :where(.pv, .pv *) {
+    transition:
+      background-color 320ms,
+      color 320ms,
+      border-color 320ms,
+      border-radius 320ms;
+  }
+  .st-canvas > .pv-frame {
+    animation: st-in 260ms var(--settle);
+  }
+}
+@keyframes st-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+/* Styles to mix */
+.st-right[inert] > * {
+  opacity: 0.35;
+}
+.st-sides button::before,
+.st-switch button::before {
+  content: none !important;
+}
+.st-sides {
+  gap: 8px;
+  justify-content: space-between;
+  margin: -6px 0 10px;
+}
+.st-shelf {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 8px;
+  margin-top: 14px;
+}
+.st-shelf button {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  text-align: left;
+  color: var(--muted);
+}
+.st-shelf i {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 62px;
+  padding: 0 11px;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  font-size: 27px;
+  font-style: normal;
+  letter-spacing: -0.03em;
+}
+.st-shelf i b {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+}
+.st-shelf i b:first-of-type {
+  margin-left: auto;
+}
+.st-shelf button[aria-pressed="true"] {
+  color: var(--ink);
+}
+.st-shelf button[aria-pressed="true"] i {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.st-trial-parts {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.st-trial-parts h3 {
+  margin: 0;
+  font:
+    550 15px/1.4 "Inter Variable",
+    sans-serif;
+}
+.st-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 16px;
+}
+.st-directions .st-actions .st-link {
+  margin: 0;
+}
+
+/* Kinds of project */
+.st-kinds h3,
+.st-kinds ul {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  list-style: none;
+}
+.st-kinds > section {
+  border-top: 1px solid var(--line);
+}
+.st-kinds > section:first-of-type {
+  margin-top: 14px;
+}
+.st-kinds h3 button {
+  width: 100%;
+  min-height: 42px;
+  justify-content: space-between;
+}
+.st-kinds [data-open] h3 span {
+  font:
+    550 15px/1.4 "Inter Variable",
+    sans-serif;
+}
+.st-kinds section > div {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding-bottom: 16px;
+}
+.st-kinds ul,
+.st-line {
+  width: 100%;
+}
+.st .st-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 12px;
+  margin: 0;
+  color: var(--muted);
+  font: inherit;
+}
+.st-kinds li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.st-kinds li button {
+  flex: none;
+  width: 28px;
+  justify-content: center;
+}
+.st-kinds .st-link {
+  text-align: left;
+}
+.st-tip {
+  width: 100%;
+  margin: 6px 0;
+  padding: 10px 12px 6px;
+  border-radius: 4px;
+  background: var(--panel);
+}
+.st .st-tip p {
+  margin: 0;
+  color: var(--ink);
+  font: inherit;
+  text-transform: none;
+}
+.st-shift {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+.st-shift > span {
+  white-space: nowrap;
+}
+.st-shift small {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  text-align: right;
+}
+.st-shift b {
+  color: var(--ink);
+  font-weight: 550;
+}
+.st-shift i {
+  display: block;
+  width: 20px;
+  height: 14px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.st .st-picks {
+  width: 100%;
+  margin-top: 14px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.st-pick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  cursor: pointer;
+}
+.st-pick b:not(.st-shift b) {
+  font-weight: 550;
+}
+.st-pick input {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+.st-motion {
+  width: 34px;
+  height: 34px;
+  margin: 18px 0 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  animation: st-move both;
+}
+@keyframes st-move {
+  from {
+    translate: 210px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-motion {
+    animation: none;
+  }
 }
 
 /* References */
@@ -777,6 +1122,59 @@ body:has(> .st) {
   content: none;
 }
 
+.st-styles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 16px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.st-styles button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-weight: 550;
+}
+.st-styles button:disabled {
+  opacity: 1;
+}
+.st-style-art {
+  display: block;
+  aspect-ratio: 1.42;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px var(--hairline);
+  pointer-events: none;
+}
+.st-start .st-styles p {
+  margin: 0;
+  font-size: var(--small);
+  line-height: 1.45;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .st-style-art {
+    transition:
+      translate 300ms var(--settle),
+      box-shadow 300ms;
+  }
+  .st-styles button:hover .st-style-art {
+    translate: 0 -4px;
+    box-shadow:
+      0 0 0 1px var(--hairline),
+      0 12px 24px #33230a22;
+  }
+}
+@media (min-width: 900px) {
+  body:has(> .st-start) {
+    width: min(1040px, 92vw);
+  }
+  .st-start main > section:not(:has(.st-styles)) {
+    max-width: 704px;
+  }
+}
+
 /* Files */
 .st-export {
   width: min(720px, 94vw);
@@ -896,7 +1294,7 @@ body:has(> .st) {
 
 @media (max-width: 1100px) {
   .st {
-    grid-template-columns: 220px minmax(0, 1fr) 292px;
+    grid-template-columns: 264px minmax(0, 1fr) 292px;
   }
   .st-status {
     visibility: hidden;
@@ -905,7 +1303,7 @@ body:has(> .st) {
 @media (max-width: 900px) {
   .st {
     grid-template:
-      "bar" 52px "alert" auto "stage" minmax(0, 46dvh) "switch" 44px
+      "bar" 52px "alert" auto "stage" minmax(0, 50dvh) "switch" 44px
       "panel" minmax(0, 1fr) / minmax(0, 1fr);
   }
   .st button,
@@ -929,18 +1327,46 @@ body:has(> .st) {
     grid-area: panel;
     border: 0;
   }
-  .st[data-side="references"] .st-right,
-  .st[data-side="design"] .st-left {
+  .st:not([data-side="design"]) .st-right,
+  .st[data-side="design"] .st-left,
+  .st-sides,
+  .st-caption,
+  .st-wide {
     display: none;
   }
-  .st-left > h2 {
+  .st-note {
+    bottom: 78px;
+  }
+  .st-strip-pages {
+    padding: 7px 16px;
+    gap: 5px;
+  }
+  .st-strip-pages > div > span:first-child {
     display: none;
+  }
+  .st-thumb {
+    width: 68px;
+    height: 48px;
+  }
+  .st-shelf {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .st-pick {
+    min-height: 40px;
+  }
+  .st-kinds li button {
+    width: 40px;
+  }
+  .st-view .st-size {
+    width: 40px;
   }
   .st-switch {
     grid-area: switch;
     display: flex;
-    gap: 22px;
+    gap: 20px;
     padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
     border-block: 1px solid var(--line);
   }
   .st-switch button {
@@ -973,9 +1399,7 @@ body:has(> .st) {
     margin-left: 6px;
     flex: 1;
   }
-  .st-status,
-  .st-zoom,
-  .st-tabs > span {
+  .st-status {
     display: none;
   }
 }
@@ -991,6 +1415,13 @@ body:has(> .st) {
   /* The new design comes first, so it shows without scrolling. */
   .st-now-last > :first-child {
     order: 1;
+  }
+  .st-shelf,
+  .st-styles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .st-shelf i {
+    height: 54px;
   }
   .st-saved li {
     flex-wrap: wrap;
