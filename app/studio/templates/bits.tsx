@@ -4,7 +4,8 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { Photo, Sculpture } from "../../Print";
+import { Sculpture } from "../../Print";
+import { pictures, type PictureId } from "../../../lib/studio-pictures";
 import {
   fontOf,
   type Brief,
@@ -13,25 +14,25 @@ import {
 } from "../../../lib/studio";
 
 /** `live` pages respond to clicks. Otherwise a click opens the controls for that part. */
-export const Mode = createContext<{ image: Design["image"]; live: boolean }>({
-  image: "photo",
-  live: false,
-});
+export const Mode = createContext<
+  Pick<Design, "image" | "chart"> & { live: boolean }
+>({ image: "photo", chart: "line", live: false });
 export type Page = { w: Brief };
 
-// Only pictures from the training designs. The ones held back for testing stay out.
 export function Art({
-  plate,
-  shape = plate,
+  of,
+  shape = 0,
   className = "",
   children,
 }: {
-  plate: 0 | 1 | 2 | 3 | 4 | 5;
+  of: PictureId;
+  /** Which drawing stands in when a design uses graphic shapes. */
   shape?: number;
   className?: string;
   children?: ReactNode;
 }) {
   const { image } = useContext(Mode);
+  const pic: { src: string; plate?: true; at?: string } = pictures[of];
   return (
     <div
       className={`pv-art pv-${image} ${className}`}
@@ -40,7 +41,17 @@ export function Art({
       {image === "graphic" ? (
         <Sculpture id={shape} paper="var(--color-surface)" />
       ) : (
-        image !== "none" && <Photo plate={plate} />
+        image !== "none" && (
+          <span
+            className={pic.plate ? "pic is-plate" : "pic"}
+            style={
+              {
+                "--pic": `url(${pic.src})`,
+                "--pic-at": pic.at ?? "center",
+              } as CSSProperties
+            }
+          />
+        )
       )}
       {children}
     </div>
@@ -108,7 +119,7 @@ export const Field = ({ children }: { children: ReactNode }) => (
 /** Fills a width with one line of display type. `--fit` allows for wide and narrow fonts. */
 export const fit = (text: string, width: number, most = width) =>
   ({
-    fontSize: `min(${most}cqw, ${((width * 1.62) / Math.max(3, text.length)).toFixed(2)}cqw * var(--fit))`,
+    fontSize: `calc(min(${most}cqw, ${((width * 1.62) / Math.max(3, text.length)).toFixed(2)}cqw * var(--fit)) * var(--lead-scale, 1))`,
   }) as CSSProperties;
 /** How much room a font needs next to a plain sans. Only the previews use it. */
 export const fitOf = (d: Design) =>

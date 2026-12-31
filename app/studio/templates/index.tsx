@@ -7,6 +7,7 @@ import { Essay, Front } from "./reading";
 import { House, Market } from "./shops";
 import { Agency, Bento, Index, Terminal } from "./sites";
 import "./templates.css";
+import "./structure.css";
 
 // Values reach these pages as CSS variables, so moving a slider doesn’t render them again.
 export const pages: Record<TemplateId, ComponentType<Page>> = {

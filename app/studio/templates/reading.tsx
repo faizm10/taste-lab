@@ -17,7 +17,7 @@ export function Front({ w }: Page) {
           <span key={x}>{x}</span>
         ))}
       </div>
-      <div className="fr-page" data-part="layout">
+      <div className="fr-page pv-cells" data-part="layout">
         <div className="fr-briefs" data-part="space">
           <b className="pv-lab">In short</b>
           {[
@@ -32,8 +32,8 @@ export function Front({ w }: Page) {
             </div>
           ))}
         </div>
-        <div className="fr-lead">
-          <Art plate={2} shape={2} />
+        <div className="fr-lead pv-hero">
+          <Art of="street" shape={2} />
           <div className="pv-al">
             <span className="pv-t2" data-part="type">
               {w.headline}
@@ -52,7 +52,7 @@ export function Front({ w }: Page) {
             </span>
             <span className="pv-mut">Ada Brandt</span>
           </div>
-          <Art plate={3} shape={3} />
+          <Art of="dancer" shape={3} />
           <div>
             <span className="pv-t4" data-part="type">
               The ballet is not too long. You are too busy
@@ -86,7 +86,7 @@ export function Essay({ w }: Page) {
       <div className="es-bar" data-part="color">
         <i />
       </div>
-      <div className="es-open" data-part="layout">
+      <div className="es-open pv-hero" data-part="layout">
         <div className="pv-al">
           <span className="pv-lab pv-mut">{w.name}, part two</span>
           <span className="pv-t1" data-part="type">
@@ -96,7 +96,7 @@ export function Essay({ w }: Page) {
             {w.line}
           </span>
         </div>
-        <Art plate={2} shape={2} />
+        <Art of="glacier" shape={2} />
       </div>
       <div className="es-body">
         <div className="es-list pv-lab" data-part="type">
@@ -152,7 +152,7 @@ export function Essay({ w }: Page) {
           </p>
         </div>
         <div className="es-note">
-          <Art plate={5} shape={5} />
+          <Art of="vault" shape={5} />
           <span className="pv-lab pv-mut">
             The school, which also keeps skis
           </span>

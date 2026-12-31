@@ -56,7 +56,7 @@ export function Parts() {
         </div>
       </Shelf>
       <Shelf name="Navigation">
-        <div className="pa-nav" data-part="layout">
+        <div className="pa-nav pv-nav" data-part="layout">
           <b className="pv-t5">Annex</b>
           <span>Rooms</span>
           <span>Visit</span>
@@ -134,7 +134,7 @@ export function Parts() {
       <Shelf name="Cards" className="wide">
         <div className="pa-cards" data-part="corners">
           <div className="pv-card">
-            <Art plate={1} shape={1} />
+            <Art of="quilt" shape={1} />
             <b className="pv-t4" data-part="type">
               Knot, heavy
             </b>

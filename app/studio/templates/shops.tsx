@@ -16,8 +16,8 @@ export function House({ w }: Page) {
   const [open, setOpen] = useState(0);
   return (
     <div className="tp-house">
-      <div className="hs-first" data-part="layout">
-        <Art plate={4} shape={0} />
+      <div className="hs-first pv-hero" data-part="layout">
+        <Art of="ring" shape={0} />
         <div className="hs-side">
           <div className="hs-nav pv-lab">
             <b className="pv-t4" data-part="type">
@@ -63,35 +63,33 @@ export function House({ w }: Page) {
           </div>
         </div>
       </div>
-      <div className="hs-look" data-part="layout">
+      <div className="hs-look pv-sec" data-part="layout">
         <div>
-          <Art plate={3} shape={3} />
-          <span className="pv-lab pv-mut">
-            Worn by Lena, who won’t give it back
-          </span>
+          <Art of="sea" shape={5} />
+          <span className="pv-lab pv-mut">The beach at Orle, twice a day</span>
         </div>
         <span className="pv-t2" data-part="type">
           Nothing here is new. The sea made the first one.
         </span>
-        <Art plate={5} shape={5} />
+        <Art of="shell" shape={0} />
       </div>
     </div>
   );
 }
 const goods = [
-  ["Loud poppy", "€12", "Paper, 60 cm", 0, 6],
-  ["Knot, heavy", "€38", "Holds down mail", 1, 1],
-  ["Pocket summit", "€24", "Limestone", 2, 2],
-  ["Soap dish, sincere", "€19", "Fits one bar", 4, 0],
-  ["Bookend, municipal", "€31", "Sold singly", 5, 5],
-  ["Shadow dancer", "€16", "For lamps", 3, 3],
+  ["Stubborn teapot", "€38", "Pours left", "teapot", 6],
+  ["Cross-legged chair", "€140", "Seats one", "chair", 1],
+  ["Lamp for spiders", "€95", "Web included", "lamp", 2],
+  ["Patient pigeon", "€31", "Guards paper", "bird", 0],
+  ["Pink hour", "€64", "Runs slow", "clock", 5],
+  ["Party shoes", "€28", "Never danced in", "shoes", 3],
 ] as const;
 export function Market({ w }: Page) {
   const [bag, setBag] = useState<string[]>([]);
   const [filter, setFilter] = useState(0);
   return (
     <div className="tp-market">
-      <div className="mk-top" data-part="layout">
+      <div className="mk-top pv-nav" data-part="layout">
         <b className="pv-t3" data-part="type">
           {w.name}
         </b>
@@ -114,18 +112,18 @@ export function Market({ w }: Page) {
           </span>
           <span className="pv-lab pv-mut">€40</span>
         </div>
-        <div className="mk-grid" data-part="space">
+        <div className="mk-grid pv-cells" data-part="space">
           <div className="mk-promo pv-block" data-part="color">
             <span className="pv-t2" data-part="type">
               {w.headline}
             </span>
             <span>{w.line}</span>
           </div>
-          {goods.map(([name, price, note, plate, shape]) => {
+          {goods.map(([name, price, note, of, shape]) => {
             const has = bag.includes(name);
             return (
               <div className="pv-card mk-item" key={name} data-part="corners">
-                <Art plate={plate} shape={shape} />
+                <Art of={of} shape={shape} />
                 <b>{name}</b>
                 <span className="pv-mut">{note}</span>
                 <span className="mk-price">

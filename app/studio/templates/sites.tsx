@@ -24,8 +24,8 @@ const runs = {
 export function Terminal({ w }: Page) {
   const [run, setRun] = useState<keyof typeof runs>("deploy");
   return (
-    <div className="tp-terminal">
-      <div className="pv-lab tm-nav" data-part="type">
+    <div className="tp-terminal pv-sided">
+      <div className="pv-lab tm-nav pv-nav" data-part="type">
         <b className="pv-t5">{w.name}</b>
         <span>Docs</span>
         <span>Changes</span>
@@ -33,7 +33,11 @@ export function Terminal({ w }: Page) {
         <span className="tm-ok">All systems normal</span>
         <Tap className="pv-link">Sign in</Tap>
       </div>
-      <div className="tm-hero" data-part="layout">
+      <div
+        className="tm-hero pv-sec pv-hero"
+        data-label="Pylon 4"
+        data-part="layout"
+      >
         <div className="pv-al">
           <div className="pv-t1" data-part="type">
             {w.headline}
@@ -65,7 +69,11 @@ export function Terminal({ w }: Page) {
           <p className="tm-cursor">$ </p>
         </div>
       </div>
-      <div className="tm-table" data-part="space">
+      <div
+        className="tm-table pv-sec"
+        data-label="What it does"
+        data-part="space"
+      >
         {[
           [
             "Copies",
@@ -107,7 +115,11 @@ export function Terminal({ w }: Page) {
           </div>
         ))}
       </div>
-      <div className="tm-price pv-block" data-part="color">
+      <div
+        className="tm-price pv-sec pv-block"
+        data-label="Price"
+        data-part="color"
+      >
         <div className="pv-t2" data-part="type">
           Free until people use it.
         </div>
@@ -128,8 +140,8 @@ export function Bento({ w }: Page) {
   const [shared, setShared] = useState(true);
   const [who, setWho] = useState(1);
   return (
-    <div className="tp-bento">
-      <div className="bn-nav" data-part="layout">
+    <div className="tp-bento pv-sided">
+      <div className="bn-nav pv-nav" data-part="layout">
         <b className="pv-t5" data-part="type">
           {w.name}
         </b>
@@ -137,7 +149,11 @@ export function Bento({ w }: Page) {
         <span className="pv-lab">Families</span>
         <Button>Try it together</Button>
       </div>
-      <div className="bn-hero pv-al" data-part="layout">
+      <div
+        className="bn-hero pv-sec pv-hero pv-al"
+        data-label="For two"
+        data-part="layout"
+      >
         <div className="pv-t1" data-part="type">
           {w.headline}
         </div>
@@ -145,7 +161,11 @@ export function Bento({ w }: Page) {
           {w.line}
         </div>
       </div>
-      <div className="bn-grid" data-part="space">
+      <div
+        className="bn-grid pv-sec pv-cells"
+        data-label="Inside"
+        data-part="space"
+      >
         <div className="pv-card bn-week" data-part="corners">
           <div className="pv-between">
             <b className="pv-t4">This week</b>
@@ -180,7 +200,7 @@ export function Bento({ w }: Page) {
           </span>
           <span>a week you stop spending on “who’s picking up?”</span>
         </div>
-        <Art plate={0} shape={3} className="bn-art" />
+        <Art of="amaryllis" shape={3} className="bn-art" />
         <div className="pv-card bn-swap" data-part="corners">
           <b className="pv-t4">Swap a day</b>
           <div>
@@ -234,12 +254,12 @@ export function Bento({ w }: Page) {
   );
 }
 const work = [
-  ["Night Market", "Identity", "2026", 0, 6],
-  ["Hotel Alba", "Signs", "2026", 5, 5],
-  ["Second Breath", "Identity", "2025", 3, 3],
-  ["Salt Library", "Book", "2025", 4, 0],
-  ["North Face Bakery", "Packaging", "2024", 2, 2],
-  ["Museum of Knots", "Exhibition", "2024", 1, 1],
+  ["Night Market", "Identity", "2026", "street", 6],
+  ["Hotel Alba", "Signs", "2026", "clock", 5],
+  ["Second Breath", "Identity", "2025", "dancer", 3],
+  ["Salt Library", "Book", "2025", "plate", 0],
+  ["North Face Bakery", "Packaging", "2024", "glacier", 2],
+  ["Museum of Knots", "Exhibition", "2024", "knot", 1],
 ] as const;
 export function Index({ w }: Page) {
   const [at, setAt] = useState(0);
@@ -276,13 +296,13 @@ export function Index({ w }: Page) {
           ))}
         </div>
         <div className="ix-show">
-          <Art key={at} plate={work[at][3]} shape={work[at][4]} />
+          <Art key={at} of={work[at][3]} shape={work[at][4]} />
           <span className="pv-lab pv-mut">
             {at + 1} of {work.length}
           </span>
         </div>
       </div>
-      <div className="ix-end" data-part="space">
+      <div className="ix-end pv-sec" data-label="About" data-part="space">
         <span className="pv-t3" data-part="type">
           {w.headline}
         </span>
@@ -304,14 +324,14 @@ export function Agency({ w }: Page) {
     "Rows with clients",
   ];
   const pieces = [
-    ["Burnt Toast Radio", "A station that apologizes for nothing", 1, 1],
-    ["Peak Dental", "Fear of heights, cured", 2, 2],
-    ["Corps & Co.", "A gym that dances", 3, 3],
-    ["Bloom Bank", "Money, watered weekly", 0, 6],
+    ["Burnt Toast Radio", "A station that apologizes for nothing", "advert", 1],
+    ["Peak Dental", "Fear of heights, cured", "hills", 2],
+    ["Corps & Co.", "A gym that dances", "leap", 3],
+    ["Bloom Bank", "Money, watered weekly", "bouquet", 6],
   ] as const;
   return (
-    <div className="tp-agency">
-      <div className="ag-top pv-lab" data-part="layout">
+    <div className="tp-agency pv-sided">
+      <div className="ag-top pv-nav pv-lab" data-part="layout">
         <span>Work</span>
         <span>People</span>
         <span>Say hello</span>
@@ -326,7 +346,7 @@ export function Agency({ w }: Page) {
         </span>
         <span>{w.line}</span>
       </div>
-      <div className="ag-strip pv-block" data-part="motion">
+      <div data-loose className="ag-strip pv-block" data-part="motion">
         <div>
           {[0, 1].map((n) => (
             <span key={n} className="pv-t3">
@@ -337,10 +357,10 @@ export function Agency({ w }: Page) {
           ))}
         </div>
       </div>
-      <div className="ag-work" data-part="layout">
-        {pieces.map(([name, text, plate, shape]) => (
+      <div className="ag-work pv-cells" data-part="layout">
+        {pieces.map(([name, text, of, shape]) => (
           <div key={name}>
-            <Art plate={plate} shape={shape} />
+            <Art of={of} shape={shape} />
             <b className="pv-t4" data-part="type">
               {name}
             </b>

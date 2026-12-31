@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { Art, Button, Field, Tap, type Page } from "./bits";
+import { useContext, useState } from "react";
+import { templates } from "../../../lib/studio-templates";
+import { Art, Button, Field, Mode, Tap, type Page } from "./bits";
 
 const spans = {
   Week: [30, 42, 36, 58, 47, 22, 18],
@@ -13,12 +14,34 @@ const line = (list: number[]) =>
         `${i ? "L" : "M"}${(i / (list.length - 1)) * 1000} ${220 - v * 2}`,
     )
     .join("");
+/** Every word about the period changes with it. Words the person wrote stay theirs. */
+const periods = {
+  Week: [
+    "318",
+    "Energy used this week",
+    "12% under plan. Sunday barely counted.",
+  ],
+  Month: ["1,284", templates.meter.words.headline, templates.meter.words.line],
+  Year: ["15,902", "Energy used this year", "2% over plan. January did it."],
+};
+const axes = {
+  Week: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+  Month: ["1 May", "8 May", "15 May", "22 May", "31 May"],
+  Year: ["Jan", "Apr", "Jul", "Oct", "Dec"],
+};
 export function Meter({ w }: Page) {
+  const { chart } = useContext(Mode);
   const [span, setSpan] = useState<keyof typeof spans>("Month");
+  const [number, headline, text] = periods[span];
+  const own = {
+    headline: w.headline !== templates.meter.words.headline,
+    line: w.line !== templates.meter.words.line,
+  };
   const path = line(spans[span]);
+  const wide = 1000 / spans[span].length;
   return (
-    <div className="tp-meter">
-      <div className="mt-side pv-lab" data-part="layout">
+    <div className="tp-meter pv-sided">
+      <div className="mt-side pv-nav pv-lab" data-part="layout">
         <b className="pv-t5" data-part="type">
           {w.name}
         </b>
@@ -32,12 +55,14 @@ export function Meter({ w }: Page) {
       <div className="mt-main">
         <div className="mt-head" data-part="layout">
           <div>
-            <span className="pv-mut">{w.headline}</span>
+            <span className="pv-mut">
+              {own.headline ? w.headline : headline}
+            </span>
             <span className="mt-number" data-part="type">
-              {{ Week: "318", Month: "1,284", Year: "15,902" }[span]}
+              {number}
               <small>kWh</small>
             </span>
-            <span>{w.line}</span>
+            <span>{own.line ? w.line : text}</span>
           </div>
           <div className="pv-segment">
             {(Object.keys(spans) as (keyof typeof spans)[]).map((x) => (
@@ -47,29 +72,59 @@ export function Meter({ w }: Page) {
             ))}
           </div>
         </div>
-        <svg
-          aria-hidden
-          className="mt-chart"
-          viewBox="0 0 1000 230"
-          preserveAspectRatio="none"
-          data-part="color"
-        >
-          {[40, 100, 160, 220].map((y) => (
-            <path key={y} d={`M0 ${y}H1000`} className="grid" />
-          ))}
-          <path d={`${path}L1000 220L0 220Z`} className="area" />
-          <path d="M0 96L1000 150" className="plan" />
-          <path d={path} className="line" />
-        </svg>
-        <div className="mt-key pv-lab pv-mut">
-          <span>
-            <i /> Used
-          </span>
-          <span>
-            <i className="plan" /> Plan
-          </span>
+        <div className="mt-plot">
+          <svg
+            aria-hidden
+            className="mt-chart"
+            viewBox="0 0 1000 230"
+            preserveAspectRatio="none"
+            data-part="color"
+          >
+            {[40, 100, 160, 220].map((y) => (
+              <path key={y} d={`M0 ${y}H1000`} className="grid" />
+            ))}
+            {chart === "line" && (
+              <path d={`${path}L1000 220L0 220Z`} className="area" />
+            )}
+            {chart === "bars" &&
+              spans[span].map((v, i) => (
+                <rect
+                  key={i}
+                  className={v === Math.max(...spans[span]) ? "bar top" : "bar"}
+                  x={i * wide + 2}
+                  width={wide - 4}
+                  y={220 - v * 2}
+                  height={v * 2}
+                />
+              ))}
+            {chart === "dots" &&
+              spans[span].map((v, i) => (
+                <path
+                  key={i}
+                  className={
+                    v === Math.max(...spans[span]) ? "dots top" : "dots"
+                  }
+                  d={`M${(i + 0.5) * wide} 216V${220 - v * 2}`}
+                />
+              ))}
+            <path d="M0 96L1000 150" className="plan" />
+            {chart === "line" && <path d={path} className="line" />}
+          </svg>
+          <div className="mt-axis mt-days pv-lab pv-mut" aria-hidden>
+            {axes[span].map((x) => (
+              <span key={x}>{x}</span>
+            ))}
+          </div>
+          <div className="mt-key pv-lab pv-mut">
+            <span>
+              <i /> Used
+            </span>
+            <span>
+              <i className="plan" /> Plan
+            </span>
+          </div>
         </div>
-        <div className="mt-low">
+        <div className="mt-low pv-cells">
           <div data-part="space">
             <b>Where it went</b>
             {[
@@ -122,7 +177,7 @@ const lanes: [string, [string, number, number, string][]][] = [
     "Launch",
     [
       ["Write the page", 1, 2, "a"],
-      ["Review", 3, 1, "c"],
+      ["Crit", 3, 1, "c"],
       ["Send", 5, 1, "a"],
     ],
   ],
@@ -136,7 +191,7 @@ const lanes: [string, [string, number, number, string][]][] = [
   [
     "House",
     [
-      ["Plumber", 2, 1, "c"],
+      ["Tiler", 2, 1, "c"],
       ["Paint the hall", 3, 3, "b"],
     ],
   ],
@@ -151,8 +206,8 @@ export function Planner({ w }: Page) {
     "Go home",
   ];
   return (
-    <div className="tp-planner">
-      <div className="pl-top" data-part="layout">
+    <div className="tp-planner pv-sided">
+      <div className="pl-top pv-nav" data-part="layout">
         <b className="pv-t5" data-part="type">
           {w.name}
         </b>
@@ -263,7 +318,7 @@ export function Listen({ w }: Page) {
         </div>
       </div>
       <div className="pv-phone li-play" data-part="corners">
-        <Art plate={3} shape={0} />
+        <Art of="rain" shape={0} />
         <div className="li-body">
           <span className="pv-t3" data-part="type">
             Vera Lune
@@ -385,7 +440,7 @@ export function Trail({ w }: Page) {
             Water on the left, past the second gate.
           </span>
         </div>
-        <Art plate={2} shape={2} />
+        <Art of="hills" shape={2} />
       </div>
       <div className="pv-phone tr-stamps" data-part="color">
         <span className="pv-t2" data-part="type">
