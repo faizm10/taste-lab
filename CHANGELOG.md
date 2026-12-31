@@ -4,11 +4,13 @@
 
 - **Taste Studio.** Work your taste into a full design direction at `/studio`. Set exact color, type, spacing, buttons, imagery, motion and more, and see it at once.
 - **Fourteen live pages.** Two layouts each for product sites, portfolios, shops, editorial, dashboards, mobile apps and experiments. See them all on one wall, at desktop, tablet or phone width, or click through them.
-- **Eight styles to mix.** Start from Swiss, brutalist, editorial, minimalist, retro, organic, playful or futuristic, then blend parts of others.
+- **Eight styles to mix.** Each one changes the layout, navigation and charts as well as the colors and type. Start from Swiss, brutalist, editorial, minimalist, retro, organic, playful or futuristic, then blend parts of others. The Studio shows which style each part came from.
 - **Parts.** Check buttons, fields, cards, navigation and messages on one sheet.
 - **Directions.** Compare three takes on your design and use only the changes you like.
-- **Kinds of project.** See what each kind does differently, get suggested settings, and keep a layout for your agent to follow.
-- **More to hand over.** Export `TASTE.md` with `tokens.css`, `design-tokens.json` and your reference images.
+- **Kinds of project.** See what each kind does differently, try suggested settings on the page before you use them, and keep a layout for your agent to follow.
+- **A workspace that fits you.** Resize or hide panels, and work from the keyboard.
+- **More to hand over.** Export `TASTE.md` with `tokens.css`, `design-tokens.json` and your reference images. The file covers direction, states, phone sizes and what to avoid.
+- **Fixed.** The dashboard’s Week, Month and Year now change every label, figure and chart.
 
 ## 0.1.0 (2026-12-30)
 
