@@ -139,6 +139,7 @@ test("one kind of project can differ from the rest", async ({ page }) => {
 
 test("references are added, described, reordered and matched", async ({
   page,
+  browserName,
 }) => {
   await scratch(page);
   await side(page, "references");
@@ -158,6 +159,11 @@ test("references are added, described, reordered and matched", async ({
   await by(page, "match the design to these").click();
   expect(await token(page, "--color-paper")).not.toBe(before);
   await page.waitForTimeout(700);
+  if (browserName === "webkit") {
+    // Test windows in Safari’s engine are private, and those can’t store pictures.
+    await expect(page.getByText(/isn’t saving your work/)).toBeVisible();
+    return;
+  }
   await page.reload();
   await side(page, "references");
   await expect(tiles).toHaveCount(3);
