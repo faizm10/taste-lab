@@ -274,6 +274,7 @@ export function Studio() {
                         styles[id].design,
                         undefined,
                         "style",
+                        id,
                       ),
                       shown[id],
                     )

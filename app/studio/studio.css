@@ -13,7 +13,7 @@ body:has(> .st) {
       0,
       1fr
     )
-    / 288px minmax(0, 1fr) 316px;
+    / var(--left) minmax(0, 1fr) var(--right);
   height: 100dvh;
   font: 500 var(--small)/1.5 var(--label);
 }
@@ -225,7 +225,7 @@ body:has(> .st) {
 .st-note {
   position: absolute;
   left: 50%;
-  bottom: 118px;
+  bottom: 132px;
   z-index: 2;
   translate: -50%;
   width: max-content;
@@ -261,12 +261,40 @@ body:has(> .st) {
 .st-view .st-size:nth-of-type(2) {
   margin-left: 8px;
 }
-.st[data-wide] {
-  grid-template-columns: 0 minmax(0, 1fr) 0;
+.st-rooms {
+  display: flex;
+  margin-left: 10px;
 }
-.st[data-wide] > aside {
-  visibility: hidden;
-  overflow: hidden;
+.st-rooms button::before {
+  content: none !important;
+}
+.st .st-rooms button {
+  box-shadow: none;
+}
+/* The line between a panel and the page, wide enough to grab. */
+.st-divider {
+  position: absolute;
+  inset-block: 0;
+  z-index: 3;
+  width: 9px;
+  cursor: col-resize;
+  touch-action: none;
+}
+.st-divider.at-left {
+  left: -5px;
+}
+.st-divider.at-right {
+  right: -5px;
+}
+.st-divider::after {
+  content: "";
+  display: block;
+  width: 2px;
+  height: 100%;
+  margin: 0 auto;
+}
+.st-divider:is(:hover, :active, :focus-visible)::after {
+  background: var(--ink);
 }
 .st-wall {
   columns: 3 220px;
@@ -282,15 +310,21 @@ body:has(> .st) {
 
 /* Every page, small, in the current design */
 .st-dock {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
   border-top: 1px solid var(--line);
   background: var(--paper);
 }
 .st-caption {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 3px 18px 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0 0 0 18px;
+}
+.st-caption .st-link {
+  text-align: left;
+  line-height: 1.3;
 }
 .st-caption b {
   font-weight: 550;
@@ -299,7 +333,7 @@ body:has(> .st) {
   display: flex;
   gap: 18px;
   overflow-x: auto;
-  padding: 0 18px 10px;
+  padding: 7px 18px 12px 4px;
   scrollbar-width: none;
 }
 .st-strip-pages > div {
@@ -324,8 +358,8 @@ body:has(> .st) {
 }
 .st-thumb {
   position: relative;
-  width: 76px;
-  height: 50px;
+  width: 128px;
+  height: 80px;
 }
 .st-thumb > span {
   display: block;
@@ -395,29 +429,10 @@ body:has(> .st) {
   text-align: left;
   color: var(--muted);
 }
-.st-shelf i {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  height: 62px;
-  padding: 0 11px;
-  box-shadow: inset 0 0 0 1px var(--hairline);
-  font-size: 27px;
-  font-style: normal;
-  letter-spacing: -0.03em;
-}
-.st-shelf i b {
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-}
-.st-shelf i b:first-of-type {
-  margin-left: auto;
-}
 .st-shelf button[aria-pressed="true"] {
   color: var(--ink);
 }
-.st-shelf button[aria-pressed="true"] i {
+.st-shelf button[aria-pressed="true"] .sp {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
@@ -440,6 +455,214 @@ body:has(> .st) {
 }
 .st-directions .st-actions .st-link {
   margin: 0;
+}
+
+.st-recipe {
+  margin: 6px 0;
+  padding: 0;
+  list-style: none;
+}
+.st-recipe button {
+  width: 100%;
+  justify-content: space-between;
+  gap: 12px;
+}
+.st-recipe small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-trial-parts > .st-link {
+  display: block;
+}
+/* One card for each style. It uses the page’s own tokens at a small size. */
+.sp {
+  display: block;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--hairline);
+  pointer-events: none;
+}
+.sp .pv {
+  container: none;
+  display: grid;
+  grid-template: 30px minmax(0, 1fr) 14px / minmax(0, 1fr);
+  gap: 9px;
+  width: 208px;
+  height: 168px;
+  padding: 10px 14px 12px;
+  zoom: 0.5;
+  text-align: start;
+}
+.sp-nav {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-bottom: var(--rule-width) solid var(--rule-color);
+  font: 500 11px/1 var(--font-label);
+  text-transform: var(--font-label-case);
+  white-space: nowrap;
+}
+.sp-nav b {
+  margin-right: auto;
+  font: var(--font-display-weight) 15px/1 var(--font-display);
+  text-transform: var(--font-display-case);
+}
+.sp i {
+  font-style: normal;
+}
+.sp-main {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 0;
+}
+.sp-say {
+  display: grid;
+  justify-items: start;
+  gap: 9px;
+}
+.sp-head {
+  font: var(--font-display-style) var(--font-display-weight)
+    calc(31px * var(--fit)) / 0.98 var(--font-display);
+  letter-spacing: var(--tracking-display);
+  text-transform: var(--font-display-case);
+}
+.sp .pv-button {
+  min-height: 0;
+  padding: 7px 13px;
+  font-size: 11px;
+}
+.sp .pv-art {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+.sp-foot {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.sp-foot i {
+  border: var(--border-width) solid var(--border-color);
+  border-radius: min(var(--radius-md), 6px);
+  background: var(--color-surface);
+}
+.sp-foot i:first-child {
+  background: var(--color-block);
+}
+.sp-foot i:last-child {
+  background: var(--color-support);
+}
+.sp .center .sp-say {
+  justify-items: center;
+  text-align: center;
+}
+.sp .nav-center .sp-nav {
+  justify-content: center;
+}
+.sp .nav-center .sp-nav b {
+  margin: 0;
+}
+.sp .nav-center .sp-nav i:last-child {
+  order: -1;
+}
+.sp .nav-pill .sp-nav {
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0 12px;
+  border: max(1px, var(--border-width)) solid var(--border-color);
+  border-radius: 99px;
+  background: var(--color-surface);
+}
+.sp .nav-side {
+  grid-template: minmax(0, 1fr) 14px / 44px minmax(0, 1fr);
+}
+.sp .nav-side .sp-nav {
+  grid-row: 1 / -1;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 0;
+  border-right: var(--rule-width) solid var(--rule-color);
+}
+.sp .nav-side .sp-nav b {
+  margin: 0 0 8px;
+}
+.sp .lead-type .sp-main {
+  grid-template: auto minmax(0, 1fr) / auto minmax(0, 1fr);
+  align-items: end;
+  gap: 8px 10px;
+}
+.sp .lead-type .sp-say {
+  display: contents;
+}
+.sp .lead-type .sp-head {
+  grid-column: 1 / -1;
+  font-size: calc(34px * var(--fit));
+  line-height: 1;
+  white-space: nowrap;
+}
+.sp .frame-hang.lead-type .sp-head {
+  font-size: calc(29px * var(--fit));
+}
+.sp .lead-image .sp-main {
+  grid-template-columns: 0.62fr 1fr;
+}
+.sp .lead-image .sp-head {
+  font-size: calc(22px * var(--fit));
+}
+.sp .lead-image.stack .sp-main {
+  grid-template: 1fr auto / 1fr;
+  gap: 6px;
+}
+.sp .lead-image.stack .sp-say {
+  order: 2;
+  display: flex;
+  align-items: center;
+}
+.sp .frame-hang .sp-main,
+.sp .frame-hang .sp-foot {
+  margin-left: 40px;
+}
+.sp .frame-framed {
+  gap: 0;
+  padding: 0;
+}
+.sp .frame-framed .sp-nav {
+  padding: 0 10px;
+  border-bottom: max(1px, var(--rule-width)) solid var(--rule-color);
+}
+.sp .frame-framed .sp-main {
+  gap: 0;
+}
+.sp .frame-framed .sp-say {
+  height: 100%;
+  padding: 8px 10px;
+}
+.sp .frame-framed.lead-type :is(.sp-head, .pv-button) {
+  margin: 8px 10px;
+}
+.sp .frame-framed .pv-art {
+  border-radius: 0;
+}
+.sp .frame-framed .sp-foot {
+  gap: 0;
+}
+.sp .frame-framed .sp-foot i {
+  border: 0;
+  border-top: max(1px, var(--rule-width)) solid var(--rule-color);
+  border-radius: 0;
+}
+.sp .frame-panels {
+  gap: 6px;
+  padding: 8px;
+}
+.sp .frame-panels .sp-main {
+  padding: 9px;
+  border-radius: min(var(--radius-lg), 16px);
+  background: color-mix(in srgb, var(--color-paper) 55%, white);
 }
 
 /* Kinds of project */
@@ -530,6 +753,9 @@ body:has(> .st) {
   flex-wrap: wrap;
   gap: 0 6px;
   text-align: right;
+}
+.st-shift small > span:last-child {
+  white-space: nowrap;
 }
 .st-shift b {
   color: var(--ink);
@@ -794,7 +1020,7 @@ body:has(> .st) {
 /* The design, one part at a time */
 .st-inspector > .st-options {
   margin: 0 !important;
-  padding: 13px 16px 14px;
+  padding: 13px 16px 14px 26px;
 }
 .st-inspector > section {
   border-top: 1px solid var(--line);
@@ -807,7 +1033,7 @@ body:has(> .st) {
 .st-inspector h3 button {
   width: 100%;
   min-height: 44px;
-  padding: 0 16px;
+  padding: 0 16px 0 26px;
   justify-content: space-between;
   gap: 16px;
 }
@@ -833,6 +1059,54 @@ body:has(> .st) {
   margin-left: auto;
   color: light-dark(#a3341c, #f0937b);
 }
+/* Where a value came from: full for yours, a ring for borrowed. */
+.st-mark {
+  position: absolute;
+  top: 3px;
+  left: -25px;
+  width: 24px;
+  justify-content: center;
+}
+.st .st-mark {
+  min-height: 24px;
+}
+.st-mark i,
+.st-legend i,
+.st-who::before,
+.st-inspector h3 span[data-kind]::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+.st-mark[data-kind="yours"] i,
+.st-legend [data-kind="yours"],
+.st-who[data-kind="yours"]::before,
+.st-inspector h3 span[data-kind="yours"]::before {
+  background: var(--ink);
+}
+.st-inspector h3 button {
+  position: relative;
+}
+.st-inspector h3 span[data-kind]::before {
+  position: absolute;
+  top: calc(50% - 4px);
+  left: 9px;
+}
+.st-legend {
+  margin: 0 !important;
+  padding: 14px 16px 22px 26px;
+  border-top: 1px solid var(--line);
+}
+.st-legend i:nth-of-type(2) {
+  margin-left: 8px;
+}
+:is(.st-slider, .st-options, .st-font-row, .st-hex) {
+  position: relative;
+}
 .st-dots {
   display: flex;
   gap: 3px;
@@ -843,7 +1117,7 @@ body:has(> .st) {
   border-radius: 2px;
 }
 .st-group {
-  padding: 0 16px 20px;
+  padding: 0 16px 20px 26px;
 }
 .st-origin {
   display: flex;
@@ -861,9 +1135,9 @@ body:has(> .st) {
 }
 .st-slider {
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr) 68px;
+  grid-template-columns: 88px minmax(0, 1fr) 56px;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-height: 34px;
   margin-top: 4px;
 }
@@ -1292,9 +1566,34 @@ body:has(> .st) {
   margin-top: 12px;
 }
 
+/* Hidden panels, on screens with room for them. */
+@media (min-width: 901px) {
+  .st[data-hide~="left"] {
+    --left: 0px !important;
+  }
+  .st[data-hide~="right"] {
+    --right: 0px !important;
+  }
+  .st[data-hide~="left"] > .st-left,
+  .st[data-hide~="right"] > .st-right,
+  .st[data-hide~="left"] .at-left,
+  .st[data-hide~="right"] .at-right,
+  .st[data-hide~="strip"] .st-dock {
+    display: none;
+  }
+  .st[data-hide~="left"] > .st-stage {
+    grid-column-start: 1;
+  }
+  .st[data-hide~="strip"] .st-note {
+    bottom: 24px;
+  }
+}
 @media (max-width: 1100px) {
   .st {
-    grid-template-columns: 264px minmax(0, 1fr) 292px;
+    grid-template-columns: min(var(--left), 216px) minmax(0, 1fr) min(
+        var(--right),
+        264px
+      );
   }
   .st-status {
     visibility: hidden;
@@ -1331,11 +1630,16 @@ body:has(> .st) {
   .st[data-side="design"] .st-left,
   .st-sides,
   .st-caption,
-  .st-wide {
+  .st-divider,
+  .st-help,
+  .st-rooms {
     display: none;
   }
   .st-note {
     bottom: 78px;
+  }
+  .st-dock {
+    grid-template-columns: minmax(0, 1fr);
   }
   .st-strip-pages {
     padding: 7px 16px;
@@ -1345,7 +1649,7 @@ body:has(> .st) {
     display: none;
   }
   .st-thumb {
-    width: 68px;
+    width: 76px;
     height: 48px;
   }
   .st-shelf {
@@ -1420,9 +1724,6 @@ body:has(> .st) {
   .st-styles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .st-shelf i {
-    height: 54px;
-  }
   .st-saved li {
     flex-wrap: wrap;
     gap: 0 16px;
@@ -1430,4 +1731,57 @@ body:has(> .st) {
   .st-saved a {
     flex-basis: 70%;
   }
+}
+
+.st-who {
+  flex: none;
+}
+.st-keys dl {
+  margin: 14px 0 0;
+}
+.st-keys dl > div {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 16px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+.st-keys dt {
+  font-weight: 550;
+}
+.st-keys dd {
+  margin: 0;
+  color: var(--muted);
+}
+.st-keys [data-off] {
+  opacity: 0.45;
+}
+.st-keys .st-pick {
+  margin-top: 16px;
+}
+.st-agents {
+  padding: 12px 14px;
+  border-radius: 4px;
+  background: var(--panel);
+}
+.st-export .st-agents p {
+  margin: 0 0 8px;
+}
+.st-agents > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.st-agents code {
+  font:
+    12px/1.5 "JetBrains Mono Variable",
+    monospace;
+}
+.st-agents > div code {
+  flex: 1;
+}
+.st-export .circle {
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
 }
