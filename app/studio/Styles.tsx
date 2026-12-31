@@ -3,10 +3,11 @@ import {
   changesIn,
   designFor,
   edit,
-  fontList,
+  fields,
   groupNames,
   groups,
   only as pick,
+  reset,
   type Design,
   type Field,
   type Group,
@@ -15,7 +16,8 @@ import {
 } from "../../lib/studio";
 import { blend, styleIds, styles, type StyleId } from "../../lib/studio-styles";
 import { Slider } from "./controls";
-import { groupTitles } from "./Inspector";
+import { countSources, groupTitles } from "./Inspector";
+import { Specimen } from "./Specimen";
 
 /** A style being tried on. Nothing is kept until it is used. */
 export type Trial = { id: StyleId; parts: Group[]; amount: number };
@@ -48,8 +50,14 @@ export function applyStyle(p: Profile, t: Trial, scope?: Project): Profile {
     ),
     ...changes,
   };
-  return edit(p, patch, scope, "style");
+  return edit(p, patch, scope, "style", t.id);
 }
+
+export const takeOut = (p: Profile, id: StyleId) =>
+  reset(
+    p,
+    fields.filter((f) => p.from?.[f] === id),
+  );
 
 export function Styles({
   p,
@@ -57,12 +65,17 @@ export function Styles({
   trial,
   setTrial,
   onUse,
+  onGroup,
+  onDrop,
 }: {
   p: Profile;
   scope?: Project;
   trial: Trial | null;
   setTrial: (t: Trial | null) => void;
   onUse: () => void;
+  onGroup: (g: Group) => void;
+  /** Takes everything one style lent back out. */
+  onDrop: (id: StyleId) => void;
 }) {
   const moved = trial
     ? changedGroups(
@@ -86,26 +99,38 @@ export function Styles({
                 setTrial(trial?.id === id ? null : tryOn(p, id, scope))
               }
             >
-              <i
-                aria-hidden
-                style={{
-                  background: d.paper,
-                  color: d.ink,
-                  fontFamily: fontList(d.display),
-                  fontWeight: d.weight,
-                  textTransform: d.casing,
-                  borderRadius: Math.min(14, d.radius),
-                }}
-              >
-                Ag
-                <b style={{ background: d.accent }} />
-                <b style={{ background: d.support }} />
-              </i>
+              <Specimen design={d} />
               {styles[id].name.toLowerCase()}
             </button>
           );
         })}
       </div>
+      {!trial && !scope && (
+        <div className="st-trial-parts">
+          <h3>in the mix</h3>
+          <ul className="st-recipe">
+            {groupNames.map((g) => (
+              <li key={g}>
+                <button onClick={() => onGroup(g)}>
+                  <span>{groupTitles[g]}</span>
+                  <small>
+                    {countSources(p, groups[g])
+                      .map(([who]) => who)
+                      .join(", ")}
+                  </small>
+                </button>
+              </li>
+            ))}
+          </ul>
+          {styleIds
+            .filter((id) => fields.some((f) => p.from?.[f] === id))
+            .map((id) => (
+              <button key={id} className="st-link" onClick={() => onDrop(id)}>
+                take {styles[id].name.toLowerCase()} out
+              </button>
+            ))}
+        </div>
+      )}
       {trial && (
         <div className="st-trial-parts">
           <h3>{styles[trial.id].name.toLowerCase()}</h3>

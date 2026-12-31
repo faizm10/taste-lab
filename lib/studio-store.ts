@@ -1,5 +1,6 @@
 // Studio profiles live in this browser's IndexedDB, which can hold pictures. Nothing here
 // touches the saves of a study.
+import { cleanSources } from "./studio-styles";
 import { cleanLayouts } from "./studio-templates";
 import {
   boardLimit,
@@ -59,8 +60,9 @@ function unpack(raw: unknown): Profile | null {
   )
     return null;
   try {
-    return {
-      ...p,
+    const { from, lent, ...rest } = p;
+    const read = {
+      ...rest,
       name: cleanName(p.name),
       design: complete(p.design),
       origins: Object.fromEntries(
@@ -87,6 +89,7 @@ function unpack(raw: unknown): Profile | null {
         },
       })),
     };
+    return { ...read, ...cleanSources(read, from, lent) };
   } catch {
     return null;
   }

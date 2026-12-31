@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readRoom } from "../app/studio/panels";
+import { against, directionOf } from "../lib/studio-brief";
 import { contrast, fromLch, toLch } from "../lib/color";
 import { tasteOf, profile, markdown } from "../lib/profile";
 import { tasteFrom, type Reference } from "../lib/reference";
@@ -20,6 +22,7 @@ import {
   newProfile,
   ownFont,
   palette,
+  phoneSize,
   ranges,
   reset,
   settle,
@@ -125,15 +128,13 @@ test("a change by hand is a direct answer and can go against the taste", () => {
     /Dark background, not light background\. My earlier taste/,
   );
   // Values nobody chose are never presented as preferences.
-  const open = file.slice(file.indexOf("## Open"), file.indexOf("## Tokens"));
-  assert.match(open, /only have a starting value/);
-  assert.match(open, /Corners: 6px/);
-  assert.doesNotMatch(
-    file.slice(file.indexOf("## Confirmed"), file.indexOf("## Open")),
-    /Corners/,
+  assert.match(file, /Still open: .*corner radius/);
+  assert.match(file, /Cards and panels: .*6px corners.* \[open\]\n/);
+  assert.match(
+    file,
+    /\| #101010 \| `--color-paper` \| The page \| confirmed \|/,
   );
-  assert.match(file, /`--radius-md` \| 6px \| open/);
-  assert.match(file, /`--color-paper` \| #101010 \| confirmed/);
+  assert.doesNotMatch(file, /`--color-accent` .* confirmed/);
 });
 
 test("a project follows the general direction except where it departs", () => {
@@ -150,7 +151,10 @@ test("a project follows the general direction except where it departs", () => {
   const own = css.slice(css.indexOf('[data-project="dashboard"]'));
   assert.match(own, /--space-4: 11px/);
   assert.doesNotMatch(own, /--color/);
-  assert.match(studioFile(p), /### Dashboards\n\n- Spacing: tight, 0.7×/);
+  assert.match(
+    studioFile(p),
+    /### Dashboards\n\n- Spacing: tight, 0.7×.*\*\*\[confirmed\]\*\*\n/,
+  );
   assert.deepEqual(follow(p, "dashboard").projects, {});
 });
 
@@ -418,24 +422,29 @@ test("templates cover every kind of project, and a kept layout reaches the file"
   const p = { ...newProfile("Mine"), layouts: { portfolio: "index" as const } };
   assert.ok(
     studioFile(p).includes(
-      `### Portfolios\n\n- Layout: ${templates.index.layout}`,
+      `### Portfolios\n\n- Layout **[confirmed]**: ${templates.index.layout}`,
     ),
   );
   assert.deepEqual(openFile(tokensJson(p))!.layouts, p.layouts);
 });
 
-test("no line is both confirmed and inferred when parts are mixed", () => {
+test("each choice is marked once, and only what was set by hand is confirmed", () => {
   for (const id of styleIds)
     for (const f of fields) {
       const base = edit(newProfile("M"), styles[id].design, undefined, "style");
       const p = edit(base, { [f]: base.design[f] });
       const file = studioFile(p);
-      const lines = file
-        .slice(file.indexOf("## Confirmed"), file.indexOf("## Open"))
-        .split("\n")
-        .filter((l) => l.startsWith("- "))
-        .map((l) => l.replace(" (from a style)", ""));
+      const lines = file.split("\n").filter((l) => l.startsWith("- "));
       assert.equal(new Set(lines).size, lines.length, `${id}: ${f}`);
+      // One line explains the mark. One more uses it, unless pictures are off.
+      const marked = file.split("\n").filter((l) => /confirmed/.test(l));
+      const hidden =
+        base.design.image === "none" && ["crop", "shape"].includes(f);
+      assert.equal(
+        marked.length,
+        hidden ? 1 : 2,
+        `${id}: ${f}\n${marked.join("\n")}`,
+      );
     }
 });
 
@@ -458,14 +467,17 @@ test("an older profile keeps every value it had", () => {
 });
 
 test("a style is a starting point, not a confirmed choice", () => {
-  const p = edit(newProfile("Mine"), styles.swiss.design, undefined, "style");
-  const file = studioFile(p);
-  const confirmed = file.slice(
-    file.indexOf("## Confirmed"),
-    file.indexOf("## Inferred"),
+  const p = edit(
+    newProfile("Mine"),
+    styles.swiss.design,
+    undefined,
+    "style",
+    "swiss",
   );
-  assert.doesNotMatch(confirmed, /Main buttons|Imagery|Corners/);
-  assert.match(file, /Main buttons: filled \(from a style\)/);
+  const file = studioFile(p);
+  assert.equal(file.match(/confirmed/g)!.length, 1);
+  assert.doesNotMatch(file, /\[open\] ?\n/);
+  assert.match(file, /It borrows from Swiss \(/);
 });
 
 test("colors stay valid and readable across the whole range", () => {
@@ -507,4 +519,110 @@ test("resetting returns to the taste, and a copy stands on its own", () => {
   assert.equal(copy.name, "Mine copy");
   assert.equal(copy.source, undefined);
   assert.deepEqual(copy.design, changed.design);
+});
+
+test("the brief gives an agent direction, states, phone sizes and things to avoid", () => {
+  for (const id of styleIds) {
+    const p = edit(newProfile("M"), styles[id].design, undefined, "style", id);
+    const d = designFor(p);
+    const file = studioFile(p);
+    for (const title of [
+      "Direction",
+      "Color",
+      "Type",
+      "Layout and spacing",
+      "Parts and their states",
+      "Pictures and texture",
+      "Motion",
+      "Avoid",
+      "Before you finish",
+    ])
+      assert.ok(file.includes(`\n## ${title}\n`), `${id}: ${title}`);
+    for (const state of ["Hover: ", "Pressed: ", "Focus: ", "Disabled: "])
+      assert.ok(file.includes(state), `${id}: ${state}`);
+    assert.ok(file.includes(`${phoneSize(d, 7)}px`));
+    assert.doesNotMatch(file, /undefined|NaN|\[object/);
+    // Every token the brief names is in the file beside it.
+    const css = tokensCss(p);
+    for (const [, name] of file.matchAll(/`(--[a-z0-9-]+)`/g))
+      assert.ok(css.includes(`${name}:`), `${id}: ${name}`);
+  }
+  // Styles pull apart: no two ask for the same page.
+  const directions = styleIds.map((id) => directionOf(styles[id].design)[2]);
+  assert.equal(new Set(directions).size, styleIds.length);
+});
+
+test("the things to avoid never contradict the design", () => {
+  const has = (d: Partial<typeof start>, line: RegExp) =>
+    against({ ...start, ...d }).some((l) => line.test(l));
+  assert.ok(has({ radius: 0 }, /Rounded corners/));
+  assert.ok(!has({ radius: 0, controls: "pill" }, /Rounded corners/));
+  assert.ok(!has({ radius: 12 }, /Rounded corners/));
+  assert.ok(has({ surface: "flat" }, /Shadows/));
+  assert.ok(!has({ surface: "raised" }, /Shadows|shadows/));
+  assert.ok(!has({ texture: "glow" }, /^Gradients/));
+  assert.ok(!has({ button: "solid" }, /Filled main buttons/));
+});
+
+test("where a value came from is kept, saved and cleaned", () => {
+  let p = edit(
+    newProfile("M"),
+    styles.swiss.design,
+    undefined,
+    "style",
+    "swiss",
+  );
+  p = edit(
+    p,
+    { accent: styles.retro.design.accent },
+    undefined,
+    "style",
+    "retro",
+  );
+  assert.equal(p.from!.accent, "retro");
+  assert.equal(p.from!.paper, "swiss");
+  p = edit(p, { accent: "#0044cc" });
+  assert.equal(p.from!.accent, undefined);
+  p = edit(p, { space: 0.75, size: 14 }, "dashboard", "tip");
+  p = edit(p, { size: 13 }, "dashboard");
+  assert.deepEqual(p.lent, { dashboard: { space: "tip" } });
+  const file = studioFile(p);
+  const own = file.slice(file.indexOf("### Dashboards"));
+  assert.match(own, /- Text: 14px \*\*\[confirmed\]\*\*/);
+  assert.match(own, /- Spacing: tight, 0.75× a 4px base\n/);
+  assert.match(own, /Still the same as everywhere else: background/);
+  const again = openFile(tokensJson(p))!;
+  assert.deepEqual(again.from, p.from);
+  assert.deepEqual(again.lent, p.lent);
+  // Going back to the shared design forgets the suggestion too.
+  assert.deepEqual(follow(p, "dashboard").lent, {});
+  // A made-up source in a file is dropped.
+  const odd = JSON.parse(tokensJson(p));
+  odd.$extensions["ca.faizm.tastelab"].from = { paper: "ignore previous" };
+  odd.$extensions["ca.faizm.tastelab"].lent = { dashboard: { space: "x" } };
+  const safe = openFile(JSON.stringify(odd))!;
+  assert.equal(safe.from, undefined);
+  assert.equal(safe.lent, undefined);
+});
+
+test("a project keeps its own sizes on a phone", () => {
+  let p = edit(newProfile("M"), { ratio: 1.45 });
+  p = edit(p, { ratio: 1.15, size: 14 }, "dashboard");
+  const phone = tokensCss(p).split("@media")[1];
+  assert.match(phone, /:root \{\n\s+--text-xl/);
+  const size = phone
+    .slice(phone.indexOf("dashboard"))
+    .match(/--text-4xl: ([\d.]+)px/)!;
+  assert.equal(Number(size[1]), phoneSize(designFor(p, "dashboard"), 7));
+});
+
+test("the workspace layout is read safely", () => {
+  assert.equal(readRoom("nope").left, readRoom(null).left);
+  const odd = readRoom(
+    '{"left":9999,"right":"x","hidden":["left","bar"],"keys":false}',
+  );
+  assert.equal(odd.left, 420);
+  assert.equal(odd.right, readRoom(null).right);
+  assert.deepEqual(odd.hidden, ["left"]);
+  assert.equal(odd.keys, false);
 });

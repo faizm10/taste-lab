@@ -1,8 +1,17 @@
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import {
-  Maximize2,
-  Minimize2,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
+import {
+  Keyboard,
   Monitor,
+  PanelBottom,
+  PanelLeft,
+  PanelRight,
   Redo2,
   Smartphone,
   Tablet,
@@ -16,6 +25,7 @@ import {
   cleanName,
   copyOf,
   designFor,
+  only as pick,
   projectNames,
   projects,
   settle,
@@ -42,10 +52,12 @@ import {
 } from "./Directions";
 import { Export } from "./Export";
 import { Inspector } from "./Inspector";
-import { keepLayout, Kinds } from "./Kinds";
+import { applyTip, keepLayout, Kinds, tipChanges, type Tip } from "./Kinds";
+import { Divider, useRoom } from "./panels";
 import { Preview, type Width } from "./Preview";
 import { References, useReferences } from "./References";
-import { Styles, tried, applyStyle, type Trial } from "./Styles";
+import { Shortcuts } from "./Shortcuts";
+import { Styles, tried, applyStyle, takeOut, type Trial } from "./Styles";
 import { useProfile } from "./useProfile";
 
 type Mode = "page" | "wall" | "parts" | "directions";
@@ -59,6 +71,11 @@ const sizes = [
   ["desktop", Monitor],
   ["tablet", Tablet],
   ["phone", Smartphone],
+] as const;
+const rooms = [
+  ["left", "Sources", PanelLeft],
+  ["strip", "Pages", PanelBottom],
+  ["right", "Design", PanelRight],
 ] as const;
 const sides = ["styles", "references", "projects", "words", "design"] as const;
 type Side = (typeof sides)[number];
@@ -94,12 +111,34 @@ export function Workspace({
     matchMedia("(max-width: 560px)").matches ? "phone" : "desktop",
   );
   const [live, setLive] = useState(false);
-  const [wide, setWide] = useState(false);
-  const [trial, setTrial] = useState<Trial | null>(null);
+  const { room, setRoom, toggle } = useRoom();
+  const bare = room.hidden.length === 3;
+  const reveal = (x: "left" | "right") => room.hidden.includes(x) && toggle(x);
+  // A style or some suggested settings can be tried on, one at a time.
+  const [trial, putTrial] = useState<Trial | null>(null);
+  const [tip, putTip] = useState<Tip | null>(null);
+  const [before, setBefore] = useState(false);
+  const setTrial = (t: Trial | null) => {
+    putTrial(t);
+    putTip(null);
+    setBefore(false);
+  };
+  const setTip = (t: Tip | null) => {
+    putTip(t);
+    putTrial(null);
+    setBefore(false);
+    if (t && mode !== "page") setMode("page");
+  };
+  const trying = trial
+    ? styles[trial.id].name.toLowerCase()
+    : tip
+      ? `settings for ${projectNames[tip.project].toLowerCase()}`
+      : "";
   const [only, setOnly] = useState(false);
   const [open, setOpen] = useState<Group | null>("color");
   const [search, setSearch] = useState<Search>(firstSearch);
   const [exporting, setExporting] = useState(false);
+  const [helping, setHelping] = useState(false);
   // Wide screens show the design beside one of these. Small screens show one panel at a time.
   const [side, setSide] = useState<Side>("styles");
   const [note, say] = useNote();
@@ -110,9 +149,18 @@ export function Workspace({
 
   useEffect(() => {
     const press = (e: KeyboardEvent) => {
-      if (!(e.metaKey || e.ctrlKey) || e.altKey || typing(e.target)) return;
+      if (e.altKey || typing(e.target)) return;
       if (document.querySelector("dialog[open]")) return;
       const k = e.key.toLowerCase();
+      if (k === "escape" && trying) return setTrial(null);
+      if (!(e.metaKey || e.ctrlKey)) {
+        if (room.keys && !e.repeat) single(e);
+        return;
+      }
+      if (k === "e") {
+        e.preventDefault();
+        setExporting(true);
+      }
       if (k === "z") {
         e.preventDefault();
         if (e.shiftKey) redo();
@@ -121,6 +169,28 @@ export function Workspace({
         e.preventDefault();
         redo();
       }
+    };
+    const single = (e: KeyboardEvent) => {
+      const k = e.key.toLowerCase();
+      const m = (Object.keys(modes) as Mode[])[Number(k) - 1];
+      const at = templateIds.indexOf(page);
+      const step = { "[": -1, "]": 1 }[k];
+      const size = { d: "desktop", t: "tablet", p: "phone" }[k];
+      if (m) goMode(m);
+      else if (step)
+        goPage(
+          templateIds[(at + step + templateIds.length) % templateIds.length],
+        );
+      else if (size) setWidth(size as Width);
+      else if (k === "u") setLive(!live);
+      else if (k === "\\") hideAll();
+      else if (k === "b" && trying) setBefore(true);
+      else if (k === "?") setHelping(true);
+      else return;
+      e.preventDefault();
+    };
+    const lift = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() === "b") setBefore(false);
     };
     const paste = (e: ClipboardEvent) => {
       if (typing(e.target) || document.querySelector("dialog[open]")) return;
@@ -131,9 +201,11 @@ export function Workspace({
       }
     };
     window.addEventListener("keydown", press);
+    window.addEventListener("keyup", lift);
     window.addEventListener("paste", paste);
     return () => {
       window.removeEventListener("keydown", press);
+      window.removeEventListener("keyup", lift);
       window.removeEventListener("paste", paste);
     };
   });
@@ -158,22 +230,45 @@ export function Workspace({
   const goTo = (group: Group) => {
     setOpen(group);
     setSide("design");
-    setWide(false);
+    reveal("right");
   };
+  const goMode = (m: Mode) => {
+    setMode(m);
+    setSearch({ ...search, picked: null });
+    if (m !== "page" && tip) setTip(null);
+    if (m === "directions") {
+      setTrial(null);
+      setSide("design");
+      reveal("right");
+    }
+  };
+  const hideAll = () =>
+    setRoom((r) => ({ ...r, hidden: bare ? [] : ["left", "right", "strip"] }));
   const goPage = (x: TemplateId) => {
     setPage(x);
+    // Suggestions belong to one kind of project.
+    if (tip && tip.project !== templates[x].project) setTip(null);
     if (mode === "wall" || mode === "parts") setMode("page");
   };
   const scope = only ? view : undefined;
   // A style being tried shows everywhere it would apply.
   const shownFor = (x: Project) =>
-    !trial || (only && x !== view)
-      ? designFor(p, x)
-      : settle({
-          ...tried(designFor(p, scope), trial),
-          ...(only ? {} : p.projects[x]),
-        });
+    tip && !before && x === tip.project
+      ? settle({ ...designFor(p, x), ...pick(tipChanges(p, x), tip.fields) })
+      : before || !trial || (only && x !== view)
+        ? designFor(p, x)
+        : settle({
+            ...tried(designFor(p, scope), trial),
+            ...(only ? {} : p.projects[x]),
+          });
   const useTrial = () => {
+    if (tip) {
+      change((x) => applyTip(x, tip));
+      say(
+        `Used for ${projectNames[tip.project].toLowerCase()}. Undo goes back.`,
+      );
+      return setTip(null);
+    }
     if (!trial) return;
     change((x) => applyStyle(x, trial, scope));
     say(`${styles[trial.id].name} is mixed in. Undo goes back.`);
@@ -192,7 +287,7 @@ export function Workspace({
     [p.board, p.taste],
   );
   // Small copies of every page can wait a moment while a slider moves.
-  const strip = useDeferredValue({ p, trial, only, view });
+  const strip = useDeferredValue({ p, trial, tip, before, only, view });
   const thumbs = useMemo(
     () =>
       projects.map((x) => (
@@ -228,14 +323,29 @@ export function Workspace({
         </div>
       )),
     // The rest follows from these.
-    [strip.p, strip.trial, strip.only, strip.view, page, mode],
+    [
+      strip.p,
+      strip.trial,
+      strip.tip,
+      strip.before,
+      strip.only,
+      strip.view,
+      page,
+      mode,
+    ],
   );
   const kept = p.layouts?.[view] === page;
   return (
     <div
       className="st"
       data-side={side}
-      data-wide={wide || undefined}
+      data-hide={room.hidden.join(" ") || undefined}
+      style={
+        {
+          "--left": `${room.left}px`,
+          "--right": `${room.right}px`,
+        } as CSSProperties
+      }
       onDragOver={(e) => {
         if (e.dataTransfer.types.includes("Files")) e.preventDefault();
       }}
@@ -243,7 +353,7 @@ export function Workspace({
         if (!e.dataTransfer.files.length) return;
         e.preventDefault();
         setSide("references");
-        setWide(false);
+        reveal("left");
         adding.addFiles([...e.dataTransfer.files]);
       }}
     >
@@ -279,6 +389,14 @@ export function Workspace({
         </button>
         <button aria-label="Redo" disabled={!canRedo} onClick={redo}>
           <Redo2 />
+        </button>
+        <button
+          className="st-help"
+          aria-label="Shortcuts"
+          title="Shortcuts"
+          onClick={() => setHelping(true)}
+        >
+          <Keyboard />
         </button>
         <ThemeButton />
         <button className="st-primary" onClick={() => setExporting(true)}>
@@ -321,7 +439,15 @@ export function Workspace({
         {(side === "styles" || side === "design") && (
           <>
             <h2 className="sr">styles</h2>
-            <Styles {...{ p, scope, trial, setTrial }} onUse={useTrial} />
+            <Styles
+              {...{ p, scope, trial, setTrial }}
+              onUse={useTrial}
+              onGroup={goTo}
+              onDrop={(id) => {
+                change((x) => takeOut(x, id));
+                say(`${styles[id].name} is out. Undo goes back.`);
+              }}
+            />
           </>
         )}
         {side === "references" && (
@@ -334,7 +460,8 @@ export function Workspace({
           <>
             <h2 className="sr">kinds of project</h2>
             <Kinds
-              {...{ p, change, view, page }}
+              {...{ p, change, view, page, tip, setTip }}
+              onUseTip={useTrial}
               onView={(x) => {
                 if (x !== view) goPage(p.layouts?.[x] ?? templatesFor(x)[0]);
               }}
@@ -368,21 +495,15 @@ export function Workspace({
         )}
       </aside>
       <main className="st-stage">
+        <Divider edge="left" {...{ room, setRoom }} />
+        <Divider edge="right" {...{ room, setRoom }} />
         <div className="st-tools">
           <div className="st-tabs" role="group" aria-label="What to show">
             {(Object.keys(modes) as Mode[]).map((m) => (
               <button
                 key={m}
                 aria-pressed={m === mode}
-                onClick={() => {
-                  setMode(m);
-                  setSearch({ ...search, picked: null });
-                  if (m === "directions") {
-                    setTrial(null);
-                    setSide("design");
-                    setWide(false);
-                  }
-                }}
+                onClick={() => goMode(m)}
               >
                 {modes[m]}
               </button>
@@ -410,15 +531,20 @@ export function Workspace({
                 <Icon />
               </button>
             ))}
-            <button
-              className="st-size st-wide"
-              aria-label="Hide the panels"
-              title="Hide the panels"
-              aria-pressed={wide}
-              onClick={() => setWide(!wide)}
-            >
-              {wide ? <Minimize2 /> : <Maximize2 />}
-            </button>
+            <span className="st-rooms" role="group" aria-label="Panels">
+              {rooms.map(([x, name, Icon]) => (
+                <button
+                  key={x}
+                  className="st-size"
+                  aria-label={`${name} panel`}
+                  title={`${name} panel`}
+                  aria-pressed={!room.hidden.includes(x)}
+                  onClick={() => toggle(x)}
+                >
+                  <Icon />
+                </button>
+              ))}
+            </span>
           </div>
         </div>
         <div
@@ -493,10 +619,31 @@ export function Workspace({
             {thumbs}
           </div>
         </div>
-        {trial ? (
-          <div className="st-note st-trying" role="status">
-            <span>trying {styles[trial.id].name.toLowerCase()}</span>
-            <button onClick={useTrial}>use it</button>
+        {trying ? (
+          <div className="st-note st-trying">
+            <span role="status">
+              {before ? "before" : "trying"} {trying}
+            </span>
+            <button
+              aria-pressed={before}
+              onPointerDown={() => setBefore(true)}
+              onPointerUp={() => setBefore(false)}
+              onPointerLeave={() => setBefore(false)}
+              onPointerCancel={() => setBefore(false)}
+              onKeyDown={(e) => {
+                if (e.key === " " || e.key === "Enter") setBefore(true);
+              }}
+              onKeyUp={() => setBefore(false)}
+              onBlur={() => setBefore(false)}
+            >
+              hold for before
+            </button>
+            <button
+              disabled={tip ? !tip.fields.length : false}
+              onClick={useTrial}
+            >
+              use it
+            </button>
             <button onClick={() => setTrial(null)}>leave</button>
           </div>
         ) : (
@@ -516,7 +663,7 @@ export function Workspace({
         className="st-right"
         aria-label="Design"
         ref={panel}
-        inert={!!trial && mode !== "directions"}
+        inert={!!trying && mode !== "directions"}
       >
         {mode === "directions" ? (
           <DirectionsPanel
@@ -533,6 +680,13 @@ export function Workspace({
           />
         )}
       </aside>
+      {helping && (
+        <Shortcuts
+          on={room.keys}
+          setOn={(keys) => setRoom((r) => ({ ...r, keys }))}
+          onClose={() => setHelping(false)}
+        />
+      )}
       {exporting && <Export p={p} onClose={() => setExporting(false)} />}
     </div>
   );

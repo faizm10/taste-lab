@@ -1,5 +1,6 @@
 // Taste Studio's data: one design direction, how each project departs from it, and where
 // every value came from. It starts from a Taste and never reads or changes a study.
+import type { StyleId } from "./studio-styles";
 import type { Layouts } from "./studio-templates";
 import { contrast, isHex, mix, readable, toLch } from "./color";
 import { accents, colorsFor, tasteFrom, type Reference } from "./reference";
@@ -116,6 +117,9 @@ export const ranges = {
 export const choices = {
   align: ["start", "center"],
   arrange: ["split", "stack", "full"],
+  frame: ["open", "hang", "framed", "panels"],
+  lead: ["even", "type", "image"],
+  nav: ["bar", "center", "pill", "side"],
   coverage: ["touches", "blocks"],
   casing: ["none", "uppercase", "lowercase"],
   labels: ["none", "uppercase"],
@@ -125,11 +129,13 @@ export const choices = {
   button: ["solid", "outline", "plain"],
   field: ["box", "underline", "filled"],
   link: ["underline", "plain", "marker"],
-  image: ["photo", "duotone", "screen", "graphic", "none"],
+  chart: ["line", "bars", "dots"],
+  image: ["photo", "color", "duotone", "screen", "graphic", "none"],
   crop: ["square", "tall", "wide"],
   shape: ["match", "arch", "blob"],
   texture: ["none", "grain", "dots", "lines", "grid", "checks", "glow"],
   motion: ["still", "gentle", "quick", "springy"],
+  hover: ["lift", "fill", "underline", "tilt"],
 } as const;
 type Ranged = keyof typeof ranges;
 type Chosen = keyof typeof choices;
@@ -163,6 +169,9 @@ export const start: Design = {
   space: 1,
   align: "start",
   arrange: "split",
+  frame: "open",
+  lead: "even",
+  nav: "bar",
   rules: "thin",
   shift: 0,
   radius: 6,
@@ -172,12 +181,14 @@ export const start: Design = {
   button: "solid",
   field: "box",
   link: "underline",
+  chart: "line",
   image: "photo",
   crop: "square",
   shape: "match",
   texture: "none",
   amount: 40,
   motion: "gentle",
+  hover: "lift",
 };
 export const groups = {
   color: ["paper", "ink", "accent", "support", "contrast", "coverage"],
@@ -196,12 +207,12 @@ export const groups = {
     "labels",
   ],
   space: ["space"],
-  layout: ["align", "arrange", "rules", "shift"],
+  layout: ["frame", "lead", "nav", "arrange", "align", "rules", "shift"],
   corners: ["radius", "controls", "surface", "stroke"],
-  parts: ["button", "field", "link"],
+  parts: ["button", "field", "link", "chart"],
   image: ["image", "crop", "shape"],
   texture: ["texture", "amount"],
-  motion: ["motion"],
+  motion: ["motion", "hover"],
 } as const satisfies Record<string, readonly Field[]>;
 export type Group = keyof typeof groups;
 export const groupNames = Object.keys(groups) as Group[];
@@ -236,6 +247,9 @@ export type Origin = "set" | "taste" | "style";
 export const isOrigin = (v: unknown): v is Origin =>
   v === "set" || v === "taste" || v === "style";
 export type Origins = Partial<Record<Field, Origin>>;
+/** How a value got into one kind of project, when it wasn’t set there by hand. */
+export type Lent = "style" | "tip";
+export type LentBy = Partial<Record<Project, Partial<Record<Field, Lent>>>>;
 
 export const takes = ["color", "type", "layout", "imagery", "mood"] as const;
 export type Take = (typeof takes)[number];
@@ -262,6 +276,10 @@ export type Profile = {
   source?: string;
   /** Sample layouts the person kept, by kind of project. */
   layouts?: Layouts;
+  /** Which style each value with the origin “style” came from. */
+  from?: Partial<Record<Field, StyleId>>;
+  /** Values in a project that a style or a suggestion put there. */
+  lent?: LentBy;
 };
 /** Empty means each page keeps its own words. */
 export const startBrief: Brief = { name: "", headline: "", line: "" };
@@ -333,28 +351,56 @@ export function edit(
   p: Profile,
   patch: Partial<Design>,
   project?: Project,
-  origin: Origin = "set",
+  origin: Origin | "tip" = "set",
+  style?: StyleId,
 ): Profile {
   const next = cleanPart(patch);
-  if (!project)
+  if (!project) {
+    const from = { ...p.from };
+    for (const k of Object.keys(next) as Field[])
+      if (origin === "style" && style) from[k] = style;
+      else delete from[k];
     return {
       ...p,
+      ...(p.from || Object.keys(from).length ? { from } : {}),
       design: { ...p.design, ...next },
       origins: {
         ...p.origins,
         ...Object.fromEntries(Object.keys(next).map((k) => [k, origin])),
       },
     };
+  }
   // A value equal to the general direction isn't a departure from it.
   const own = Object.fromEntries(
     Object.entries({ ...p.projects[project], ...next }).filter(
       ([k, v]) => v !== p.design[k as Field],
     ),
   );
+  const lent = { ...p.lent?.[project] };
+  for (const k of Object.keys(next) as Field[])
+    if (origin === "style" || origin === "tip") lent[k] = origin;
+    else delete lent[k];
+  return withOwn(p, project, own, lent);
+}
+/** Puts back one project’s values, and forgets where any that left came from. */
+function withOwn(
+  p: Profile,
+  project: Project,
+  own: Partial<Design>,
+  lent: Partial<Record<Field, Lent>> = {},
+): Profile {
   const { [project]: _, ...rest } = p.projects;
+  const { [project]: __, ...others } = p.lent ?? {};
+  const mine = Object.fromEntries(
+    Object.entries(lent).filter(([k]) => k in own),
+  );
+  const all = Object.keys(mine).length
+    ? { ...others, [project]: mine }
+    : others;
   return {
     ...p,
     projects: Object.keys(own).length ? { ...rest, [project]: own } : rest,
+    ...(p.lent || Object.keys(all).length ? { lent: all } : {}),
   };
 }
 /** Lets a project follow the general direction again. */
@@ -365,11 +411,7 @@ export function follow(
 ): Profile {
   const own = { ...p.projects[project] };
   for (const field of list) delete own[field];
-  const { [project]: _, ...rest } = p.projects;
-  return {
-    ...p,
-    projects: Object.keys(own).length ? { ...rest, [project]: own } : rest,
-  };
+  return withOwn(p, project, own, p.lent?.[project]);
 }
 
 /** Puts values back to what the taste says, or to where everyone starts. */
@@ -379,12 +421,19 @@ export function reset(p: Profile, list: readonly Field[]): Profile {
     : { design: start, origins: {} as Origins };
   const design = { ...p.design };
   const origins = { ...p.origins };
+  const styled = { ...p.from };
   for (const field of list) {
+    delete styled[field];
     (design as Record<Field, unknown>)[field] = from.design[field];
     if (from.origins[field]) origins[field] = from.origins[field];
     else delete origins[field];
   }
-  return { ...p, design: settle(design), origins };
+  return {
+    ...p,
+    design: settle(design),
+    origins,
+    ...(p.from ? { from: styled } : {}),
+  };
 }
 /** Only what a patch would really change. */
 export const changesIn = (d: Design, patch: Partial<Design>) =>
@@ -580,10 +629,12 @@ export function matchBoard(p: Profile): Profile {
     taste,
     design: { ...p.design },
     origins: { ...p.origins },
+    ...(p.from ? { from: { ...p.from } } : {}),
   };
   for (const field of fields)
     if (p.origins[field] !== "set") {
       (next.design as Record<Field, unknown>)[field] = design[field];
+      delete next.from?.[field];
       if (origins[field]) next.origins[field] = origins[field];
       else delete next.origins[field];
     }
@@ -650,12 +701,15 @@ export const cleanName = (name: string) =>
 export function palette(d: Design) {
   const c = d.contrast / 100;
   const dark = toLch(d.paper).L < 0.5;
+  const surface = mix(d.paper, d.ink, (dark ? 0.05 : 0.025) + c * 0.05);
+  // Softer than the main text, but readable on both backgrounds, or at least on the page.
+  const soft = mix(d.ink, d.paper, 0.42 - c * 0.3);
+  const both = readable(soft, surface);
   return {
     paper: d.paper,
-    surface: mix(d.paper, d.ink, (dark ? 0.05 : 0.025) + c * 0.05),
+    surface,
     ink: d.ink,
-    // Softer than the main text, but still readable whenever that is.
-    muted: readable(mix(d.ink, d.paper, 0.42 - c * 0.3), d.paper),
+    muted: contrast(both, d.paper) >= 4.5 ? both : readable(soft, d.paper),
     line: mix(d.paper, d.ink, 0.08 + c * 0.24),
     accent: d.accent,
     "on-accent": legible(d.accent, [d.paper, d.ink, "#ffffff", "#000000"]),
@@ -726,6 +780,41 @@ export function texture(d: Design) {
     }
   }
 }
+/** What a main button looks like under the pointer. */
+function hoverTokens(d: Design, c: ReturnType<typeof palette>) {
+  const solid = d.button === "solid";
+  const fills = d.hover === "fill";
+  return {
+    "--button-hover-fill": fills
+      ? solid
+        ? c.ink
+        : c.accent
+      : solid
+        ? c.accent
+        : "transparent",
+    "--button-hover-text": fills
+      ? solid
+        ? c.paper
+        : c["on-accent"]
+      : solid
+        ? c["on-accent"]
+        : c.ink,
+    "--button-hover-move": {
+      lift: "0 -2px",
+      fill: "0",
+      underline: "0",
+      tilt: "0",
+    }[d.hover],
+    "--button-hover-turn": d.hover === "tilt" ? "-2deg" : "0deg",
+    "--button-hover-line":
+      d.hover === "underline"
+        ? `inset 0 -4px ${solid ? c["on-accent"] : c.accent}`
+        : "none",
+  };
+}
+/** Large sizes shrink on a phone, so a long word still fits. */
+export const phoneSize = (d: Design, i: number) =>
+  Math.min(typeSize(d, i), [99, 99, 99, 26, 28, 32, 40, 50][i]);
 const imageShapes: Record<Design["shape"], string | undefined> = {
   match: undefined,
   arch: "999px 999px 0 0",
@@ -793,6 +882,8 @@ export function tokens(d: Design): Record<string, string> {
           ? `${px(d.surface === "hard" ? d.stroke : 1)} solid ${d.surface === "hard" ? ink : c.accent}`
           : "0px solid transparent",
     "--button-line": d.button === "plain" ? "underline" : "none",
+    ...hoverTokens(d, c),
+    "--focus-ring": `2px solid ${contrast(c.accent, c.paper) >= 3 ? c.accent : ink}`,
     "--field-fill":
       d.field === "filled"
         ? c.surface
@@ -853,6 +944,19 @@ export const words = {
     stack: "stacked",
     full: "image across the page",
   },
+  frame: {
+    open: "open page",
+    hang: "hung from a column",
+    framed: "boxed in lines",
+    panels: "separate panels",
+  },
+  lead: { even: "both", type: "words", image: "picture" },
+  nav: {
+    bar: "bar",
+    center: "centered",
+    pill: "floating",
+    side: "down the side",
+  },
   rules: { none: "none", thin: "thin", heavy: "heavy" },
   controls: { match: "same as corners", pill: "pill-shaped" },
   surface: {
@@ -864,8 +968,10 @@ export const words = {
   button: { solid: "filled", outline: "outlined", plain: "underlined text" },
   field: { box: "boxed", underline: "underlined", filled: "filled" },
   link: { underline: "underlined", plain: "plain", marker: "highlighted" },
+  chart: { line: "lines", bars: "solid bars", dots: "dots" },
   image: {
-    photo: "photographs",
+    photo: "one-color photographs",
+    color: "full-color pictures",
     duotone: "two-color photographs",
     screen: "photographs printed in dots",
     graphic: "graphic shapes",
@@ -888,7 +994,44 @@ export const words = {
     quick: "short and direct",
     springy: "with a small bounce",
   },
+  hover: {
+    lift: "lifts",
+    fill: "fills with color",
+    underline: "draws a line",
+    tilt: "tilts",
+  },
 } as const;
+/** Longer wording for the file, where there is no picture to explain it. */
+export const frames: Record<Design["frame"], string> = {
+  open: "open, sections run into each other on one background",
+  hang: "hung from a column. Labels sit in a narrow column on the left and everything else starts at the same line to its right",
+  framed:
+    "boxed. Sections and cells share ruled borders with no gaps, like a printed form",
+  panels:
+    "separate panels. Each section is its own rounded block with a gap around it",
+};
+export const leads: Record<Design["lead"], string> = {
+  even: "words and picture share it",
+  type: "the headline takes most of it, very large. Any picture comes after",
+  image: "one large picture takes most of it, with modest words beside it",
+};
+export const navs: Record<Design["nav"], string> = {
+  bar: "one plain bar across the top",
+  center: "name centered, links on a line below it",
+  pill: "a small floating bar, no wider than its links",
+  side: "a narrow column down the left side. On a phone it becomes a bar",
+};
+export const charts: Record<Design["chart"], string> = {
+  line: "thin lines with a faint fill",
+  bars: "solid bars, no gaps wider than the bars",
+  dots: "columns of dots, one dot for each unit",
+};
+export const hovers: Record<Design["hover"], string> = {
+  lift: "rises 2px, presses down 1px",
+  fill: "swaps fill and text color at once",
+  underline: "a thick line draws in underneath, nothing moves",
+  tilt: "leans about 2 degrees and grows slightly",
+};
 const between = (v: number, names: string[], stops: number[]) =>
   names[stops.filter((s) => v > s).length];
 export const spaceWord = (v: number) =>
@@ -948,6 +1091,9 @@ export const lineOf: Record<
   space: (d) => [`Spacing: ${spaceWord(d.space)}, ${d.space}× a 4px base`],
   layout: (d, has) =>
     [
+      has("frame") && `Page frame: ${frames[d.frame]}`,
+      has("lead") && `First screen: ${leads[d.lead]}`,
+      has("nav") && `Navigation: ${navs[d.nav]}`,
       has("align") && `Heading position: ${words.align[d.align]}`,
       has("arrange") && `Main image and text: ${words.arrange[d.arrange]}`,
       has("rules") &&
@@ -969,6 +1115,7 @@ export const lineOf: Record<
       has("button") && `Main buttons: ${words.button[d.button]}`,
       has("field") && `Form fields: ${words.field[d.field]}`,
       has("link") && `Links in text: ${words.link[d.link]}`,
+      has("chart") && `Charts: ${charts[d.chart]}`,
     ].filter((x) => x !== false),
   image: (d, has) =>
     [
@@ -984,9 +1131,12 @@ export const lineOf: Record<
       ? "Texture: none"
       : `Texture: ${between(d.amount, ["faint", "light", "heavy"], [33, 66])} ${words.texture[d.texture]}`,
   ],
-  motion: (d) => [
-    `Motion: ${words.motion[d.motion]}${d.motion === "still" ? "" : `, ${moves[d.motion][0]}ms`}. Respect reduced motion.`,
-  ],
+  motion: (d, has) =>
+    [
+      has("motion") &&
+        `Motion: ${words.motion[d.motion]}${d.motion === "still" ? "" : `, ${moves[d.motion][0]}ms`}. Respect reduced motion.`,
+      has("hover") && `Hover and press: ${hovers[d.hover]}`,
+    ].filter((x) => x !== false),
 };
 /** One line for each part of the design that includes any of these fields. */
 export const describe = (d: Design, list: Field[]) =>
@@ -1050,6 +1200,9 @@ export const fieldNames: Record<Field, string> = {
   arrange: "image and text",
   rules: "dividing lines",
   shift: "off the grid",
+  frame: "page frame",
+  lead: "what leads",
+  nav: "navigation",
   radius: "corner radius",
   controls: "button corners",
   surface: "surfaces",
@@ -1057,10 +1210,12 @@ export const fieldNames: Record<Field, string> = {
   button: "main buttons",
   field: "form fields",
   link: "links",
+  chart: "charts",
   image: "pictures",
   crop: "picture crop",
   shape: "picture edges",
   texture: "texture",
   amount: "texture amount",
   motion: "motion",
+  hover: "hover",
 };

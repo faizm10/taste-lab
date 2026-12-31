@@ -1,6 +1,6 @@
 // What Taste Studio hands over: TASTE.md, tokens.css and design-tokens.json. The JSON also
 // carries the editable profile, so the same file can be opened in the Studio again.
-import { cleanLayouts, templates } from "./studio-templates";
+import { cleanLayouts } from "./studio-templates";
 import { channels } from "./measure";
 import { fileOf, siteLines } from "./reference";
 import { hostOf } from "./link";
@@ -9,7 +9,6 @@ import {
   cleanName,
   cleanPart,
   complete,
-  describe,
   designFor,
   displayLeading,
   fields,
@@ -21,77 +20,31 @@ import {
   palette,
   projectNames,
   projects,
+  phoneSize,
   spaceSize,
   tokens,
   traitsOf,
   typeSize,
   typeSteps,
   type Design,
-  type Field,
-  type Origin,
+  type Font,
   type Origins,
   type Profile,
   type Project,
 } from "./studio";
 import { isHex } from "./color";
+import { briefFile } from "./studio-brief";
+import { cleanSources } from "./studio-styles";
 import {
   nameOf,
-  tasteFile,
   traitList,
   weigh,
+  withoutImages,
   type Taste,
   type Trait,
 } from "./taste";
 
-const sources: Record<string, Field[]> = {
-  "--color-paper": ["paper"],
-  "--color-surface": ["paper", "ink", "contrast"],
-  "--color-ink": ["ink"],
-  "--color-muted": ["paper", "ink", "contrast"],
-  "--color-line": ["paper", "ink", "contrast"],
-  "--color-accent": ["accent"],
-  "--color-on-accent": ["accent"],
-  "--color-support": ["support"],
-  "--color-block": ["coverage", "accent"],
-  "--color-on-block": ["coverage", "accent"],
-  "--font-display": ["display"],
-  "--font-display-weight": ["weight"],
-  "--font-display-style": ["italic"],
-  "--font-display-case": ["casing"],
-  "--font-text": ["text"],
-  "--font-label": ["label"],
-  "--font-label-case": ["labels"],
-  "--text-base": ["size"],
-  "--text-4xl": ["ratio", "size"],
-  "--leading-text": ["leading"],
-  "--tracking-display": ["tracking"],
-  "--measure": ["measure"],
-  "--space-4": ["space"],
-  "--radius-md": ["radius"],
-  "--radius-control": ["controls", "radius"],
-  "--radius-image": ["shape", "radius"],
-  "--image-ratio": ["crop"],
-  "--border-width": ["surface", "stroke"],
-  "--rule-width": ["rules"],
-  "--shift": ["shift"],
-  "--button-fill": ["button", "accent"],
-  "--field-border": ["field", "stroke"],
-  "--field-radius": ["field", "radius"],
-  "--duration": ["motion"],
-};
-/** A worked-out value is only as firm as the least certain value behind it. */
-function statusOf(p: Profile, list: Field[]): Trait["status"] {
-  const all = list.map((f) => p.origins[f]);
-  return all.every((o) => o === "set")
-    ? "confirmed"
-    : all.every(Boolean)
-      ? "inferred"
-      : "open";
-}
 const usedProjects = (p: Profile) => projects.filter((x) => p.projects[x]);
-/** Kinds of project with something of their own to say: other values, or a layout. */
-const toldProjects = (p: Profile) =>
-  projects.filter((x) => p.projects[x] || p.layouts?.[x]);
 /** Only the tokens a project changes. */
 function changed(p: Profile, project: Project) {
   const base = tokens(designFor(p));
@@ -101,74 +54,28 @@ function changed(p: Profile, project: Project) {
 }
 
 /** The refined profile as the same Taste that every other path builds. */
-export function studioTaste(p: Profile): Taste {
-  const d = designFor(p);
-  const traits = traitsOf(p);
-  // Traits already say these two in words.
-  const said = traits.flatMap((t) =>
-    t.side === null
-      ? []
-      : t.key === "layout"
-        ? ["align"]
-        : t.key === "image"
-          ? ["image"]
-          : [],
-  );
-  // Some lines cover two values. The surest one says it, and nothing repeats it.
-  const told = new Set<string>();
-  const from = (origin?: Origin) =>
-    describe(
-      d,
-      fields.filter((f) => p.origins[f] === origin && !said.includes(f)),
-    ).filter((line) => !told.has(line) && told.add(line));
-  const values = tokens(d);
-  return {
-    from: "studio",
-    name: p.name,
-    traits,
-    colors: p.taste?.colors ?? [],
-    pairs: [],
-    references: p.board.map((r) => ({
-      title: r.site ? hostOf(r.site.url) : fileOf(p.board, r),
-      url: r.site?.url,
-      file: r.image && fileOf(p.board, r),
-      notes: [
-        ...(r.take.length ? [`Take from it: ${r.take.join(", ")}`] : []),
-        ...(r.note.trim() ? [`My note: ${r.note.trim()}`] : []),
-        ...(r.site?.style ? siteLines(r.site.style) : []),
-      ],
-      colors: r.image ? r.measured.palette.map((c) => c.hex) : [],
-    })),
-    evidence: p.taste?.evidence ?? [],
-    system: {
-      confirmed: from("set"),
-      inferred: [
-        ...from("taste").map((line) => `${line} (from my earlier taste)`),
-        ...from("style").map((line) => `${line} (from a style)`),
-      ],
-      open: from(),
-      tokens: Object.entries(sources).map(([name, list]) => ({
-        name,
-        value: values[name],
-        status: statusOf(p, list),
-      })),
-      projects: toldProjects(p).map((x) => {
-        const layout = p.layouts?.[x];
-        return {
-          title: projectNames[x],
-          lines: [
-            ...(layout ? [`Layout: ${templates[layout].layout}`] : []),
-            ...describe(
-              designFor(p, x),
-              Object.keys(p.projects[x] ?? {}) as Field[],
-            ),
-          ],
-        };
-      }),
-    },
-  };
-}
-export const studioFile = (p: Profile) => tasteFile(studioTaste(p));
+export const studioTaste = (p: Profile): Taste => ({
+  from: "studio",
+  name: p.name,
+  traits: traitsOf(p),
+  colors: p.taste?.colors ?? [],
+  pairs: [],
+  references: p.board.map((r) => ({
+    title: r.site ? hostOf(r.site.url) : fileOf(p.board, r),
+    url: r.site?.url,
+    file: r.image && fileOf(p.board, r),
+    notes: [
+      ...(r.take.length ? [`Take from it: ${r.take.join(", ")}`] : []),
+      ...(r.note.trim() ? [`My note: ${r.note.trim()}`] : []),
+      ...(r.site?.style ? siteLines(r.site.style) : []),
+    ],
+    colors: r.image ? r.measured.palette.map((c) => c.hex) : [],
+  })),
+  evidence: p.taste?.evidence ?? [],
+});
+/** On its own, the file has no pictures beside it to point to. */
+export const studioFile = (p: Profile, alone = false) =>
+  briefFile(p, alone ? withoutImages(studioTaste(p)) : studioTaste(p));
 
 const packages = (p: Profile) => {
   const all = [undefined, ...usedProjects(p)].flatMap((x) => {
@@ -177,17 +84,54 @@ const packages = (p: Profile) => {
   });
   return [...new Set(all)].map(fontOf);
 };
+/** The Fontsource package. Fonts with one weight come in a plain one. */
+const fontPackage = (f: Font) =>
+  `@fontsource${f.family.endsWith("Variable") ? "-variable" : ""}/${f.id}`;
+const fontLink = (list: Font[]) =>
+  `https://fonts.googleapis.com/css2?${list
+    .map((f) => {
+      const name = `family=${f.name.replaceAll(" ", "+")}`;
+      const [low, high] = f.weights;
+      const range = low === high ? "" : `${low}..${high}`;
+      return !range
+        ? f.italic
+          ? `${name}:ital${low === 400 ? "" : ",wght"}@0${low === 400 ? "" : `,${low}`};1${low === 400 ? "" : `,${low}`}`
+          : name
+        : f.italic
+          ? `${name}:ital,wght@0,${range};1,${range}`
+          : `${name}:wght@${range}`;
+    })
+    .join("&")}&display=swap`;
 export function tokensCss(p: Profile) {
   const block = (selector: string, list: [string, string][]) =>
     `${selector} {\n${list.map(([k, v]) => `  ${k}: ${v};`).join("\n")}\n}`;
   const list = packages(p);
   const open = list.filter((f) => !f.id.startsWith("own:"));
   const mine = list.filter((f) => f.id.startsWith("own:"));
+  /** Sizes that shrink. A project repeats every shared one, or the shared one would win. */
+  const phone = (d: Design, shared = d): [string, string][] =>
+    typeSteps.flatMap((step, i) =>
+      [d, shared].some((x) => phoneSize(x, i) < typeSize(x, i))
+        ? [[`--text-${step}`, `${phoneSize(d, i)}px`]]
+        : [],
+    );
+  const small = [
+    [":root", phone(designFor(p))] as const,
+    ...usedProjects(p).map(
+      (x) =>
+        [
+          `[data-project="${x}"]`,
+          phone(designFor(p, x), designFor(p)),
+        ] as const,
+    ),
+  ].filter(([, sizes]) => sizes.length);
   return [
-    "/* Design tokens from Taste Studio.",
+    "/* Design tokens from Taste Studio. TASTE.md explains how to use them.",
     ...(open.length
       ? [
-          `   Load these fonts yourself: ${open.map((f) => f.name).join(", ")}. All use the SIL Open Font License.`,
+          `   Load these fonts: ${open.map((f) => f.name).join(", ")}. All use the SIL Open Font License.`,
+          `   From npm:  npm install ${open.map(fontPackage).join(" ")}`,
+          `   Or a link: ${fontLink(open)}`,
         ]
       : []),
     ...(mine.length
@@ -205,6 +149,15 @@ export function tokensCss(p: Profile) {
     ...usedProjects(p).map((x) =>
       block(`[data-project="${x}"]`, changed(p, x)),
     ),
+    ...(small.length
+      ? [
+          `@media (max-width: 600px) {\n${small
+            .map(([selector, sizes]) =>
+              block(selector, sizes).replace(/^/gm, "  "),
+            )
+            .join("\n")}\n}`,
+        ]
+      : []),
     "",
   ].join("\n");
 }
@@ -258,6 +211,10 @@ function tokenGroups(d: Design): Record<string, Json> {
     text: group(
       "dimension",
       typeSteps.map((s, i) => [s, px(typeSize(d, i))]),
+    ),
+    "text-phone": group(
+      "dimension",
+      typeSteps.map((s, i) => [s, px(phoneSize(d, i))]),
     ),
     typography: group("typography", [
       ["title", heading(7)],
@@ -358,6 +315,8 @@ export function tokensJson(p: Profile) {
           design: p.design,
           origins: p.origins,
           projects: p.projects,
+          from: p.from,
+          lent: p.lent,
           layouts: p.layouts,
           brief: p.brief,
           taste: p.taste && {
@@ -444,16 +403,18 @@ export function openFile(raw: string): Profile | null {
     }
   const taste = isRecord(saved.taste) ? saved.taste : null;
   const own = isRecord(saved.projects) ? saved.projects : {};
+  const parts: Profile["projects"] = Object.fromEntries(
+    projects.flatMap((x) => {
+      const part = cleanPart(own[x]);
+      return Object.keys(part).length ? [[x, part]] : [];
+    }),
+  );
   return {
     ...newProfile(cleanName(typeof saved.name === "string" ? saved.name : "")),
     design: complete(saved.design),
     origins,
-    projects: Object.fromEntries(
-      projects.flatMap((x) => {
-        const part = cleanPart(own[x]);
-        return Object.keys(part).length ? [[x, part]] : [];
-      }),
-    ),
+    projects: parts,
+    ...cleanSources({ origins, projects: parts }, saved.from, saved.lent),
     taste: taste && make(cleanTraits(taste.traits), cleanColors(taste.colors)),
     brief: cleanBrief(saved.brief),
     layouts: cleanLayouts(saved.layouts),

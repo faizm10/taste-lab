@@ -116,7 +116,9 @@ Pixel measurements of spacing, centering and photography reached only 59–65% o
 | lib/studio.ts | The design values, their limits, per-project changes and tokens. Pure |
 | lib/studio-styles.ts | Starting styles, blending, advice by kind of project and directions. Pure |
 | lib/studio-templates.ts | What each sample page is, its words, and the layout line for TASTE.md |
-| lib/studio-export.ts | Writes TASTE.md, tokens.css and design-tokens.json, and opens files |
+| lib/studio-pictures.ts | The pictures sample pages may use, and where to crop them |
+| lib/studio-brief.ts | Writes the Studio’s TASTE.md |
+| lib/studio-export.ts | Writes tokens.css and design-tokens.json, and opens files |
 | lib/studio-store.ts | Saves profiles in IndexedDB, under `taste-lab-studio` |
 | app/studio/ | The workspace |
 | app/studio/templates/ | Fourteen sample pages, two for each kind of project |
@@ -124,13 +126,13 @@ Pixel measurements of spacing, centering and photography reached only 59–65% o
 
 **One source for values.** `tokens` in lib/studio.ts produces the CSS variables. The live pages use only those variables, and tokens.css prints the same ones, so the screen and the file agree. design-tokens.json follows the 2025.10 Design Tokens format, and its `$extensions` hold the editable profile so the file opens again. References and pictures are not in it.
 
-**Where a value came from.** Each value is set by hand, taken from the imported taste, taken from a style, or a plain starting value. TASTE.md lists them as confirmed, inferred, inferred and open. A trait changed by hand becomes a direct answer. When the new value fits neither side of the trait, the trait is left out and the exact value speaks instead.
+**Where a value came from.** Each value is set by hand, taken from the imported taste, taken from a style, suggested for a kind of project, or a plain starting value. The profile also remembers which style lent each part. TASTE.md marks values set by hand as `[confirmed]` and starting values as `[open]`. Everything else is unmarked, meaning a good guess. A trait changed by hand becomes a direct answer. When the new value fits neither side of the trait, the trait is left out and the exact value speaks instead.
 
 **Kinds of project.** A project stores only what differs from the shared design. Setting a value back to the shared one removes the difference.
 
-**Sample pages.** Each page has its own markup and layout, and uses only the exported variables for color, type, spacing, corners and motion. A few sizes are drawn to fill a width, such as a wordmark. Add a page to lib/studio-templates.ts and app/studio/templates/index.tsx. Values reach a page as CSS variables, so moving a slider doesn’t render it again. Pages use pictures 0 to 5. Pictures 6 and 7 belong to the held-back test designs, so they stay out. The browser tests open every page at phone width and check that no text is cut off.
+**Sample pages.** Each page has its own markup and layout, and uses only the exported variables for color, type, spacing, corners and motion. A few sizes are drawn to fill a width, such as a wordmark. Add a page to lib/studio-templates.ts and app/studio/templates/index.tsx. Values reach a page as CSS variables, so moving a slider doesn’t render it again. Pages use 21 museum photographs and prints, credited in NOTICE.md, and pictures 0 to 5 from the studies. Pictures 6 and 7 belong to the held-back test designs, so they stay out. `tests/page-audit.ts` opens every page in every style at desktop, tablet and phone width. It looks for cut-off text, overlapping text, sideways scrolling and low contrast. Text on top of a picture is not measured.
 
-**Styles.** Eight complete designs, written by hand. Blending moves numbers and colors part of the way, and switches everything else at the halfway point. Colors travel around the wheel, so two strong ones don’t meet in gray. A light and a dark background switch instead of mixing. Parts set by hand start switched off when a style is tried. Every style must pass the contrast checks.
+**Styles.** Eight complete designs, written by hand. Besides color and type, a style chooses the page frame, what leads the first screen, navigation, chart type and what happens on hover, so two styles arrange the same page differently. Blending moves numbers and colors part of the way, and switches everything else at the halfway point. Colors travel around the wheel, so two strong ones don’t meet in gray. A light and a dark background switch instead of mixing. Parts set by hand start switched off when a style is tried. Every style must pass the contrast checks.
 
 **Kept layouts.** Keeping a sample layout stores its name for that kind of project, and TASTE.md describes it in words.
 
@@ -143,6 +145,10 @@ Pixel measurements of spacing, centering and photography reached only 59–65% o
 **Saving.** Each save checks a counter, so two tabs cannot overwrite each other. The second one is offered the other version or a copy. The address holds only a random record name. A record from a newer version is counted and left alone. When storage is blocked, work stays in memory and the page says so.
 
 **Opening files.** Every value is checked against its limits and names are stripped of markup. A trait’s wording is always replaced, because it ends up in a file that a coding agent reads.
+
+**Workspace.** Panel sizes and the shortcut switch are kept in local storage under `taste-lab:studio-room`, apart from any design. Trying a style or suggestion never touches the profile until it is used, and using it is one undo step.
+
+**The brief.** TASTE.md states each choice once, with its value and how sure it is. The Avoid section keeps two lists apart: things that contradict this design, and general habits of generated pages, which are labelled as not the person’s words.
 
 The Studio sends no analytics events of its own. Links are read the same way as on the drop page. The offline challenge leaves out the Studio.
 

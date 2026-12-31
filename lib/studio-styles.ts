@@ -6,6 +6,7 @@ import {
   cleanPart,
   colorFields,
   complete,
+  fields,
   fixContrast,
   fontOf,
   fonts,
@@ -18,6 +19,7 @@ import {
   type Field,
   type FontKind,
   type Group,
+  type Profile,
   type Project,
 } from "./studio";
 
@@ -53,6 +55,10 @@ export const styles = {
     link: "underline",
     image: "photo",
     crop: "square",
+    frame: "hang",
+    lead: "type",
+    chart: "bars",
+    hover: "underline",
     motion: "quick",
   }),
   brutalist: style("Brutalist", "Raw blocks, thick lines and no polish.", {
@@ -84,6 +90,10 @@ export const styles = {
     link: "marker",
     image: "screen",
     crop: "wide",
+    frame: "framed",
+    lead: "type",
+    chart: "bars",
+    hover: "fill",
     motion: "still",
   }),
   editorial: style("Editorial", "Quiet serifs, long columns and fine rules.", {
@@ -109,10 +119,13 @@ export const styles = {
     button: "outline",
     field: "underline",
     link: "underline",
-    image: "photo",
+    image: "color",
     crop: "tall",
     texture: "grain",
     amount: 10,
+    lead: "even",
+    nav: "center",
+    hover: "underline",
     motion: "gentle",
   }),
   minimalist: style(
@@ -144,6 +157,9 @@ export const styles = {
       link: "plain",
       image: "photo",
       crop: "tall",
+      lead: "image",
+      nav: "side",
+      hover: "underline",
       motion: "gentle",
     },
   ),
@@ -178,6 +194,10 @@ export const styles = {
     shape: "arch",
     texture: "checks",
     amount: 18,
+    lead: "image",
+    nav: "center",
+    chart: "bars",
+    hover: "tilt",
     motion: "springy",
   }),
   organic: style("Organic", "Earth tones, uneven edges and calm movement.", {
@@ -210,6 +230,9 @@ export const styles = {
     shape: "blob",
     texture: "grain",
     amount: 14,
+    frame: "panels",
+    lead: "image",
+    nav: "pill",
     motion: "gentle",
   }),
   playful: style("Playful", "Bouncy shapes, bright pairs and big gestures.", {
@@ -242,6 +265,12 @@ export const styles = {
     crop: "square",
     texture: "dots",
     amount: 22,
+    arrange: "stack",
+    frame: "panels",
+    lead: "type",
+    nav: "pill",
+    chart: "dots",
+    hover: "tilt",
     motion: "springy",
   }),
   futuristic: style(
@@ -274,6 +303,10 @@ export const styles = {
       crop: "wide",
       texture: "glow",
       amount: 42,
+      frame: "framed",
+      lead: "type",
+      chart: "dots",
+      hover: "fill",
       motion: "quick",
     },
   ),
@@ -339,11 +372,11 @@ export const wholeStyle = (id: StyleId): Recipe =>
 export const advice: Record<Project, { why: string; part: Partial<Design> }> = {
   landing: {
     why: "One clear message, so headings step up faster.",
-    part: { ratio: 1.38, space: 1.15 },
+    part: { ratio: 1.38, space: 1.15, lead: "type" },
   },
   portfolio: {
     why: "The work leads, so color and labels step back.",
-    part: { coverage: "touches", contrast: 35, space: 1.3 },
+    part: { coverage: "touches", contrast: 35, space: 1.3, lead: "image" },
   },
   shop: {
     why: "Even crops and clear buttons make products easy to compare.",
@@ -361,6 +394,8 @@ export const advice: Record<Project, { why: string; part: Partial<Design> }> = {
       space: 0.75,
       coverage: "touches",
       texture: "none",
+      lead: "even",
+      nav: "side",
       motion: "quick",
     },
   },
@@ -547,9 +582,9 @@ const lends: Record<StyleId, Group[]> = {
   brutalist: ["corners", "parts", "layout"],
   editorial: ["type", "space", "parts"],
   minimalist: ["space", "color", "parts"],
-  retro: ["color", "image", "texture"],
-  organic: ["image", "corners", "motion"],
-  playful: ["type", "corners", "motion"],
+  retro: ["color", "image", "layout"],
+  organic: ["layout", "image", "corners"],
+  playful: ["type", "layout", "motion"],
   futuristic: ["color", "texture", "parts"],
 };
 const borrow: Move[] = styleIds.map((id) => (d, k) => ({
@@ -610,3 +645,38 @@ export const slight = (field: Field, a: Design, b: Design) => {
     Math.abs((a[field] as number) - (b[field] as number)) < (high - low) * 0.02
   );
 };
+
+export const isStyle = (v: unknown): v is StyleId =>
+  typeof v === "string" && Object.hasOwn(styles, v);
+/** Where borrowed values came from, as read from a save or a file. */
+export function cleanSources(
+  p: Pick<Profile, "origins" | "projects">,
+  from: unknown,
+  lent: unknown,
+): Pick<Profile, "from" | "lent"> {
+  const at = (v: unknown, k: string) =>
+    typeof v === "object" && v !== null
+      ? (v as Record<string, unknown>)[k]
+      : undefined;
+  const styled = Object.fromEntries(
+    fields.flatMap((f) => {
+      const id = at(from, f);
+      return p.origins[f] === "style" && isStyle(id) ? [[f, id]] : [];
+    }),
+  );
+  const lentBy = Object.fromEntries(
+    (Object.keys(p.projects) as Project[]).flatMap((x) => {
+      const mine = Object.fromEntries(
+        (Object.keys(p.projects[x]!) as Field[]).flatMap((f) => {
+          const how = at(at(lent, x), f);
+          return how === "style" || how === "tip" ? [[f, how]] : [];
+        }),
+      );
+      return Object.keys(mine).length ? [[x, mine]] : [];
+    }),
+  );
+  return {
+    ...(Object.keys(styled).length ? { from: styled } : {}),
+    ...(Object.keys(lentBy).length ? { lent: lentBy } : {}),
+  };
+}

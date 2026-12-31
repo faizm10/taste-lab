@@ -6,17 +6,27 @@ export function Poster({ w }: Page) {
   const second = rest.join(" ") || first;
   return (
     <div className="tp-poster" data-part="color">
-      <div className="po-first" data-part="type" style={fit(first, 96, 40)}>
+      <div
+        data-loose
+        className="po-first"
+        data-part="type"
+        style={fit(first, 96, 40)}
+      >
         {first}
       </div>
       <div className="po-cut" data-part="image">
         {[0, 1, 2, 3, 4].map((i) => (
           <div key={i} style={{ "--i": i } as React.CSSProperties}>
-            <Art plate={1} shape={1} />
+            <Art of="window" shape={1} />
           </div>
         ))}
       </div>
-      <div className="po-second" data-part="type" style={fit(second, 74, 34)}>
+      <div
+        data-loose
+        className="po-second"
+        data-part="type"
+        style={fit(second, 74, 34)}
+      >
         {second}
       </div>
       <div className="po-side pv-lab" data-part="type">
@@ -58,11 +68,11 @@ export function Poster({ w }: Page) {
   );
 }
 const rooms = [
-  ["Shells", "Things that were houses first.", 4, 0],
-  ["Steps", "A dance floor worn down by one couple.", 3, 3],
-  ["Knots", "Forty ways to stay put.", 1, 1],
-  ["Stone", "Ceilings, seen from the floor.", 5, 5],
-  ["Seeds", "What the gardener kept in his coat.", 0, 6],
+  ["Shells", "Things that were houses first.", "shell", 0],
+  ["Moon", "The one place nobody has tidied.", "moon", 4],
+  ["Knots", "Forty ways to stay put.", "knot", 1],
+  ["Quilts", "Every shirt the family ever owned.", "quilt", 6],
+  ["Seeds", "What the gardener kept in his coat.", "fern", 2],
 ] as const;
 export function Rooms({ w }: Page) {
   const [open, setOpen] = useState(0);
@@ -76,7 +86,7 @@ export function Rooms({ w }: Page) {
         <span className="pv-mut">{w.line}</span>
       </div>
       <div className="rm-doors" data-part="layout">
-        {rooms.map(([name, text, plate, shape], i) => (
+        {rooms.map(([name, text, of, shape], i) => (
           <Tap
             key={name}
             part="color"
@@ -89,7 +99,7 @@ export function Rooms({ w }: Page) {
               {name}
             </span>
             <span className="rm-in">
-              <Art plate={plate} shape={shape} />
+              <Art of={of} shape={shape} />
               <span className="pv-t4" data-part="type">
                 {text}
               </span>

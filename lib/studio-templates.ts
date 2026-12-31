@@ -76,7 +76,7 @@ export const templates = {
     [
       "Orle",
       "The Tide ring",
-      "Cast from a shell found at low water. Forty made each year.",
+      "One gold band, turned the way water leaves. Forty made each year.",
     ],
     "Give one product the full height of the screen beside a narrow column with its name, materials and price. Keep the menu small and quiet.",
   ),

@@ -1,4 +1,40 @@
-import { useEffect, useId, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useId,
+  useState,
+  type ReactNode,
+} from "react";
+import type { Field } from "../../lib/studio";
+
+/** Where one value came from, and the one thing worth doing about it. */
+export type Source = {
+  kind: "yours" | "lent";
+  /** Such as “From Swiss”. */
+  says: string;
+  does: string;
+  act: () => void;
+};
+export const Sources = createContext<(f: Field) => Source | null>(() => null);
+/** A full dot is a choice made by hand. A ring is borrowed. Nothing means undecided. */
+export function Mark({ of, name }: { of?: Field; name: string }) {
+  const source = useContext(Sources);
+  const s = of && source(of);
+  if (!s) return null;
+  return (
+    <button
+      type="button"
+      className="st-mark"
+      data-kind={s.kind}
+      aria-label={`${name}: ${s.says} ${s.does}`}
+      title={`${s.says} ${s.does}`}
+      onClick={s.act}
+    >
+      <i />
+    </button>
+  );
+}
 
 /** A text field that keeps what is typed and hands it over on Enter or when left. */
 export function Entry({
@@ -31,6 +67,7 @@ export function Entry({
   );
 }
 export function Slider({
+  of,
   name,
   value,
   range: [min, max, step],
@@ -39,6 +76,7 @@ export function Slider({
   read = (v) => v,
   onChange,
 }: {
+  of?: Field;
   name: string;
   value: number;
   range: readonly [number, number, number];
@@ -51,6 +89,7 @@ export function Slider({
   const id = useId();
   return (
     <div className="st-slider">
+      <Mark of={of} name={name} />
       <label htmlFor={id}>{name}</label>
       <input
         id={id}
@@ -79,11 +118,13 @@ export function Slider({
   );
 }
 export function Options<T extends string>({
+  of,
   name,
   value,
   options,
   onChange,
 }: {
+  of?: Field;
   name: string;
   value: T;
   options: { value: T; label: ReactNode }[];
@@ -93,6 +134,7 @@ export function Options<T extends string>({
   return (
     <fieldset className="st-options">
       <legend>{name}</legend>
+      <Mark of={of} name={name} />
       <div>
         {options.map((o) => (
           <label key={o.value}>

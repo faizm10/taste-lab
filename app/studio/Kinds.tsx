@@ -1,10 +1,13 @@
 // What each kind of project does differently, in one place.
 import { X } from "lucide-react";
 import {
+  changesIn,
+  colorFields,
   designFor,
   edit,
   fieldNames,
   follow,
+  only as pick,
   projectNames,
   projects,
   valueOf,
@@ -16,6 +19,17 @@ import {
 import { advice } from "../../lib/studio-styles";
 import { templates, type TemplateId } from "../../lib/studio-templates";
 import type { Change } from "./useProfile";
+
+/** Suggested settings being looked at. Nothing is kept until they are used. */
+export type Tip = { project: Project; fields: Field[] };
+export const tipChanges = (p: Profile, x: Project) =>
+  changesIn(designFor(p, x), advice[x].part);
+export const applyTip = (p: Profile, t: Tip) =>
+  edit(p, pick(tipChanges(p, t.project), t.fields), t.project, "tip");
+const identity: [string, readonly Field[]][] = [
+  ["colors", colorFields],
+  ["fonts", ["display", "text", "label"]],
+];
 
 export const keepLayout = (
   p: Profile,
@@ -46,9 +60,11 @@ export function Shift({
       <span>{fieldNames[field]}</span>
       <small>
         {one(from)}
-        <span aria-hidden>→</span>
-        <span className="sr">to</span>
-        <b>{one(to)}</b>
+        <span>
+          <span aria-hidden>→ </span>
+          <span className="sr">to</span>
+          <b>{one(to)}</b>
+        </span>
       </small>
     </span>
   );
@@ -58,12 +74,18 @@ export function Kinds({
   change,
   view,
   page,
+  tip,
+  setTip,
+  onUseTip,
   onView,
 }: {
   p: Profile;
   change: Change;
   view: Project;
   page: TemplateId;
+  tip: Tip | null;
+  setTip: (tip: Tip | null) => void;
+  onUseTip: () => void;
   onView: (project: Project) => void;
 }) {
   const shared = designFor(p);
@@ -80,8 +102,11 @@ export function Kinds({
         const open = x === view;
         const name = projectNames[x].toLowerCase();
         const tips = advice[x];
-        const useful = (Object.keys(tips.part) as Field[]).filter(
-          (f) => tips.part[f] !== mine[f],
+        const useful = Object.keys(tipChanges(p, x)) as Field[];
+        const tried = { ...mine, ...tips.part };
+        const looking = tip?.project === x ? tip : null;
+        const kept = identity.filter(
+          ([, list]) => !list.some((f) => own.includes(f)),
         );
         const others = projects.filter((o) => o !== x && p.projects[o]);
         return (
@@ -125,9 +150,37 @@ export function Kinds({
                   )}
                 </p>
                 {own.length > 0 && (
+                  <p className="st-hint">
+                    {kept.length
+                      ? `Keeps your shared ${kept.map(([k]) => k).join(" and ")}.`
+                      : "Has its own colors and fonts, so little ties it to your shared design."}
+                  </p>
+                )}
+                {own.length > 0 && (
                   <ul>
                     {own.map((f) => (
                       <li key={f}>
+                        <span
+                          className="st-who"
+                          data-kind={p.lent?.[x]?.[f] ? "lent" : "yours"}
+                          title={
+                            {
+                              tip: "Suggested",
+                              style: "From a style",
+                              set: "Set by you",
+                            }[p.lent?.[x]?.[f] ?? "set"]
+                          }
+                        >
+                          <span className="sr">
+                            {
+                              {
+                                tip: "suggested",
+                                style: "from a style",
+                                set: "set by you",
+                              }[p.lent?.[x]?.[f] ?? "set"]
+                            }
+                          </span>
+                        </span>
                         <Shift field={f} from={shared} to={mine} />
                         <button
                           aria-label={`Use the shared ${fieldNames[f]}`}
@@ -142,12 +195,55 @@ export function Kinds({
                 {useful.length > 0 && (
                   <div className="st-tip">
                     <p>{tips.why}</p>
-                    <button
-                      className="st-link"
-                      onClick={() => change((q) => edit(q, tips.part, x))}
-                    >
-                      suggest settings for {name}
-                    </button>
+                    {!looking && (
+                      <button
+                        className="st-link"
+                        onClick={() => setTip({ project: x, fields: useful })}
+                      >
+                        look at {useful.length} suggested{" "}
+                        {useful.length === 1 ? "setting" : "settings"}
+                      </button>
+                    )}
+                    {looking && (
+                      <>
+                        {useful.map((f) => (
+                          <label className="st-pick" key={f}>
+                            <input
+                              type="checkbox"
+                              checked={looking.fields.includes(f)}
+                              onChange={() =>
+                                setTip({
+                                  ...looking,
+                                  fields: useful.filter((y) =>
+                                    y === f
+                                      ? !looking.fields.includes(y)
+                                      : looking.fields.includes(y),
+                                  ),
+                                })
+                              }
+                            />
+                            <Shift field={f} from={mine} to={tried} />
+                          </label>
+                        ))}
+                        <div className="st-actions">
+                          <button
+                            className="st-primary"
+                            disabled={!looking.fields.length}
+                            onClick={onUseTip}
+                          >
+                            {looking.fields.length === useful.length
+                              ? "use these"
+                              : `use ${looking.fields.length} of ${useful.length}`}
+                          </button>
+                          <button
+                            className="st-link"
+                            onClick={() => setTip(null)}
+                          >
+                            cancel
+                          </button>
+                        </div>
+                      </>
+                    )}
                   </div>
                 )}
                 {others.map((o) => (

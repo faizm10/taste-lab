@@ -2,15 +2,16 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { download } from "../../lib/download";
 import { fileOf } from "../../lib/reference";
-import {
-  studioFile,
-  studioTaste,
-  tokensCss,
-  tokensJson,
-} from "../../lib/studio-export";
-import { tasteFile, withoutImages } from "../../lib/taste";
+import { studioFile, tokensCss, tokensJson } from "../../lib/studio-export";
 import type { Profile } from "../../lib/studio";
 import { zip } from "../../lib/zip";
+
+const line =
+  "Before designing or changing any interface, read TASTE.md and use the variables in tokens.css.";
+const agents = [
+  ["CLAUDE.md", "Claude Code"],
+  ["AGENTS.md", "Codex and Cursor"],
+];
 
 export function Export({ p, onClose }: { p: Profile; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -59,8 +60,8 @@ export function Export({ p, onClose }: { p: Profile; onClose: () => void }) {
       </button>
       <h2 id="st-export-title">take it with you</h2>
       <p>
-        Unzip this into your project and ask your coding agent to read TASTE.md
-        before it designs anything.
+        Unzip this into the root of your project. TASTE.md says how it should
+        look and behave, and the other two hold the exact values.
         {pictures.length > 0 &&
           ` It includes ${pictures.length === 1 ? "your reference image" : `your ${pictures.length} reference images`}.`}
       </p>
@@ -69,6 +70,32 @@ export function Export({ p, onClose }: { p: Profile; onClose: () => void }) {
           download everything
         </button>
         <span role="status">{note}</span>
+      </div>
+      <div className="st-agents">
+        <p>
+          Then tell your agent once. Add this line to{" "}
+          {agents.map(([file, who], i) => (
+            <span key={file}>
+              <code>{file}</code> for {who}
+              {i < agents.length - 1 ? ", " : ". "}
+            </span>
+          ))}
+          For anything else, start your request with it.
+        </p>
+        <div>
+          <code>{line}</code>
+          <button
+            className="st-link"
+            onClick={() =>
+              navigator.clipboard.writeText(line).then(
+                () => setNote("Line copied."),
+                () => setNote("Copying is blocked. Select the line instead."),
+              )
+            }
+          >
+            copy
+          </button>
+        </div>
       </div>
       <div className="st-tabs" role="group" aria-label="File to show">
         {(Object.keys(files) as Name[]).map((f) => (
@@ -102,12 +129,9 @@ export function Export({ p, onClose }: { p: Profile; onClose: () => void }) {
         <button
           className="st-link"
           onClick={() => {
-            // On its own, the file has no pictures beside it to point to.
             download(
               name,
-              name === "TASTE.md"
-                ? tasteFile(withoutImages(studioTaste(p)))
-                : files[name],
+              name === "TASTE.md" ? studioFile(p, true) : files[name],
             );
             setNote(`${name} downloaded.`);
           }}

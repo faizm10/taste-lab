@@ -1,6 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
+import { styleIds } from "../lib/studio-styles";
+import { auditPage } from "./page-audit";
 import { templateIds, templates } from "../lib/studio-templates";
 import { empty, examOf, key, seal, vote, type Session } from "../lib/study";
 
@@ -127,7 +129,9 @@ test("one kind of project can differ from the rest", async ({ page }) => {
   expect(await token(page, "--space-4")).toBe("21px");
   await open(page, "One big number");
   expect(await token(page, "--space-4")).toBe("11px");
-  await expect(page.getByText(/Dashboards has its own spacing/)).toBeVisible();
+  await expect(
+    page.getByText(/Different for dashboards: spacing/),
+  ).toBeVisible();
   await by(page, "Edit only dashboards").click();
   await by(page, "use the shared one").click();
   expect(await token(page, "--space-4")).toBe("21px");
@@ -135,6 +139,7 @@ test("one kind of project can differ from the rest", async ({ page }) => {
 
 test("references are added, described, reordered and matched", async ({
   page,
+  browserName,
 }) => {
   await scratch(page);
   await side(page, "references");
@@ -154,6 +159,11 @@ test("references are added, described, reordered and matched", async ({
   await by(page, "match the design to these").click();
   expect(await token(page, "--color-paper")).not.toBe(before);
   await page.waitForTimeout(700);
+  if (browserName === "webkit") {
+    // Test windows in Safari’s engine are private, and those can’t store pictures.
+    await expect(page.getByText(/isn’t saving your work/)).toBeVisible();
+    return;
+  }
   await page.reload();
   await side(page, "references");
   await expect(tiles).toHaveCount(3);
@@ -294,7 +304,9 @@ test("every page opens, can be used, and fits a phone", async ({ page }) => {
   }
   await open(page, "Busy shelf");
   await by(page, "use the page").click();
-  await canvas.getByRole("button", { name: "Add Loud poppy" }).press("Enter");
+  await canvas
+    .getByRole("button", { name: "Add Stubborn teapot" })
+    .press("Enter");
   await expect(canvas.locator(".mk-bag i")).toHaveText("1");
   await open(page, "Five doors");
   await canvas.getByRole("button", { name: "Knots" }).click();
@@ -325,8 +337,23 @@ test("kinds of project are managed together, and a kept layout is exported", asy
   await scratch(page);
   await side(page, "projects");
   await by(page, /^dashboards/).click();
-  await by(page, "suggest settings for dashboards").click();
+  // Suggestions are shown first, and nothing is kept until they are used.
+  await by(page, /^look at \d+ suggested settings$/).click();
   expect(await token(page, "--text-base")).toBe("14px");
+  await accessible(page);
+  await page.getByRole("checkbox", { name: /^spacing/ }).uncheck();
+  expect(await token(page, "--space-4")).toBe("16px");
+  await by(page, "leave").click();
+  expect(await token(page, "--text-base")).toBe("16px");
+  await expect(by(page, "Undo")).toBeDisabled();
+  await by(page, /^look at/).click();
+  await page.getByRole("checkbox", { name: /^spacing/ }).uncheck();
+  await by(page, /^use \d+ of \d+$/).click();
+  expect(await token(page, "--text-base")).toBe("14px");
+  expect(await token(page, "--space-4")).toBe("16px");
+  await expect(
+    page.getByText("Keeps your shared colors and fonts."),
+  ).toBeVisible();
   await by(page, "Use the shared text size").click();
   expect(await token(page, "--text-base")).toBe("16px");
   await by(page, "keep “one big number”").click();
@@ -356,9 +383,7 @@ test("the start page leads here, and a style opens its own page", async ({
   await name.press("Enter");
   await expect(page.locator(".st-canvas .pv")).toContainText("My museum");
   await side(page, "design");
-  await expect(
-    page.getByText("From a style, not confirmed yet."),
-  ).toBeVisible();
+  await expect(page.getByText("From retro, not confirmed yet.")).toBeVisible();
 });
 
 test("a finished study comes in whole and stays as it was", async ({
@@ -372,7 +397,7 @@ test("a finished study comes in whole and stays as it was", async ({
   await expect(page).toHaveURL(/\/studio#/);
   await side(page, "design");
   const address = page.url();
-  await expect(page.getByText("A guess from your taste.")).toBeVisible();
+  await expect(page.getByText(/from your taste|From your taste/)).toBeVisible();
   await page.goto("/studio");
   await by(page, "bring in your result").click();
   // The same result opens the same profile instead of making another.
@@ -413,7 +438,9 @@ test("the files match the screen and open again", async ({ page }) => {
     expect(bytes).toContain(name);
   const alone = readFileSync((await grab("download it alone")).path, "utf8");
   expect(alone).not.toContain("references/");
-  expect(alone).toContain("Contrast between text, lines and surfaces: strong");
+  expect(alone).toContain(
+    "Contrast between text, lines and surfaces is strong. **[confirmed]**",
+  );
   await by(page, "tokens.css").click();
   const css = readFileSync((await grab("download it alone")).path, "utf8");
   expect(css).toContain(`--color-line: ${line};`);
@@ -510,4 +537,211 @@ test("dark mode, small phones and hard-to-read colors", async ({ page }) => {
   await fits(page);
   await by(page, "studio, all profiles").click();
   await fits(page);
+});
+
+for (const id of styleIds)
+  test(`every page holds up in ${id}`, async ({ page, isMobile }) => {
+    test.slow();
+    // Without this, text is measured while its color is still changing.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/studio");
+    await by(page, id).click();
+    await expect(page.locator(".st-canvas .pv")).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const found: string[] = [];
+    for (const width of isMobile ? ["phone"] : ["desktop", "tablet"]) {
+      await by(page, `${width} width`).click();
+      for (const x of templateIds) {
+        await open(page, templates[x].name);
+        await expect(
+          page.locator(".st-canvas [role=img]"),
+        ).toHaveAccessibleName(`${templates[x].name} in this design`);
+        for (const f of await page.evaluate(auditPage, ".st-canvas .pv"))
+          found.push(`${width} ${x}: ${JSON.stringify(f)}`);
+      }
+    }
+    expect(found).toEqual([]);
+  });
+
+test("the period on the dashboard changes every word about it", async ({
+  page,
+}) => {
+  await scratch(page);
+  await open(page, "One big number");
+  await by(page, "use the page").click();
+  const canvas = page.locator(".st-canvas");
+  for (const [span, says] of [
+    ["Week", "Energy used this week"],
+    ["Year", "Energy used this year"],
+    ["Month", "Energy used this month"],
+  ]) {
+    await canvas.getByRole("button", { name: span, exact: true }).click();
+    await expect(canvas.locator(".mt-head")).toContainText(says);
+    await expect(canvas.getByText(/Energy used this/)).toHaveCount(1);
+  }
+  // Words written by the person stay theirs.
+  await side(page, "words");
+  const headline = page.getByRole("textbox", { name: "headline" });
+  await headline.fill("Bread sold");
+  await headline.press("Enter");
+  await canvas.getByRole("button", { name: "Week", exact: true }).click();
+  await expect(canvas.locator(".mt-head")).toContainText("Bread sold");
+  await expect(canvas.locator(".mt-head")).not.toContainText("Energy");
+});
+
+test("each control says where its value came from", async ({ page }) => {
+  await page.goto("/studio");
+  await by(page, "swiss").click();
+  await side(page, "design");
+  await group(page, /^spacing/).click();
+  const mark = page.locator("#st-space .st-mark");
+  await expect(mark).toHaveAccessibleName(/From swiss\. Press to keep/);
+  await mark.click();
+  await expect(mark).toHaveAccessibleName(/Set by you\. Press to reset/);
+  await expect(page.locator("#st-space")).toContainText("Set by you.");
+  await mark.click();
+  // Resetting leaves an undecided starting value, which has no mark.
+  await expect(mark).toHaveCount(0);
+  await by(page, "Undo").click();
+  await by(page, "Undo").click();
+  await expect(mark).toHaveAccessibleName(/From swiss/);
+  await side(page, "styles");
+  await by(page, "retro").click();
+  for (const g of ["type", "spacing", "composition", "motion"])
+    await page.getByRole("checkbox", { name: g, exact: true }).uncheck();
+  await by(page, "use this mix").click();
+  const mix = page.locator(".st-recipe");
+  await expect(mix.getByRole("button", { name: /^color/ })).toContainText(
+    "retro",
+  );
+  await expect(mix.getByRole("button", { name: /^type/ })).toContainText(
+    "swiss",
+  );
+  await by(page, "take retro out").click();
+  await expect(mix).not.toContainText("retro");
+  await by(page, "Undo").click();
+  await page.waitForTimeout(700);
+  await page.reload();
+  await side(page, "styles");
+  await expect(mix).toContainText("retro");
+});
+
+test("panels resize, hide and stay that way", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Small screens show one panel at a time.");
+  await scratch(page);
+  const wide = async () =>
+    (await page.locator(".st-stage").boundingBox())!.width;
+  const first = await wide();
+  const line = page.getByRole("separator", { name: "Sources panel width" });
+  await line.focus();
+  await line.press("ArrowRight");
+  expect(await wide()).toBe(first - 16);
+  await line.press("Home");
+  expect(await wide()).toBe(first);
+  const box = (await line.boundingBox())!;
+  await page.mouse.move(box.x + 4, 400);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 64, 420, { steps: 4 });
+  await page.mouse.up();
+  await expect(line).toHaveAttribute("aria-valuenow", "308");
+  await by(page, "Design panel").click();
+  await expect(page.locator(".st-right")).toBeHidden();
+  await page.reload();
+  await expect(page.locator(".st-canvas .pv")).toBeVisible();
+  await expect(page.locator(".st-right")).toBeHidden();
+  await expect(line).toHaveAttribute("aria-valuenow", "308");
+  await accessible(page);
+  // Pressing part of the page brings its controls back.
+  await page.locator(".st-canvas .pv .pv-t1").first().click();
+  await expect(page.locator(".st-right")).toBeVisible();
+  await page.setViewportSize({ width: 920, height: 700 });
+  await fits(page);
+});
+
+test("the keyboard reaches everything, and single keys can be turned off", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "Needs a keyboard.");
+  await scratch(page);
+  const shown = page.locator(".st-canvas [role=img]");
+  await page.keyboard.press("]");
+  await expect(shown).toHaveAccessibleName(/^Uneven tiles/);
+  await page.keyboard.press("[");
+  await expect(shown).toHaveAccessibleName(/^Working terminal/);
+  await page.keyboard.press("p");
+  await expect(by(page, "phone width")).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("2");
+  await expect(page.locator(".st-wall")).toBeVisible();
+  await page.keyboard.press("1");
+  await page.keyboard.press("\\");
+  await expect(page.locator(".st-left")).toBeHidden();
+  await expect(page.locator(".st-dock")).toBeHidden();
+  await page.keyboard.press("\\");
+  await expect(page.locator(".st-dock")).toBeVisible();
+  // Trying a style, holding B for the design before it, then leaving.
+  await by(page, "retro").click();
+  expect(await token(page, "--font-display")).toContain("Caprasimo");
+  await page.keyboard.down("b");
+  await expect.poll(() => token(page, "--font-display")).toContain("Inter");
+  await page.keyboard.up("b");
+  await expect.poll(() => token(page, "--font-display")).toContain("Caprasimo");
+  await page.keyboard.press("Escape");
+  await expect.poll(() => token(page, "--font-display")).toContain("Inter");
+  // Typing is never taken for a shortcut.
+  const name = page.getByRole("textbox", { name: "Profile name" });
+  await name.fill("");
+  await name.pressSequentially("d2u");
+  await expect(name).toHaveValue("d2u");
+  await name.press("Enter");
+  await by(page, "Shortcuts").click();
+  await accessible(page);
+  await page.getByRole("checkbox", { name: "single-key shortcuts" }).uncheck();
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("2");
+  await expect(page.locator(".st-wall")).toHaveCount(0);
+  await page.keyboard.press("ControlOrMeta+e");
+  await expect(page.locator("pre")).toBeVisible();
+});
+
+test("a profile saved before the newer choices opens unchanged", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  const design = {
+    paper: "#f5e8d0",
+    ink: "#221810",
+    accent: "#a03020",
+    support: "#406050",
+    display: "fraunces",
+    text: "newsreader",
+    radius: 12,
+    space: 1.25,
+  };
+  await page.locator("input[type=file]").setInputFiles({
+    name: "design-tokens.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify({
+        $extensions: {
+          "ca.faizm.tastelab": {
+            format: "taste-studio/1",
+            name: "Old one",
+            design,
+            origins: { paper: "set", accent: "style" },
+            projects: { dashboard: { space: 0.8 } },
+          },
+        },
+      }),
+    ),
+  });
+  await expect(page.locator(".st-canvas .pv")).toHaveClass(
+    /frame-open lead-even nav-bar/,
+  );
+  expect(await token(page, "--color-paper")).toBe("#f5e8d0");
+  expect(await token(page, "--radius-md")).toBe("12px");
+  await side(page, "design");
+  await expect(page.locator("#st-color .st-origin")).toContainText(
+    "1 set by you, 1 from a style",
+  );
 });

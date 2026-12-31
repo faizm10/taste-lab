@@ -22,6 +22,25 @@ import "./preview.css";
 export const widths = { desktop: 1200, tablet: 780, phone: 390 } as const;
 export type Width = keyof typeof widths;
 
+const lightness = (hex: string) => toLch(hex).L;
+/** What the page styles need to know that no single variable can say. */
+export const structure = (d: Design) =>
+  [
+    d.align,
+    d.arrange,
+    d.surface,
+    `frame-${d.frame}`,
+    `lead-${d.lead}`,
+    `nav-${d.nav}`,
+    `hover-${d.hover}`,
+    `chart-${d.chart}`,
+    `art-${d.image}`,
+    `button-${d.button}`,
+    `shape-${d.shape}`,
+    lightness(d.paper) < 0.5 ? "dark" : "",
+    lightness(d.accent) > 0.65 ? "pale-accent" : "",
+  ].join(" ");
+
 /** A page at its real width, shrunk to fit the space it has. */
 export function Preview({
   design,
@@ -55,8 +74,8 @@ export function Preview({
   }, []);
   const real = widths[width ?? "desktop"];
   const mode = useMemo(
-    () => ({ image: design.image, live }),
-    [design.image, live],
+    () => ({ image: design.image, chart: design.chart, live }),
+    [design.image, design.chart, live],
   );
   const words = useMemo(
     () => (page === "parts" ? brief : wordsFor(page, brief)),
@@ -79,7 +98,7 @@ export function Preview({
       }}
     >
       <div
-        className={`pv pv-is-${project} ${design.align} ${design.arrange} ${design.surface} art-${design.image} ${toLch(design.paper).L < 0.5 ? "dark" : ""} ${live ? "live" : ""}`}
+        className={`pv pv-is-${project} ${structure(design)} ${live ? "live" : ""}`}
         style={
           {
             ...tokens(design),

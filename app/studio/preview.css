@@ -78,7 +78,7 @@
   cursor: pointer;
 }
 .pv-tap:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: var(--focus-ring);
   outline-offset: 3px;
 }
 .pv-button,
@@ -97,7 +97,11 @@
   white-space: nowrap;
   transition:
     translate var(--duration) var(--ease),
-    filter var(--duration) var(--ease);
+    rotate var(--duration) var(--ease),
+    scale var(--duration) var(--ease),
+    background-color var(--duration),
+    color var(--duration),
+    box-shadow var(--duration) var(--ease);
 }
 .pv-button {
   background: var(--button-fill);
@@ -114,25 +118,37 @@
   background: none;
   border: 1.5px solid;
 }
+.pv.button-plain .pv-button {
+  padding-inline: 0;
+}
 .pv-second {
   border: max(1px, var(--border-width)) solid var(--color-line);
 }
 .pv-button:is(:hover, .is-hover) {
-  filter: brightness(1.1) contrast(1.05);
-  translate: 0 -2px;
+  background: var(--button-hover-fill);
+  color: var(--button-hover-text);
+  translate: var(--button-hover-move);
+  rotate: var(--button-hover-turn);
+}
+.pv:not(.hard) .pv-button:is(:hover, .is-hover) {
+  box-shadow: var(--button-hover-line);
+}
+.pv.hover-tilt .pv-button:is(:hover, .is-hover) {
+  scale: 1.04;
 }
 .pv-button:is(:active, .is-pressed) {
   filter: brightness(0.9);
   translate: 0 1px;
 }
 .pv-button.is-focus {
-  outline: 2px solid var(--color-ink);
+  outline: var(--focus-ring);
   outline-offset: 3px;
 }
 .pv-button.is-off {
   opacity: 0.4;
   filter: none;
   translate: none;
+  rotate: none;
 }
 .pv-link {
   background: var(--link-mark);
@@ -171,19 +187,57 @@
   background: var(--color-surface);
   color: var(--color-ink);
 }
-.pv-art > .photo {
-  display: block;
-  width: 100%;
-  height: 100%;
+/* A museum picture is an ordinary image. A plate is a drawing of where the ink goes. Both
+   can be printed in one color, in two or in dots, or shown as they are. */
+.pv {
+  --pic-dark: var(--color-ink);
+  --pic-light: var(--color-surface);
 }
-.pv-art.pv-duotone {
+.pv.dark {
+  --pic-dark: var(--color-surface);
+  --pic-light: var(--color-ink);
+}
+.pv .pv-duotone {
+  --pic-dark: var(--color-accent);
+  --pic-light: var(--color-on-accent);
   background: var(--color-accent);
   color: var(--color-on-accent);
 }
-.pv-art.pv-screen {
-  background: var(--color-surface);
+.pv.pale-accent .pv-duotone {
+  --pic-dark: var(--color-on-accent);
+  --pic-light: var(--color-accent);
+  background: var(--color-on-accent);
+  color: var(--color-accent);
 }
-.pv-art.pv-screen > .photo {
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* From the bottom: the picture in gray, its whites tinted, then its blacks. */
+  background:
+    linear-gradient(var(--pic-dark), var(--pic-dark)),
+    linear-gradient(var(--pic-light), var(--pic-light)),
+    var(--pic) var(--pic-at) / cover,
+    #888;
+  background-blend-mode: screen, multiply, luminosity, normal;
+}
+.pv-color > .pic {
+  background: var(--pic) var(--pic-at) / cover;
+}
+.pic.is-plate,
+.pv-screen > .pic {
+  background: currentColor;
+  mask-image: var(--pic);
+  mask-mode: luminance;
+  mask-size: cover;
+  mask-position: var(--pic-at);
+}
+.pv:not(.dark) .pv-screen > .pic:not(.is-plate) {
+  mask-image: linear-gradient(#fff, #fff), var(--pic);
+  mask-composite: exclude;
+  mask-position: center, var(--pic-at);
+}
+.pv-art.pv-screen > .pic {
   background: radial-gradient(circle, currentColor 46%, transparent 52%) 0 0 /
     7px 7px;
   filter: contrast(1.4);

@@ -96,6 +96,8 @@ test("settling a trait updates the designs and file, and nothing else", async ({
   page,
   context,
 }, info) => {
+  // Only Chrome can be allowed to read the clipboard in a test.
+  test.skip(!info.project.use.channel, "Reads the clipboard.");
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/about");
   // A save from before traits could be settled.
@@ -266,6 +268,8 @@ test("references can be taken without the zip", async ({
   page,
   context,
 }, info) => {
+  // Only Chrome can be allowed to read the clipboard in a test.
+  test.skip(!info.project.use.channel, "Reads the clipboard.");
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/drop");
   await by(page, "try it with ours").click();
