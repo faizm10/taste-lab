@@ -18,6 +18,10 @@ In our own benchmark, Claude Code built six websites with and without a profile.
 
 [See every pair](https://tastelab.faizm.ca/showcase) or [run the benchmark yourself](docs/benchmark.md).
 
+## Thanks
+
+[awesome-design-skills](https://github.com/bergside/awesome-design-skills) by Bergside inspired six styles in Taste Studio: Terracotta, Clay, Matrix, Riso, Cafe and Neon. Eight more looks are [our reading of well-known sites](docs/looks.md), which have no part in Taste Lab.
+
 ## Run it locally
 
 With Node 22.13 or later:
