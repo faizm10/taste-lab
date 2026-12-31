@@ -113,18 +113,30 @@ Pixel measurements of spacing, centering and photography reached only 59–65% o
 
 | File | Does |
 | --- | --- |
-| lib/studio.ts | The design values, their limits, per-project changes, directions and tokens. Pure |
+| lib/studio.ts | The design values, their limits, per-project changes and tokens. Pure |
+| lib/studio-styles.ts | Starting styles, blending, advice by kind of project and directions. Pure |
+| lib/studio-templates.ts | What each sample page is, its words, and the layout line for TASTE.md |
 | lib/studio-export.ts | Writes TASTE.md, tokens.css and design-tokens.json, and opens files |
 | lib/studio-store.ts | Saves profiles in IndexedDB, under `taste-lab-studio` |
 | app/studio/ | The workspace |
+| app/studio/templates/ | Fourteen sample pages, two for each kind of project |
+| app/studio/Parts.tsx | Every small piece on one sheet, such as buttons and fields |
 
 **One source for values.** `tokens` in lib/studio.ts produces the CSS variables. The live pages use only those variables, and tokens.css prints the same ones, so the screen and the file agree. design-tokens.json follows the 2025.10 Design Tokens format, and its `$extensions` hold the editable profile so the file opens again. References and pictures are not in it.
 
-**Where a value came from.** Each value is set by hand, taken from the imported taste, or a plain starting value. TASTE.md lists them as confirmed, inferred and open. A trait changed by hand becomes a direct answer. When the new value fits neither side of the trait, the trait is left out and the exact value speaks instead.
+**Where a value came from.** Each value is set by hand, taken from the imported taste, taken from a style, or a plain starting value. TASTE.md lists them as confirmed, inferred, inferred and open. A trait changed by hand becomes a direct answer. When the new value fits neither side of the trait, the trait is left out and the exact value speaks instead.
 
 **Kinds of project.** A project stores only what differs from the shared design. Setting a value back to the shared one removes the difference.
 
-**Directions.** Eight fixed recipes change the current design by a chosen amount, three at a time. The same design, round, strength and kept parts always give the same three. They are written rules, not a model, and choosing one teaches the study nothing.
+**Sample pages.** Each page has its own markup and layout, and uses only the exported variables for color, type, spacing, corners and motion. A few sizes are drawn to fill a width, such as a wordmark. Add a page to lib/studio-templates.ts and app/studio/templates/index.tsx. Values reach a page as CSS variables, so moving a slider doesn’t render it again. Pages use pictures 0 to 5. Pictures 6 and 7 belong to the held-back test designs, so they stay out. The browser tests open every page at phone width and check that no text is cut off.
+
+**Styles.** Eight complete designs, written by hand. Blending moves numbers and colors part of the way, and switches everything else at the halfway point. Colors travel around the wheel, so two strong ones don’t meet in gray. A light and a dark background switch instead of mixing. Parts set by hand start switched off when a style is tried. Every style must pass the contrast checks.
+
+**Kept layouts.** Keeping a sample layout stores its name for that kind of project, and TASTE.md describes it in words.
+
+**Directions.** Nineteen fixed recipes in three families: stay close, change the structure, or borrow from a style. Each round shows one of each. The same design, round, strength and kept parts always give the same three. Every change can be taken alone. They are written rules, not a model, and choosing one teaches the study nothing.
+
+**Older profiles.** A profile saved before a value existed gets the starting value for it, still marked open. The old sample words are dropped, so each page shows its own.
 
 **Contrast.** Text on background and labels on accent are checked at 4.5:1, and accent on background at 3:1. The fix makes the smallest lightness change that passes. A design that fails can still be exported.
 
