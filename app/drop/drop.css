@@ -405,6 +405,17 @@
 .drop .primary:hover {
   background: light-dark(#57451f, #d9d0ba);
 }
+/* Dim only when loading takes long enough to notice. */
+.drop-add:disabled,
+.drop-row button:disabled:not(.primary) {
+  opacity: 1;
+  animation: drop-loading 0s 0.4s forwards;
+}
+@keyframes drop-loading {
+  to {
+    opacity: 0.5;
+  }
+}
 .drop .primary:disabled {
   background: light-dark(#e6e1d5, #2e2a21);
   color: var(--muted);

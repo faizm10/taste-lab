@@ -139,3 +139,9 @@ The study length moved under Options. The floating intro and its two analytics e
 Type check, 30 unit tests, the development font check, the production build, 65 browser tests and 9 analytics tests passed. One phone-only test is skipped on desktop. The offline copy is 2,122,876 bytes. Main screens were captured at 1366, 390 and 320px in light and dark, with fixes between rounds and no sideways scroll. New tests cover the start page and Back, saved and challenge visits, settling traits, old saves, phone fit and 44px targets, failed links, very tall images and skipping the questions.
 
 Not tested: Safari, Firefox, physical devices, live Microlink pictures (stand-in responses were used), or whether agents design better with the new file. The Claude Code import comes from its documentation. The Codex and Cursor steps rest on summaries of their documentation, and no agent was run with the new file. The README video still shows the earlier interface.
+
+## Early clicks on the drop page
+
+Branch `fix/drop-early-click`. The drop page arrives before its code. Until the code loaded, a click on “choose images” or “try it with ours” did nothing, and a typed link was cleared. Both buttons are now disabled until the page can respond, and dim only if that takes longer than 0.4 seconds. The link field keeps text typed early. A browser test holds back the scripts to check this on desktop and phone sizes. Dropping a file onto the page before its code loads is still handled by the browser.
+
+Type check, 30 unit tests, the development font check, the production build, 67 browser tests and 9 analytics tests passed. One phone-only test is skipped on desktop. Reviewed in Chrome only.
