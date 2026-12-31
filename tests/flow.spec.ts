@@ -23,8 +23,9 @@ test("adaptive choices, revision, freeze, reload, score and reset", async ({
   };
   const saved = () =>
     page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), key);
-  await page.goto("/");
+  await page.goto("/#mixed");
   await shot("play");
+  await by("Options").click();
   await by("Switch to full").click();
   await by("Skip").click();
   await by("Undo").click();
@@ -73,8 +74,8 @@ test("adaptive choices, revision, freeze, reload, score and reset", async ({
     return path;
   }
   const fs = await import("node:fs");
-  const md = await file("TASTE.md", "TASTE.md");
-  expect(fs.readFileSync(md, "utf8")).toContain("Inferred direction");
+  const md = await file("download TASTE.md", "TASTE.md");
+  expect(fs.readFileSync(md, "utf8")).toContain("## Inferred");
   const json = await file("JSON", "taste-profile.json");
   expect(JSON.parse(fs.readFileSync(json, "utf8")).observed.decisive).toBe(23);
   await by("Share profile").click();

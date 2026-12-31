@@ -123,3 +123,19 @@ The first GitHub run failed one older test, voting by key during the intro. With
 Page pictures are now requested at 1280×960, the shape of the tile. At 860 high, the tile cut about 70px off each side, so Vercel's headline lost its first letters. The six questions now use the knot photo in place of the shell. The study and its designs are unchanged.
 
 The README video is silent and 28.5 seconds long. It drops vercel.com and benji.org with no uploaded images. The Microlink limit was used up, so pictures taken with Chrome at the same size answered in its place. Claude Code made the page at the end from the exported zip, a brief and the Geist font. The brief set the copy, the timer idea and how to mix the two sites. It is the best of three runs, not edited by hand. That export came from just before the picture fix, and its text differs from the one filmed by one step in two grays. Waiting time is left out, including a line about a file that did not exist yet.
+
+## Simple Mode
+
+Branch `feat/simple-mode`. Simple Mode is the internal name for the default experience and does not appear in the interface. New visitors get a start page with two paths, comparing designs or adding references. Both end on one result: six new designs in the person’s taste, traits labeled as confirmed, guessed or open, and one TASTE.md structure with steps for Claude Code, Codex and Cursor. lib/taste.ts holds the shared type, and docs/architecture.md notes where a future Taste Studio would attach. No Studio code exists.
+
+The old result suggested type, spacing and layout from the sign of a weight even when that trait was unclear. Open traits now never have a side, and the profile name uses only traits that lean, so some existing profiles will show a different name. `suggestedTokens` in the JSON keeps its old behavior for compatibility.
+
+People can settle a trait on the result. It is saved as an optional field that the model, predictions, score, replay and blind vote never read. lib/model.ts and lib/gallery.ts are unchanged, so the benchmarks were not repeated. A script compared this branch with main on 256 generated saves, covering both editions, both lengths and all 64 decks. Replay, forecasts, scores and challenge codes were identical, and main’s code opened saves that had settled traits.
+
+The reference result can also be taken without its zip, by copying the text or downloading only TASTE.md. That version drops every mention of `references/`, and the steps change to match. The preview shows the same text and has its own copy button.
+
+The study length moved under Options. The floating intro and its two analytics events were removed, along with its session storage key. No event was added. The reference board keeps each picture’s proportions, shows progress and errors per item, and draws a labeled sketch when a site has no picture.
+
+Type check, 30 unit tests, the development font check, the production build, 65 browser tests and 9 analytics tests passed. One phone-only test is skipped on desktop. The offline copy is 2,122,876 bytes. Main screens were captured at 1366, 390 and 320px in light and dark, with fixes between rounds and no sideways scroll. New tests cover the start page and Back, saved and challenge visits, settling traits, old saves, phone fit and 44px targets, failed links, very tall images and skipping the questions.
+
+Not tested: Safari, Firefox, physical devices, live Microlink pictures (stand-in responses were used), or whether agents design better with the new file. The Claude Code import comes from its documentation. The Codex and Cursor steps rest on summaries of their documentation, and no agent was run with the new file. The README video still shows the earlier interface.

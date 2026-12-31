@@ -112,7 +112,7 @@ test("the designs keep the same styles in both themes", async ({ page }) => {
       ),
     );
   await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "light" });
-  await page.goto("/");
+  await page.goto("/#mixed");
   await page.waitForTimeout(500);
   for (let i = 0; i < 12; i++) {
     await page.emulateMedia({ colorScheme: "light" });
@@ -143,7 +143,7 @@ test("dark mode is accessible on every main screen", async ({ page }) => {
       .toEqual([]);
   };
   const by = (name: string) => page.getByRole("button", { name, exact: true });
-  await page.goto("/");
+  await page.goto("/#mixed");
   await audit("pair");
   await by("How it works").click();
   await audit("help");

@@ -26,10 +26,20 @@
   background: light-dark(#f3eedd, #2e281a);
   border-color: var(--focus);
 }
+/* Rows share one height, so every picture keeps its own proportions. */
+.drop-box.has {
+  --row: 122px;
+  display: flex;
+  flex-wrap: wrap;
+}
+.drop-box.has > * {
+  flex: var(--ratio, 1.1) 1 calc(var(--ratio, 1.1) * var(--row));
+  max-width: calc(var(--ratio, 1.1) * var(--row) * 1.7);
+  aspect-ratio: var(--ratio, 1.1);
+}
 .drop-box figure {
   margin: 0;
   position: relative;
-  aspect-ratio: 4/3;
   animation: drop-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .drop-box img,
@@ -50,14 +60,12 @@
 .drop-add {
   flex-direction: column;
   gap: 4px;
-  aspect-ratio: 4/3;
   font: 500 14px/1.5 var(--label);
   border-radius: 5px;
   width: 100%;
 }
 .drop-box:not(.has) .drop-add {
   grid-column: 1/-1;
-  aspect-ratio: auto;
   min-height: min(300px, 42vh);
 }
 .drop-add:hover {
@@ -103,7 +111,7 @@
   gap: 16px;
 }
 .drop-seen img {
-  aspect-ratio: 4/3;
+  aspect-ratio: var(--ratio);
   height: auto;
 }
 .drop-swatches {
@@ -147,6 +155,8 @@
   transform: translateY(-3px);
 }
 .drop-row.small button {
+  min-width: 44px;
+  justify-content: flex-start;
   font: inherit;
   text-decoration: none;
 }
@@ -158,26 +168,6 @@
 }
 .drop-row.small span {
   opacity: 0.55;
-}
-.drop-final {
-  margin-top: 22px;
-  animation: drop-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-.drop h2 {
-  margin-top: 36px;
-}
-.drop pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  background: var(--panel);
-  border-radius: 8px;
-  padding: 18px 20px;
-  font:
-    12.5px/1.65 ui-monospace,
-    Menlo,
-    monospace;
-  max-height: 340px;
-  overflow: auto;
 }
 @keyframes drop-in {
   from {
@@ -192,17 +182,27 @@
 }
 @media (max-width: 560px) {
   .drop-box.has {
-    grid-template-columns: 1fr 1fr;
+    --row: 94px;
+    gap: 8px;
+    padding: 8px;
   }
   .drop-seen {
     gap: 8px;
   }
   .drop-pair {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 8px;
+    width: min(100%, calc((100svh - 352px) * 0.68));
+    margin: 14px auto 0;
+  }
+  .drop-pair button > span:last-child {
+    margin-top: 4px;
   }
   .drop h1 {
     font-size: 23px;
+  }
+  .drop {
+    margin-top: clamp(14px, 3vh, 34px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -211,26 +211,6 @@
     animation: none !important;
     transition: none !important;
   }
-}
-
-/* The study's website sample barely changes with spacing, so exaggerate it here. */
-.drop .sample:not(.tight) .web-copy {
-  transform: scale(0.82);
-  transform-origin: left center;
-}
-.drop .sample:not(.tight).axis-layout .web-copy {
-  transform-origin: center top;
-}
-.drop .sample:not(.tight) .web-main .motif {
-  transform: scale(0.72);
-}
-.drop .sample.tight .web-copy {
-  transform: scale(1.05);
-  transform-origin: left center;
-}
-.drop .sample.tight.axis-layout .web-copy {
-  transform: scale(1.08);
-  transform-origin: center top;
 }
 
 .drop-link {
@@ -290,23 +270,39 @@
   background: none;
 }
 .drop-wait {
-  aspect-ratio: 4/3;
+  position: relative;
   display: grid;
-  place-items: center;
+  place-content: center;
+  justify-items: center;
+  overflow: hidden;
   text-align: center;
   font: 450 var(--small)/1.5 var(--label);
   color: var(--muted);
   background: var(--panel);
   border-radius: 5px;
-  padding: 8px;
+}
+.drop-wait:not(.failed) > span:last-child {
   animation: drop-pulse 1.4s ease-in-out infinite alternate;
+}
+.drop-wait > .drop-card {
+  position: absolute;
+  inset: 0;
+}
+.drop-wait.failed {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--edge);
+  padding: 8px;
+}
+.drop-wait button:not(.drop-remove) {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 @keyframes drop-pulse {
   to {
     opacity: 0.55;
   }
 }
-
 .drop-remove svg {
   width: 24px;
   height: 24px;
@@ -322,14 +318,45 @@
   object-position: top;
 }
 .drop-card {
-  display: grid;
-  place-items: center;
+  display: block;
+  position: relative;
   width: 100%;
   height: 100%;
   aspect-ratio: 4/3;
+  overflow: hidden;
+  container-type: inline-size;
   border-radius: 5px;
   box-shadow: inset 0 0 0 1px var(--hairline);
-  font: 500 34px/1 var(--label);
+}
+.drop-card > span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3cqw;
+  padding: 14cqw 9cqw 0;
+}
+.drop-card.centered > span {
+  align-items: center;
+}
+.drop-card b {
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.drop-card i {
+  width: 58cqw;
+  height: 2cqw;
+  border-radius: 9px;
+  background: currentColor;
+  opacity: 0.28;
+}
+.drop-card i + i {
+  width: 42cqw;
+}
+.drop-card u {
+  width: 22cqw;
+  height: 7cqw;
+  margin-top: 2cqw;
 }
 .drop-site > span {
   overflow: hidden;
@@ -387,16 +414,24 @@
   width: 16px;
   height: 16px;
 }
-.drop-play {
-  margin-top: 36px;
-  padding: 22px 24px 24px;
-  border-radius: 10px;
-  background: var(--panel);
-}
-.drop .drop-play h2 {
-  margin: 0;
-}
-.drop-play p {
-  margin: 4px 0 16px;
+.drop .drop-play {
   text-transform: none;
+  margin-top: 36px;
+}
+.drop-play .link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--underline);
+}
+.drop-shared {
+  display: flex;
+  gap: 3px;
+  height: 14px;
+  margin-top: 10px;
+}
+.drop-shared i {
+  flex: 1;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--hairline);
 }

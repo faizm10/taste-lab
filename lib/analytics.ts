@@ -18,8 +18,6 @@ const length = oneOf("quick", "full");
 const kind = oneOf("pick", "tie", "skip");
 const events = {
   page_viewed: { entry: oneOf("gallery", "posters", "challenge") },
-  intro_shown: {},
-  intro_ended: { reason: oneOf("completed", "dismissed") },
   study_started: {},
   study_resumed: { stage: oneOf("training", "gate", "test", "finished") },
   length_switched: { to: length },

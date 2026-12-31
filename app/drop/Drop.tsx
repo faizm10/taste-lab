@@ -1,13 +1,23 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, Download, X } from "lucide-react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
+import { ArrowRight, X } from "lucide-react";
 import { DesignSample } from "../Design";
 import { Links } from "../Links";
+import { Reveal } from "../Reveal";
 import { TasteMark } from "../TasteMark";
 import { track } from "../../lib/analytics";
 import { download } from "../../lib/download";
 import { cleanLink, hostOf, openSite } from "../../lib/link";
 import { measure } from "../../lib/measure";
+import { studyHash } from "../../lib/entry";
+import type { SiteStyle } from "../../lib/styles";
+import { tasteFile, type Answers } from "../../lib/taste";
 import {
   MAX,
   MIN,
@@ -18,17 +28,16 @@ import {
   fromStyle,
   lean,
   questions,
+  sharedColors,
   styleCode,
-  tasteFile,
-  type Answers,
+  tasteFrom,
   type Reference,
 } from "../../lib/reference";
 import { zip } from "../../lib/zip";
 import "./drop.css";
 
 const words = ["no", "one", "two", "three", "four", "five", "six"];
-const prompt =
-  "Read TASTE.md and look at every image in references/ before you design anything.";
+type Pending = { url: string; style?: SiteStyle; failed?: boolean };
 const canvas = (image: HTMLImageElement, size: number) => {
   const scale = Math.min(
     1,
@@ -62,7 +71,8 @@ async function readImage(file: Blob) {
         0.86,
       ),
     );
-    return { measured, image: { blob, url: URL.createObjectURL(blob) } };
+    const ratio = image.naturalWidth / image.naturalHeight;
+    return { measured, image: { blob, url: URL.createObjectURL(blob), ratio } };
   } finally {
     URL.revokeObjectURL(source);
   }
@@ -80,6 +90,50 @@ function Sample({ code, colors }: { code: number; colors: [string, string] }) {
     </span>
   );
 }
+/** A stand-in for a page without a picture, drawn from the styles we read. */
+function Sketch({ url, style }: { url: string; style: SiteStyle | null }) {
+  const { heading, body, text, background, accents, corners, centered } =
+    style ?? {};
+  const word = hostOf(url).split(".")[0];
+  return (
+    <span
+      className={`drop-card${centered ? " centered" : ""}`}
+      style={{ background, color: text ?? undefined }}
+      aria-hidden
+    >
+      <span>
+        {" "}
+        <b
+          style={{
+            fontFamily: heading?.serif
+              ? "Georgia, serif"
+              : '"Inter Variable", sans-serif',
+            fontWeight: heading?.weight,
+            fontSize: `${Math.min(15, Math.max(8, (heading?.size ?? 48) / 5))}cqw`,
+          }}
+        >
+          {word[0].toUpperCase() + word.slice(1)}
+        </b>
+        <i style={{ height: body && body.size > 17 ? "3cqw" : undefined }} />
+        <i />
+        <u
+          style={{
+            background: accents?.[0] ?? "currentColor",
+            borderRadius:
+              corners === "pill" ? 99 : corners === "square" ? 0 : "1.5cqw",
+          }}
+        />
+      </span>{" "}
+    </span>
+  );
+}
+/** Natural proportions, except that very wide or tall pictures are trimmed. */
+const shape = (item?: Reference) => {
+  const ratio = item?.site ? 4 / 3 : (item?.image?.ratio ?? 4 / 3);
+  return {
+    "--ratio": Math.min(2.2, Math.max(0.7, ratio)),
+  } as CSSProperties;
+};
 function Tile({ item }: { item: Reference }) {
   const { image, site } = item;
   const name = site && hostOf(site.url);
@@ -92,21 +146,15 @@ function Tile({ item }: { item: Reference }) {
           className={site ? "page" : undefined}
         />
       ) : (
-        <span
-          className="drop-card"
-          style={{
-            background: site?.style?.background,
-            color: site?.style?.text ?? undefined,
-          }}
-          aria-hidden
-        >
-          Aa
-        </span>
+        site && <Sketch url={site.url} style={site.style} />
       )}
       {site && (
         <span className="drop-site">
           {site.logo && <img src={site.logo} alt="" />}
-          <span>{name}</span>
+          <span>
+            {name}
+            {!image && " · sketch"}
+          </span>
         </span>
       )}
     </>
@@ -135,11 +183,10 @@ export function Drop() {
   const [step, setStep] = useState<"drop" | "seen" | "ask" | "result">("drop");
   const [n, setN] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
-  const [waiting, setWaiting] = useState<string[]>([]);
-  const [reading, setReading] = useState(false);
+  const [pending, setPending] = useState<Pending[]>([]);
+  const [reading, setReading] = useState(0);
   const [link, setLink] = useState("");
   const [note, setNote] = useState("");
-  const [saved, setSaved] = useState("");
   const [over, setOver] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -160,13 +207,16 @@ export function Drop() {
     setN(question);
     setStep(next);
   };
-  const room = MAX - refs.length - waiting.length;
+  const waiting = pending.filter((p) => !p.failed);
+  const busy = reading > 0 || waiting.length > 0;
+  const empty = !refs.length && !pending.length && !reading;
+  const room = MAX - refs.length - waiting.length - reading;
 
   async function addFiles(list: FileList | File[]) {
     const files = [...list];
     if (!files.length) return;
     const turn = visit.current;
-    setReading(true);
+    setReading(Math.min(files.length, Math.max(0, room)));
     setNote("");
     const good: Reference[] = [];
     let unread = 0;
@@ -182,7 +232,7 @@ export function Drop() {
         unread++;
       }
     }
-    setReading(false);
+    setReading(0);
     if (turn !== visit.current) return;
     setRefs((old) => [...old, ...good].slice(0, MAX));
     setNote(
@@ -201,7 +251,9 @@ export function Drop() {
       ...new Set(text.split(/\s+/).filter(Boolean).map(cleanLink)),
     ].filter((u): u is string => !!u);
     const fresh = urls.filter(
-      (u) => !waiting.includes(u) && !refs.some((r) => r.site?.url === u),
+      (u) =>
+        !waiting.some((p) => p.url === u) &&
+        !refs.some((r) => r.site?.url === u),
     );
     if (!fresh.length || room < 1) {
       setNote(
@@ -217,17 +269,27 @@ export function Drop() {
     const list = fresh.slice(0, room);
     setLink("");
     setNote("");
-    setWaiting((old) => [...old, ...list]);
+    // Trying again replaces the earlier failure.
+    setPending((old) => [
+      ...old.filter((p) => !list.includes(p.url)),
+      ...list.map((url) => ({ url })),
+    ]);
     await Promise.all(
       list.map(async (url) => {
-        const site = await openSite(url);
+        const site = await openSite(url, (style) => {
+          if (turn === visit.current)
+            setPending((old) =>
+              old.map((p) => (p.url === url ? { ...p, style } : p)),
+            );
+        });
         const picture = site?.picture
           ? await readImage(site.picture).catch(() => null)
           : null;
         if (turn !== visit.current) return;
         const measured =
           picture?.measured ?? (site?.style ? fromStyle(site.style) : null);
-        if (site && measured)
+        if (site && measured) {
+          setPending((old) => old.filter((p) => p.url !== url));
           setRefs((old) =>
             [
               ...old,
@@ -239,11 +301,14 @@ export function Drop() {
               },
             ].slice(0, MAX),
           );
-        else
+        } else {
+          setPending((old) =>
+            old.map((p) => (p.url === url ? { url, failed: true } : p)),
+          );
           setNote(
             `${hostOf(url)} couldn’t be read. Paste a screenshot of it instead.`,
           );
-        setWaiting((old) => old.filter((u) => u !== url));
+        }
       }),
     );
   }
@@ -279,24 +344,25 @@ export function Drop() {
   const colors = (value: number) =>
     colorsFor(main, !!(value & 4), !!(value & 2));
   const q = questions[n];
-  const file = step === "result" ? tasteFile(refs, answers) : "";
+  const taste = useMemo(() => tasteFrom(refs, answers), [refs, answers]);
+  const shared = useMemo(() => sharedColors(refs), [refs]);
 
   function answer(side: 0 | 1 | -1) {
     setAnswers({ ...answers, [q.key]: side });
     if (n + 1 < questions.length) go("ask", n + 1);
-    else {
-      track("drop_completed");
-      go("result");
-    }
+    else finish();
+  }
+  function finish() {
+    track("drop_completed");
+    go("result");
   }
   function restart() {
     visit.current++;
     for (const r of refs) if (r.image) URL.revokeObjectURL(r.image.url);
     setRefs([]);
-    setWaiting([]);
+    setPending([]);
     setAnswers({});
     setNote("");
-    setSaved("");
     go("drop");
   }
   function summary() {
@@ -345,7 +411,7 @@ export function Drop() {
   }
   async function save() {
     const files: [string, Uint8Array<ArrayBuffer>][] = [
-      ["TASTE.md", new TextEncoder().encode(file)],
+      ["TASTE.md", new TextEncoder().encode(tasteFile(taste))],
     ];
     for (const r of refs)
       if (r.image)
@@ -355,7 +421,6 @@ export function Drop() {
         ]);
     download("my-taste.zip", zip(files));
     track("drop_exported");
-    setSaved("Saved. Unzip it into your project.");
   }
   return (
     <>
@@ -365,22 +430,20 @@ export function Drop() {
           taste lab
         </a>
         <nav>
-          <a href="/">play the game</a>
+          <a href={"/" + studyHash}>compare designs</a>
         </nav>
       </header>
       <main className="drop">
         {step === "drop" && (
           <>
             <h1 ref={heading} tabIndex={-1}>
-              drop {refs.length || waiting.length ? "a few" : "three"} things
-              you love
+              drop {empty ? "three" : "a few"} things you love
             </h1>
             <p className="drop-lead">
-              A site, a poster, a record sleeve, a room. Get a TASTE.md your
-              coding agent can follow.
+              A site, a poster, a record sleeve, a room.
             </p>
             <div
-              className={`drop-box${over ? " over" : ""}${refs.length + waiting.length ? " has" : ""}`}
+              className={`drop-box${over ? " over" : ""}${empty ? "" : " has"}`}
               onDragOver={(e) => {
                 e.preventDefault();
                 setOver(true);
@@ -402,7 +465,7 @@ export function Drop() {
               }}
             >
               {refs.map((r, i) => (
-                <figure key={r.id}>
+                <figure key={r.id} style={shape(r)}>
                   <Tile item={r} />
                   <button
                     className="drop-remove"
@@ -416,9 +479,39 @@ export function Drop() {
                   </button>
                 </figure>
               ))}
-              {waiting.map((u) => (
-                <div className="drop-wait" key={u}>
-                  reading {hostOf(u)}…
+              {pending.map(({ url, style, failed }) => (
+                <div
+                  className={`drop-wait${failed ? " failed" : ""}`}
+                  key={url}
+                  style={shape()}
+                >
+                  {style && <Sketch url={url} style={style} />}
+                  {failed ? (
+                    <>
+                      <span>couldn’t read {hostOf(url)}</span>
+                      <button onClick={() => addLinks(url)}>try again</button>
+                      <button
+                        className="drop-remove"
+                        aria-label={`Remove ${hostOf(url)}`}
+                        onClick={() =>
+                          setPending(pending.filter((p) => p.url !== url))
+                        }
+                      >
+                        <X />
+                      </button>
+                    </>
+                  ) : (
+                    <span className={style ? "drop-site" : undefined}>
+                      {style
+                        ? "getting its picture…"
+                        : `reading ${hostOf(url)}…`}
+                    </span>
+                  )}
+                </div>
+              ))}
+              {Array.from({ length: reading }, (_, i) => (
+                <div className="drop-wait" key={i} style={shape()}>
+                  <span>opening…</span>
                 </div>
               ))}
               {room > 0 && (
@@ -427,15 +520,22 @@ export function Drop() {
                   onClick={() => input.current?.click()}
                 >
                   <span aria-hidden>+</span>
-                  {refs.length || waiting.length
-                    ? "add an image"
-                    : "choose images"}
-                  {!refs.length && !waiting.length && (
-                    <small>or drop images and links here</small>
-                  )}
+                  {empty ? "choose images" : "add an image"}
+                  {empty && <small>or drop images and links here</small>}
                 </button>
               )}
             </div>
+            {shared.length > 0 && (
+              <div
+                className="drop-shared"
+                role="img"
+                aria-label={`Colors on your board: ${shared.join(", ")}`}
+              >
+                {shared.map((c) => (
+                  <i key={c} style={{ background: c }} />
+                ))}
+              </div>
+            )}
             <input
               ref={input}
               type="file"
@@ -470,7 +570,7 @@ export function Drop() {
             <div className="drop-row">
               <button
                 className="primary"
-                disabled={refs.length < MIN || reading || waiting.length > 0}
+                disabled={refs.length < MIN || busy}
                 onClick={() => {
                   track("drop_compared", {
                     images: refs.filter((r) => !r.site).length,
@@ -479,19 +579,15 @@ export function Drop() {
                   go("seen");
                 }}
               >
-                {reading || waiting.length ? "reading…" : "continue"}
+                {busy ? "reading…" : "continue"}
                 <ArrowRight />
               </button>
-              {!refs.length && !waiting.length && (
-                <button onClick={examples}>try it with ours</button>
-              )}
-              {refs.length === 1 && !waiting.length && (
-                <span>one more to compare</span>
-              )}
+              {empty && <button onClick={examples}>try it with ours</button>}
+              {refs.length === 1 && !busy && <span>one more to compare</span>}
             </div>
             <p className="drop-note" role="status">
               {note ||
-                "Images stay in this browser. For a link, our server reads the page and Microlink takes its picture. We don’t save either."}
+                "Your board lasts until you leave this page. Images stay in this browser. For a link, our server reads the page and Microlink takes its picture. We don’t save either."}
             </p>
           </>
         )}
@@ -505,7 +601,7 @@ export function Drop() {
               {refs.map((r) => {
                 const s = r.site?.style;
                 return (
-                  <li key={r.id}>
+                  <li key={r.id} style={shape(r)}>
                     <Tile item={r} />
                     <Swatches item={r} />
                     {s && (
@@ -539,13 +635,14 @@ export function Drop() {
               })}
             </ul>
             <p className="drop-lead">
-              Six quick questions will get to why you like them.
+              Six quick questions turn our guesses into your choices.
             </p>
             <div className="drop-row">
               <button className="primary" onClick={() => go("ask")}>
                 continue
                 <ArrowRight />
               </button>
+              <button onClick={finish}>skip the questions</button>
               <button onClick={() => go("drop")}>change picks</button>
             </div>
           </>
@@ -586,47 +683,29 @@ export function Drop() {
         )}
         {step === "result" && (
           <>
-            <h1 ref={heading} tabIndex={-1}>
-              this looks like you
-            </h1>
-            <p className="drop-lead">Made from your colors and your answers.</p>
-            <div className="drop-final">
-              <Sample code={code} colors={colors(code)} />
-            </div>
-            <div className="drop-row">
-              <button className="primary" onClick={save}>
-                <Download />
-                download my taste
-              </button>
-              <button
-                onClick={async () => {
-                  try {
-                    await navigator.clipboard.writeText(prompt);
-                    setSaved("Copied. Paste it to your agent.");
-                  } catch {
-                    setSaved(`Tell your agent: ${prompt}`);
-                  }
-                }}
-              >
-                copy the prompt
-              </button>
-            </div>
-            <p className="drop-note" role="status">
-              {saved ||
-                "A zip with TASTE.md and your images. Put it in your project and your coding agent does the rest."}
-            </p>
-            <div className="drop-play">
-              <h2>now see if we can guess your picks</h2>
-              <p>12 quick pairs, then we predict the next four.</p>
-              <a className="primary" href="/">
-                play the game
-                <ArrowRight />
+            <Reveal
+              taste={taste}
+              heading={
+                <h1 ref={heading} tabIndex={-1}>
+                  this looks like you
+                </h1>
+              }
+              lead={`New designs, drawn from your ${words[refs.length]} references${Object.keys(answers).length ? " and your answers" : ""}.`}
+              save={{ label: "download my taste", run: save }}
+              onTextTaken={() => track("drop_exported")}
+              onAnswer={(key, answer) => {
+                const { [key]: _, ...rest } = answers;
+                setAnswers(
+                  answer === undefined ? rest : { ...rest, [key]: answer },
+                );
+              }}
+            />
+            <p className="drop-play">
+              Want to see if we can guess your picks?{" "}
+              <a className="link" href={"/" + studyHash}>
+                compare designs
               </a>
-            </div>
-            <h2>Your TASTE.md</h2>
-            <pre tabIndex={0} aria-label="TASTE.md preview">
-              {file}
-            </pre>
+            </p>
             <div className="drop-row small">
               <button onClick={() => go("ask")}>answer again</button>
               <span aria-hidden>/</span>

@@ -7,6 +7,7 @@ import "./style.css";
 
 import type { Metadata, Viewport } from "next";
 import { images, site, title, description } from "./site";
+import { entryScript } from "../lib/entry";
 import { themeColors, themeScript } from "../lib/theme";
 
 export const metadata: Metadata = {
@@ -46,10 +47,11 @@ const schema = {
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    // The script below may add data-theme before React starts.
+    // The scripts below may add attributes before React starts.
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: entryScript }} />
       </head>
       <body>
         <script

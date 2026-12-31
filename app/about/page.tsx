@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { analyticsConfigured } from "../../lib/analytics";
+import { studyHash } from "../../lib/entry";
 import { Links } from "../Links";
 import { TasteMark } from "../TasteMark";
 import { images, site } from "../site";
@@ -65,7 +66,7 @@ export default function About() {
           taste lab
         </a>
         <nav>
-          <a href="/">play</a>
+          <a href={"/" + studyHash}>play</a>
         </nav>
       </header>
       <main className="about">
