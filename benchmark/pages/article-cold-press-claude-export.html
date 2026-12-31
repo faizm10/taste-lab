@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Sound Under the Ice — Ines Moreau — Substrate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,200..800;1,200..800&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --color-paper: #e6ecf0;
+        --color-surface: #d9e0e4;
+        --color-ink: #14202b;
+        --color-muted: #424e58;
+        --color-line: #b4bcc2;
+        --color-accent: #a8321c;
+        --color-on-accent: #e6ecf0;
+        --color-support: #4d6a7c;
+        --color-block: #d0d7dc;
+        --font-display: "Newsreader", "Newsreader Variable", Georgia, serif;
+        --font-display-weight: 500;
+        --font-text: "Newsreader", "Newsreader Variable", Georgia, serif;
+        --font-label: "Instrument Serif", Georgia, serif;
+        --text-sm: 15.75px;
+        --text-base: 18px;
+        --text-lg: 24.84px;
+        --text-xl: 34.28px;
+        --text-2xl: 47.31px;
+        --text-4xl: 90.09px;
+        --leading-text: 1.6;
+        --leading-display: 1.09;
+        --tracking-display: -0.025em;
+        --measure: 64ch;
+        --space-3: 14px;
+        --space-4: 18px;
+        --space-5: 28px;
+        --space-6: 46px;
+        --space-7: 74px;
+        --space-8: 120px;
+        --image-ratio: 4 / 5;
+        --rule-width: 1px;
+        --rule-color: #b4bcc2;
+        --button-hover-line: inset 0 -4px #a8321c;
+        --focus-ring: 2px solid #a8321c;
+        --duration: 360ms;
+        --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+        --texture: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'180'%20height%3D'180'%3E%3Cfilter%20id%3D'n'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'.85'%20numOctaves%3D'2'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20values%3D'0%200%200%200%200.08%200%200%200%200%200.13%200%200%200%200%200.17%200%200%200%200.2%20-.18'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'180'%20height%3D'180'%20filter%3D'url(%23n)'%2F%3E%3C%2Fsvg%3E");
+        --label-col: 180px;
+        --gutter: 46px;
+      }
+      @media (max-width: 600px) {
+        :root {
+          --text-xl: 28px;
+          --text-2xl: 32px;
+          --text-4xl: 50px;
+          --gutter: 0px;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--color-paper);
+        color: var(--color-ink);
+        font-family: var(--font-text);
+        font-size: var(--text-base);
+        line-height: var(--leading-text);
+        overflow-wrap: break-word;
+      }
+      a {
+        color: var(--color-accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      :focus-visible {
+        outline: var(--focus-ring);
+        outline-offset: 3px;
+      }
+
+      .frame {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 var(--space-6);
+      }
+      .row {
+        display: grid;
+        grid-template-columns: var(--label-col) minmax(0, 1fr);
+        column-gap: var(--gutter);
+      }
+      .row > .label {
+        grid-column: 1;
+      }
+      .row > .main {
+        grid-column: 2;
+        min-width: 0;
+      }
+      .label {
+        font-family: var(--font-label);
+        font-size: var(--text-sm);
+        line-height: 1.4;
+        color: var(--color-muted);
+      }
+      .label strong {
+        font-weight: 400;
+        color: var(--color-ink);
+        display: block;
+      }
+
+      /* navigation */
+      .nav {
+        border-bottom: var(--rule-width) solid var(--rule-color);
+        position: sticky;
+        top: 0;
+        background: var(--color-paper);
+        z-index: 5;
+      }
+      .nav .frame {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        padding-top: var(--space-3);
+        padding-bottom: var(--space-3);
+        gap: var(--space-5);
+      }
+      .nav .brand {
+        font-family: var(--font-display);
+        font-weight: var(--font-display-weight);
+        font-size: var(--text-lg);
+        letter-spacing: var(--tracking-display);
+        color: var(--color-ink);
+        text-decoration: none;
+      }
+      .nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: var(--space-5);
+        font-family: var(--font-label);
+        font-size: var(--text-sm);
+      }
+      .nav ul a {
+        color: var(--color-ink);
+        text-decoration: none;
+        display: inline-block;
+        padding: 4px 0;
+      }
+      .nav ul a:hover {
+        box-shadow: var(--button-hover-line);
+        transition: box-shadow var(--duration) var(--ease);
+      }
+      .nav ul a[aria-current] {
+        box-shadow: inset 0 -2px var(--color-accent);
+      }
+      .progress {
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        height: 2px;
+        width: 100%;
+        background: var(--color-accent);
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+
+      /* title */
+      .hero {
+        position: relative;
+        padding: var(--space-7) 0 var(--space-6);
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0 -100vw;
+        background-image: var(--texture);
+        opacity: 0.5;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .hero > * {
+        position: relative;
+      }
+      h1 {
+        font-family: var(--font-display);
+        font-weight: var(--font-display-weight);
+        font-size: var(--text-4xl);
+        line-height: var(--leading-display);
+        letter-spacing: var(--tracking-display);
+        margin: 0;
+        min-height: 58vh;
+        display: flex;
+        align-items: flex-end;
+      }
+      .dek {
+        font-size: var(--text-lg);
+        line-height: 1.4;
+        max-width: 34ch;
+        margin: var(--space-6) 0 0;
+        color: var(--color-muted);
+      }
+      .meta {
+        margin-top: var(--space-6);
+      }
+
+      /* figure + intro side by side */
+      .opening {
+        padding: var(--space-6) 0 var(--space-7);
+        border-top: var(--rule-width) solid var(--rule-color);
+      }
+      .opening .split {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: var(--space-6);
+        align-items: start;
+      }
+      figure {
+        margin: 0;
+      }
+      figure svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: var(--image-ratio);
+        background: var(--color-surface);
+      }
+      figcaption {
+        font-family: var(--font-label);
+        font-size: var(--text-sm);
+        line-height: 1.4;
+        color: var(--color-muted);
+        margin-top: var(--space-3);
+      }
+
+      .prose p {
+        max-width: var(--measure);
+        margin: 0 0 var(--space-4);
+        hanging-punctuation: first;
+      }
+      .prose p.lede::first-letter {
+        font-family: var(--font-display);
+        font-weight: var(--font-display-weight);
+        font-size: 3.6em;
+        float: left;
+        line-height: 0.85;
+        padding: 6px 10px 0 0;
+        color: var(--color-ink);
+      }
+      .prose h2 {
+        font-family: var(--font-display);
+        font-weight: var(--font-display-weight);
+        font-size: var(--text-xl);
+        line-height: var(--leading-display);
+        letter-spacing: var(--tracking-display);
+        margin: var(--space-6) 0 var(--space-4);
+        max-width: 22ch;
+      }
+
+      .body-rest {
+        padding: 0 0 var(--space-7);
+      }
+
+      /* pull quote */
+      .pull {
+        padding: var(--space-6) 0;
+        margin: var(--space-6) 0;
+        border-top: var(--rule-width) solid var(--rule-color);
+        border-bottom: var(--rule-width) solid var(--rule-color);
+      }
+      blockquote {
+        margin: 0;
+      }
+      blockquote p {
+        font-family: var(--font-display);
+        font-weight: var(--font-display-weight);
+        font-size: var(--text-2xl);
+        line-height: var(--leading-display);
+        letter-spacing: var(--tracking-display);
+        margin: 0;
+        max-width: 20ch;
+        text-wrap: balance;
+      }
+      blockquote p::before {
+        content: "\201C";
+        color: var(--color-accent);
+      }
+      blockquote p::after {
+        content: "\201D";
+        color: var(--color-accent);
+      }
+      blockquote footer {
+        font-family: var(--font-label);
+        font-size: var(--text-sm);
+        color: var(--color-muted);
+        margin-top: var(--space-5);
+      }
+
+      /* fact box */
+      .fact {
+        background: var(--color-surface);
+        padding: var(--space-5);
+        max-width: calc(var(--measure) + 2 * var(--space-5));
+        margin: var(--space-6) 0 0;
+      }
+      .fact h3 {
+        font-family: var(--font-display);
+        font-weight: var(--font-display-weight);
+        font-size: var(--text-lg);
+        letter-spacing: var(--tracking-display);
+        line-height: var(--leading-display);
+        margin: 0 0 var(--space-3);
+      }
+      .fact p {
+        margin: 0 0 var(--space-3);
+      }
+      .speeds {
+        list-style: none;
+        padding: 0;
+        margin: var(--space-4) 0 0;
+        font-family: var(--font-label);
+        font-size: var(--text-sm);
+      }
+      .speeds li {
+        display: grid;
+        grid-template-columns: 5.5em minmax(0, 1fr) 6.5em;
+        gap: var(--space-3);
+        align-items: center;
+        padding: 6px 0;
+        border-top: var(--rule-width) solid var(--rule-color);
+      }
+      .speeds .bar {
+        height: 6px;
+        background: var(--color-line);
+        position: relative;
+      }
+      .speeds .bar i {
+        position: absolute;
+        inset: 0 auto 0 0;
+        background: var(--color-support);
+      }
+      .speeds .ice .bar i {
+        background: var(--color-accent);
+      }
+      .speeds .v {
+        text-align: right;
+      }
+
+      /* related */
+      .related {
+        border-top: var(--rule-width) solid var(--rule-color);
+        padding: var(--space-6) 0 var(--space-8);
+      }
+      .related ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .related li {
+        border-top: var(--rule-width) solid var(--rule-color);
+      }
+      .related li:first-child {
+        border-top: 0;
+      }
+      .related a {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: var(--space-5);
+        padding: var(--space-4) 0;
+        text-decoration: none;
+        color: var(--color-ink);
+        transition: box-shadow var(--duration) var(--ease);
+      }
+      .related a:hover {
+        box-shadow: var(--button-hover-line);
+      }
+      .related .t {
+        font-family: var(--font-display);
+        font-weight: var(--font-display-weight);
+        font-size: var(--text-xl);
+        line-height: var(--leading-display);
+        letter-spacing: var(--tracking-display);
+      }
+      .related .d {
+        display: block;
+        font-size: var(--text-base);
+        color: var(--color-muted);
+        margin-top: 6px;
+        max-width: var(--measure);
+      }
+      .related .m {
+        font-family: var(--font-label);
+        font-size: var(--text-sm);
+        color: var(--color-muted);
+        white-space: nowrap;
+        padding-top: 10px;
+      }
+
+      footer.site {
+        border-top: var(--rule-width) solid var(--rule-color);
+        padding: var(--space-5) 0 var(--space-7);
+      }
+
+      @media (max-width: 900px) {
+        :root {
+          --label-col: 130px;
+          --gutter: 28px;
+        }
+        .opening .split {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        .frame {
+          padding: 0 var(--space-4);
+        }
+        .row {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .row > .label,
+        .row > .main {
+          grid-column: 1;
+        }
+        .row > .label {
+          margin-bottom: var(--space-3);
+        }
+        .nav ul {
+          gap: var(--space-4);
+        }
+        .nav .brand {
+          font-size: 20px;
+        }
+        .hero {
+          padding-top: var(--space-6);
+        }
+        h1 {
+          min-height: 50vh;
+        }
+        .related a {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        .related .m {
+          padding-top: var(--space-3);
+        }
+        .speeds li {
+          grid-template-columns: 4.5em minmax(0, 1fr) 5.5em;
+          gap: 8px;
+        }
+        .fact {
+          padding: var(--space-4);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="frame">
+        <a class="brand" href="#top">Substrate</a>
+        <nav aria-label="Sections">
+          <ul>
+            <li><a href="#top" aria-current="page">Earth</a></li>
+            <li><a href="#top">Life</a></li>
+            <li><a href="#top">Matter</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="progress" id="progress" aria-hidden="true"></div>
+    </header>
+
+    <main id="top">
+      <div class="frame">
+        <section class="hero row">
+          <div class="label"><strong>Earth</strong>Field report</div>
+          <div class="main">
+            <h1>The Sound Under the Ice</h1>
+            <p class="dek">
+              A team lowered microphones through two metres of Antarctic ice and
+              heard seals that sound like synthesizers.
+            </p>
+            <p class="label meta">By Ines Moreau · 11 minute read</p>
+          </div>
+        </section>
+
+        <section class="opening row" aria-label="Opening">
+          <div class="label">
+            <strong>Ines Moreau</strong>
+            Reporting from the sea ice
+          </div>
+          <div class="main">
+            <div class="split">
+              <figure>
+                <svg viewBox="0 0 400 500" role="img" aria-labelledby="figt">
+                  <title id="figt">
+                    Cross-section: a microphone hangs on a cable through a
+                    drilled hole in two metres of ice into dark water, where a
+                    seal sings and sound rings spread outward.
+                  </title>
+                  <defs>
+                    <pattern
+                      id="grain"
+                      width="14"
+                      height="14"
+                      patternUnits="userSpaceOnUse"
+                      patternTransform="rotate(28)"
+                    >
+                      <line
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="14"
+                        stroke="#4d6a7c"
+                        stroke-opacity=".22"
+                        stroke-width="1"
+                      />
+                    </pattern>
+                  </defs>
+                  <!-- ice slab -->
+                  <rect x="0" y="120" width="400" height="110" fill="#e6ecf0" />
+                  <rect
+                    x="0"
+                    y="120"
+                    width="400"
+                    height="110"
+                    fill="url(#grain)"
+                  />
+                  <rect
+                    x="190"
+                    y="120"
+                    width="20"
+                    height="110"
+                    fill="#d9e0e4"
+                  />
+                  <line
+                    x1="0"
+                    y1="120"
+                    x2="400"
+                    y2="120"
+                    stroke="#14202b"
+                    stroke-width="1.5"
+                  />
+                  <!-- water -->
+                  <rect
+                    x="0"
+                    y="230"
+                    width="400"
+                    height="270"
+                    fill="#4d6a7c"
+                    fill-opacity=".38"
+                  />
+                  <rect
+                    x="0"
+                    y="230"
+                    width="400"
+                    height="270"
+                    fill="#14202b"
+                    fill-opacity=".12"
+                  />
+                  <path
+                    d="M0 230 L40 250 L70 230 L120 258 L170 230 L230 252 L280 230 L330 256 L400 230"
+                    fill="#e6ecf0"
+                    stroke="#14202b"
+                    stroke-width="1"
+                  />
+                  <!-- tripod + cable -->
+                  <path
+                    d="M170 120 L200 62 L230 120 M200 62 L200 40"
+                    stroke="#14202b"
+                    stroke-width="2"
+                    fill="none"
+                  />
+                  <circle
+                    cx="200"
+                    cy="38"
+                    r="5"
+                    fill="none"
+                    stroke="#14202b"
+                    stroke-width="2"
+                  />
+                  <line
+                    x1="200"
+                    y1="44"
+                    x2="200"
+                    y2="340"
+                    stroke="#14202b"
+                    stroke-width="1.5"
+                  />
+                  <!-- microphone -->
+                  <rect x="192" y="330" width="16" height="34" fill="#a8321c" />
+                  <circle cx="200" cy="372" r="10" fill="#a8321c" />
+                  <!-- sound rings from seal -->
+                  <g
+                    fill="none"
+                    stroke="#e6ecf0"
+                    stroke-width="1.4"
+                    stroke-opacity=".9"
+                  >
+                    <path
+                      d="M130 420 A 40 40 0 0 1 130 340"
+                      transform="translate(-30 0)"
+                    />
+                    <path
+                      d="M130 432 A 58 58 0 0 1 130 328"
+                      transform="translate(-18 0)"
+                    />
+                    <path d="M130 444 A 76 76 0 0 1 130 316" />
+                  </g>
+                  <!-- seal -->
+                  <path
+                    d="M262 420 C 270 396 310 392 336 402 C 356 410 372 400 388 390 C 382 408 372 420 354 424 C 370 432 378 442 388 452 C 366 450 352 442 336 436 C 312 444 280 444 262 420 Z"
+                    fill="#14202b"
+                  />
+                  <circle cx="276" cy="414" r="2.2" fill="#e6ecf0" />
+                  <!-- depth mark -->
+                  <g stroke="#14202b" stroke-width="1" fill="none">
+                    <line x1="30" y1="120" x2="30" y2="230" />
+                    <line x1="24" y1="120" x2="36" y2="120" />
+                    <line x1="24" y1="230" x2="36" y2="230" />
+                  </g>
+                  <text
+                    x="42"
+                    y="180"
+                    font-family="Instrument Serif, Georgia, serif"
+                    font-size="16"
+                    fill="#14202b"
+                  >
+                    2 m of ice
+                  </text>
+                  <text
+                    x="24"
+                    y="478"
+                    font-family="Instrument Serif, Georgia, serif"
+                    font-size="16"
+                    fill="#e6ecf0"
+                  >
+                    open water below
+                  </text>
+                </svg>
+                <figcaption>
+                  Drawing, not to scale: the hydrophone hangs below the ice,
+                  where the seals are.
+                </figcaption>
+              </figure>
+
+              <div class="prose">
+                <p class="lede">
+                  The first thing Dr. Amara Lindqvist noticed was that the ice
+                  was talking before anyone had asked it to. She had been
+                  standing beside a hole barely wider than a dinner plate for
+                  forty minutes, in a wind that had stopped being weather and
+                  become a condition, when the headphones around her neck began
+                  to hiss. Not static. Something with a grain to it, a crackle
+                  that rose and fell like a very large animal breathing.
+                </p>
+                <p>
+                  The team had come to the edge of the Weddell Sea to listen.
+                  Not for the ice itself, though that would turn out to have
+                  plenty to say, but for the animals beneath it, which for most
+                  of the year are close to unobservable. Weddell seals spend the
+                  long dark under a lid of frozen water, surfacing only at the
+                  few holes they keep open by scraping with their teeth. To
+                  count them you would need to see them, and there is nothing to
+                  see.
+                </p>
+                <p>
+                  So the team lowered microphones instead. They drilled through
+                  two metres of ice, fed hydrophones down on cable until the
+                  water took the weight, and sat in a heated tent with their
+                  headphones on. Ice, it turns out, is a good conductor of
+                  sound, and a frozen sea is less a silent floor than a vast,
+                  slow drum. Whatever was happening below, it reached the
+                  surface almost undiminished.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="body-rest row" aria-label="Continued">
+          <div class="label">
+            <strong>Continued</strong>Paragraphs four and five
+          </div>
+          <div class="main prose">
+            <p>
+              What it was doing, first, was singing. The sound that came up
+              through the cable did not resemble anything the team had a word
+              for. It began as a low chirp, dropped in pitch, and then swept
+              upward in a long, wavering line, like a sine wave being dragged
+              across a keyboard by an unsteady hand. Someone said it sounded
+              like a laser from an old film. Someone else said a modular
+              synthesizer, left on overnight. Lindqvist, who had spent a decade
+              with recordings of Weddell seals, said nothing at all and turned
+              the volume up.
+            </p>
+
+            <aside class="pull" aria-label="Pull quote">
+              <blockquote>
+                <p>
+                  We had built a very careful instrument to hear the ice. The
+                  seals were using it as a stage.
+                </p>
+                <footer>Dr. Amara Lindqvist, team lead</footer>
+              </blockquote>
+            </aside>
+
+            <p>
+              Seal calls are not new to science, and these animals have been
+              recorded since the 1960s, often by researchers who thought of the
+              noise as an inconvenience between the interesting parts. What
+              changed here was the listener. A microphone beneath thick ice
+              hears the whole chamber at once: the calls, the echoes bounced off
+              the ice ceiling and the seabed, and the long, glassy trails that
+              follow each note as it ricochets away. The result is a sound that
+              has been shaped as much by the place as by the animal, and the
+              team came to think of the two as inseparable.
+            </p>
+
+            <aside class="fact" aria-labelledby="fact-h">
+              <h3 id="fact-h">How ice carries sound</h3>
+              <p>
+                Sound is a push passed from molecule to molecule, and the
+                stiffer the material, the faster the push travels. Solid ice is
+                much stiffer than liquid water or air, so a call in the sea
+                below can race through the sheet above it, and it fades slowly,
+                because cold, clean ice absorbs little energy.
+              </p>
+              <ul class="speeds" aria-label="Approximate speed of sound">
+                <li>
+                  <span>Air</span
+                  ><span class="bar"><i style="width: 9%"></i></span
+                  ><span class="v">~340 m/s</span>
+                </li>
+                <li>
+                  <span>Seawater</span
+                  ><span class="bar"><i style="width: 39%"></i></span
+                  ><span class="v">~1,500 m/s</span>
+                </li>
+                <li class="ice">
+                  <span>Cold ice</span
+                  ><span class="bar"><i style="width: 100%"></i></span
+                  ><span class="v">~3,800 m/s</span>
+                </li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <section class="related row" aria-labelledby="rel-h">
+          <div class="label">
+            <strong id="rel-h">Related</strong>Three more from Substrate
+          </div>
+          <div class="main">
+            <ol>
+              <li>
+                <a href="#top">
+                  <span
+                    ><span class="t">A Drum Four Kilometres Across</span
+                    ><span class="d"
+                      >How seismologists turned a frozen lake into an
+                      instrument.</span
+                    ></span
+                  >
+                  <span class="m">9 min</span>
+                </a>
+              </li>
+              <li>
+                <a href="#top">
+                  <span
+                    ><span class="t">What the Whales Leave Out</span
+                    ><span class="d"
+                      >On the quiet gaps in ocean recordings, and who fills
+                      them.</span
+                    ></span
+                  >
+                  <span class="m">14 min</span>
+                </a>
+              </li>
+              <li>
+                <a href="#top">
+                  <span
+                    ><span class="t">Forty Winters of Dark Water</span
+                    ><span class="d"
+                      >A long look at the people who keep polar listening
+                      stations running.</span
+                    ></span
+                  >
+                  <span class="m">7 min</span>
+                </a>
+              </li>
+            </ol>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site">
+      <div class="frame row">
+        <div class="label"><strong>Substrate</strong></div>
+        <div class="main label">A science magazine. © 2026</div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var bar = document.getElementById("progress");
+        var ticking = false;
+        function update() {
+          var h = document.documentElement;
+          var max = h.scrollHeight - h.clientHeight;
+          bar.style.transform =
+            "scaleX(" + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ")";
+          ticking = false;
+        }
+        addEventListener(
+          "scroll",
+          function () {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(update);
+            }
+          },
+          { passive: true },
+        );
+        addEventListener("resize", update);
+        update();
+      })();
+    </script>
+  </body>
+</html>

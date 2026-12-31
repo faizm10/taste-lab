@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tailspin: search ten gigabytes of logs in four seconds</title>
+<meta name="description" content="Tailspin is a free, open source command line tool that searches log files on your own computer. Nothing is uploaded. Install with brew install tailspin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e1116; --panel:#151a22; --line:#262d39; --text:#e8ecf2; --muted:#9aa5b5;
+  --accent:#ffb454; --accent-ink:#1a1204; --ok:#7bd88f; --err:#ff7b72; --warn:#e6c35c; --dim:#6b7686;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:18px;line-height:1.55;
+  background-image:radial-gradient(900px 400px at 85% -100px,rgba(255,180,84,.10),transparent 70%)}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.01em}
+.logo svg{width:28px;height:28px}
+.tag{font-family:var(--mono);font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center;padding:48px 0 72px}
+h1{font-size:clamp(36px,5.2vw,64px);line-height:1.02;letter-spacing:-.03em;margin:0 0 20px;font-weight:700}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--muted);margin:0 0 28px;max-width:30em}
+
+.install{display:flex;align-items:stretch;background:var(--panel);border:1px solid var(--line);border-radius:12px;max-width:440px;overflow:hidden}
+.install code{flex:1;min-width:0;font-family:var(--mono);font-size:16px;padding:14px 16px;white-space:nowrap;overflow-x:auto}
+.install code::before{content:"$ ";color:var(--dim)}
+.copy{font:700 14px var(--mono);background:var(--accent);color:var(--accent-ink);border:0;padding:0 18px;cursor:pointer;min-width:84px;min-height:48px}
+.copy:hover{filter:brightness(1.08)}
+.copy:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.copy.done{background:var(--ok)}
+.note{font-family:var(--mono);font-size:13px;color:var(--dim);margin:12px 0 0}
+
+.term{background:#0a0d12;border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8);overflow:hidden}
+.bar{display:flex;gap:7px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#2e3644}
+.bar span{margin-left:8px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+pre{margin:0;padding:18px;font-family:var(--mono);font-size:13.5px;line-height:1.7;overflow-x:auto;color:#cfd6e2}
+.p{color:var(--ok)} .c{color:var(--text);font-weight:500} .d{color:var(--dim)}
+.f{color:#79b8ff} .e{color:var(--err);font-weight:700} .w{color:var(--warn)} .m{background:rgba(255,180,84,.22);color:var(--accent);border-radius:3px;padding:0 2px}
+.sum{color:var(--accent)}
+
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.1;margin:0 0 32px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
+.card .big{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--accent);margin-bottom:10px}
+.card h3{margin:0 0 8px;font-size:20px}
+.card p{margin:0;color:var(--muted);font-size:16px}
+
+.local{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.local p{color:var(--muted);margin:0 0 14px}
+.local svg{width:100%;height:auto;max-width:460px;justify-self:center}
+
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer code{font-family:var(--mono);color:var(--text)}
+
+.scan{height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent);background-size:40% 100%;background-repeat:no-repeat;animation:scan 2.4s linear infinite}
+@keyframes scan{from{background-position:-40% 0}to{background-position:140% 0}}
+@media (prefers-reduced-motion:reduce){.scan{animation:none;background:var(--line)}}
+
+@media (max-width:860px){
+  body{font-size:17px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:32px;padding:24px 0 48px}
+  .cards,.local{grid-template-columns:minmax(0,1fr)}
+  .tag{display:none}
+  .install{max-width:none}
+  pre{font-size:12.5px;padding:14px}
+  section{padding:44px 0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#ffb454" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M16 16m0 0a2 2 0 1 1 4 0a6 6 0 1 1-12 0a10 10 0 1 1 20 0"/></svg>
+      Tailspin
+    </div>
+    <span class="tag">MIT · open source</span>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Search ten gigabytes of logs in <em>four seconds.</em></h1>
+        <p class="lead">A command line tool that searches log files on your own computer. Nothing is uploaded, ever. Free and open source.</p>
+        <div class="install">
+          <code id="cmd">brew install tailspin</code>
+          <button class="copy" id="copy" type="button" aria-label="Copy install command">Copy</button>
+        </div>
+        <p class="note" id="status" role="status" aria-live="polite">macOS and Linux via Homebrew</p>
+      </div>
+
+      <div class="term" role="img" aria-label="Terminal session: tailspin searches 10 gigabytes of logs for timeouts and prints three matching lines, finishing in 4.1 seconds.">
+        <div class="bar"><i></i><i></i><i></i><span>~/logs</span></div>
+        <div class="scan"></div>
+<pre aria-hidden="true"><span class="p">$</span> <span class="c">tailspin "payment timeout" ./logs</span>
+
+<span class="f">api-3.log</span><span class="d">:48211</span>  <span class="d">12:04:09</span> <span class="e">ERROR</span> <span class="m">payment timeout</span> order=8841
+<span class="f">api-3.log</span><span class="d">:48390</span>  <span class="d">12:04:31</span> <span class="e">ERROR</span> <span class="m">payment timeout</span> order=8852
+<span class="f">worker-1.log</span><span class="d">:90177</span>  <span class="d">12:05:02</span> <span class="w">WARN</span>  retry after <span class="m">payment timeout</span>
+
+<span class="sum">3 matches</span> <span class="d">·</span> 10.0 GB scanned <span class="d">·</span> 4.1s
+<span class="p">$</span> <span class="c" style="opacity:.6">▌</span></pre>
+      </div>
+    </div>
+
+    <section aria-labelledby="why">
+      <h2 id="why">What you get</h2>
+      <div class="cards">
+        <div class="card"><div class="big">~4s</div><h3>Fast on big files</h3><p>Searches ten gigabytes in about four seconds, so you can grep production-sized logs without waiting.</p></div>
+        <div class="card"><div class="big">0 bytes</div><h3>Never uploaded</h3><p>Your logs stay on your machine. No account, no server, nothing leaves your computer.</p></div>
+        <div class="card"><div class="big">MIT</div><h3>Free and open source</h3><p>Use it at work, fork it, read the code. No paid tier to hit.</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="local">
+      <div class="local">
+        <div>
+          <h2 id="local">Your logs stay put</h2>
+          <p>Logs often hold user IDs, tokens and customer data. Tailspin reads the files where they already are and prints results to your terminal.</p>
+          <p>There is no hosted service to send them to.</p>
+        </div>
+        <svg viewBox="0 0 460 240" role="img" aria-label="Diagram: log files feed into Tailspin on your computer. A connection to the cloud is crossed out.">
+          <rect x="10" y="50" width="300" height="150" rx="14" fill="#151a22" stroke="#262d39"/>
+          <text x="26" y="78" fill="#9aa5b5" font-family="JetBrains Mono,monospace" font-size="13">your computer</text>
+          <rect x="30" y="100" width="100" height="70" rx="8" fill="#0a0d12" stroke="#262d39"/>
+          <g stroke="#6b7686" stroke-width="2" stroke-linecap="round"><path d="M44 120h60M44 134h72M44 148h48"/></g>
+          <text x="40" y="188" fill="#9aa5b5" font-family="JetBrains Mono,monospace" font-size="12">*.log</text>
+          <path d="M136 135h34" stroke="#ffb454" stroke-width="2.5" stroke-linecap="round"/><path d="M164 128l8 7-8 7" fill="none" stroke="#ffb454" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="180" y="100" width="110" height="70" rx="8" fill="#ffb454"/>
+          <text x="235" y="141" text-anchor="middle" fill="#1a1204" font-family="JetBrains Mono,monospace" font-weight="700" font-size="14">tailspin</text>
+          <path d="M310 125h50" stroke="#6b7686" stroke-width="2" stroke-dasharray="5 6"/>
+          <circle cx="335" cy="125" r="15" fill="#0e1116" stroke="#ff7b72" stroke-width="2.5"/>
+          <path d="M327 117l16 16M343 117l-16 16" stroke="#ff7b72" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M392 138a18 18 0 0 1 2-35a24 24 0 0 1 46 6a15 15 0 0 1 0 29z" fill="#151a22" stroke="#3a4352" stroke-width="2"/>
+          <text x="416" y="165" text-anchor="middle" fill="#6b7686" font-family="JetBrains Mono,monospace" font-size="12">cloud</text>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>Released under the <strong>MIT license</strong>.</div>
+    <div>Install: <code>brew install tailspin</code></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('copy'),cmd=document.getElementById('cmd'),status=document.getElementById('status');
+  var orig=status.textContent,timer;
+  function done(ok){
+    btn.textContent=ok?'Copied':'Press ⌘C';
+    btn.classList.toggle('done',ok);
+    status.textContent=ok?'Copied to clipboard':'Select the command and copy it';
+    clearTimeout(timer);
+    timer=setTimeout(function(){btn.textContent='Copy';btn.classList.remove('done');status.textContent=orig},2000);
+  }
+  function fallback(){
+    var r=document.createRange();r.selectNodeContents(cmd);
+    var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    done(ok);
+  }
+  btn.addEventListener('click',function(){
+    var t=cmd.textContent.trim();
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(t).then(function(){done(true)},fallback);
+    }else fallback();
+  });
+})();
+</script>
+</body>
+</html>

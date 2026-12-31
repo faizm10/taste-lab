@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shift Lead Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f4f1ea;
+        --card: #fff;
+        --ink: #1b1a17;
+        --muted: #5b574e;
+        --line: #d9d4c7;
+        --crit: #b3261e;
+        --crit-bg: #fdeceb;
+        --warn: #8a5300;
+        --warn-bg: #fff2d6;
+        --warn-line: #e0a020;
+        --good: #1d6b3a;
+        --good-bg: #e5f3ea;
+        --brand: #23405a;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          500 18px/1.35 Barlow,
+          system-ui,
+          sans-serif;
+        padding: 24px;
+      }
+      .wrap {
+        max-width: 1240px;
+        margin: 0 auto;
+        display: grid;
+        gap: 20px;
+      }
+      h1,
+      h2,
+      .num {
+        font-family: "Barlow Condensed", Barlow, sans-serif;
+        font-weight: 700;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      h1 {
+        font-size: 34px;
+        letter-spacing: 0.01em;
+      }
+      #date {
+        color: var(--muted);
+        font-size: 18px;
+      }
+      h2 {
+        font-size: 22px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px;
+      }
+      .icon {
+        width: 1.1em;
+        height: 1.1em;
+        flex: none;
+      }
+
+      /* attention */
+      .alerts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .alert {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        background: var(--crit-bg);
+        border: 3px solid var(--crit);
+        border-radius: 14px;
+        padding: 18px 20px;
+      }
+      .alert svg {
+        width: 48px;
+        height: 48px;
+        flex: none;
+      }
+      .alert .tag {
+        font: 700 16px "Barlow Condensed";
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--crit);
+      }
+      .alert .big {
+        font: 700 40px/1.05 "Barlow Condensed";
+        color: var(--crit);
+      }
+      .alert .sub {
+        color: var(--ink);
+        font-size: 18px;
+      }
+      .ok-banner {
+        display: none;
+      }
+
+      /* progress */
+      .prog-top {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .prog-top .num {
+        font-size: 96px;
+        line-height: 1;
+        color: var(--brand);
+      }
+      .prog-top .of {
+        font: 700 36px "Barlow Condensed";
+        color: var(--muted);
+      }
+      .delta {
+        margin-left: auto;
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        background: var(--good-bg);
+        color: var(--good);
+        font-weight: 600;
+        padding: 6px 14px;
+        border-radius: 99px;
+      }
+      .bar {
+        position: relative;
+        height: 34px;
+        background: #e8e3d6;
+        border-radius: 8px;
+        margin: 26px 0 8px;
+      }
+      .bar .fill {
+        height: 100%;
+        background: var(--brand);
+        border-radius: 8px;
+      }
+      .bar .y {
+        position: absolute;
+        top: -8px;
+        bottom: -8px;
+        width: 3px;
+        background: var(--ink);
+        border-radius: 2px;
+      }
+      .bar .y span {
+        position: absolute;
+        top: -22px;
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .scale {
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .left {
+        margin-top: 10px;
+        font-size: 20px;
+      }
+
+      .cols {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 20px;
+      }
+      .stack {
+        display: grid;
+        gap: 20px;
+        align-content: start;
+      }
+
+      /* stock */
+      .list {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        gap: 10px;
+      }
+      .item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 2px solid var(--warn-line);
+        background: var(--warn-bg);
+      }
+      .item.crit {
+        border-color: var(--crit);
+        background: var(--crit-bg);
+      }
+      .item .name {
+        flex: 1;
+        font-size: 22px;
+        font-weight: 600;
+      }
+      .item .qty {
+        font: 700 44px/1 "Barlow Condensed";
+      }
+      .item .unit {
+        font-size: 14px;
+        color: var(--muted);
+        display: block;
+        text-align: right;
+      }
+      .badge {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        font: 700 15px "Barlow Condensed";
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 3px 10px;
+        border-radius: 99px;
+        color: #fff;
+        background: var(--warn);
+      }
+      .crit .badge {
+        background: var(--crit);
+      }
+      .item .qty {
+        color: var(--warn);
+      }
+      .item.crit .qty {
+        color: var(--crit);
+      }
+
+      /* vans */
+      .van {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 14px;
+        align-items: center;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      .van + .van {
+        margin-top: 10px;
+      }
+      .van .time {
+        font: 700 40px/1 "Barlow Condensed";
+      }
+      .van .dest {
+        font-size: 22px;
+        font-weight: 600;
+      }
+      .van .drv {
+        color: var(--muted);
+        font-size: 17px;
+      }
+      .van.bad {
+        border: 3px solid var(--crit);
+        background: var(--crit-bg);
+      }
+      .van.bad .drv {
+        color: var(--crit);
+        font-weight: 600;
+      }
+      .chip {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        font: 700 16px "Barlow Condensed";
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 4px 12px;
+        border-radius: 99px;
+      }
+      .chip.good {
+        background: var(--good-bg);
+        color: var(--good);
+      }
+      .chip.crit {
+        background: var(--crit);
+        color: #fff;
+      }
+
+      /* volunteers */
+      .vol {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .vol .num {
+        font-size: 72px;
+        line-height: 1;
+      }
+      .vol .lbl {
+        color: var(--muted);
+      }
+      .dots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 14px 0 10px;
+      }
+      .dots svg {
+        width: 30px;
+        height: 30px;
+      }
+      .soon {
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      @media (max-width: 900px) {
+        .alerts,
+        .cols {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 480px) {
+        body {
+          padding: 14px;
+        }
+        .wrap {
+          gap: 14px;
+        }
+        h1 {
+          font-size: 28px;
+        }
+        .card {
+          padding: 16px;
+        }
+        .alert {
+          padding: 14px;
+          gap: 12px;
+        }
+        .alert svg {
+          width: 38px;
+          height: 38px;
+        }
+        .alert .big {
+          font-size: 34px;
+        }
+        .prog-top .num {
+          font-size: 80px;
+        }
+        .delta {
+          margin-left: 0;
+        }
+        .item {
+          flex-wrap: wrap;
+          gap: 8px 12px;
+        }
+        .item .qty {
+          font-size: 40px;
+        }
+        .van {
+          grid-template-columns: auto 1fr;
+        }
+        .van .chip {
+          grid-column: 1 / -1;
+          justify-self: start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="warn" viewBox="0 0 24 24">
+        <path d="M12 2.5 22.5 21h-21z" fill="currentColor" />
+        <path
+          d="M12 9v5.5M12 16.8v1.6"
+          stroke="#fff"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" fill="currentColor" />
+        <path
+          d="m7 12.5 3.2 3.2L17 8.8"
+          stroke="#fff"
+          stroke-width="2.4"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="person" viewBox="0 0 24 24">
+        <circle cx="12" cy="7.5" r="4.5" fill="currentColor" />
+        <path d="M3 22c0-5 4-8 9-8s9 3 9 8z" fill="currentColor" />
+      </symbol>
+      <symbol id="up" viewBox="0 0 24 24">
+        <path d="M12 4 21 15H3z" fill="currentColor" />
+      </symbol>
+    </svg>
+
+    <div class="wrap">
+      <header>
+        <h1>Shift Lead · Warehouse</h1>
+        <div id="date"></div>
+      </header>
+
+      <section aria-label="Needs attention">
+        <h2>Needs attention now</h2>
+        <div class="alerts">
+          <div class="alert" role="alert">
+            <svg style="color: var(--crit)"><use href="#warn" /></svg>
+            <div>
+              <div class="tag">No driver</div>
+              <div class="big">Harbour van · 13:30</div>
+              <div class="sub">Assign a driver before it loads.</div>
+            </div>
+          </div>
+          <div class="alert" role="alert">
+            <svg style="color: var(--crit)"><use href="#warn" /></svg>
+            <div>
+              <div class="tag">Almost out</div>
+              <div class="big">Baby formula · 12 left</div>
+              <div class="sub">Lowest of 4 items running low.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Parcels packed">
+        <h2>Parcels packed</h2>
+        <div class="prog-top">
+          <span class="num">214</span><span class="of">of 320</span>
+          <span class="delta"
+            ><svg class="icon"><use href="#up" /></svg>26 ahead of yesterday
+            (188)</span
+          >
+        </div>
+        <div
+          class="bar"
+          role="img"
+          aria-label="214 of 320 parcels packed; yesterday at this time 188"
+        >
+          <div class="fill" style="width: 66.9%"></div>
+          <div class="y" style="left: 58.75%"><span>Yesterday 188</span></div>
+        </div>
+        <div class="scale"><span>0</span><span>320 target</span></div>
+        <div class="left"><b>106 to go</b> · 67% done</div>
+      </section>
+
+      <div class="cols">
+        <div class="stack">
+          <section class="card" aria-label="Vans">
+            <h2>Vans today</h2>
+            <div class="van">
+              <div class="time">11:00</div>
+              <div>
+                <div class="dest">Northside</div>
+                <div class="drv">Driver assigned</div>
+              </div>
+              <span class="chip good"
+                ><svg class="icon"><use href="#check" /></svg>Ready</span
+              >
+            </div>
+            <div class="van bad">
+              <div class="time">13:30</div>
+              <div>
+                <div class="dest">Harbour</div>
+                <div class="drv">No driver yet</div>
+              </div>
+              <span class="chip crit"
+                ><svg class="icon"><use href="#warn" /></svg>Needs driver</span
+              >
+            </div>
+            <div class="van">
+              <div class="time">15:00</div>
+              <div>
+                <div class="dest">Eastgate</div>
+                <div class="drv">Driver assigned</div>
+              </div>
+              <span class="chip good"
+                ><svg class="icon"><use href="#check" /></svg>Ready</span
+              >
+            </div>
+          </section>
+
+          <section class="card" aria-label="Volunteers">
+            <h2>Volunteers</h2>
+            <div class="vol">
+              <span class="num">9</span><span class="lbl">signed in</span>
+            </div>
+            <div class="dots" id="dots" aria-hidden="true"></div>
+            <div class="soon">+2 due at 12:00 (outlined)</div>
+          </section>
+        </div>
+
+        <section class="card" aria-label="Low stock">
+          <h2>Running low · 4 items</h2>
+          <ul class="list">
+            <li class="item crit">
+              <span class="name"
+                >Baby formula<br /><span class="badge"
+                  ><svg class="icon"><use href="#warn" /></svg>Critical</span
+                ></span
+              ><span class="qty">12</span>
+            </li>
+            <li class="item">
+              <span class="name"
+                >Pasta<br /><span class="badge"
+                  ><svg class="icon"><use href="#warn" /></svg>Low</span
+                ></span
+              ><span class="qty">40</span>
+            </li>
+            <li class="item">
+              <span class="name"
+                >Tinned tomatoes<br /><span class="badge"
+                  ><svg class="icon"><use href="#warn" /></svg>Low</span
+                ></span
+              ><span class="qty">65</span>
+            </li>
+            <li class="item">
+              <span class="name"
+                >Rice<br /><span class="badge"
+                  ><svg class="icon"><use href="#warn" /></svg>Low</span
+                ></span
+              ><span class="qty">80</span>
+            </li>
+          </ul>
+          <p class="soon" style="margin-top: 12px">Sorted lowest first.</p>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById("date").textContent =
+        new Date().toLocaleDateString(undefined, {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+        });
+      var d = document.getElementById("dots"),
+        h = "";
+      for (var i = 0; i < 9; i++)
+        h += '<svg style="color:#23405a"><use href="#person"/></svg>';
+      for (var j = 0; j < 2; j++)
+        h +=
+          '<svg style="color:#8a8578;opacity:.55"><use href="#person"/></svg>';
+      d.innerHTML = h;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harbour Mug – Fenwick Pottery</title>
+    <meta
+      name="description"
+      content="The Harbour Mug: a hand-thrown 350 ml stoneware mug from Fenwick Pottery. Dishwasher safe, €28."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600..900,100&family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sage: #c5d3b3;
+        --sage-deep: #a9bd95;
+        --cream: #f7f2e5;
+        --ink: #2a3125;
+        --ink-soft: #4a5543;
+        --clay: #b04a2c;
+        --clay-dark: #8f3a20;
+        --glaze: #5d6b73;
+        --serif: "Fraunces", "Georgia", "Times New Roman", serif;
+        --sans: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--sage);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 1.0625rem;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--serif);
+        font-weight: 900;
+        line-height: 1.05;
+        margin: 0;
+        font-variation-settings:
+          "SOFT" 100,
+          "opsz" 144;
+        letter-spacing: -0.01em;
+      }
+      p {
+        margin: 0;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--clay);
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+
+      /* header */
+      header {
+        padding: 28px 0;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        font-family: var(--serif);
+        font-weight: 900;
+        font-size: 1.5rem;
+        text-decoration: none;
+        font-variation-settings: "SOFT" 100;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand i {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--clay);
+        display: inline-block;
+      }
+      .basket {
+        background: var(--cream);
+        border-radius: 999px;
+        padding: 10px 20px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .basket b {
+        background: var(--clay);
+        color: #fff;
+        border-radius: 999px;
+        min-width: 28px;
+        height: 28px;
+        display: inline-grid;
+        place-items: center;
+        padding: 0 8px;
+        font-size: 0.95rem;
+      }
+
+      /* product */
+      .product {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 72px;
+        align-items: center;
+        padding: 40px 0 96px;
+      }
+      .stage {
+        background: var(--sage-deep);
+        border-radius: 48% 52% 46% 54% / 44% 46% 54% 56%;
+        aspect-ratio: 1/1;
+        display: grid;
+        place-items: center;
+        position: relative;
+      }
+      .stage svg {
+        width: 78%;
+        height: auto;
+        overflow: visible;
+      }
+      .glaze-fill {
+        fill: var(--glaze);
+        transition: fill 0.35s ease;
+      }
+      .crumb {
+        font-weight: 800;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+        margin-bottom: 18px;
+      }
+      h1 {
+        font-size: clamp(3rem, 6vw, 5rem);
+      }
+      .price {
+        font-family: var(--serif);
+        font-weight: 800;
+        font-size: 2rem;
+        color: var(--clay-dark);
+        margin: 18px 0 22px;
+        font-variation-settings: "SOFT" 100;
+      }
+      .lead {
+        font-size: 1.2rem;
+        max-width: 34em;
+      }
+      .facts {
+        list-style: none;
+        padding: 0;
+        margin: 28px 0 36px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .facts li {
+        background: var(--cream);
+        border-radius: 999px;
+        padding: 8px 18px;
+        font-weight: 700;
+        font-size: 0.95rem;
+      }
+
+      fieldset {
+        border: 0;
+        padding: 0;
+        margin: 0 0 28px;
+        min-width: 0;
+      }
+      legend,
+      .label {
+        font-weight: 800;
+        margin-bottom: 12px;
+        padding: 0;
+        display: block;
+      }
+      legend span,
+      .label span {
+        font-weight: 600;
+        color: var(--ink-soft);
+      }
+      .glazes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .glazes input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+      }
+      .glazes label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--cream);
+        border: 3px solid transparent;
+        border-radius: 999px;
+        padding: 8px 22px 8px 9px;
+        cursor: pointer;
+        font-weight: 800;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .glazes label:hover {
+        transform: translateY(-2px);
+      }
+      .glazes .sw {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.15);
+      }
+      .glazes input:checked + label {
+        border-color: var(--clay);
+      }
+      .glazes input:focus-visible + label {
+        outline: 3px solid var(--clay);
+        outline-offset: 3px;
+      }
+
+      .buy {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: center;
+      }
+      .qty {
+        display: inline-flex;
+        align-items: center;
+        background: var(--cream);
+        border-radius: 999px;
+        padding: 5px;
+      }
+      .qty button {
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: 50%;
+        background: var(--sage);
+        color: var(--ink);
+        font: 800 1.5rem/1 var(--sans);
+        cursor: pointer;
+      }
+      .qty button:hover {
+        background: var(--sage-deep);
+      }
+      .qty output {
+        min-width: 52px;
+        text-align: center;
+        font-weight: 800;
+        font-size: 1.15rem;
+      }
+      .add {
+        border: 0;
+        border-radius: 999px;
+        background: var(--clay);
+        color: #fff;
+        cursor: pointer;
+        font: 800 1.1rem var(--sans);
+        padding: 16px 34px;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .add:hover {
+        background: var(--clay-dark);
+        transform: translateY(-2px);
+      }
+      .status {
+        margin-top: 18px;
+        min-height: 1.7em;
+        font-weight: 700;
+        color: var(--clay-dark);
+      }
+      .note {
+        margin-top: 6px;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+      }
+
+      /* handmade note */
+      .hand {
+        background: var(--cream);
+        border-radius: 64px;
+        padding: 64px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .hand h2 {
+        font-size: clamp(2rem, 4vw, 3rem);
+      }
+      .hand p + p {
+        margin-top: 14px;
+      }
+
+      /* related */
+      .more {
+        padding: 96px 0 112px;
+      }
+      .more h2 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin-bottom: 40px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+      }
+      .card {
+        background: var(--cream);
+        border-radius: 44px;
+        padding: 20px 20px 32px;
+        text-decoration: none;
+        display: block;
+        transition: transform 0.25s;
+      }
+      .card:hover {
+        transform: translateY(-6px);
+      }
+      .card .pic {
+        background: var(--sage-deep);
+        border-radius: 32px;
+        aspect-ratio: 4/3;
+        display: grid;
+        place-items: center;
+        margin-bottom: 22px;
+      }
+      .card .pic svg {
+        width: 46%;
+        height: auto;
+      }
+      .card h3 {
+        font-size: 1.6rem;
+        padding: 0 12px;
+      }
+      .card p {
+        padding: 0 12px;
+        color: var(--ink-soft);
+      }
+      .card .p {
+        font-weight: 800;
+        color: var(--clay-dark);
+        margin-top: 6px;
+      }
+
+      footer {
+        padding: 0 0 56px;
+        text-align: center;
+        color: var(--ink-soft);
+        font-weight: 600;
+      }
+
+      @media (max-width: 860px) {
+        .wrap {
+          padding: 0 22px;
+        }
+        .product {
+          grid-template-columns: 1fr;
+          gap: 40px;
+          padding: 12px 0 64px;
+        }
+        .stage {
+          max-width: 420px;
+          margin: 0 auto;
+          width: 100%;
+        }
+        .hand {
+          grid-template-columns: 1fr;
+          padding: 40px 28px;
+          border-radius: 44px;
+          gap: 24px;
+        }
+        .cards {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+        .more {
+          padding: 64px 0 72px;
+        }
+        .buy .add {
+          flex: 1 1 100%;
+          text-align: center;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#"><i></i>Fenwick Pottery</a>
+        <div class="basket" aria-live="polite">Basket <b id="count">0</b></div>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <section class="product">
+          <div class="stage" aria-hidden="true">
+            <svg viewBox="0 0 300 280" role="img">
+              <ellipse
+                cx="150"
+                cy="248"
+                rx="104"
+                ry="14"
+                fill="#2a3125"
+                opacity=".14"
+              />
+              <path
+                d="M226 96c52-6 62 60 20 82-12 6-26 8-36 8"
+                fill="none"
+                stroke="var(--glaze)"
+                class="glaze-stroke"
+                stroke-width="20"
+                stroke-linecap="round"
+                style="transition: stroke 0.35s"
+              />
+              <path
+                class="glaze-fill"
+                d="M62 70h176v110c0 40-30 66-88 66s-88-26-88-66z"
+              />
+              <path
+                d="M62 70h176v34c-40 14-136 14-176 0z"
+                fill="#fff"
+                opacity=".12"
+              />
+              <ellipse
+                cx="150"
+                cy="70"
+                rx="88"
+                ry="17"
+                fill="#2a3125"
+                opacity=".35"
+              />
+              <ellipse
+                cx="150"
+                cy="70"
+                rx="88"
+                ry="17"
+                fill="none"
+                stroke="#fff"
+                stroke-opacity=".3"
+                stroke-width="3"
+              />
+              <path
+                d="M84 150c2 34 14 52 36 64"
+                fill="none"
+                stroke="#fff"
+                stroke-opacity=".22"
+                stroke-width="8"
+                stroke-linecap="round"
+              />
+              <path
+                d="M80 128c40 12 100 12 140 0"
+                fill="none"
+                stroke="#fff"
+                stroke-opacity=".18"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+
+          <div>
+            <p class="crumb">Mugs &middot; Fenwick Pottery</p>
+            <h1>Harbour Mug</h1>
+            <p class="price">€28</p>
+            <p class="lead">
+              A sturdy, generous mug for slow mornings. Thrown by hand in
+              stoneware, with a soft glaze that feels good to hold and a handle
+              made for a whole hand.
+            </p>
+            <ul class="facts">
+              <li>Stoneware</li>
+              <li>350 ml</li>
+              <li>Dishwasher safe</li>
+              <li>Ships in 3 days</li>
+            </ul>
+
+            <form id="form">
+              <fieldset>
+                <legend>Glaze: <span id="glazeName">Slate</span></legend>
+                <div class="glazes">
+                  <input
+                    type="radio"
+                    name="glaze"
+                    id="g-slate"
+                    value="Slate"
+                    data-c="#5d6b73"
+                    checked
+                  />
+                  <label for="g-slate"
+                    ><span class="sw" style="background: #5d6b73"></span
+                    >Slate</label
+                  >
+                  <input
+                    type="radio"
+                    name="glaze"
+                    id="g-oat"
+                    value="Oat"
+                    data-c="#d6c19a"
+                  />
+                  <label for="g-oat"
+                    ><span class="sw" style="background: #d6c19a"></span
+                    >Oat</label
+                  >
+                  <input
+                    type="radio"
+                    name="glaze"
+                    id="g-kelp"
+                    value="Kelp"
+                    data-c="#56683a"
+                  />
+                  <label for="g-kelp"
+                    ><span class="sw" style="background: #56683a"></span
+                    >Kelp</label
+                  >
+                </div>
+              </fieldset>
+
+              <span class="label" id="qlabel">Quantity</span>
+              <div class="buy">
+                <div class="qty" role="group" aria-labelledby="qlabel">
+                  <button
+                    type="button"
+                    id="minus"
+                    aria-label="Decrease quantity"
+                  >
+                    &minus;
+                  </button>
+                  <output id="qty" aria-live="polite">1</output>
+                  <button
+                    type="button"
+                    id="plus"
+                    aria-label="Increase quantity"
+                  >
+                    +
+                  </button>
+                </div>
+                <button class="add" type="submit" id="add">
+                  Add to basket &middot; €28
+                </button>
+              </div>
+              <p class="status" id="status" role="status"></p>
+              <p class="note">
+                Each mug is thrown by hand, so sizes vary slightly.
+              </p>
+            </form>
+          </div>
+        </section>
+
+        <section class="hand">
+          <h2>Made by hand, so no two are the same.</h2>
+          <div>
+            <p>
+              Every Harbour Mug is shaped on the wheel, one at a time. That
+              means your mug may be a touch taller, wider or rounder than the
+              next, and the glaze pools a little differently on each one.
+            </p>
+            <p>
+              It holds about 350 millilitres, and it goes in the dishwasher
+              without fuss.
+            </p>
+          </div>
+        </section>
+
+        <section class="more">
+          <h2>Pieces that sit well beside it</h2>
+          <div class="cards">
+            <a class="card" href="#">
+              <div class="pic" aria-hidden="true">
+                <svg viewBox="0 0 200 140">
+                  <ellipse
+                    cx="100"
+                    cy="124"
+                    rx="80"
+                    ry="9"
+                    fill="#2a3125"
+                    opacity=".14"
+                  />
+                  <path
+                    d="M20 40h150c0 50-30 82-76 82S20 90 20 40z"
+                    fill="#d6c19a"
+                  />
+                  <path
+                    d="M170 40c14 0 24 6 26 12-8 4-18 4-26 2z"
+                    fill="#d6c19a"
+                  />
+                  <ellipse
+                    cx="95"
+                    cy="40"
+                    rx="75"
+                    ry="11"
+                    fill="#2a3125"
+                    opacity=".3"
+                  />
+                </svg>
+              </div>
+              <h3>Pouring bowl</h3>
+              <p>A bowl with a little spout.</p>
+              <p class="p">€42</p>
+            </a>
+            <a class="card" href="#">
+              <div class="pic" aria-hidden="true">
+                <svg viewBox="0 0 120 160">
+                  <ellipse
+                    cx="60"
+                    cy="148"
+                    rx="40"
+                    ry="8"
+                    fill="#2a3125"
+                    opacity=".14"
+                  />
+                  <path
+                    d="M52 14h16v38c0 8 28 22 28 58 0 28-16 40-36 40S24 138 24 110c0-36 28-50 28-58z"
+                    fill="#56683a"
+                  />
+                  <ellipse
+                    cx="60"
+                    cy="14"
+                    rx="8"
+                    ry="3"
+                    fill="#2a3125"
+                    opacity=".35"
+                  />
+                </svg>
+              </div>
+              <h3>Bud vase</h3>
+              <p>One stem, plenty of charm.</p>
+              <p class="p">€24</p>
+            </a>
+            <a class="card" href="#">
+              <div class="pic" aria-hidden="true">
+                <svg viewBox="0 0 160 130">
+                  <ellipse
+                    cx="80"
+                    cy="118"
+                    rx="52"
+                    ry="8"
+                    fill="#2a3125"
+                    opacity=".14"
+                  />
+                  <path
+                    d="M112 50c34-4 38 36 8 44"
+                    fill="none"
+                    stroke="#5d6b73"
+                    stroke-width="12"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M34 38h86v38c0 28-18 40-43 40S34 104 34 76z"
+                    fill="#5d6b73"
+                  />
+                  <ellipse
+                    cx="77"
+                    cy="38"
+                    rx="43"
+                    ry="9"
+                    fill="#2a3125"
+                    opacity=".35"
+                  />
+                </svg>
+              </div>
+              <h3>Espresso cup</h3>
+              <p>Small, sturdy and warm to hold.</p>
+              <p class="p">€19</p>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">Fenwick Pottery &middot; Thrown by hand with care</div>
+    </footer>
+
+    <script>
+      (function () {
+        var PRICE = 28,
+          qty = 1,
+          basket = 0;
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var root = document.documentElement;
+
+        function selected() {
+          return document.querySelector("input[name=glaze]:checked");
+        }
+        function render() {
+          $("qty").textContent = qty;
+          $("add").innerHTML = "Add to basket &middot; €" + PRICE * qty;
+          $("minus").disabled = qty <= 1;
+          $("plus").disabled = qty >= 12;
+        }
+        function glaze() {
+          var g = selected();
+          root.style.setProperty("--glaze", g.dataset.c);
+          $("glazeName").textContent = g.value;
+        }
+        document.querySelectorAll("input[name=glaze]").forEach(function (r) {
+          r.addEventListener("change", glaze);
+        });
+        $("minus").addEventListener("click", function () {
+          if (qty > 1) {
+            qty--;
+            render();
+          }
+        });
+        $("plus").addEventListener("click", function () {
+          if (qty < 12) {
+            qty++;
+            render();
+          }
+        });
+        $("form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          basket += qty;
+          $("count").textContent = basket;
+          $("status").textContent =
+            "Added " +
+            qty +
+            " × " +
+            selected().value +
+            " Harbour Mug" +
+            (qty > 1 ? "s" : "") +
+            " to your basket.";
+        });
+        glaze();
+        render();
+      })();
+    </script>
+  </body>
+</html>

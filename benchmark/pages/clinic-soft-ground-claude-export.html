@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en-IE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alder Physio, Galway: sports injuries, backs and necks</title>
+    <meta
+      name="description"
+      content="Alder Physio is a two-person physiotherapy clinic at 14 Quay Street, Galway. Mara Quinn treats sports injuries, Tom Hale treats backs and necks."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Nunito:ital,wght@0,200..900;1,200..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ---- tokens.css (pasted, single-file page) ---- */
+      :root {
+        --color-paper: #dfe8d2;
+        --color-surface: #d6dec9;
+        --color-ink: #2b2118;
+        --color-muted: #5d574a;
+        --color-line: #bdc2ae;
+        --color-accent: #a13d22;
+        --color-on-accent: #dfe8d2;
+        --color-support: #e2a93b;
+        --color-on-support: #2b2118;
+        --color-block: #a13d22;
+        --color-on-block: #dfe8d2;
+        --font-display: "Caprasimo", Georgia, serif;
+        --font-display-weight: 400;
+        --font-text: "Nunito", "Nunito Variable", system-ui, sans-serif;
+        --font-label: "Nunito", "Nunito Variable", system-ui, sans-serif;
+        --text-sm: 14px;
+        --text-base: 16px;
+        --text-lg: 22.4px;
+        --text-xl: 31.36px;
+        --text-2xl: 43.9px;
+        --text-3xl: 61.47px;
+        --text-4xl: 86.05px;
+        --leading-text: 1.5;
+        --leading-display: 1.08;
+        --tracking-display: -0.01em;
+        --measure: 62ch;
+        --space-1: 5px;
+        --space-2: 10px;
+        --space-3: 15px;
+        --space-4: 20px;
+        --space-5: 30px;
+        --space-6: 50px;
+        --space-7: 80px;
+        --radius-sm: 13px;
+        --radius-md: 26px;
+        --radius-control: 999px;
+        --radius-image: 58% 42% 38% 62% / 48% 56% 44% 52%;
+        --image-ratio: 4 / 5;
+        --focus-ring: 2px solid #a13d22;
+        --duration: 360ms;
+        --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+        --texture: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'180'%20height%3D'180'%3E%3Cfilter%20id%3D'n'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'.85'%20numOctaves%3D'2'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20values%3D'0%200%200%200%200.17%200%200%200%200%200.13%200%200%200%200%200.09%200%200%200%200.23%20-.18'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'180'%20height%3D'180'%20filter%3D'url(%23n)'%2F%3E%3C%2Fsvg%3E");
+      }
+      @media (max-width: 600px) {
+        :root {
+          --text-xl: 28px;
+          --text-2xl: 32px;
+          --text-3xl: 40px;
+          --text-4xl: 50px;
+        }
+      }
+
+      /* ---- page ---- */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--color-paper) var(--texture);
+        color: var(--color-ink);
+        font: var(--text-base)/var(--leading-text) var(--font-text);
+        -webkit-text-size-adjust: 100%;
+      }
+      .page {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: var(--space-3) var(--space-3) var(--space-6);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-6);
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-display);
+        font-weight: var(--font-display-weight);
+        letter-spacing: var(--tracking-display);
+        line-height: var(--leading-display);
+        margin: 0;
+      }
+      h1 {
+        font-size: var(--text-3xl);
+      }
+      h2 {
+        font-size: var(--text-2xl);
+      }
+      h3 {
+        font-size: var(--text-xl);
+      }
+      p {
+        margin: 0;
+        max-width: var(--measure);
+      }
+      a {
+        color: var(--color-accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      :focus-visible {
+        outline: var(--focus-ring);
+        outline-offset: 3px;
+      }
+      .block :focus-visible {
+        outline-color: var(--color-on-block);
+      }
+      section,
+      footer {
+        scroll-margin-top: 90px;
+      }
+
+      /* panels */
+      .panel {
+        background: var(--color-surface);
+        border-radius: var(--radius-md);
+        padding: var(--space-6);
+      }
+      .panel > h2 {
+        margin-bottom: var(--space-5);
+      }
+      .block {
+        background: var(--color-block);
+        color: var(--color-on-block);
+      }
+
+      /* nav */
+      .nav {
+        position: sticky;
+        top: var(--space-3);
+        z-index: 10;
+        align-self: flex-start;
+        max-width: 100%;
+        display: flex;
+        align-items: center;
+        gap: var(--space-4);
+        padding: var(--space-2) var(--space-4);
+        background: var(--color-surface);
+        border-radius: var(--radius-control);
+        font: 600 var(--text-sm)/1.4 var(--font-label);
+      }
+      .nav .mark {
+        font: var(--font-display-weight) var(--text-base)/1 var(--font-display);
+        color: var(--color-ink);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .nav a:not(.mark) {
+        color: var(--color-ink);
+        text-decoration: none;
+        padding: var(--space-1) 0;
+        border-bottom: 2px solid transparent;
+        white-space: nowrap;
+        transition: border-color var(--duration) var(--ease);
+      }
+      .nav a[aria-current="true"] {
+        border-bottom-color: var(--color-accent);
+      }
+
+      /* hero */
+      .hero {
+        display: grid;
+        grid-template-columns: 5fr 6fr;
+        gap: var(--space-6);
+        align-items: center;
+        padding: var(--space-5);
+      }
+      .picture {
+        aspect-ratio: var(--image-ratio);
+        border-radius: var(--radius-image);
+        overflow: hidden;
+        background: var(--color-accent);
+        max-height: calc(100vh - 110px);
+        width: 100%;
+        justify-self: start;
+      }
+      .picture svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .hero-text {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-5);
+        padding-right: var(--space-4);
+      }
+      .facts {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        font: 600 var(--text-sm)/1.4 var(--font-label);
+      }
+      .facts b {
+        font-weight: 800;
+      }
+      .quiet-link {
+        font: 700 var(--text-base)/1.5 var(--font-label);
+        width: fit-content;
+      }
+
+      /* who */
+      .people {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-6);
+      }
+      .person {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        align-items: flex-start;
+      }
+      .tag {
+        font: 700 var(--text-sm)/1.4 var(--font-label);
+        padding: var(--space-1) var(--space-3);
+        border-radius: var(--radius-control);
+        background: var(--color-support);
+        color: var(--color-on-support);
+      }
+      .tag.alt {
+        background: var(--color-line);
+        color: var(--color-ink);
+      }
+      .unsure {
+        margin-top: var(--space-6);
+      }
+
+      /* fees */
+      .fees {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-6);
+      }
+      .visit {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+      }
+      .price {
+        font: 800 var(--text-lg)/1.2 var(--font-label);
+      }
+      .hours {
+        margin: 0;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: var(--space-2) var(--space-5);
+        font: 600 var(--text-base)/1.4 var(--font-label);
+      }
+      .hours dt {
+        font-weight: 600;
+      }
+      .hours dd {
+        margin: 0;
+        font-weight: 800;
+      }
+      .where {
+        margin-top: var(--space-5);
+      }
+
+      /* booking */
+      .book {
+        display: grid;
+        grid-template-columns: 5fr 6fr;
+        gap: var(--space-6);
+        align-items: start;
+      }
+      .steps {
+        margin: var(--space-5) 0 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: s;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+      }
+      .steps li {
+        counter-increment: s;
+        display: grid;
+        grid-template-columns: 34px 1fr;
+        gap: var(--space-3);
+        align-items: start;
+      }
+      .steps li::before {
+        content: counter(s);
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--color-accent);
+        color: var(--color-on-accent);
+        font: 800 var(--text-sm)/34px var(--font-label);
+        text-align: center;
+      }
+      .safety {
+        margin-top: var(--space-5);
+        font-size: var(--text-sm);
+        color: var(--color-muted);
+      }
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+      }
+      label {
+        font: 700 var(--text-sm)/1.4 var(--font-label);
+      }
+      input,
+      textarea {
+        font: var(--text-base)/1.5 var(--font-text);
+        color: var(--color-ink);
+        background: color-mix(in srgb, var(--color-paper) 55%, #fff);
+        border: 0;
+        border-radius: var(--radius-control);
+        padding: var(--space-3) var(--space-4);
+        width: 100%;
+        transition: background-color var(--duration) var(--ease);
+      }
+      textarea {
+        border-radius: var(--radius-md);
+        min-height: 130px;
+        resize: vertical;
+      }
+      input:hover,
+      textarea:hover {
+        background: color-mix(in srgb, var(--color-paper) 40%, #fff);
+      }
+      .hint {
+        font-size: var(--text-sm);
+        color: var(--color-muted);
+      }
+      .error {
+        font: 700 var(--text-sm)/1.4 var(--font-label);
+        color: var(--color-accent);
+        min-height: 0;
+      }
+      .error:empty {
+        display: none;
+      }
+      [aria-invalid="true"] {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 0;
+      }
+      .btn {
+        align-self: flex-start;
+        font: 800 var(--text-base)/1 var(--font-label);
+        background: var(--color-accent);
+        color: var(--color-on-accent);
+        border: 0;
+        border-radius: var(--radius-control);
+        padding: var(--space-4) var(--space-5);
+        cursor: pointer;
+        transition: transform var(--duration) var(--ease);
+      }
+      .btn:hover {
+        transform: translate(0, -2px);
+      }
+      .btn:active {
+        transform: translate(0, 1px);
+      }
+      .sent {
+        display: none;
+        flex-direction: column;
+        gap: var(--space-3);
+      }
+      .sent.on {
+        display: flex;
+      }
+      form.off {
+        display: none;
+      }
+
+      footer {
+        font: 600 var(--text-sm)/1.5 var(--font-label);
+        padding: var(--space-5) var(--space-6);
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2) var(--space-6);
+      }
+
+      @media (max-width: 860px) {
+        .hero,
+        .book,
+        .people,
+        .fees {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          gap: var(--space-5);
+        }
+        .hero-text {
+          padding-right: 0;
+        }
+        .people,
+        .fees {
+          gap: var(--space-5);
+        }
+        .picture {
+          max-height: none;
+          max-width: 420px;
+        }
+      }
+      @media (max-width: 600px) {
+        .page {
+          gap: var(--space-5);
+          padding: var(--space-3) var(--space-3) var(--space-5);
+        }
+        .panel {
+          padding: var(--space-5) var(--space-4);
+        }
+        .hero {
+          padding: var(--space-4);
+        }
+        .nav {
+          gap: var(--space-3);
+          padding: var(--space-2) var(--space-3);
+        }
+        footer {
+          padding: var(--space-5) var(--space-4);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .btn,
+        .btn:hover,
+        .btn:active {
+          transform: none;
+        }
+        * {
+          transition-property: color, background-color, border-color !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <nav class="nav" aria-label="Main">
+        <a class="mark" href="#top">Alder Physio</a>
+        <a href="#who">Who we treat</a>
+        <a href="#fees">Fees and hours</a>
+        <a href="#book">Book</a>
+      </nav>
+
+      <header class="panel hero" id="top">
+        <div
+          class="picture"
+          role="img"
+          aria-label="Drawing of a person's back with the spine marked and a ringed spot low in the back where it hurts"
+        >
+          <svg
+            viewBox="0 0 400 500"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          >
+            <defs>
+              <pattern
+                id="dots"
+                width="14"
+                height="14"
+                patternUnits="userSpaceOnUse"
+              >
+                <circle cx="7" cy="7" r="2.2" fill="#dfe8d2" />
+              </pattern>
+            </defs>
+            <rect width="400" height="500" fill="#a13d22" />
+            <rect
+              x="0"
+              y="300"
+              width="60"
+              height="200"
+              fill="url(#dots)"
+              opacity=".4"
+            />
+            <rect
+              x="340"
+              y="0"
+              width="60"
+              height="200"
+              fill="url(#dots)"
+              opacity=".4"
+            />
+            <!-- head and neck -->
+            <ellipse cx="205" cy="92" rx="46" ry="54" fill="#dfe8d2" />
+            <path d="M178 130 h54 l6 52 h-66z" fill="#dfe8d2" />
+            <!-- shoulders and back -->
+            <path
+              d="M60 330 C58 235 92 190 160 178 L250 178 C318 190 352 235 350 330 L338 520 L72 520 Z"
+              fill="#dfe8d2"
+            />
+            <!-- shoulder blades -->
+            <path
+              d="M118 232 q36 -16 66 6 q-6 52 -34 74 q-34 -26 -32 -80z"
+              fill="none"
+              stroke="#a13d22"
+              stroke-width="3"
+              opacity=".5"
+            />
+            <path
+              d="M292 232 q-36 -16 -66 6 q6 52 34 74 q34 -26 32 -80z"
+              fill="none"
+              stroke="#a13d22"
+              stroke-width="3"
+              opacity=".5"
+            />
+            <!-- spine -->
+            <g fill="#a13d22">
+              <rect x="190" y="150" width="30" height="16" rx="8" />
+              <rect x="188" y="172" width="34" height="17" rx="8" />
+              <rect x="186" y="195" width="38" height="18" rx="9" />
+              <rect x="184" y="219" width="42" height="19" rx="9" />
+              <rect x="183" y="244" width="44" height="20" rx="10" />
+              <rect x="182" y="270" width="46" height="21" rx="10" />
+              <rect x="181" y="297" width="48" height="22" rx="11" />
+              <rect x="180" y="325" width="50" height="23" rx="11" />
+              <rect x="179" y="354" width="52" height="24" rx="12" />
+              <rect x="178" y="384" width="54" height="25" rx="12" />
+              <rect x="182" y="416" width="46" height="26" rx="13" />
+            </g>
+            <!-- ringed spot -->
+            <g fill="none" stroke="#a13d22" stroke-width="4">
+              <circle cx="205" cy="366" r="46" />
+              <circle cx="205" cy="366" r="72" opacity=".55" />
+              <circle cx="205" cy="366" r="98" opacity=".25" />
+            </g>
+          </svg>
+        </div>
+        <div class="hero-text">
+          <h1>Sports injuries, backs and necks, treated in Galway.</h1>
+          <p>
+            Alder Physio is a two-person clinic on Quay Street. Mara Quinn
+            treats sports injuries. Tom Hale treats backs and necks. If that is
+            where it hurts, you are in the right place.
+          </p>
+          <ul class="facts">
+            <li><b>First visit:</b> 50 minutes, €65</li>
+            <li><b>Open:</b> Monday to Friday, 8:00 to 18:30</li>
+          </ul>
+          <a class="quiet-link" href="#book">Ask for an appointment</a>
+        </div>
+      </header>
+
+      <section class="panel" id="who" aria-labelledby="who-h">
+        <h2 id="who-h">Who will see you</h2>
+        <div class="people">
+          <div class="person">
+            <span class="tag">Sports injuries</span>
+            <h3>Mara Quinn</h3>
+            <p>
+              Mara treats injuries from sport and training: the sprained ankle,
+              the sore knee, the shoulder that will not settle. Book with her if
+              it started on a pitch, a run or in the gym.
+            </p>
+          </div>
+          <div class="person">
+            <span class="tag alt">Backs and necks</span>
+            <h3>Tom Hale</h3>
+            <p>
+              Tom treats backs and necks: the ache that builds through a desk
+              day, the stiffness on waking, the twinge that will not go. Book
+              with him if the trouble sits in your spine.
+            </p>
+          </div>
+        </div>
+        <p class="unsure">
+          Not sure which of us you need? Say what hurts in the booking form and
+          we will tell you who is the better fit.
+        </p>
+      </section>
+
+      <section class="panel block" id="fees" aria-labelledby="fees-h">
+        <h2 id="fees-h">Fees and hours</h2>
+        <div class="fees">
+          <div>
+            <div class="visit">
+              <h3>First visit</h3>
+              <p class="price">50 minutes · €65</p>
+              <p>Time to explain what is wrong and to start on it.</p>
+            </div>
+            <div class="visit" style="margin-top: var(--space-5)">
+              <h3>Follow-up</h3>
+              <p class="price">30 minutes · €48</p>
+            </div>
+          </div>
+          <div>
+            <dl class="hours">
+              <dt>Monday to Friday</dt>
+              <dd>8:00 to 18:30</dd>
+              <dt>Saturday, Sunday</dt>
+              <dd>Closed</dd>
+            </dl>
+            <p class="where">Alder Physio<br />14 Quay Street, Galway</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel book" id="book" aria-labelledby="book-h">
+        <div>
+          <h2 id="book-h" style="margin-bottom: 0">How to book</h2>
+          <ol class="steps">
+            <li><p>Tell us your name, your email and what hurts.</p></li>
+            <li><p>We write back to you by email to agree a time.</p></li>
+            <li>
+              <p>Come to 14 Quay Street for your 50-minute first visit.</p>
+            </li>
+          </ol>
+          <p class="safety">
+            If you have severe pain after a fall, numbness in your legs, or lose
+            control of your bladder or bowels, do not wait for an appointment.
+            Call 112 or go to an emergency department.
+          </p>
+        </div>
+        <div>
+          <form id="form" novalidate>
+            <div class="field">
+              <label for="name">Name</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                aria-describedby="name-e"
+              />
+              <div class="error" id="name-e" role="alert"></div>
+            </div>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                aria-describedby="email-e"
+              />
+              <div class="error" id="email-e" role="alert"></div>
+            </div>
+            <div class="field">
+              <label for="hurts">What hurts?</label>
+              <textarea
+                id="hurts"
+                name="hurts"
+                required
+                aria-describedby="hurts-h hurts-e"
+              ></textarea>
+              <div class="hint" id="hurts-h">
+                Where it is, and how long it has been there.
+              </div>
+              <div class="error" id="hurts-e" role="alert"></div>
+            </div>
+            <button class="btn" type="submit">Send booking request</button>
+          </form>
+          <div class="sent" id="sent" role="status" tabindex="-1">
+            <h3>Thank you, <span id="sent-name"></span>.</h3>
+            <p>We will write to <b id="sent-email"></b> to agree a time.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="panel">
+        <span>Alder Physio, 14 Quay Street, Galway</span>
+        <span>Monday to Friday, 8:00 to 18:30</span>
+      </footer>
+    </div>
+
+    <script>
+      // Nav: mark the section currently in view.
+      (function () {
+        var links = document.querySelectorAll(".nav a:not(.mark)");
+        var map = {};
+        links.forEach(function (a) {
+          map[a.getAttribute("href").slice(1)] = a;
+        });
+        function update() {
+          var line = window.innerHeight * 0.4,
+            cur = null;
+          Object.keys(map).forEach(function (id) {
+            var r = document.getElementById(id).getBoundingClientRect();
+            if (r.top <= line && r.bottom > line) cur = id;
+          });
+          links.forEach(function (a) {
+            a.removeAttribute("aria-current");
+          });
+          if (cur) map[cur].setAttribute("aria-current", "true");
+        }
+        addEventListener("scroll", update, { passive: true });
+        addEventListener("resize", update);
+        update();
+      })();
+
+      // Booking form: check the three fields, then confirm.
+      // NOTE: there is no server behind this page. To receive requests, set ENDPOINT
+      // to a form service URL (it receives a JSON POST) or replace the send step.
+      (function () {
+        var ENDPOINT = "";
+        var form = document.getElementById("form");
+        var msgs = {
+          name: "Please enter your name.",
+          email: "Please enter an email address like name@example.com.",
+          hurts: "Please tell us what hurts, even briefly.",
+        };
+        function check(id) {
+          var el = document.getElementById(id),
+            v = el.value.trim(),
+            ok = v !== "";
+          if (ok && id === "email") ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+          el.setAttribute("aria-invalid", ok ? "false" : "true");
+          document.getElementById(id + "-e").textContent = ok ? "" : msgs[id];
+          return ok;
+        }
+        ["name", "email", "hurts"].forEach(function (id) {
+          document.getElementById(id).addEventListener("input", function () {
+            if (this.getAttribute("aria-invalid") === "true") check(id);
+          });
+        });
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var bad = ["name", "email", "hurts"].filter(function (id) {
+            return !check(id);
+          });
+          if (bad.length) {
+            document.getElementById(bad[0]).focus();
+            return;
+          }
+          var data = {
+            name: form.name.value.trim(),
+            email: form.email.value.trim(),
+            hurts: form.hurts.value.trim(),
+          };
+          if (ENDPOINT) {
+            fetch(ENDPOINT, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data),
+            });
+          }
+          document.getElementById("sent-name").textContent = data.name;
+          document.getElementById("sent-email").textContent = data.email;
+          form.classList.add("off");
+          var s = document.getElementById("sent");
+          s.classList.add("on");
+          s.focus();
+        });
+      })();
+    </script>
+  </body>
+</html>
