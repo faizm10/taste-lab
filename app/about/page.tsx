@@ -133,9 +133,9 @@ export default function About() {
         <section>
           <h2>Your data</h2>
           <p>
-            Your votes and the images you drop stay in your browser. No account
-            is needed. If you add a link, our server reads that page and
-            Microlink takes its picture. We don’t save either.
+            Your votes, the images you add and your Studio profiles stay in your
+            browser. No account is needed. If you add a link, our server reads
+            that page and Microlink takes its picture. We don’t save either.
             {analyticsConfigured &&
               " Usage analytics count which features get used, never which designs you pick. Turn them off under Options."}
           </p>

@@ -10,14 +10,15 @@ import { ArrowRight, X } from "lucide-react";
 import { DesignSample } from "../Design";
 import { Links } from "../Links";
 import { Reveal } from "../Reveal";
+import { Sketch } from "../Sketch";
 import { TasteMark } from "../TasteMark";
 import { track } from "../../lib/analytics";
 import { download } from "../../lib/download";
 import { cleanLink, hostOf, openSite } from "../../lib/link";
-import { measure } from "../../lib/measure";
+import { exampleFiles, readImage } from "../../lib/read-image";
 import { studyHash } from "../../lib/entry";
 import type { SiteStyle } from "../../lib/styles";
-import { tasteFile, type Answers } from "../../lib/taste";
+import { nameOf, tasteFile, type Answers } from "../../lib/taste";
 import {
   MAX,
   MIN,
@@ -38,45 +39,6 @@ import "./drop.css";
 
 const words = ["no", "one", "two", "three", "four", "five", "six"];
 type Pending = { url: string; style?: SiteStyle; failed?: boolean };
-const canvas = (image: HTMLImageElement, size: number) => {
-  const scale = Math.min(
-    1,
-    size / Math.max(image.naturalWidth, image.naturalHeight),
-  );
-  const c = document.createElement("canvas");
-  c.width = Math.max(1, Math.round(image.naturalWidth * scale));
-  c.height = Math.max(1, Math.round(image.naturalHeight * scale));
-  const g = c.getContext("2d", { willReadFrequently: size < 400 })!;
-  g.fillStyle = "#fff";
-  g.fillRect(0, 0, c.width, c.height);
-  g.imageSmoothingQuality = "high";
-  g.drawImage(image, 0, 0, c.width, c.height);
-  return { c, g };
-};
-/** Measure an image and keep a fresh copy, which leaves location and camera details behind. */
-async function readImage(file: Blob) {
-  const source = URL.createObjectURL(file);
-  try {
-    const image = new Image();
-    image.src = source;
-    await image.decode();
-    const small = canvas(image, 192);
-    const measured = measure(
-      small.g.getImageData(0, 0, small.c.width, small.c.height),
-    );
-    const blob = await new Promise<Blob>((done, fail) =>
-      canvas(image, 1600).c.toBlob(
-        (b) => (b ? done(b) : fail(Error())),
-        "image/jpeg",
-        0.86,
-      ),
-    );
-    const ratio = image.naturalWidth / image.naturalHeight;
-    return { measured, image: { blob, url: URL.createObjectURL(blob), ratio } };
-  } finally {
-    URL.revokeObjectURL(source);
-  }
-}
 function Sample({ code, colors }: { code: number; colors: [string, string] }) {
   return (
     <span className="frame drop-frame" aria-hidden>
@@ -87,43 +49,6 @@ function Sample({ code, colors }: { code: number; colors: [string, string] }) {
         brief={["Yours", "Good Things", "Everywhere", "Today", 1]}
         colors={colors}
       />
-    </span>
-  );
-}
-/** A stand-in for a page without a picture, drawn from the styles we read. */
-function Sketch({ url, style }: { url: string; style: SiteStyle | null }) {
-  const { heading, body, text, background, accents, corners, centered } =
-    style ?? {};
-  const word = hostOf(url).split(".")[0];
-  return (
-    <span
-      className={`drop-card${centered ? " centered" : ""}`}
-      style={{ background, color: text ?? undefined }}
-      aria-hidden
-    >
-      <span>
-        {" "}
-        <b
-          style={{
-            fontFamily: heading?.serif
-              ? "Georgia, serif"
-              : '"Inter Variable", sans-serif',
-            fontWeight: heading?.weight,
-            fontSize: `${Math.min(15, Math.max(8, (heading?.size ?? 48) / 5))}cqw`,
-          }}
-        >
-          {word[0].toUpperCase() + word.slice(1)}
-        </b>
-        <i style={{ height: body && body.size > 17 ? "3cqw" : undefined }} />
-        <i />
-        <u
-          style={{
-            background: accents?.[0] ?? "currentColor",
-            borderRadius:
-              corners === "pill" ? 99 : corners === "square" ? 0 : "1.5cqw",
-          }}
-        />
-      </span>{" "}
     </span>
   );
 }
@@ -326,13 +251,7 @@ export function Drop() {
   });
   async function examples() {
     try {
-      const files = await Promise.all(
-        [1, 2, 3].map(async (i) => {
-          const res = await fetch(`/drop/example${i}.jpg`);
-          if (!res.ok) throw Error();
-          return new File([await res.blob()], "example.jpg");
-        }),
-      );
+      const files = await exampleFiles();
       await addFiles(files);
     } catch {
       setNote("The examples didn’t load. Try again.");
@@ -693,6 +612,13 @@ export function Drop() {
               lead={`New designs, drawn from your ${words[refs.length]} references${Object.keys(answers).length ? " and your answers" : ""}.`}
               save={{ label: "download my taste", run: save }}
               onTextTaken={() => track("drop_exported")}
+              studio={async () =>
+                (await import("../../lib/open-studio")).openStudio(
+                  nameOf(taste.traits),
+                  { ...taste, references: [] },
+                  refs,
+                )
+              }
               onAnswer={(key, answer) => {
                 const { [key]: _, ...rest } = answers;
                 setAnswers(

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Check, Copy, Download } from "lucide-react";
+import { ArrowRight, Check, Copy, Download } from "lucide-react";
 import {
   endsOf,
   previews,
@@ -110,6 +110,7 @@ export function Reveal({
   save,
   onTextTaken,
   onAnswer,
+  studio,
 }: {
   taste: Taste;
   heading: ReactNode;
@@ -118,7 +119,13 @@ export function Reveal({
   /** The file left on its own, copied or downloaded without images. */
   onTextTaken: () => void;
   onAnswer: (key: TraitKey, answer?: Answer) => void;
+  /** Carries this result into Taste Studio. */
+  studio: () => Promise<void>;
 }) {
+  // The offline file has no Studio beside it.
+  const [online, setOnline] = useState(false);
+  useEffect(() => setOnline(location.protocol !== "file:"), []);
+  const [blocked, setBlocked] = useState(false);
   // Keep the order from the first look, so a row never moves away under a tap.
   const [order] = useState(() =>
     [...taste.traits]
@@ -286,6 +293,27 @@ export function Reveal({
           </div>
         </details>
       </section>
+      {online && (
+        <section className="to-studio">
+          <h2>keep refining</h2>
+          <p>
+            Set exact colors, type and spacing, and give each kind of project
+            its own direction. This result stays as it is.
+          </p>
+          <button
+            className="studio-link"
+            onClick={() => studio().catch(() => setBlocked(true))}
+          >
+            open in Taste Studio <ArrowRight />
+          </button>
+          {blocked && (
+            <p className="reveal-note" role="alert">
+              Your browser is blocking storage, so this can’t be carried over.
+              Download the file above instead.
+            </p>
+          )}
+        </section>
+      )}
     </div>
   );
 }

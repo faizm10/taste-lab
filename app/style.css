@@ -692,6 +692,9 @@ footer {
 .links > span + a:not(:nth-last-child(4)) {
   margin-right: -8px;
 }
+.links > a[href="/studio"]:not(:nth-last-child(4)) {
+  margin-right: -3px;
+}
 .links > a:first-child {
   justify-content: flex-start;
 }
